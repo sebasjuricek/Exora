@@ -12,5 +12,6 @@ public final class Exora {
     public Exora(IEventBus modBus) {
         WorkshopEquipment.register(modBus);
         WorkshopMaterials.register(modBus);
+        ExoraCreativeTab.register(modBus);
     }
 }

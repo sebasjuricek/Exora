@@ -2,5 +2,6 @@
   "item.exora.workshop_hammer": "Workshop Hammer",
   "item.exora.copper_metal_blank": "Copper Metal Blank",
   "item.exora.iron_metal_blank": "Iron Metal Blank",
-  "tag.item.exora.metal_blanks": "Metal Blanks"
+  "tag.item.exora.metal_blanks": "Metal Blanks",
+  "itemGroup.exora": "Exora"
 }

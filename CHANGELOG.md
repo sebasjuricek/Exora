@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an Exora creative inventory tab containing the Workshop Hammer and both Metal Blanks.
+
 - Implemented Workshop P1 manual crafting. Two iron ingots and two sticks make a reusable Workshop Hammer. Shaping one copper or iron ingot yields one matching Metal Blank and spends one of 64 uses. Added recipe-book unlocks, item names, original textures, and the Metal Blanks ingredient tag. [Workshop catalog and provisional costs](docs/catalog/01-workshop.md#manual-crafting-p1)
 
 - Made all documented age technologies and projects part of the standard gameplay scope, with normal survival unlocks and full-age delivery tracked in the roadmap.
