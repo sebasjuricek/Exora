@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,turned=false": {
+      "model": "exora:block/hand_crank"
+    },
+    "facing=north,turned=true": {
+      "model": "exora:block/hand_crank_turned"
+    },
+    "facing=east,turned=false": {
+      "model": "exora:block/hand_crank",
+      "y": 90
+    },
+    "facing=east,turned=true": {
+      "model": "exora:block/hand_crank_turned",
+      "y": 90
+    },
+    "facing=south,turned=false": {
+      "model": "exora:block/hand_crank",
+      "y": 180
+    },
+    "facing=south,turned=true": {
+      "model": "exora:block/hand_crank_turned",
+      "y": 180
+    },
+    "facing=west,turned=false": {
+      "model": "exora:block/hand_crank",
+      "y": 270
+    },
+    "facing=west,turned=true": {
+      "model": "exora:block/hand_crank_turned",
+      "y": 270
+    }
+  }
+}

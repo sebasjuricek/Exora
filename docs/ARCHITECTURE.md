@@ -2,7 +2,7 @@
 
 ## Repository scaffold
 
-Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects the Equipment and Materials item registries to the mod event bus. The remaining package directories reserve ownership for planned modules.
+Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects Equipment, Materials and Workshop machine registrations to the mod event bus. The remaining package directories reserve ownership for planned modules.
 
 ## Package ownership
 
@@ -47,6 +47,10 @@ Use block-entity data for machine state and world-level SavedData for shared cam
 The logical server owns inventory, energy, ownership, machine progress, and research. Proposed design uses NeoForge payload registration for bounded, versioned messages and dedicated client packages for screens and rendering. Validate action, permission, coordinates, and current menu ownership before applying a request. Send client views on open and changes afterwards, and send a fresh snapshot on reconnect. Work from verified server state when the client is stale.
 
 Use event-driven graph invalidation on block, chunk, or topology changes. Keep tick work bounded and schedule by loaded network or active job where possible. Avoid loading chunks just to move items, process work, or deliver a client update. Handle split and merge transitions without duplicating stored resources.
+
+### Workshop press
+
+The adjacent crank calls the press on the logical server. The press checks its socket and a machine-wide stroke cooldown. A first stroke snapshots the recipe ID, operator UUID, reserved input, result and required work in the block entity. Further turns advance that job. A single commit deposits the full result and clears the reservation. The top item port accepts recipe inputs and the bottom port exposes committed output. Output removal schedules a retry after inventory transfers settle. Idle presses have no ticker. Breaking the press settles its queued and reserved blanks and committed output. P3 can attach evidence to the successful commit and check research before accepting a new job. [Workshop test route](ages/01-workshop.md#p2-survival-test)
 
 ## Proposed simulation boundaries
 

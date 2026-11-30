@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Implemented Workshop P2. Mount a Hand Crank on the press socket and stamp copper or iron blanks into matching plates. The press retains interrupted and output-blocked jobs, supports hoppers, and returns recoverable stock on dismantling. Added survival recipes, recipe-book discoveries, original models and textures, and creative tab entries. Enable the per-world P2 development pack pending Mechanical Working research in P3. [Recipes and costs](docs/catalog/01-workshop.md#hand-pressing-p2) · [Survival test](docs/ages/01-workshop.md#p2-survival-test)
+
 - Added an Exora creative inventory tab containing the Workshop Hammer and both Metal Blanks.
 
 - Implemented Workshop P1 manual crafting. Two iron ingots and two sticks make a reusable Workshop Hammer. Shaping one copper or iron ingot yields one matching Metal Blank and spends one of 64 uses. Added recipe-book unlocks, item names, original textures, and the Metal Blanks ingredient tag. [Workshop catalog and provisional costs](docs/catalog/01-workshop.md#manual-crafting-p1)

@@ -3,5 +3,18 @@
   "item.exora.copper_metal_blank": "Copper Metal Blank",
   "item.exora.iron_metal_blank": "Iron Metal Blank",
   "tag.item.exora.metal_blanks": "Metal Blanks",
-  "itemGroup.exora": "Exora"
+  "itemGroup.exora": "Exora",
+  "block.exora.hand_crank": "Hand Crank",
+  "block.exora.mechanical_press": "Mechanical Press",
+  "item.exora.copper_pressed_plate": "Copper Pressed Plate",
+  "item.exora.iron_pressed_plate": "Iron Pressed Plate",
+  "tag.item.exora.pressed_plates": "Pressed Plates",
+  "pack.exora.workshop_p2": "Workshop P2 Development",
+  "press.exora.progress": "%s · %s/%s turns",
+  "press.exora.empty": "Press empty · Load a Metal Blank",
+  "press.exora.loaded": "%s × %s loaded · Turn the crank",
+  "press.exora.input_occupied": "Input occupied · Sneak and use an empty hand to unload",
+  "press.exora.collect": "%s × %s ready · Collect with an empty hand",
+  "press.exora.blocked": "%s finished · Clear the output",
+  "press.exora.missing_recipe": "No pressing recipe for %s · Sneak and use an empty hand to unload"
 }

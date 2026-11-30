@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — Proposed gameplay. Electrical interoperability and the five energy roles follow [confirmed decision EX-004](../DECISIONS.md).
+**Status** — The Hand Crank supplies bounded mechanical work to an adjacent press. Routed power and the other energy forms are planned. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 

@@ -12,6 +12,8 @@ public final class WorkshopMaterials {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Exora.MOD_ID);
     public static final DeferredItem<Item> COPPER_METAL_BLANK = ITEMS.registerSimpleItem("copper_metal_blank");
     public static final DeferredItem<Item> IRON_METAL_BLANK = ITEMS.registerSimpleItem("iron_metal_blank");
+    public static final DeferredItem<Item> COPPER_PRESSED_PLATE = ITEMS.registerSimpleItem("copper_pressed_plate");
+    public static final DeferredItem<Item> IRON_PRESSED_PLATE = ITEMS.registerSimpleItem("iron_pressed_plate");
 
     private WorkshopMaterials() {}
 
@@ -24,6 +26,8 @@ public final class WorkshopMaterials {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(COPPER_METAL_BLANK);
             event.accept(IRON_METAL_BLANK);
+            event.accept(COPPER_PRESSED_PLATE);
+            event.accept(IRON_PRESSED_PLATE);
         }
     }
 }

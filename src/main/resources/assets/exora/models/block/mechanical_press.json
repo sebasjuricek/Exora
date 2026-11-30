@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/press_stone",
+    "crank_copper": "exora:block/crank_copper",
+    "press_iron": "exora:block/press_iron",
+    "press_stone": "exora:block/press_stone",
+    "press_timber": "exora:block/press_timber"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 3, 16],
+      "faces": {
+        "north": {"texture": "#press_stone"},
+        "south": {"texture": "#press_stone"},
+        "east": {"texture": "#press_stone"},
+        "west": {"texture": "#press_stone"},
+        "up": {"texture": "#press_stone"},
+        "down": {"texture": "#press_stone"}
+      }
+    },
+    {
+      "from": [0, 3, 0],
+      "to": [16, 4, 16],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
+      "from": [1, 4, 3],
+      "to": [4, 12, 13],
+      "faces": {
+        "north": {"texture": "#press_timber"},
+        "south": {"texture": "#press_timber"},
+        "east": {"texture": "#press_timber"},
+        "west": {"texture": "#press_timber"},
+        "up": {"texture": "#press_timber"},
+        "down": {"texture": "#press_timber"}
+      }
+    },
+    {
+      "from": [12, 4, 3],
+      "to": [15, 12, 13],
+      "faces": {
+        "north": {"texture": "#press_timber"},
+        "south": {"texture": "#press_timber"},
+        "east": {"texture": "#press_timber"},
+        "west": {"texture": "#press_timber"},
+        "up": {"texture": "#press_timber"},
+        "down": {"texture": "#press_timber"}
+      }
+    },
+    {
+      "from": [4, 4, 4],
+      "to": [12, 5, 12],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
+      "from": [4, 9, 4],
+      "to": [12, 10, 12],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
+      "from": [6, 10, 6],
+      "to": [10, 12, 10],
+      "faces": {
+        "north": {"texture": "#crank_copper"},
+        "south": {"texture": "#crank_copper"},
+        "east": {"texture": "#crank_copper"},
+        "west": {"texture": "#crank_copper"},
+        "up": {"texture": "#crank_copper"},
+        "down": {"texture": "#crank_copper"}
+      }
+    },
+    {
+      "from": [0, 12, 1],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"texture": "#press_stone"},
+        "south": {"texture": "#press_stone"},
+        "east": {"texture": "#press_stone"},
+        "west": {"texture": "#press_stone"},
+        "up": {"texture": "#press_stone"},
+        "down": {"texture": "#press_stone"}
+      }
+    },
+    {
+      "from": [0, 11, 1],
+      "to": [16, 12, 16],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
+      "from": [5, 11, 0],
+      "to": [11, 16, 1],
+      "faces": {
+        "north": {"texture": "#crank_copper"},
+        "south": {"texture": "#crank_copper"},
+        "east": {"texture": "#crank_copper"},
+        "west": {"texture": "#crank_copper"},
+        "up": {"texture": "#crank_copper"},
+        "down": {"texture": "#crank_copper"}
+      }
+    },
+    {
+      "from": [7, 12, -0.05],
+      "to": [9, 14, 0],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    }
+  ]
+}

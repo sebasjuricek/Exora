@@ -1,6 +1,6 @@
 # Core
 
-**Implemented** · Mod metadata, the NeoForge entry point, and P1 item registration. Persistence, machine status, authorization and custom data reload behavior below are design proposals. [Architecture](../ARCHITECTURE.md)
+**Implemented** · Mod metadata, the NeoForge entry point, Workshop registrations, and server-owned press state. Shared progression, authorization and later machine services are proposed. [Architecture](../ARCHITECTURE.md)
 
 ## Shared player controls
 
