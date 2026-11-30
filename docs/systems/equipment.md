@@ -1,6 +1,6 @@
 # Equipment
 
-**Status** — Proposed. Suit modules, work tools, and service recipes are gameplay specifications. Slot counts, consumption rates, and wear thresholds are provisional.
+**Status** — The Workshop Hammer is implemented for manual shaping. Suit modules, later work tools, and service recipes are proposed. Slot counts, consumption rates, and wear thresholds are provisional.
 
 ## Tools and platforms
 

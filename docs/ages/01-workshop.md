@@ -1,6 +1,6 @@
 # Age I · Workshop
 
-**Status** — Proposed. The first playable slice is the hand-powered route through Workshop Commissioned. The age also includes rotary power, buffering, forming, bulk processing, and material recovery through standard Research Bench discoveries.
+**Status** — P1 manual crafting is implemented. The Hand Crank and Mechanical Press come next. The planned hand-powered route continues through Workshop Commissioned. The age also includes rotary power, buffering, forming, bulk processing, and material recovery through standard Research Bench discoveries.
 
 ## Identity and loop
 
@@ -29,7 +29,7 @@ A player can complete all four checkpoints with an adjacent crank and press. Cra
 | Shape and salvage | Fit a reusable Die Set to the Mechanical Press and choose a batch of shaped stock. Recover matching Metal Offcuts in a Workshop Kiln. | Alternate profiles give brackets and fittings for new builds. Recovered stock replaces some new mining and has a capped return. |
 | Concentrate and ceramics | A rotary Millstone grinds ore into Ore Concentrate and also handles bulk dyes and mineral additives. A Workshop Kiln fires clay-based ceramics and remelts approved scrap. | Concentrate feeds a vanilla smelting fallback or a later Ore Washer. Fired Ceramic Tile remains available through the vanilla brick route in Age II. |
 
-Manual shaping uses the hammer's durability. The crafting interface previews the tool's return and remaining condition. An iron hammer can be rebuilt entirely from gathered materials. The material variant is visible in the recipe and name so that a player can distinguish an iron bracket from copper wiring stock.
+Manual shaping spends one hammer use when the player takes the blank. The returned hammer shows its remaining condition in the grid using the vanilla durability bar. A separate preview of the tool's post-craft condition is proposed. An iron hammer can be rebuilt entirely from gathered materials. The material variant is visible in the recipe and name so that a player can distinguish an iron bracket from copper wiring stock.
 
 ## Mechanical power and practical automation
 
@@ -59,6 +59,12 @@ The first workshop works with as few as one crank and one press. After Rotary Dr
 A player starts with a furnace, a crafting table, and a Research Bench near the mine entrance. They shape copper and iron blanks together, crank out iron plates for the press attachments, then use a copper blank for a trial plate. They commission the Workshop and keep the assembly to build a drive for the Age II dynamo.
 
 A riverside player can instead fit an axle under a floor, put a clutch beside the press, and direct spare work to a Millstone. One chest takes feedstock from the mine and a second receives plates or concentrate. The crank stays in a side room to make emergency parts when the water line is being rebuilt. The same design works at a cliff base with a Windmill on the roof.
+
+## P1 playthrough
+
+In a fresh Minecraft 1.21.1 survival world on NeoForge 21.1.268, commands supplied a crafting table, sticks, and vanilla ingots. Crafting the hammer and taking one blank of each metal left 62 of 64 uses. Closing the table returned the tool to the inventory. Saving, quitting, and reopening the world preserved both blanks and the wear. Shift-clicking with 64 iron ingots then made 62 more iron blanks, broke the hammer, and left two ingots in the grid.
+
+The server GameTest (`./gradlew runGameTestServer`) also exercises the crafting menu, including the final use and the return of a named hammer. Gathering and smelting the starting stock and two-player use on a dedicated server remain playtest targets.
 
 ## Survival checks
 

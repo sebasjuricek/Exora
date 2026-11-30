@@ -2,10 +2,12 @@
 
 ## Unreleased
 
+- Implemented Workshop P1 manual crafting. Two iron ingots and two sticks make a reusable Workshop Hammer. Shaping one copper or iron ingot yields one matching Metal Blank and spends one of 64 uses. Added recipe-book unlocks, item names, original textures, and the Metal Blanks ingredient tag. [Workshop catalog and provisional costs](docs/catalog/01-workshop.md#manual-crafting-p1)
+
 - Made all documented age technologies and projects part of the standard gameplay scope, with normal survival unlocks and full-age delivery tracked in the roadmap.
 
 - Expanded the proposed campaign across all eight ages, with detailed survival paths, content inventories, 13 system specifications, a dependency review, and staged development milestones.
 
 - Established the NeoForge 1.21.1 development scaffold with Java 21, Gradle Wrapper, mod metadata, a load-only entry point, and GitHub Actions build checks.
 - Documented the vision, confirmed decisions, module boundaries, dependency candidates, eight ages, and Workshop and Electrical development priorities.
-- Specified the first Workshop gameplay loop and its acceptance criteria. Gameplay implementation is pending.
+- Specified the first Workshop gameplay loop and its acceptance criteria.

@@ -1,14 +1,14 @@
 # Content catalog · Age I · Workshop
 
-All Exora content below is **Proposed**. **Route** identifies pieces used by the first Workshop completion path. **Technology unlock** identifies standard Workshop content unlocked through research. **Reused** identifies vanilla content used by the design. Milestone IDs resolve in the [age specification](../ages/01-workshop.md#progression).
+The Workshop Hammer and both Metal Blanks are **Implemented**. The remaining Exora entries are **Proposed** standard content for later slices. **Route** identifies pieces used by the first Workshop completion path. **Technology unlock** identifies standard Workshop content unlocked through research. **Reused** identifies vanilla content used by the design. Milestone IDs resolve in the [age specification](../ages/01-workshop.md#progression).
 
 ## Materials and fabrication
 
 | Entry | Status and unlock | Inputs or source | Outputs and users |
 | --- | --- | --- | --- |
 | Wood, stone, copper, iron, fuel, and clay | Reused · survival | Trees, stone, Overworld ores, vanilla fuel sources, and river or cave clay | Starter structures, copper and iron ingots, firing, and clay ceramics. Clay supplies the ceramic recipes in Age I. |
-| Workshop Hammer | Proposed · Route I-1 | Iron and wooden stock at a crafting table | A reusable tool for manual blank recipes. Later shapes Fired Ceramic Tile from a vanilla Brick. |
-| Metal Blank · copper and iron | Proposed · Route I-1 | Matching ingot with Workshop Hammer | One material family for Mechanical Press and future forming jobs. |
+| Workshop Hammer | Implemented · Route I-1 | Two iron ingots and two sticks at a crafting table | A reusable tool for manual blank recipes. Later shapes Fired Ceramic Tile from a vanilla Brick. |
+| Metal Blank · copper and iron | Implemented · Route I-1 | One matching ingot with the Workshop Hammer | One Copper Metal Blank or Iron Metal Blank. P2 will introduce their first use in the Mechanical Press. |
 | Mechanical Press | Proposed · Route I-2 | Stone frame, iron stock and fasteners, wood | Accepts a blank, a known recipe, and work to make a Pressed Plate, with dies for shaped profiles. |
 | Pressed Plate · copper and iron | Proposed · Route I-3 | Matching Metal Blank + crank or compatible shaft work | Iron makes structural parts, couplers, and housings. Copper makes contacts and the stock for Copper Wire. |
 | Workshop Shaft Assembly | Proposed · Route I-4 | Pressed Plate, iron fastener, wooden spindle | Bench commissioning proof retained as a drive component in Shaft Segments, the Mechanical Dynamo, and later machinery. |
@@ -16,6 +16,15 @@ All Exora content below is **Proposed**. **Route** identifies pieces used by the
 | Metal Offcuts | Proposed · Technology unlock · Workshop Forming | Co-output of selected forming jobs | Feed the Workshop Kiln's recovery recipe as material-specific scrap. |
 | Workshop Kiln | Proposed · Technology unlock · Material Recovery | Clay or vanilla Brick, copper fittings, fuel | Fires ceramics and recovers corresponding copper or iron stock from offcuts. Returns are capped below fresh input value. |
 | Millstone and Ore Concentrate | Proposed · Technology unlock · Material Recovery | Stone wheel, shaft hardware, sustained work and ore. Additional inputs support dyes and mineral additives. | Grind for bulk processing. Ore Concentrate smelts through a vanilla Furnace and can feed the Age II Ore Washer. |
+
+### Manual crafting (P1)
+
+- **Workshop Hammer.** Place an iron ingot, a stick, and an iron ingot across one row of a crafting table. Place the second stick directly below the first. Picking up iron unlocks the recipe in the recipe book.
+- **Copper Metal Blank and Iron Metal Blank.** Picking up the hammer unlocks both shapeless recipes. Put the hammer and one matching ingot anywhere in the grid. Taking the blank returns the worn tool to its slot. A new hammer makes 64 blanks, including the one on the use that breaks it.
+- **Provisional balance.** Two ingots and two sticks buy 64 uses. Each ingot yields one blank at a cost of one use. Make a new hammer when the head wears out. Combining two hammers in the repair recipe is disabled to prevent returning both tools alongside a repaired tool.
+- **Data packs.** Override the recipes at `exora:workshop_hammer`, `exora:copper_metal_blank`, and `exora:iron_metal_blank`. They use the common `c:ingots/iron`, `c:ingots/copper`, and `c:rods/wooden` item tags, supplied by vanilla ingredients in a base install. Use `#exora:metal_blanks` for recipes that accept either variant and the individual item IDs when the output depends on the metal.
+
+[P1 survival playthrough and remaining checks](../ages/01-workshop.md#p1-playthrough)
 
 ## Power, movement, and storage
 

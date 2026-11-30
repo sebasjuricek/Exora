@@ -1,13 +1,16 @@
 package exora.core;
 
-import com.mojang.logging.LogUtils;
+import exora.equipment.WorkshopEquipment;
+import exora.materials.WorkshopMaterials;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
 @Mod(Exora.MOD_ID)
 public final class Exora {
     public static final String MOD_ID = "exora";
 
-    public Exora() {
-        LogUtils.getLogger().info("Exora development scaffold loaded");
+    public Exora(IEventBus modBus) {
+        WorkshopEquipment.register(modBus);
+        WorkshopMaterials.register(modBus);
     }
 }

@@ -2,7 +2,7 @@
 
 ## Repository scaffold
 
-Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The current entry point logs when NeoForge constructs the mod. Package directories reserve ownership for planned modules.
+Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects the Equipment and Materials item registries to the mod event bus. The remaining package directories reserve ownership for planned modules.
 
 ## Package ownership
 
