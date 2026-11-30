@@ -7,13 +7,27 @@ version = mod_version
 base.archivesName = mod_id
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    gameTest
+}
+
+dependencies {
+    gameTestImplementation sourceSets.main.output
+}
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.gameTest
 
     runs {
         client {
             client()
             gameDirectory = project.file('run/client')
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run/gameTestServer')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
         server {
             server()
@@ -25,8 +39,13 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gameTest)
         }
     }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('gameTestClasses')
 }
 
 tasks.named('processResources') {

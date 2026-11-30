@@ -30,4 +30,4 @@ All Exora gameplay entries in these inventories are planned for the standard mod
 
 - **Confirmed** applies to project requirements, such as eight ages, the hybrid energy architecture, suitable powersuits in hazardous environments and a campaign finale. See [confirmed decisions](DECISIONS.md).
 - **Proposed** applies to concrete content, names, chains, unlocks and mechanics in this catalog. **Technology unlock** identifies a standard gameplay discovery in the age. **Route** or **Path** identifies items used by the listed advancement route. Reuse rows identify prior-age or vanilla content. Quantities and balancing are provisional.
-- **Implemented** applies to the Java 21/NeoForge scaffold, mod metadata, load-only entry point, and build CI. Vanilla ingredients already exist in Minecraft. Exora gameplay content awaits implementation. [Development roadmap](ROADMAP.md)
+- **Implemented** applies to the Java 21/NeoForge scaffold, build CI, and Workshop P1 manual crafting. The Workshop Hammer and copper and iron Metal Blanks are available in survival. [Development roadmap](ROADMAP.md)

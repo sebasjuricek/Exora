@@ -20,3 +20,9 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
       - run: ./gradlew --no-daemon build
+      - run: ./gradlew --no-daemon runGameTestServer
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: exora-neoforge-1.21.1
+          path: build/libs/*.jar
+          if-no-files-found: error
