@@ -9,9 +9,9 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 | [Workshop](ages/01-workshop.md) | Shape blanks, learn a process from samples, connect and drive a press, commission working tooling. | A bench-and-press shop where a crank can later give way to a shaft and a sustained drive. |
 | [Electrical](ages/02-electrical.md) | Generate power at one block, trace it to a load, read a meter, and choose where to buffer energy. | A small grid that powers circuit production and can serve a distant machine without a shaft line. |
 | [Mechanized](ages/03-mechanized.md) | Assign inputs, route parts, set thresholds and watch a line stop and restart under backpressure. | A foundry and a self-feeding lathe-and-assembly line with a shared controller. |
-| [Aerospace](ages/04-aerospace.md) | Build airframe materials, calibrate instruments, configure a vehicle, land it safely, and service it. | A composites shop and flight hangar. Optional docks dispatch survey and cargo drones. |
+| [Aerospace](ages/04-aerospace.md) | Build airframe materials, calibrate instruments, configure a vehicle, land it safely, and service it. | A composites shop and flight hangar. Docks dispatch survey and cargo drones. |
 | [Atomic](ages/05-atomic.md) | Bring references into a powered lab, calibrate a run, use the result, and route material, heat and byproducts. | A research complex that produces Verified Instrument Data and Field Ceramic. |
-| [Fusion](ages/06-fusion.md) | Allocate compute to fabrication, qualify components and prove a wearable system before relying on it. | A precision shop, environmental test chamber, and launch preparation area, with optional fictional fusion generation. |
+| [Fusion](ages/06-fusion.md) | Allocate compute to fabrication, qualify components and prove a wearable system before relying on it. | A precision shop, environmental test chamber, and launch preparation area, with fictional fusion generation. |
 | [Orbital and Planetary](ages/07-orbital-and-planetary.md) | Allocate cargo and return reserves, maintain a habitable base, deliver supplies and industrialize a local resource. | A lunar outpost that can shelter visitors, receive freight, and make Selenite Glass. |
 | [Cosmic Engineering](ages/08-cosmic-engineering.md) | Prove a new material, connect remote sites, reserve power for a route, and commission a corridor. | An interworld grid with safe endpoints and enough power to sustain transport. Larger projects can grow from it. |
 
@@ -29,7 +29,7 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 
 - A machine face and its menu communicate the current recipe, inputs, progress, power, output room and the main reason it is waiting. A probe, meter or terminal gives more detail for connected systems. Use text and icon shape to distinguish faults.
 - Mechanics should be inspectable in place. A shaft shows which side accepts a drive. A filter shows matched items and route priority. A controller shows the named machines it can start or pause. A powered meter describes what it actually measured.
-- A process that needs several supplies can predict what it will reserve and which output slots it expects to use. Defaults work for a single machine. Gradually expose sided ports, thresholds, filters, optional manual priorities and route schedules.
+- A process that needs several supplies can predict what it will reserve and which output slots it expects to use. Defaults work for a single machine. Gradually expose sided ports, thresholds, filters, manual priorities and route schedules.
 - Repair, recharge and return are part of operating advanced equipment. Make shortages visible before a trip starts. A nonessential module can shut off gracefully when energy is low. Established roads, original workshop tools, previous generators and cached spares remain practical recovery paths.
 - Recommissioning a damaged facility restores operation. The successful engineering record stays in the player's progression. A terminal makes durable evidence and currently available services separately visible. [Progression and evidence](PROGRESSION.md) · [Core](systems/core.md)
 
@@ -37,7 +37,7 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 
 A solo player can create each milestone with ready ingredients, repeatable experiments and local resources. Players on the same server can share power, freight and facilities while keeping first-pass campaign evidence scoped to the player. Place and serve access controls without forcing an entire factory to use a complex permission scheme. Support a reasonable default network that accepts its local machines, then add finer controls for shared, remote and hazardous operations.
 
-Optional paths reward the players who use them. A metallurgy-focused shop can improve material yield, a logistics player can build a dispatch yard, and a flight player can survey distant builds. A player can trade manufactured parts and still demonstrate the required operation with permissions. Research is earned by working with the relevant process. Earlier infrastructure remains a feasible path for the mandatory tests. [Research](RESEARCH.md) · [Progression](PROGRESSION.md)
+Every age includes technologies for different ways to build and play. A metallurgy-focused shop can improve material yield, a logistics player can build a dispatch yard, and a flight player can survey distant builds. A player can trade manufactured parts and still demonstrate the required operation with permissions. Research is earned by working with the relevant process. Earlier infrastructure remains a feasible path for the mandatory tests. [Research](RESEARCH.md) · [Progression](PROGRESSION.md)
 
 ## Equipment and expeditions
 

@@ -1,6 +1,6 @@
 # Technological ages
 
-Each specification follows a survival progression path and identifies the engineering achievement that opens the next age. Its matching catalog provides the buildable content, ingredients, and unlocks. Concrete gameplay designs are proposals. [Confirmed decisions](../DECISIONS.md)
+Each specification follows a survival progression path and identifies the engineering achievement that opens the next age. Its matching catalog provides the buildable content, ingredients, and unlocks. Each age inventory is part of standard Exora gameplay. Research unlocks appear in the Research Bench when their age opens. Concrete gameplay designs and balance are proposals. [Confirmed decisions](../DECISIONS.md)
 
 | Age | Gameplay specification | Content inventory |
 | --- | --- | --- |

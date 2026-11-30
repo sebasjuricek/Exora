@@ -24,10 +24,10 @@ II-2 and II-3 can occur during the same job. A circuit from an earlier or unmete
 | Chain | Inputs, station, and output | Reuse |
 | --- | --- | --- |
 | Wire and cable | Use an unpowered Wire Jig to draw Copper Wire from a copper Pressed Plate. Wrap wire with paper and string to make Insulated Cable. Add iron fittings to that component to craft the Low-Voltage Cable block. | Copper Wire forms contacts and coils. Insulated Cable goes inside machines and into placeable cable runs. |
-| Ceramic substrates | Fire vanilla clay in a Furnace to make a vanilla Brick. Shape the brick with a Workshop Hammer to make Fired Ceramic Tile. | Supports Basic Circuits and storage cells. The optional Workshop Kiln can batch-produce tiles from the same clay supply. |
+| Ceramic substrates | Fire vanilla clay in a Furnace to make a vanilla Brick. Shape the brick with a Workshop Hammer to make Fired Ceramic Tile. | Supports Basic Circuits and storage cells. The Workshop Kiln can batch-produce tiles from the same clay supply. |
 | Mechanical Dynamo | Combine a Workshop Shaft Assembly, copper wiring, Pressed Plates, and iron fasteners. Mount it facing the crank or shaft and connect the output. | The dynamo converts real mechanical work into electricity. It can continue to power an isolated mine, service bay, or old workshop. |
 | Power Meter | Build the instrument from Copper Wire, redstone, and a housing. Mount it on an accessible cable segment. | Reads transfer and helps locate an open, idle, or saturated circuit. A later controller can record measurements remotely. |
-| Circuit Bench | Assemble its frame and contacts from a Pressed Plate, Insulated Cable, Fired Ceramic Tile, and vanilla redstone. Its starter recipes include Basic Circuits and later accept optional electronic accessories. | Starts before the first Basic Circuit exists. Grows into a shared workstation for repair-friendly boards and small components. |
+| Circuit Bench | Assemble its frame and contacts from a Pressed Plate, Insulated Cable, Fired Ceramic Tile, and vanilla redstone. It produces Basic Circuits first and makes additional electronic parts as their research unlocks. | Starts before the first Basic Circuit exists. Grows into a shared workstation for repair-friendly boards and small components. |
 | Basic Circuit | Run a Circuit Bench with Copper Wire, redstone, and a Fired Ceramic Tile. | Controls later furnaces and routing, industrial networks, batteries, and equipment. Advanced circuits can concentrate on other features while this board stays relevant for local control. |
 
 ## Electrical, mechanical, and thermal play
@@ -38,7 +38,7 @@ Each source and sink has a supported voltage class, accepted transfer rate, and 
 
 Storage and controls expand after the first circuit. A Battery Bank lets the player buffer peak loads and keep a utility line alive while a source is serviced. A Circuit Breaker isolates one branch and trips safely on configurable overload. A Load Priority Relay reserves part of a constrained supply for a critical station. A basic starter grid can run without configuring either device. The native electrical system can interoperate through the NeoForge energy API at an exposed machine port. Starter commissioning asks the player to demonstrate the Exora generator and cable path.
 
-## Optional research and specializations
+## Electrical research and unlocks
 
 | Discovery | Prerequisite and activity | Tools and new gameplay |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Storage and controls expand after the first circuit. A Battery Bank lets the pla
 | Electromechanical Drives | Record circuit production and examine a Workshop Shaft Assembly and wired coil. | An Electric Drive Motor takes grid power and drives a Workshop shaft. A powered Winding Station draws batches of wire and forms Wound Coils for motors, pumps, and instruments. A Wire Jig and crafting table also make starter coils from wire and iron fittings. |
 | Steam Services | Demonstrate a live low-voltage line and submit copper stock and a ceramic sample. | A Steam Boiler consumes water and vanilla burnable fuel to make game steam. Rated Steam Pipe brings it to a Steam Engine with a mechanical shaft output. A Relief Valve safely dumps excess steam. A single bucket supply starts testing the boiler. |
 | Backup Generation | Complete Metered Power and show a charcoal fuel sample. | A Compact Fuel Generator burns a vanilla solid fuel for a compact low-voltage supply. It trades steady renewable output for fuel handling and portability. |
-| Wet Processing | Combine ore samples with evidence from metered operation. | The powered Ore Washer accepts raw ore or optional Workshop Ore Concentrate and clean water. Washed Ore goes to a vanilla Furnace or future metallurgy. Settled Grit can replace part of the aggregate in Mechanized road blocks and repaired refractory casings. |
+| Wet Processing | Combine ore samples with evidence from metered operation. | The powered Ore Washer accepts raw ore or Workshop Ore Concentrate and clean water. Washed Ore goes to a vanilla Furnace or future metallurgy. Settled Grit can replace part of the aggregate in Mechanized road blocks and repaired refractory casings. |
 | Electrical Instrumentation | Complete Circuit Production and show a working Power Meter. | An Electrical Test Stand powers and checks small circuit, motor, and cell modules. It makes reusable Probe Heads with a ceramic contact and coil. Its Load Trace report gives elective research evidence for automated instrumentation. |
 | Local Haulage | Learn Stored Charge and show a charged cell and Basic Circuit. | A Powered Cart carries a buffer of items on existing vanilla rails using a removable cell. A parked cart can unload through hoppers and exchange its cell at a Charging Dock. |
 
@@ -67,4 +67,4 @@ A bigger workshop uses vanilla hoppers and machine slot rules to queue circuit b
 - Check that splitting and joining the loaded electrical graph cannot create charge. Check that the NeoForge adapter obeys device limits and that simulated transfers leave energy levels unchanged.
 - On a dedicated server, try commissioning with an imported or traded Basic Circuit alone, then complete a valid operating run. Verify that each player's credited job and research remain distinct in a shared facility.
 
-Grid Commissioned provides Age III with measured low-voltage power, Basic Circuits, Copper Wire, Insulated Cable, Pressed Plates, and Workshop Shaft Assemblies. Those materials and the grid can build the first industrial line. Batteries, steam, and powered hauling can support that line as optional capacity or convenience. [Mechanized](03-mechanized.md) · [Development roadmap](../ROADMAP.md)
+Grid Commissioned provides Age III with measured low-voltage power, Basic Circuits, Copper Wire, Insulated Cable, Pressed Plates, and Workshop Shaft Assemblies. Those materials and the grid can build the first industrial line. Batteries, steam, and powered hauling can support that line as extra capacity and shorter handling routes. [Mechanized](03-mechanized.md) · [Development roadmap](../ROADMAP.md)

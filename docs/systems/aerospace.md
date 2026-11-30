@@ -6,7 +6,7 @@
 
 Aircraft provide a player-controlled way to survey and link distant facilities. The Composite Layup Table and Curing Autoclave make lightweight Composite Panels. The Sensor Bench produces Sensor Modules for navigation and inspection. The Assembly Bench uses Basic Circuits, Copper Wire and Steel Rods for Control Modules. The flight assembly uses control hardware and calibrated sensors as separate inputs. In the Flight Hangar, a player fits the Survey Plane with its airframe, drive, controls, sensor and Flight Battery. The nearby Charge Bay pulls electrical power at a manageable rate.
 
-For certification, the server associates a player, craft, flight route and departure. The player launches a serviceable powered Survey Plane, flies past a Survey Beacon, returns the craft to the designated hangar zone and runs the service or inspection step. Successful takeoff, movement, route and landing are verified from craft state. Flight Telemetry becomes useful for subsequent laboratory work. A failed course leaves the player free to recover the craft and repeat the test. Optional Survey Drones cover loaded waypoint routes with the Drone Dock and Flight Console. They reuse sensors and control hardware. [Aerospace Age](../ages/04-aerospace.md) · [Vehicles](vehicles.md) · [Robotics](robotics.md)
+For certification, the server associates a player, craft, flight route and departure. The player launches a serviceable powered Survey Plane, flies past a Survey Beacon, returns the craft to the designated hangar zone and runs the service or inspection step. Successful takeoff, movement, route and landing are verified from craft state. Flight Telemetry becomes useful for subsequent laboratory work. A failed course leaves the player free to recover the craft and repeat the test. Survey Drones cover loaded waypoint routes with the Drone Dock and Flight Console. They reuse sensors and control hardware. [Aerospace Age](../ages/04-aerospace.md) · [Vehicles](vehicles.md) · [Robotics](robotics.md)
 
 ## From production to launch
 
@@ -17,9 +17,9 @@ For certification, the server associates a player, craft, flight route and depar
 | Launch Pad, Flight Console and Service Port | Earlier Steel framing, Workshop Shaft Assemblies, an Industrial Controller, and a clear launch and recovery zone | Join the Hangar-built Rocket and Lander, check readiness, load the craft, and reserve return supplies. The Service Port runs the powered Launch Charge recipe and provides charging and servicing. |
 | Survey Rocket and Pressurized Lander | Launch Assembly, Heat-Shield Tile, Seal Kit, Composite Panel, Steel and Control Module from ages I–VI | Carry the player and supplies straight from the Overworld to the first lunar site. The lander provides protected accommodation, a recovery point and a return capability. |
 | Habitat and Supply Beacon | Pressure Hull, Airlock, Atmosphere Controller, stock and a local power source. After local manufacture, Lens Stack, Sensor Module and Basic Circuit provide the Beacon. | Establish independent habitation and designate a receiving inventory for distinct resupply. Later docks and freight automation coordinate repeated deliveries. |
-| Orbital Shipyard | Optional orbital partner, serviced berths, fabrication and supply contracts | Assemble larger craft from existing fabrication processes and stage cargo for more distant destinations. |
+| Orbital Shipyard | Serviced orbital facility, serviced berths, fabrication and supply contracts | Assemble larger craft from existing fabrication processes and stage cargo for more distant destinations. |
 
-First launch reserves use fictional Launch Charges and ordinary manufactured stock. An outbound Launch Charge and a sealed return allocation serve different legs. Pad service relies on the Overworld grid and prior supply chains. A charged battery and validated return stock travel in the initial convoy. Optional Fusion Cells, orbital solar, automation, or lunar fabrication can improve later routes from a working bootstrap. [Fusion Age](../ages/06-fusion.md) · [Orbital and Planetary Age](../ages/07-orbital-and-planetary.md)
+First launch reserves use fictional Launch Charges and ordinary manufactured stock. An outbound Launch Charge and a sealed return allocation serve different legs. Pad service relies on the Overworld grid and prior supply chains. A charged battery and validated return stock travel in the initial convoy. Fusion Cells, orbital solar, automation, or lunar fabrication can improve later routes from a working bootstrap. [Fusion Age](../ages/06-fusion.md) · [Orbital and Planetary Age](../ages/07-orbital-and-planetary.md)
 
 ## Mission lifecycle
 
@@ -34,7 +34,7 @@ A vertically integrated Age VII settlement keeps the original pad and lander. It
 
 ## Longer-range operations
 
-A Survey Satellite supports remote survey or relay services backed by power allocation. They publish route or survey data from their assigned mission and a limited service area. They use existing navigation and cargo contracts where applicable. Optional orbital construction combines berth modules, supplies and controller-defined facility capacity. Orbital shipyards provide sheltered fabrication and accommodation for specialized high-capacity craft. Sparse routes may work best with larger cargo buffers and scheduled departures rather than dense networks of ships.
+A Survey Satellite supports remote survey or relay services backed by power allocation. They publish route or survey data from their assigned mission and a limited service area. They use existing navigation and cargo contracts where applicable. Orbital construction combines berth modules, supplies and controller-defined facility capacity. Orbital shipyards provide sheltered fabrication and accommodation for specialized high-capacity craft. Sparse routes may work best with larger cargo buffers and scheduled departures rather than dense networks of ships.
 
 ## Authority and verification
 

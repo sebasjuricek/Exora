@@ -9,11 +9,11 @@ A player can always inspect a machine locally. Networking lets the player see th
 | Device or capability | Availability and inputs | What it adds |
 | --- | --- | --- |
 | Industrial Controller and Data Cable | Mechanized, using Basic Circuits and Mechanized hardware | Enroll compatible nearby machines. Show power, recipe, work, input, and backpressure. Run a line trial and apply authorized start or pause settings. |
-| Stock Terminal and Storage Drive | Optional Mechanized stock control and access branch | Query connected permitted storage and request transfers. A reserved stack stays bound to the real stock owner. |
-| Access Panel and Status Display | Optional Mechanized stock control and access branch | Show alarms, a safe control mode, and visible permissions. Products and machine state remain owned by actual devices. |
-| Flight Console | Optional Aerospace Remote Survey or Orbital Expedition Planning | Show survey work and drone status in Aerospace. At a Launch Pad, show crew, route margins, reserves, landing checks, and the manifest. The Orbital unlock covers first launch crews who skipped drones. |
+| Stock Terminal and Storage Drive | Mechanized stock control and access branch | Query connected permitted storage and request transfers. A reserved stack stays bound to the real stock owner. |
+| Access Panel and Status Display | Mechanized stock control and access branch | Show alarms, a safe control mode, and visible permissions. Products and machine state remain owned by actual devices. |
+| Flight Console | Aerospace Remote Survey or Orbital Expedition Planning | Show survey work and drone status in Aerospace. At a Launch Pad, show crew, route margins, reserves, landing checks, and the manifest. The Orbital unlock covers first launch crews who skipped drones. |
 | Lab instrumentation | Atomic powered instrument line | Collect bounded production and observation results from a specific site. Consumers distinguish in-progress runs from completed results. |
-| Quantum Compute Rack | Fusion, supplied by prior industrial capacity and assigned validated jobs | Process optional scheduling work and mandatory advanced design jobs where the age calls for them. Reserve bounded compute capacity and power. Publish validated design data or a job record on completion. |
+| Quantum Compute Rack | Fusion, supplied by prior industrial capacity and assigned validated jobs | Process scheduling work and mandatory advanced design jobs where the age calls for them. Reserve bounded compute capacity and power. Publish validated design data or a job record on completion. |
 | Site gateway and managed long-distance status | Orbital and Cosmic proposals | Show endpoint pressure, energy reserve, cargo, and availability. Queue behind a declared loaded link. Authorize remote controls separately from read-only subscriptions. |
 
 ## Plant control
@@ -24,17 +24,17 @@ The Industrial Controller enrolls explicit endpoints. Its screen lists the recip
 | --- | --- | --- |
 | Repeat while supplied | Local stock above a starting minimum and downstream capacity available. | Submit work through the machine's configured recipe and rate limit. |
 | Hold on backpressure | Product buffer reaches maximum or the verified route cannot accept output. | Stop new submissions automatically, preserve work already started, and surface the affected port. |
-| Prioritize essential load | Configured essential service alarm, reservation, or backup threshold. | Pause optional work or notify the Energy owner. The Energy system applies the resulting allocation policy. |
+| Prioritize essential load | Configured essential service alarm, reservation, or backup threshold. | Pause lower-priority work or notify the Energy owner. The Energy system applies the resulting allocation policy. |
 
 Commands can change requested state and policy within their allowed endpoints. The owner resolves the effect. Industry owns job progress, Energy owns allocation, Logistics owns transfers, and Computing turns a rule into a constrained request. A rejected command shows the affected device and reason, and an overloaded controller preserves local machine operation. Controller unavailability pauses work that depends on its authorization and leaves configured safe local behavior in place.
 
-For advanced work, a rack displays total capacity, currently reserved capacity, owners, power, and expected output. If resources disappear, pause and expose the blocker. Support cancel and reservation release. Starting a new sim does not invalidate completed once-only evidence. Add optional rule blocks only when machines expose stable actions. Starter layouts may rely on simple buttons rather than programmable scripts.
+For advanced work, a rack displays total capacity, currently reserved capacity, owners, power, and expected output. If resources disappear, pause and expose the blocker. Support cancel and reservation release. Starting a new sim does not invalidate completed once-only evidence. Add rule blocks only when machines expose stable actions. Starter layouts may rely on simple buttons rather than programmable scripts.
 
 ## Permissions, remote use, and performance
 
 Define named in-game permission groups at a facility, such as view, operate, service, configure, and administrate. A server receives a typed request, resolves its origin and target, verifies authorization and currently valid range/link, and asks the owning system to apply it. A view cannot change a machine. New facilities allow safe personal ownership by default and offer intentional sharing. For a failed or transferred membership, remove access and show read-only status only if still permitted.
 
-The loaded network graph caches device identities and updates changed state at bounded rates. Use subscriptions for open interfaces and a slow update rate for status displays. Report unavailable endpoints explicitly. Border gateways do not implicitly load chunks. Keep optional wireless access within configured ranges or facilities and reuse the same command and permission surfaces. Remote diagnostics and fictional security remain in-game features.
+The loaded network graph caches device identities and updates changed state at bounded rates. Use subscriptions for open interfaces and a slow update rate for status displays. Report unavailable endpoints explicitly. Border gateways do not implicitly load chunks. Keep wireless access within configured ranges or facilities and reuse the same command and permission surfaces. Remote diagnostics and fictional security remain in-game features.
 
 ### Factory example and validation
 

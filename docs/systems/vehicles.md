@@ -1,6 +1,6 @@
 # Vehicles
 
-**Status** — Proposed. Controls and named campaign vehicles follow the age specifications. Optional platforms are candidates for later releases.
+**Status** — Proposed. Controls and named campaign vehicles follow the age specifications. Additional platforms are standard age content and follow the shared assembly and service rules.
 
 ## Shared vehicle model
 
@@ -12,7 +12,7 @@ Vehicles carry a persistent hull identity, owner and permissions, build configur
 | Cargo Cart and Loading Bay | Proposed Mechanized option using steel chassis, a reused Workshop Shaft Assembly, and basic controls | Shift crates between loaded yards over a player-built surface route. Lock the berth and expose authorized cargo for loading or unloading via filtered ports. |
 | Flight Hangar | Steel framing, supported roof or frame markers, calibrated instruments and LV service power | Assemble Survey Plane subassemblies, inspect condition, secure cargo, take flight telemetry back to the lab, and service the same craft after landing. |
 | Charge Bay | Grid power and configurable transfer allocation | Refill charge from the Electrical grid. Choose a capped draw so a charging craft does not stall an adjacent factory. |
-| Dock and Mooring Port | Optional fluids or alternate propulsion infrastructure with lockable cargo interfaces | Anchor later workboats or service craft, and interface with the same loading and controller rules as the ground yard. |
+| Dock and Mooring Port | Shore-side loading and service infrastructure with lockable cargo interfaces | Anchor later workboats or service craft, and interface with the same loading and controller rules as the ground yard. |
 
 Interchangeable categories include structure, motion, control, payload, and safety. Workshop Shaft Assemblies and Linear Actuators support mechanisms. Conductors and Basic Circuits support power and low-level control. Composite Panels reduce carried mass and extend useful cargo range. Sensor Modules feed location and condition reporting. Control Modules wrap those instruments in reusable vehicle and drone control logic. Vehicle variants modify capacity, allowed terrain and response rather than invalidating the basic parts.
 
@@ -20,7 +20,7 @@ Interchangeable categories include structure, motion, control, payload, and safe
 
 The Age IV Survey Plane is assembled at the Flight Hangar from practical subassemblies such as airframe, movement system, controls and power reserve. Its panel shows speed, altitude indication, power use, route markers and cargo load. First remove freight or charge at the bay if the required departure and return reserve is unavailable. Organize a survey route with local marks in the accessible area. The server credits an ordered controlled flight, return, and service using actual craft state. Flight Telemetry becomes a reusable research input. [Aerospace Age](../ages/04-aerospace.md)
 
-Cargo uses slots and an abstract weight allowance with visible penalties. The aircraft needs enough range to turn back and reach a safe surface. When charge runs low, it warns the pilot, reduces power demand, and provides a controllable recovery mode where appropriate. A grounded, accessible craft can be returned on land through a recovery interaction or repaired locally with common service parts. Mode changes and hazards should give the rider readable feedback and space to decide. Candidate optional branches include long-range survey, cargo airframes, industrial land haulers, watercraft, utility walkers, and game-balanced defensive vehicles. A special chassis enters development when the route, terrain or payload problem calls for it. [Robotics](robotics.md)
+Cargo uses slots and an abstract weight allowance with visible penalties. The aircraft needs enough range to turn back and reach a safe surface. When charge runs low, it warns the pilot, reduces power demand, and provides a controllable recovery mode where appropriate. A grounded, accessible craft can be returned on land through a recovery interaction or repaired locally with common service parts. Mode changes and hazards should give the rider readable feedback and space to decide. Vehicle technologies include long-range survey, cargo airframes, industrial land haulers, watercraft, utility walkers, and game-balanced defensive vehicles. A special chassis enters development when the route, terrain or payload problem calls for it. [Robotics](robotics.md)
 
 ## Yard and route automation
 

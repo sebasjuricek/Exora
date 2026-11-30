@@ -6,11 +6,11 @@
 
 | Device or specialization | First opportunity and requirements | Player task |
 | --- | --- | --- |
-| Workcell Arm and Dock Pedestal | Optional Mechanized Workcell Handling, manufactured motion parts, controller access, and compatible local energy | Move items between marked inventories within a workcell. Demonstrate a pickup and a deposit before enabling repeat jobs. |
-| Survey Drone, Drone Dock, and Flight Console | Optional Aerospace branch, lightweight panels, sensor/control parts, charge, and a dock | Mark a bounded survey route, charge and queue a sortie, view a result, and recover the unit. |
+| Workcell Arm and Dock Pedestal | Mechanized Workcell Handling, manufactured motion parts, controller access, and compatible local energy | Move items between marked inventories within a workcell. Demonstrate a pickup and a deposit before enabling repeat jobs. |
+| Survey Drone, Drone Dock, and Flight Console | Aerospace Remote Survey, lightweight panels, sensor/control parts, charge, and a dock | Mark a bounded survey route, charge and queue a sortie, view a result, and recover the unit. |
 | Cargo Pod and delivery work | Aerospace and beyond, suitable mount, reserve charge, storage endpoints, and rights | Trade survey sensor capability for a defined cargo capacity. Schedule short deliveries between loaded stations. |
-| Extraction or builder module | Later optional candidates, compatible tool head, attachment, job authorization, and explicit zone | Harvest or place only in marked sites with declared limits and manifests. Use local buffers and material accounting. |
-| Service module and fleet logistics | Later optional candidates with compatible diagnostics and supplies | Deliver spares and perform documented allowed service tasks. Group units by work area and schedule jobs at loaded facilities. |
+| Extraction or builder module | Surface Operations in Age VII or Gravity and Construction in Age VIII, compatible tool head, attachment, job authorization, and explicit zone | Harvest or place only in marked sites with declared limits and manifests. Use local buffers and material accounting. |
+| Service module and fleet logistics | Fusion Adaptive Robotics and later fleet logistics, with compatible diagnostics and supplies | Deliver spares and perform documented allowed service tasks. Group units by work area and schedule jobs at loaded facilities. |
 
 ## Assembly, setup, and controls
 
@@ -28,7 +28,7 @@ A station setup exposes an area, valid pickup or target, return point, per-job m
 
 ## Reusing infrastructure and coping with failure
 
-A player can run the Workcell Arm across a line of differently oriented machine faces where a belt cannot fit. A belt remains useful on a long predictable run. Fit a Survey Drone for resource scouting, then move its charge and parts supply to a cargo dock. Later service machines use the same materials line for spares. Dispatch remains explicit and bounded. An early drone report is reusable for optional mapping and localization. Required flight certification uses the age's dedicated flight process.
+A player can run the Workcell Arm across a line of differently oriented machine faces where a belt cannot fit. A belt remains useful on a long predictable run. Fit a Survey Drone for resource scouting, then move its charge and parts supply to a cargo dock. Later service machines use the same materials line for spares. Dispatch remains explicit and bounded. An early drone report is reusable for mapping and localization. Required flight certification uses the age's dedicated flight process.
 
 On a route interruption, low operating reserve, lost ownership, or invalid instructions, return if possible or park in a recoverable state. Save cargo, charge state, operator, and job phase. If a batch cannot resume until the destination loads, stop further dispatch and keep the appropriate reservation or fall back to a safe depot. Route planning uses bounded loaded areas, station graphs, and physical waypoints. Limit pathfinding/jobs per site and prioritize units already in motion. Server configuration can cap active units to match a world's performance needs.
 

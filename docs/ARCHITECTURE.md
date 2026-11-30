@@ -78,7 +78,7 @@ World-facing services can use separate checkpoints for departure, transit, arriv
 | --- | --- | --- |
 | Materials and part equivalence | Item and fluid tags, recipe data | Preserve semantic differences between interchangeable ingredient families, materials with different quality and evidence. |
 | Recipes and support requirements | Recipe manager or a scoped data reload | Validate a positive duration, available outputs, typed transfer operations and reproducible conditions. Persist a recoverable definition or settlement for jobs active during a change. |
-| Research, milestone predicates, and report types | Namespaced campaign data | Verify all references and cycles, an attainable main route, optional bypass rules, and stable references for existing saves. |
+| Research, milestone predicates, and report types | Namespaced campaign data | Verify all references and cycles, attainable campaign milestones and reachable standard technology grants, and stable references for existing saves. |
 | Bodies, biomes and site rules | Minecraft world data and Exora environment definitions | Default unknown local conditions predictably. Provision a travel and recovery path for each required destination. |
 | Limits and authority | Server config and durable world ownership | Bound route search, sync size, participant limits, tickets and active jobs. Keep access changes auditable where they affect another player. |
 

@@ -26,13 +26,13 @@ All new entries are gameplay proposals. Prior entries identify the materials and
 | Survey Rocket | Proposed | Expedition Planning | Fit Launch Assembly, Steel, Composite Panels, Control Module, Flight Battery, and Heat-Shield Tiles at the Flight Hangar → reusable carrier for the starter route. |
 | Pressurized Lander | Proposed | Expedition Planning | Pressure Hull, Seal Kits, fitted Life Support Module → safe staging cabin, passengers, and reserved return cargo. |
 | Supply Beacon | Proposed | Supply Operations | Sensor Module, Lens Stack, Basic Circuit → registered receiving inventory, route authorization, and delivery receipts. |
-| Cargo Capsule | Proposed optional | Scheduled Freight | Pressure-safe frame, cargo module, and scheduled booking → repeatable cargo delivery between registered Supply Beacons. |
-| Cargo Rover, Survey and Cargo Modules, and Dock | Proposed optional | Surface Operations | Steel, older actuators, vehicle framing, Flight Batteries, and fitted module → bounded local extraction or freight support. A powered Dock charges and services the platform. |
-| Survey Satellite | Proposed optional | Orbital Surveying | Lens Stacks, Control Module, batteries at the Flight Hangar → orbital route scans and asteroid survey reports. |
-| Talus Belt route | Proposed optional | Asteroid Prospecting | Verified satellite survey and prior mission equipment → anchored asteroid staging and nickel-bearing deposits. |
-| Tessera route | Proposed optional | Planetary Engineering | Valid cold-site survey, thermal equipment, and an authorized destination → a surveyed settlement with ice collection and climate-service challenges. |
-| Docking Collar and Station Hub | Proposed optional | Orbital Surveying | Pressure Hull, Airlock, fitted Collar, and arrays → pressurized way station and new payload docking points. |
-| Orbital Shipyard and modular spacecraft | Proposed optional | Orbital Fabrication | Lightweight station panels, hab sections, drive assemblies, and cargo frames at the Shipyard → modular craft for specialized routes. |
+| Cargo Capsule | Proposed | Scheduled Freight | Pressure-safe frame, cargo module, and scheduled booking → repeatable cargo delivery between registered Supply Beacons. |
+| Cargo Rover, Survey and Cargo Modules, and Dock | Proposed | Surface Operations | Steel, older actuators, vehicle framing, Flight Batteries, and fitted module → bounded local extraction or freight support. A powered Dock charges and services the platform. |
+| Survey Satellite | Proposed | Orbital Surveying | Lens Stacks, Control Module, batteries at the Flight Hangar → orbital route scans and asteroid survey reports. |
+| Talus Belt route | Proposed | Asteroid Prospecting | Verified satellite survey and prior mission equipment → anchored asteroid staging and nickel-bearing deposits. |
+| Tessera route | Proposed | Planetary Engineering | Valid cold-site survey, thermal equipment, and an authorized destination → a surveyed settlement with ice collection and climate-service challenges. |
+| Docking Collar and Station Hub | Proposed | Orbital Surveying | Pressure Hull, Airlock, fitted Collar, and arrays → pressurized way station and new payload docking points. |
+| Orbital Shipyard and modular spacecraft | Proposed | Orbital Fabrication | Lightweight station panels, hab sections, drive assemblies, and cargo frames at the Shipyard → modular craft for specialized routes. |
 
 ## Environment and power
 
@@ -44,7 +44,7 @@ All new entries are gameplay proposals. Prior entries identify the materials and
 | Solar Mast | Proposed | Expedition Planning | Electrical generation components, Sensor Module, and Composite Panel mount → skylight-fed local supply. Build on unobstructed land and buffer with earlier batteries. |
 | Pressure Window | Proposed | Extraterrestrial Materials | Selenite Glass and Seal Kits → transparent sealed wall for habitation, vehicle cabins, or air service fixtures. |
 | Local Air Service Rack upgrade | Proposed | Extraterrestrial Materials | Pressure Window and Life Support Module upgrade an existing Rack. Given water, empties, and power, it provides a local source of filled Air Cartridges. |
-| Environment Station and Terraforming Array | Proposed optional | Planetary Engineering | Survey Instrument and Control Modules form the Station. Powered field fixtures, water, and construction feedstock support gradual regional changes after surveying. |
+| Environment Station and Terraforming Array | Proposed | Planetary Engineering | Survey Instrument and Control Modules form the Station. Powered field fixtures, water, and construction feedstock support gradual regional changes after surveying. |
 
 ## Extraction and construction
 
@@ -55,8 +55,8 @@ All new entries are gameplay proposals. Prior entries identify the materials and
 | Field Furnace | Proposed | Extraterrestrial Materials | Steel, Field Ceramic lining, Basic Circuit, and electricity → fuse regolith into glass and process selected earlier recipes at remote sites. |
 | Selenite Glass | Proposed | Extraterrestrial Materials | Selenite Regolith and electricity in the Field Furnace → sealed windows, optical assemblies, and Age VIII field fixtures. |
 | Lens Stack | Proposed | Extraterrestrial Materials | Selenite Glass and Sensor Module → optical unit for Supply Beacons, satellite survey, and later stellar collection. |
-| Nickel-bearing stone, Nickel Concentrate, and Nickel Alloy | Proposed optional | Asteroid Prospecting | Hand-mine a verified deposit or use the powered Mining Head. Field Furnace makes Nickel Concentrate. Industrial Furnace combines it with Steel → heavy drive housings and cold-zone casings. |
-| Mining Head | Proposed optional | Asteroid Prospecting | Steel, Linear Actuator, Sensor Module, power, and an anchored ore buffer → unattended extraction at a surveyed face while local stock needs material. |
-| Orbital Fabricator and lightweight station panels | Proposed optional | Orbital Fabrication | Control Modules and ceramic heat fixtures plus metal feedstock → lightweight frames and large panels for stations and shipyards. |
+| Nickel-bearing stone, Nickel Concentrate, and Nickel Alloy | Proposed | Asteroid Prospecting | Hand-mine a verified deposit or use the powered Mining Head. Field Furnace makes Nickel Concentrate. Industrial Furnace combines it with Steel → heavy drive housings and cold-zone casings. |
+| Mining Head | Proposed | Asteroid Prospecting | Steel, Linear Actuator, Sensor Module, power, and an anchored ore buffer → unattended extraction at a surveyed face while local stock needs material. |
+| Orbital Fabricator and lightweight station panels | Proposed | Orbital Fabrication | Control Modules and ceramic heat fixtures plus metal feedstock → lightweight frames and large panels for stations and shipyards. |
 
 [Age VII progression and checks](../ages/07-orbital-and-planetary.md) · [Content catalog](../CONTENT_CATALOG.md)

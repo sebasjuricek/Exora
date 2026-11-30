@@ -31,7 +31,7 @@ Manufacture three reusable assemblies at the Assembly Bench.
 
 - An **Aircraft Frame** combines Composite Panels, Steel Rods, and Steel Frames. It supplies the fuselage and landing supports used by the Survey Plane and its cargo variant.
 - A **Flight Drive** combines a Linear Actuator, Workshop Shaft Assembly, Copper Wire, and a Steel Frame. It supplies powered flight and can replace a damaged drive on compatible vehicles.
-- A **Flight Battery** combines empty Lead-Free Cells, a Pressed Plate housing, and Insulated Cable. Flight Systems brings the cell recipe to the Circuit Bench for players who skipped the optional Electrical storage branch. Finished packs must acquire their charge from a grid. Pack assembly transfers existing charge only within the output capacity.
+- A **Flight Battery** combines empty Lead-Free Cells, a Pressed Plate housing, and Insulated Cable. Flight Systems brings the cell recipe to the Circuit Bench for players who skipped Stored Charge in the Electrical Age. Finished packs must acquire their charge from a grid. Pack assembly transfers existing charge only within the output capacity.
 
 Build a **Flight Hangar** using a Hangar Controller, Steel Frames, Composite Panels, and a **Hangar Pad**. A free area above the pad and an aligned exit give the aircraft room for the introductory takeoff and return. The hangar owns aircraft assembly and docking. Load the Aircraft Frame, Flight Drive, Sensor Module, Control Module, and Flight Battery, then run the powered assembly job to produce a persistent **Survey Plane**. Wire a **Charge Bay** to the low-voltage bus to fill the pack before installation or while the hangar services the docked aircraft. The hangar checks pad clearance, safe launch charge, and installed modules before releasing the vehicle. Manual flying uses familiar movement and direction controls, a landing aid, and a visible return-charge reserve.
 
@@ -43,9 +43,9 @@ The plane and its Sensor Module record **Flight Telemetry** for the trial. Land,
 
 If charge drops below the return reserve, the aircraft warns the pilot and maintains a controlled descent affordance. A field landing allows the owner to repair the drive and install a charged spare pack. A failed or aborted run leaves partial diagnostics for the player and can be retried after loading or retrieving the physical aircraft. Recovery uses its existing inventory and serial identity.
 
-## Optional branches
+## Technology unlocks
 
-| Branch or production method | Study using | Builds | Practical advantage |
+| Research or production method | Study using | Builds | Practical advantage |
 | --- | --- | --- | --- |
 | Remote Survey | Flight Instruments and Flight Systems, plus a Sensor Module | Survey Drone, Drone Dock, Flight Console | Fit composite panels, a Flight Battery, a Sensor Module, and a Control Module into a compact aircraft. Plan a round trip over loaded terrain. Export surveyed observations at the dock and recharge automatically. |
 | Air Freight | Flight-Ready Aircraft and a Steel Frame | Cargo Plane, Cargo Pod, Freight Pad | Use the same Aircraft Frame and Flight Drive to haul supply crates. Trade survey instrumentation for a cargo slot, manage payload against charge range, and reserve receiving space for routine transfers. |
@@ -67,16 +67,16 @@ The Suit Fitting Station gives the **Exploration Suit** power, utility, mobility
 
 ## Factory example
 
-A player links a wool farm to the Layup Table, then notices the autoclave competes with the main actuator line. They run two curing batches in the morning and let the Charge Bay fill the Survey Plane over the rest of the day. The plane flies out to a beacon on a nearby plain and returns with telemetry. After certification the player adds an optional Survey Drone so the same sensors can report distance and terrain data for their next outpost. In later ages, that factory can send Composite Panels to a laboratory and keep supplying portable tooling for remote installations.
+A player links a wool farm to the Layup Table, then notices the autoclave competes with the main actuator line. They run two curing batches in the morning and let the Charge Bay fill the Survey Plane over the rest of the day. The plane flies out to a beacon on a nearby plain and returns with telemetry. After certification the player adds a Survey Drone so the same sensors can report distance and terrain data for their next outpost. In later ages, that factory can send Composite Panels to a laboratory and keep supplying portable tooling for remote installations.
 
 The Age V handoff supplies Composite Panels, Sensor Modules, Control Modules, and verified Flight Telemetry. The Flight Hangar, Charge Bay, and reusable survey tools continue to serve remote operations as the scientific base expands.
 
 ## Survival checks
 
-- Craft the first layup table, autoclave, and sensor bench from earlier-age materials. Use the dried kelp binder route and first-age plate and shaft recipes with optional Mechanized branches absent.
-- Test the flight-only catch-up route for Lead-Free Cells with optional Electrical storage research incomplete. Check that the Charge Bay can fill the pack on an adequately sized low-voltage grid before the plane is dispatched.
+- Craft the first layup table, autoclave, and sensor bench from earlier-age materials. Use the dried kelp binder route and first-age plate and shaft recipes with hand-fed inputs instead of fluid routing.
+- Test the flight-only catch-up route for Lead-Free Cells with Electrical storage research incomplete. Check that the Charge Bay can fill the pack on an adequately sized low-voltage grid before the plane is dispatched.
 - Verify that assembling, charging, and piloting the Survey Plane can earn all four milestones with a player-placed marker in reachable Overworld terrain. Try an interrupted flight, a rejected route, another player's plane, and a successfully recovered run.
 - Reload during heating and curing, during hangar assembly, and after recovery. Check single output, exactly one persistent aircraft, no copied charge, and uninterrupted evidence attribution.
-- Verify that an optional drone keeps its cargo after a destination fills, that another player cannot claim an assigned flight, and that a serviced suit or aircraft retains its installed modules.
+- Verify that a drone keeps its cargo after a destination fills, that another player cannot claim an assigned flight, and that a serviced suit or aircraft retains its installed modules.
 
 [Aerospace content catalog](../catalog/04-aerospace.md) · [Aerospace](../systems/aerospace.md) · [Equipment](../systems/equipment.md) · [Vehicles](../systems/vehicles.md) · [Robotics](../systems/robotics.md) · [Atomic Age](05-atomic.md)

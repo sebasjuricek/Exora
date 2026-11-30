@@ -24,8 +24,10 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 | [Equipment](systems/equipment.md) and [Vehicles](systems/vehicles.md) | Hand tools (I), electric and local service equipment (II–III), suit, aircraft and drone platforms (IV), advanced equipment and sealing (V–VI), spacecraft servicing and hostile environments (VII), specialized gravity and expedition equipment (VIII). |
 | [Aerospace](systems/aerospace.md), [Worlds](systems/worlds.md), and [Frontiers](systems/frontiers.md) | Local flight (IV), launch hardware and closed life support (VI), expeditions, safe habitats and orbital construction (VII), phase gates, stellar networks, artificial habitats and megastructures (VIII). |
 
-## Status
+## Availability and status
+
+All Exora gameplay entries in these inventories are planned for the standard mod and earnable in survival through the documented age and unlock. Each age includes its entire inventory in its development scope.
 
 - **Confirmed** applies to project requirements, such as eight ages, the hybrid energy architecture, suitable powersuits in hazardous environments and a campaign finale. See [confirmed decisions](DECISIONS.md).
-- **Proposed** applies to concrete content, names, chains, unlocks and mechanics in this catalog. Optional rows describe branches or later candidates, and reuse rows identify prior-age or vanilla content. Quantities and balancing are provisional.
+- **Proposed** applies to concrete content, names, chains, unlocks and mechanics in this catalog. **Technology unlock** identifies a standard gameplay discovery in the age. **Route** or **Path** identifies items used by the listed advancement route. Reuse rows identify prior-age or vanilla content. Quantities and balancing are provisional.
 - **Implemented** applies to the Java 21/NeoForge scaffold, mod metadata, load-only entry point, and build CI. Vanilla ingredients already exist in Minecraft. Exora gameplay content awaits implementation. [Development roadmap](ROADMAP.md)

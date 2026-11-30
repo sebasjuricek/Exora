@@ -19,7 +19,7 @@ Factories grow from making one part by hand to running connected lines and const
 
 ## Work, machine ports, and interface
 
-A process specifies product quantities, item and fluid inputs, tools retained or worn down, optional catalysts, energy form, work or temperature requirements, and technology authorization. The same machine can accept multiple process definitions with distinct use cases. The recipe preview shows all outputs and secondary streams. Show known consumers and storage where the first batch creates a new product.
+A process specifies product quantities, item and fluid inputs, tools retained or worn down, catalysts where a recipe uses them, energy form, work or temperature requirements, and technology authorization. The same machine can accept multiple process definitions with distinct use cases. The recipe preview shows all outputs and secondary streams. Show known consumers and storage where the first batch creates a new product.
 
 The player configures machine faces for material/fuel input, product output, fluid return, or power. Give machines usable defaults when placed, and advanced filters only once there is an actual line to manage. Display status with a headline and the affected port or job. A powered machine should make its actual state visible to players nearby via modest status lighting or a progress display.
 

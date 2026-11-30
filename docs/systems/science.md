@@ -27,7 +27,7 @@ A material and the proof of its manufacture are separate records. Trade and shar
 
 ### A productive laboratory
 
-A factory with an existing power buffer and a return pipe builds a lab wing beside the Ceramic Kiln. The player uses their archived Flight Telemetry at the Research Bench, calibrates the Spectrum Analyzer, and starts a quartz study. It reports when the data or the grid is missing, and a controller with stock monitoring can request replacement material once that optional automation is available. A completed run gives Verified Instrument Data. The same ceramics line that supports complex certification later supplies protective parts to a Nanofabricator.
+A factory with an existing power buffer and a return pipe builds a lab wing beside the Ceramic Kiln. The player uses their archived Flight Telemetry at the Research Bench, calibrates the Spectrum Analyzer, and starts a quartz study. It reports when the data or the grid is missing, and a controller with stock monitoring can request replacement material once that automation is available. A completed run gives Verified Instrument Data. The same ceramics line that supports complex certification later supplies protective parts to a Nanofabricator.
 
 ## Scope, spending, and modpack rules
 

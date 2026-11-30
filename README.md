@@ -2,7 +2,7 @@
 
 Exora is a planned industrial technology expansion for Minecraft Java Edition 1.21.1 and NeoForge. Its eight ages follow a workshop as it grows into an automated industry, then a civilization with infrastructure across worlds. Research unlocks knowledge. Machinery, materials, power, and engineering milestones make that knowledge usable.
 
-The repository currently contains a buildable development scaffold and design documents. The only Java entry point loads Exora and writes a startup message. Workshop gameplay is planned for the first feature milestone.
+The repository currently contains a buildable development scaffold and design documents. The only Java entry point loads Exora and writes a startup message. Workshop gameplay is planned for the first feature milestone. The standard mod design includes all documented age technologies and projects, with survival research and engineering unlocks.
 
 ## Development
 

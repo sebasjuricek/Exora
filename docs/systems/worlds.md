@@ -21,7 +21,7 @@ The Moon is accessible by the Survey Rocket and Pressurized Lander built from Ov
 
 | Resource or block | Acquisition or prerequisite | Gameplay uses |
 | --- | --- | --- |
-| Selenite Regolith | Accessible Moon deposits, mineable with preflight tools | Feed a powered Field Furnace to make Selenite Glass. Optional extraction later uses compatible routes and tools. |
+| Selenite Regolith | Accessible Moon deposits, mineable with preflight tools | Feed a powered Field Furnace to make Selenite Glass. Powered extraction later uses compatible routes and tools. |
 | Field Furnace | Portable electrical supply and Field Ceramic for its lining | Process the first Selenite Glass off-world. Early machinery can supply compatible services and replacement parts. |
 | Selenite Glass | Processed from local regolith | Make a Pressure Window for the local Air Service Rack refill upgrade and a Lens Stack for instruments and beacons. A supplied Overworld workshop can use it in later Field Lattice production. |
 | Pressure Hull | Earlier structural materials, available at launch | Build a bounded enclosed volume around an Atmosphere Controller. Connect to an Airlock and service routes. |
@@ -39,6 +39,6 @@ Use capped, queued boundary validation. Cache enclosure and habitat membership a
 
 ## Planetary engineering
 
-A protected settlement is the smallest example of planetary engineering. Proposed later options add artificial habitat modules, temperature-rated industrial plots, containment and recovery around small enclosed biomes, a limited local environmental conditioner, and support for routing energy or air to distant work zones. Environmental changes apply to measured volumes or registered districts with visible resource needs. Several independent districts can be restored or expanded in parallel. Terraforming is a candidate long-term project requiring established power, ongoing maintenance and manufactured environmental infrastructure, with boundaries and measurable effects. It can support future settlement play after the campaign.
+A protected settlement is the smallest example of planetary engineering. Planetary Engineering adds artificial habitat modules, temperature-rated industrial plots, containment and recovery around small enclosed biomes, a limited local environmental conditioner, and support for routing energy or air to distant work zones. Environmental changes apply to measured volumes or registered districts with visible resource needs. Several independent districts can be restored or expanded in parallel. Terraforming is a standard Planetary Engineering project requiring established power, ongoing maintenance and manufactured environmental infrastructure, with boundaries and measurable effects. It can support future settlement play after the campaign.
 
 Test the first landing and safe habitat from prior-age items, losing and restoring service, relog at airlock transition, chunk unload and shape changes, protected players outside a deactivated enclosure, and receiving supplies when the local manufacturing chain is full. Check that waiting, protected return, and bounded recovery work under failure. [Aerospace](aerospace.md) · [Frontiers](frontiers.md)

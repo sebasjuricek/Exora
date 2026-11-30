@@ -6,7 +6,7 @@
 
 A tool earns a place in Exora when it changes what the player can do at a worksite. The Workshop Hammer establishes manual manufacture and remains useful for repairs and remote staging. Suit diagnostics report machine conditions. The portable Survey Instrument reports deposits and local hazards. A powered service tool can inspect multiple accessible ports from one position and perform approved service recipes. Tool readouts report the block, side, and owner-visible condition so players can diagnose a problem on site.
 
-An Exploration Suit is a reusable platform introduced as an Aerospace option. The player makes its rigid fittings from Steel Rods and Composite Panels, adds wool as lining and uses standard charged cells for powered fittings. The same platform takes a Seal Kit and Life Support Module in Fusion. A first launch therefore reuses the same industrial base and suit fitting process. A player who skipped suits in Aerospace can build the platform in Fusion using earlier recipes.
+An Exploration Suit is a reusable platform introduced through Aerospace Exploration Systems. The player makes its rigid fittings from Steel Rods and Composite Panels, adds wool as lining and uses standard charged cells for powered fittings. The same platform takes a Seal Kit and Life Support Module in Fusion. A first launch therefore reuses the same industrial base and suit fitting process. A player who skipped suits in Aerospace can build the platform in Fusion using earlier recipes.
 
 | Equipment or station | Inputs and role | Player interaction |
 | --- | --- | --- |

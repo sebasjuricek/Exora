@@ -1,6 +1,6 @@
 # Age IV · Aerospace content
 
-Every new entry is proposed. **Path** identifies the certification route. **Branch** identifies a specialization or scale improvement. **Reuse** identifies content already introduced earlier. Exact costs, usable range, and throughput are provisional. [Age specification](../ages/04-aerospace.md)
+Every new entry is proposed. **Path** identifies the certification route. **Technology unlock** identifies a standard age technology available through its listed prerequisites. **Reuse** identifies content already introduced earlier. Exact costs, usable range, and throughput are provisional. [Age specification](../ages/04-aerospace.md)
 
 ## Materials, components, and evidence
 
@@ -36,11 +36,11 @@ Every new entry is proposed. **Path** identifies the certification route. **Bran
 | Hangar Controller and Hangar Pad | Vehicles | Proposed · Path | Flight Systems | Control Module, Sensor Module, steel, and frames. Manage assembly bays and persistent aircraft occupancy in the hangar. |
 | Survey Plane | Vehicles | Proposed · Path | Flight Systems | Flight Hangar uses Aircraft Frame, Flight Drive, Sensor Module, Control Module, and Flight Battery. Flies surveys to marked local destinations. |
 | Survey Beacon | Aerospace | Proposed · Path | Flight Systems | Basic Circuit, Pressed Plate, and a visible lamp. Marks trials, local survey points, and authorized approaches. |
-| Exploration Suit and Suit Fitting Station | Equipment | Proposed · Branch | Exploration Systems | Composite Panel, Steel Rod, wool, and Lead-Free Cells. The low-voltage station installs, charges, and services the suit and supported modules. |
-| Diagnostic Scanner, Filter Unit, and Fall Dampener | Equipment | Proposed · Branch | Exploration Systems | Sensor Module and circuitry, replaceable wool filter, or powered actuator-based mobility fitting. Diagnostics, dust mitigation, and landing assistance. |
-| Survey Jetpack | Equipment | Proposed · Branch | Assisted Mobility | Flight Drive, Control Module, compact battery, and Composite Panels. Supports short powered lifts and descent assistance. |
-| Survey Drone | Robotics | Proposed · Branch | Remote Survey | Panels, actuator, Sensor Module, Control Module, and Flight Battery. Completes configured loaded survey loops and returns to dock. |
-| Drone Dock and Flight Console | Robotics | Proposed · Branch | Remote Survey | Steel Frame, Control Module, sensor, and Charge Bay. Handle assignments, landing reservation, restocking, charge, and maintenance. |
-| Cargo Pod, Cargo Plane, and Freight Pad | Vehicles | Proposed · Branch | Air Freight | Structural aircraft assemblies and recognized cargo inventory. Aircraft and eligible drones reserve room at destinations before taking cargo. |
+| Exploration Suit and Suit Fitting Station | Equipment | Proposed · Technology unlock | Exploration Systems | Composite Panel, Steel Rod, wool, and Lead-Free Cells. The low-voltage station installs, charges, and services the suit and supported modules. |
+| Diagnostic Scanner, Filter Unit, and Fall Dampener | Equipment | Proposed · Technology unlock | Exploration Systems | Sensor Module and circuitry, replaceable wool filter, or powered actuator-based mobility fitting. Diagnostics, dust mitigation, and landing assistance. |
+| Survey Jetpack | Equipment | Proposed · Technology unlock | Assisted Mobility | Flight Drive, Control Module, compact battery, and Composite Panels. Supports short powered lifts and descent assistance. |
+| Survey Drone | Robotics | Proposed · Technology unlock | Remote Survey | Panels, actuator, Sensor Module, Control Module, and Flight Battery. Completes configured loaded survey loops and returns to dock. |
+| Drone Dock and Flight Console | Robotics | Proposed · Technology unlock | Remote Survey | Steel Frame, Control Module, sensor, and Charge Bay. Handle assignments, landing reservation, restocking, charge, and maintenance. |
+| Cargo Pod, Cargo Plane, and Freight Pad | Vehicles | Proposed · Technology unlock | Air Freight | Structural aircraft assemblies and recognized cargo inventory. Aircraft and eligible drones reserve room at destinations before taking cargo. |
 
 [Catalog index](../CONTENT_CATALOG.md) · [Aerospace progression](../ages/04-aerospace.md)

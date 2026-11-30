@@ -37,18 +37,18 @@ Start a line trial in the Industrial Controller after loading a finite batch of 
 
 Use a limited destination buffer or the controller's output-space test to demonstrate backpressure. The receiving port fills, the assembly bench holds at a safe boundary, and the upstream machine stops once the intermediate buffer reaches its limit. The trial credits a restart after the player drains the output or sets an appropriate route. The verification interval counts loaded operating time. An unload pauses the trial, and changing its required recipe or equipment starts a new measurement. The milestone is recorded for the initiating progression scope when the trial succeeds and opens Aerospace research.
 
-## Optional branches
+## Technology unlocks
 
-| Branch research | Study using | Builds | Practical advantage |
+| Research | Study using | Builds | Practical advantage |
 | --- | --- | --- | --- |
 | Bulk Material Recovery | Foundry Ready and a sample of slag or eligible metal scrap | Recycling Mill, Slag Aggregate, return belts | Sort and process scrap or slag into usable stock. Route recovered material back to construction or the foundry. |
 | Fluid Handling | Motion Components, a bucket of water, and a Pressed Plate | Fluid Pump, Fluid Pipe, Feed Tank, Mixing Vat | Route water and compatible process fluids to loaded machines. Filter incompatible fluids and reserve tank space before jobs begin. Introduce batch mixing for later resins and coolants. |
 | Workcell Handling | Motion Components and a Linear Actuator | Workcell Arm, Dock Pedestal | Service a compact cell with awkward input faces. Bind reachable inventories and program fixed pick and place jobs. The same actuator and controller conventions return in mobile drones. |
 | Batch Routing | Line Under Control and a Basic Circuit | Splitter, Smart Hopper, Batch Counter | Send identical stock to multiple jobs, stage ingredients before dispatch, and stop producing when a target buffer is full. |
 | Stock Control | Line Under Control and an authorized buffer to inspect | Stock Terminal, Storage Drive, Access Panel, Status Display | Read stock and set alerts from another room. Digital storage provides indexed inventory with capacity and power budgets. Secure shared settings and inventory ports through server-owned roles. |
-| Local Freight | Motion Components and a Steel Frame | Cargo Cart, Loading Bay | Manually shunt a passive high-capacity Cargo Cart among nearby workcells or hitch it to an optional Electrical Powered Cart for traction. A loading bay reserves slots and handles departure conditions for either vehicle. |
+| Local Freight | Motion Components and a Steel Frame | Cargo Cart, Loading Bay | Manually shunt a passive high-capacity Cargo Cart among nearby workcells or hitch it to an Electrical Powered Cart for traction. A loading bay reserves slots and handles departure conditions for either vehicle. |
 
-All branches stay accessible with Mechanized materials. A player can use belts rather than arms, physical buffers rather than drives, and short hand-fed batches rather than an extensive fuel-handling system. The next age introduces its own minimum supply route when it needs a material connected to one of these branches.
+All listed technologies are available through normal Mechanized research. A player can use belts rather than arms, physical buffers rather than drives, and short hand-fed batches rather than an extensive fuel-handling system. The next age introduces its own minimum supply route when it needs a material connected to one of these branches.
 
 ## Energy, logistics, and recovery
 

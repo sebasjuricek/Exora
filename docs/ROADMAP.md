@@ -20,17 +20,34 @@ Workshop playable, from vanilla survival ingredients to verified mechanical manu
 
 ## Later vertical slices
 
-Each row is an independently reviewable target. Add optional content after its shared contracts and the nearest playable required path work.
+Each row is an independently reviewable target. Build the first playable loop for an age, then deliver its full standard technology set in follow-up slices.
 
 | Slice | Smallest replayable experience | Dependencies to prove and main risk |
 | --- | --- | --- |
 | Mechanized line | Build steel and actuators, then run a monitored two-stage line that waits for output space and resumes automatically. | Electrical supply, reusable job and item-transfer rules, topology invalidation, and restart without duplicates. |
 | Aerospace field mission | Manufacture a composite and flight instrumentation, assemble a Survey Plane, fly a marked local route, recover its data and service it. | Stable parts and control network, distinct vehicle assembly and runtime state, ownership and server-authoritative movement. |
-| Atomic research installation | Calibrate one instrument, record Verified Instrument Data, and make Field Ceramic using established power. | Research inputs and verification, bounded fluid/heat processing, fluid reservations, and supported alternatives before optional abstract generation. |
+| Atomic research installation | Calibrate one instrument, record Verified Instrument Data, and make Field Ceramic using established power. | Research inputs and verification, bounded fluid/heat processing, fluid reservations, and supported alternatives before abstract generation. |
 | Fusion launch qualification | Schedule a Nanofabricator with compute, fabricate launch hardware, and prove suit protection in the test chamber. | Field Ceramic and quality records, meaningful compute limits, suit persistence, exposure feedback and safe failure. |
 | First off-world expedition | Build and visit one reachable Moon site, return safely, complete resupply and make Selenite Glass locally. | Clear launch and return state, vehicle and cargo persistence, isolated habitat and hazard handling, dimension and ticket budgets. |
 | First interworld corridor | Pair two sites, store and route stellar power, and validate a trip and the receiving site's persistent service. | Cross-dimension authority, matched transfer records, reserves and idempotent recovery after either endpoint unloads. |
-| Branch and scale work | Expand automation, fabrication, vehicle families, settlements, late equipment and megaprojects around proved systems. | Large-factory tick and sync budgets, migration stability and worthwhile reasons for additional blocks and items. |
+| Expansion and scale work | Expand automation, fabrication, vehicle families, settlements, late equipment and megaprojects around proved systems. | Large-factory tick and sync budgets, migration stability and worthwhile reasons for additional blocks and items. |
+
+## Complete each age
+
+A playable milestone proves the advancement loop. The age’s delivery scope also includes its inventory and survival unlocks. Group related technologies into follow-up changes that reuse the tested systems.
+
+| Age | Standard content to deliver alongside its milestone |
+| --- | --- |
+| [I · Workshop](catalog/01-workshop.md) | Rotary drives and wind power, shaft couplers and load buffering, dies and forming, chutes, kiln salvage, and milling. |
+| [II · Electrical](catalog/02-electrical.md) | Storage and charging, motor and winding work, steam and backup generation, ore washing and fluid handling, instrumentation, and powered hauling. |
+| [III · Mechanized](catalog/03-mechanized.md) | Scrap and slag recovery, fluid networks and mixing, workcell robots, filters and batch control, stock terminals and permissions, and local freight. |
+| [IV · Aerospace](catalog/04-aerospace.md) | Survey and cargo drones, cargo aviation, modular suits and fitting, and assisted mobility. |
+| [V · Atomic](catalog/05-atomic.md) | The complete lab and materials processes, washwater recovery, durable sealant, and abstract atomic generation. |
+| [VI · Fusion](catalog/06-fusion.md) | Fictional fusion generation, advanced robotic service and handling, and wear-resistant precision tools. |
+| [VII · Orbital and Planetary](catalog/07-orbital-and-planetary.md) | Surface operations, scheduled freight, satellite surveys, stations and shipyards, asteroid nickel, and additional settlements and planetary engineering. |
+| [VIII · Cosmic Engineering](catalog/08-cosmic-engineering.md) | Dimensional freight, gravity equipment, holographic planning, reclamation and replication, artificial habitats, orbital rings, and staged Dyson construction. |
+
+Record progress against each age inventory. A standard unlock needs an attainable research or operating requirement and at least one documented use. Use the same recipes, power, ownership, and transfer rules proved by the first slice wherever they apply.
 
 ## Evidence needed for a playable release
 

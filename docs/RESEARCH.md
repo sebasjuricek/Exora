@@ -9,11 +9,11 @@ Research gives players useful methods and tools. A starter sample can teach a pr
 3. **Run and review.** The server reserves costs and records progress at the supplying station. A stalled test identifies whether a supply, instrument, calibration, or compute slot is missing. Completed tests grant knowledge once and record evidence where the age asks for it.
 4. **Use the result.** The next action is a useful process or infrastructure capability, such as pressing a plate, using a Circuit Bench, installing a controller, producing Field Ceramic, or commissioning paired Phase Gates. Milestone credit still requires actual demonstrated work.
 
-## Mandatory spine and optional research
+## Campaign discoveries and age technologies
 
-Checkpoint IDs and exact equipment requirements live in the age specifications. Several checkpoints are production or engineering records. Research is spent only on an explicit discovery. The following map groups those records by the knowledge they build.
+Checkpoint IDs and exact equipment requirements live in the age specifications. Several checkpoints are production or engineering records. Research is spent only on an explicit discovery. The following map groups those records by the knowledge they build. The standard Research Bench interface lists all technologies for the current and previously reached ages. It shows prerequisites for each unlearned technology so players can research it later. The listed grants form the full gameplay scope of the age.
 
-| Age | Required knowledge and in-world source | Practical payoff | Optional research branches |
+| Age | Required knowledge and in-world source | Practical payoff | Standard age technologies |
 | --- | --- | --- | --- |
 | [I](ages/01-workshop.md) | **Mechanical Working** · Supply copper and iron samples at the Research Bench after hand tooling. | Build a Mechanical Press, shape a plate with the Hand Crank, and make a shaft assembly. | Rotary Drives keeps small shops powered continuously. Material recovery makes offcuts useful. |
 | [II](ages/02-electrical.md) | **Electrical Fundamentals** · Apply Workshop commissioning to build and meter a physical circuit. | Wire, generation, grid monitoring and Basic Circuit production. | Storage, automatic switching, generation alternatives and thermal handling. |

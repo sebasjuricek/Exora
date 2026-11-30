@@ -36,11 +36,11 @@ Learn **Extraterrestrial Materials** by presenting a Selenite Regolith sample at
 - Make a **Pressure Window** from Selenite Glass and Seal Kits. Its sealed transparent face works in a habitat or vehicle. Fit a **Lens Stack** made from Selenite Glass and a Sensor Module to improve survey arrays, relay optics, and flight beacons.
 - Upgrade the **Air Service Rack** with a Pressure Window and an Age VI Life Support Module. Supply carried water or melt locally gathered ice in the Field Furnace's attached fluid port. Use electricity and recovered empties to fill Air Cartridges. The first shelter can operate on its carried stock. This upgrade extends operations and lowers resupply weight.
 
-Power the furnace on a separate branch with optional circuit priority. A factory outage should stall the furnace while the habitat stays on its reserved service. Keep furnace output chests accessible and use earlier filtered belts or robotic jobs to take fresh glass to the window and optics benches. Store intermediate stocks locally so mined regolith remains useful even when no launch is scheduled.
+Power the furnace on a separate branch with circuit priority where protection is needed. A factory outage should stall the furnace while the habitat stays on its reserved service. Keep furnace output chests accessible and use earlier filtered belts or robotic jobs to take fresh glass to the window and optics benches. Store intermediate stocks locally so mined regolith remains useful even when no launch is scheduled.
 
 ### VII-4 · Off-World Industry Certified
 
-Learn **Supply Operations** after the first local production run. Use a **Supply Beacon** from a Sensor Module, Lens Stack, and Basic Circuit to designate the habitat's receiving inventory and display route availability. Establish a documented subsequent Overworld-to-Moon delivery with the same site. Dock with enough empty receiving capacity and complete the unload. A piloted round trip satisfies this step. A scheduled Cargo Capsule is an optional way to automate it.
+Learn **Supply Operations** after the first local production run. Use a **Supply Beacon** from a Sensor Module, Lens Stack, and Basic Circuit to designate the habitat's receiving inventory and display route availability. Establish a documented subsequent Overworld-to-Moon delivery with the same site. Dock with enough empty receiving capacity and complete the unload. A piloted round trip satisfies this step. Scheduled Freight automates the delivery with a Cargo Capsule.
 
 The Research Bench reads three server records for the same progression owner and registered Moon site. It requires successful shelter operation, a locally completed Selenite Glass batch, and a subsequent delivered supply manifest. Bring the site to current safe pressure to run the commissioning check. The reward unlocks **Exotic Resonance** and the Age VIII campaign. The Moon power branch, safe airlock, and service dock provide the staging ground for installing a first stellar exporter.
 
@@ -59,11 +59,11 @@ The flight lifecycle runs from packing to a committed departure, then arrival an
 
 A stranded pilot can use a clearly marked recovery service at the Lander or Supply Beacon after destination safety checks. The rescue returns eligible players to a previously authorized safe shelter. The stranded vehicle and cargo remain tied to one salvage or pending shipment record. Expired Air Cartridges give staged visual and audio warnings, and the cabin or habitat gives a reliable re-entry target.
 
-## Optional branches
+## Technology unlocks
 
 | Research branch | What the player builds and gains |
 | --- | --- |
-| **Orbital Surveying** | Fit Lens Stacks, a Control Module, and charged batteries into a Survey Satellite. The Flight Console uses its pass windows to reveal orbit transfer routes and scan candidate asteroid bodies. A Station Hub with Pressure Hull, an Airlock, a Docking Collar, and arrays becomes a pressurized transfer point. The first transfer brings a pressurized starter cabin and its reserve from a prior surveyed site. |
+| **Orbital Surveying** | Fit Lens Stacks, a Control Module, and charged batteries into a Survey Satellite. The Flight Console uses its pass windows to reveal orbit transfer routes and scan asteroid targets. A Station Hub with Pressure Hull, an Airlock, a Docking Collar, and arrays becomes a pressurized transfer point. The first transfer brings a pressurized starter cabin and its reserve from a prior surveyed site. |
 | **Asteroid Prospecting** | A verified satellite survey reveals a route to the **Talus Belt**. Bring a Survey Instrument and portable shelter to an anchored transit point. Hand-mine nickel-bearing stone or deploy a powered Mining Head built from Steel, a Linear Actuator, and a Sensor Module. Bolt its ore buffer to a surveyed outcrop and configure the working face and stock limit. It stops if its buffer is full, the surveyed deposit is depleted, or the equipment has lost its anchor. Process it in the Field Furnace to recover **Nickel Concentrate**. An Industrial Furnace combines the concentrate with Steel to make **Nickel Alloy**, a durable substitute in heavy drive housings and cold-zone machine casings. |
 | **Scheduled Freight** | Pair Supply Beacons, build a Cargo Capsule from pressure-safe framing and a cargo module, and configure cargo reserves and landing schedules. A request fills only the available receiving quota. Freight frees players to keep one base supplied while operating another. |
 | **Surface Operations** | Assemble a Cargo Rover at the Flight Hangar from a vehicle frame, Linear Actuators, Steel, and Flight Batteries. Fit Survey or Cargo Modules. A Dock charges it and gives robots a bounded extraction or stocking area. |
@@ -80,11 +80,11 @@ Build an Overworld maintenance hangar beside a Steel, component, and circuit lin
 
 ## Survival checks
 
-- Complete the lunar route using prior-age obtainable inputs, the initial landing beacon, and one loaded reserve for return. Check first-trip recovery with a single player and a failed landing attempt. Complete the trip with Flight Batteries and the Expedition Planning Flight Console grant after skipping the related optional earlier studies.
+- Complete the lunar route using prior-age obtainable inputs, the initial landing beacon, and one loaded reserve for return. Check first-trip recovery with a single player and a failed landing attempt. Complete the trip with Flight Batteries and the Expedition Planning Flight Console grant without prior Remote Survey or Stored Charge research.
 - Confirm that inventory, reserve charge, Lander, and crew appear at one valid location across disconnects or server restarts during flight. Check blocked and originally unloaded destinations.
 - Vary solar access and breach a pressure hull. Verify clear warnings, reserve-backed recovery, bounded room validation, safe Airlock operation, and suit requirements outside the boundary.
 - Complete the Field Furnace batch using nearby resources, then deliver a subsequent cargo manifest in a piloted craft. A finished glass item made elsewhere, a booked shipment, or another player's machine event cannot substitute for a verified site record.
-- Follow the optional Talus Belt and Tessera routes using Moon-qualified flight and pressure equipment. Verify asteroid nickel can be harvested by hand and Tessera's first stable work zone can be supplied from an earlier thermal plant.
-- Complete commissioning with no satellite, station, Cargo Capsule, Rover, or other optional branch. Test shared read access and explicit permission for shared import and operation.
+- Follow the Talus Belt and Tessera routes using Moon-qualified flight and pressure equipment. Verify asteroid nickel can be harvested by hand and Tessera's first stable work zone can be supplied from an earlier thermal plant.
+- Complete commissioning with no satellite, station, Cargo Capsule, Rover, or other specialized facilities. Test shared read access and explicit permission for shared import and operation.
 
 [Content inventory](../catalog/07-orbital-and-planetary.md) · [Aerospace](../systems/aerospace.md) · [Worlds](../systems/worlds.md) · [Equipment](../systems/equipment.md) · [Cosmic Engineering](08-cosmic-engineering.md)

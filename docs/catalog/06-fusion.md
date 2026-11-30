@@ -15,8 +15,8 @@ See the [Fusion progression](../ages/06-fusion.md), [master catalog](../CONTENT_
 | Heat-Shield Tile | Proposed | VI-2 precision production | Field Ceramic and Composite Panel stock at powered Nanofabricator → thermal protection in launch assemblies, spacecraft, and Fusion Cell surfaces. |
 | Seal Kit | Proposed | VI-2 precision production | Composite Panel feedstock and Process Binder at Nanofabricator → seals for suits, maintenance, and later habitat structures. |
 | Launch Assembly | Proposed | Launch Integration after VI-2 | Heat-Shield Tile, steel, Composite Panel, Control Module, and Field Coil at Assembly Bench → a reusable design for spacecraft construction. Commissioning leaves the first assembly available for VII. |
-| Precision tool head | Proposed · optional | Precision Tools | Precision pattern, Field Ceramic, and steel substrate → compatible tools with longer service cycles. |
-| Precision gripper and sensor mount | Proposed · optional | Adaptive Robotics | Precision patterns, ceramic and composite stock, prior drone → improved handling and maintenance. |
+| Precision tool head | Proposed | Precision Tools | Precision pattern, Field Ceramic, and steel substrate → compatible tools with longer service cycles. |
+| Precision gripper and sensor mount | Proposed | Adaptive Robotics | Precision patterns, ceramic and composite stock, prior drone → improved handling and maintenance. |
 | Launch Readiness Certified | Proposed | VI-4 | Attributed launch assembly production, verified life-support trial, and Research Bench review → Age VII construction. |
 
 ## Suit, service, and preparation
@@ -35,8 +35,8 @@ See the [Fusion progression](../ages/06-fusion.md), [master catalog](../CONTENT_
 
 | Content | Status | Access | Inputs, output, and later use |
 | --- | --- | --- | --- |
-| Earlier generators and storage | Reused · II–V | Established grid | Supply and buffer required fabrication, compute, charging, and chamber loads. Also provide a startup charge for the optional Fusion Cell. |
+| Earlier generators and storage | Reused · II–V | Established grid | Supply and buffer required fabrication, compute, charging, and chamber loads. Also provide a startup charge for the Fusion Cell. |
 | Pulse buffer | Proposed · built into Nanofabricator | Precision Fabrication | Charges from the grid before jobs → local burst energy for validation and fabrication. |
-| Fusion Cell | Proposed · optional | Fusion Engineering after VI-2 | Field Coils, Field Ceramic, Heat-Shield Tiles, Control Modules, ordinary startup charge, thermal buffer, and fictional Fusion Capsule → sustained electrical power. |
-| Fusion Capsule and depleted shell | Proposed · optional | Fusion Engineering | Assembly Bench, conventional power, standard casing parts, and glowstone dust → game-only consumable. The process spends glowstone, and the returned shell can be reused in the next capsule. |
+| Fusion Cell | Proposed | Fusion Engineering after VI-2 | Field Coils, Field Ceramic, Heat-Shield Tiles, Control Modules, ordinary startup charge, thermal buffer, and fictional Fusion Capsule → sustained electrical power. |
+| Fusion Capsule and depleted shell | Proposed | Fusion Engineering | Assembly Bench, conventional power, standard casing parts, and glowstone dust → game-only consumable. The process spends glowstone, and the returned shell can be reused in the next capsule. |
 | Industrial Controller | Reused · III | Mechanized controls | Assign fabrication patterns and compute demand, meter buffers, and route upkeep. Retains earlier factory uses. |

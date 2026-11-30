@@ -7,7 +7,7 @@ All new entries are gameplay proposals. Age VIII starts after **Off-World Indust
 | Content | Status | Unlock or availability | Inputs and use in Age VIII |
 | --- | --- | --- | --- |
 | Field Ceramic and Verified Instrument Data | Prior-age proposals | Atomic | Ceramic stabilizes the lattice frame. Instrument evidence supports research into fictional resonant fields. |
-| Nanofabricator, Field Coil, Heat-Shield Tile, and Quantum Compute Rack | Prior-age proposals | Fusion | Fabricate advanced housing and fixtures. Provide protected control and compute for exotic research and optional design systems. |
+| Nanofabricator, Field Coil, Heat-Shield Tile, and Quantum Compute Rack | Prior-age proposals | Fusion | Fabricate advanced housing and fixtures. Provide protected control and compute for exotic research and design systems. |
 | Selenite Glass and Lens Stack | Prior-age proposals | Orbital and Planetary | The Field Furnace produces glass for exotic fixtures and combines it with sensors for stellar optics. |
 | Survey Rocket, habitat, Solar Mast, and Supply Beacon | Prior-age proposals | Orbital and Planetary | Travel to install the first lunar endpoint. Maintain air and local backup independently of the collector's export schedule. |
 
@@ -19,8 +19,8 @@ All new entries are gameplay proposals. Age VIII starts after **Off-World Indust
 | Field Lattice | Proposed | Exotic Resonance | Selenite Glass, Field Ceramic, Field Coil, and electricity in the Exotic Resonator → durable element for Gates, Relays, Collectors, and advanced project modules. |
 | Field Cell | Proposed | Phase Engineering | A Field Coil, Selenite Glass, and a Steel Frame form a cell. It charges at a powered Exotic Resonator with its Lattice fixture. A reusable unit stores fictional field charge for transit and project machines. |
 | Phase Gate | Proposed | Phase Engineering | Nanofabricated housing, Composite Panels, Control Modules, Field Lattice, Reserve Buffer, and Field Cell → paired player or booked cargo transfer with clear and permitted destination. |
-| Routing Console | Proposed optional | Civilization Projects | Industrial Controller, optical link, and a linked storage or dock inventory → station quotas, reservations, and freight scheduling for several Gates. |
-| Gravity Projector and Field Winch | Proposed optional | Gravity and Construction | Field Lattice, active Field Cell, and Steel bracing → local movement and construction assistance. The Winch handles supported modular lift jobs. |
+| Routing Console | Proposed | Civilization Projects | Industrial Controller, optical link, and a linked storage or dock inventory → station quotas, reservations, and freight scheduling for several Gates. |
+| Gravity Projector and Field Winch | Proposed | Gravity and Construction | Field Lattice, active Field Cell, and Steel bracing → local movement and construction assistance. The Winch handles supported modular lift jobs. |
 
 ## Electrical supply and export
 
@@ -35,10 +35,10 @@ All new entries are gameplay proposals. Age VIII starts after **Off-World Indust
 
 | Content | Status | Unlock | Production chain and applications |
 | --- | --- | --- | --- |
-| Reclamation Chamber and Matter Replicator | Proposed optional | Matter Reclamation and Replication | Categorized salvage at the Chamber → mass feedstock. Feedstock, licensed pattern, and electricity at the Replicator → approved bulk construction material. |
-| Holographic Planner | Proposed optional | Holographics and Coordination | Field Lattice, Lens Stack, power, and Quantum Compute Rack → staged build views, missing-part reports, and approved construction jobs. |
-| Habitat Ring and expanded Terraforming Array | Proposed optional | Artificial Habitats and Planetary Engineering | Multiple pressure sections, repairable service corridors, and localized environment controls → growing safe habitat or a surveyed planetary zone with managed conditions. |
-| Orbital Ring segments and docking lanes | Proposed optional | Orbital Ring | Install prefabricated structural segments, collectors, pressure compartments, and docking lanes from a supplied Orbital Shipyard → high-capacity export and freight staging. |
-| Swarm Coordinator, Dyson collector modules, and shell sectors | Proposed optional | Dyson Swarm and Dyson Sphere | Orbital collector clusters, Relay infrastructure, and a structural fabrication supply chain → phased stellar export with independent sectors and optional shell completion. |
+| Reclamation Chamber and Matter Replicator | Proposed | Matter Reclamation and Replication | Categorized salvage at the Chamber → mass feedstock. Feedstock, licensed pattern, and electricity at the Replicator → approved bulk construction material. |
+| Holographic Planner | Proposed | Holographics and Coordination | Field Lattice, Lens Stack, power, and Quantum Compute Rack → staged build views, missing-part reports, and approved construction jobs. |
+| Habitat Ring and expanded Terraforming Array | Proposed | Artificial Habitats and Planetary Engineering | Multiple pressure sections, repairable service corridors, and localized environment controls → growing safe habitat or a surveyed planetary zone with managed conditions. |
+| Orbital Ring segments and docking lanes | Proposed | Orbital Ring | Install prefabricated structural segments, collectors, pressure compartments, and docking lanes from a supplied Orbital Shipyard → high-capacity export and freight staging. |
+| Swarm Coordinator, Dyson collector modules, and shell sectors | Proposed | Dyson Swarm and Dyson Sphere | Orbital collector clusters, Relay infrastructure, and a structural fabrication supply chain → phased stellar export with independent sectors and phased shell completion. |
 
 [Age VIII progression and checks](../ages/08-cosmic-engineering.md) · [Content catalog](../CONTENT_CATALOG.md)
