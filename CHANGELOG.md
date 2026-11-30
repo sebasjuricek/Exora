@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Implemented Workshop P2. Mount a Hand Crank on the press socket and stamp copper or iron blanks into matching plates. The press retains interrupted and output-blocked jobs, supports hoppers, and returns recoverable stock on dismantling. Added survival recipes, recipe-book discoveries, original models and textures, and creative tab entries. The press and both plate processes now load from the base mod instead of an opt-in development pack; Mechanical Working research will gate them in P3. [Recipes and costs](docs/catalog/01-workshop.md#hand-pressing-p2) · [Survival test](docs/ages/01-workshop.md#p2-survival-test)
+- Implemented Workshop P3. The Research Bench teaches Mechanical Working, the Mechanical Press credits a delivered plate to its starting operator, and presenting a reusable Workshop Shaft Assembly opens Age II for that player. P2 saves retain their stock and unfinished jobs. Next up are shaft routing and a sustained drive. [Survival path and save compatibility](docs/ages/01-workshop.md#p3-survival-walkthrough)
+
+- Implemented Workshop P2. Mount a Hand Crank on the press socket and stamp copper or iron blanks into matching plates. The press retains interrupted and output-blocked jobs, supports hoppers, and returns recoverable stock on dismantling. Added survival recipes, recipe-book discoveries, original models and textures, and creative tab entries. The press and both plate processes now load from the base mod instead of an opt-in development pack. [Recipes and costs](docs/catalog/01-workshop.md#hand-pressing-p2) · [Survival test](docs/ages/01-workshop.md#p2-survival-test)
 
 - Animated the Hand Crank. Each accepted press stroke sends a block event that turns the arm and handle a quarter revolution over four ticks, using a vanilla block entity renderer and a side-loaded arm model. The mount and axle stay fixed, so holding use produces a continuous turn instead of swapping between two static poses. The crank now drives any `CrankReceiver`, with the press implementing that contract.
 

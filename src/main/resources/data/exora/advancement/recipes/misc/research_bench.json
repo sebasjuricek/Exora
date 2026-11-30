@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_iron": {
+    "has_copper": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/iron"
+            "items": "#c:ingots/copper"
           }
         ]
       }
@@ -14,19 +14,19 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "exora:mechanical_press"
+        "recipe": "exora:research_bench"
       }
     }
   },
   "requirements": [
     [
-      "has_iron",
+      "has_copper",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "exora:mechanical_press"
+      "exora:research_bench"
     ]
   }
 }

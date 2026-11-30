@@ -3,6 +3,7 @@ package exora.core;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.materials.WorkshopMaterials;
+import exora.science.WorkshopResearch;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -14,6 +15,7 @@ public final class Exora {
         WorkshopEquipment.register(modBus);
         WorkshopMaterials.register(modBus);
         WorkshopMachines.register(modBus);
+        WorkshopResearch.register(modBus);
         ExoraCreativeTab.register(modBus);
     }
 }

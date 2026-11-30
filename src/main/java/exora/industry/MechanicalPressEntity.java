@@ -1,6 +1,9 @@
 package exora.industry;
 
+import exora.core.WorkshopProgress;
+import exora.core.WorkshopProgress.Stage;
 import exora.energy.CrankReceiver;
+import exora.materials.WorkshopMaterials;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -10,6 +13,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
@@ -20,6 +24,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.NeoForge;
 
 public final class MechanicalPressEntity extends BlockEntity implements WorldlyContainer, CrankReceiver {
     static final int INPUT = 0;
@@ -31,7 +36,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     private final NonNullList<ItemStack> slots = NonNullList.withSize(2, ItemStack.EMPTY);
 
     // Only the reserved blank has material value until the result is committed.
-    private record Job(ResourceLocation recipe, UUID operator, ItemStack blank, ItemStack result, int required) {}
+    private record Job(ResourceLocation recipe, UUID operator, ItemStack blank, ItemStack result, int required, boolean provesPressing) {}
     private Job job;
     private int progress;
     private long nextStroke;
@@ -52,14 +57,17 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public boolean crank(Direction port, Player operator) {
-        if (level == null || level.isClientSide || !acceptsCrank(port)
+        if (!(level instanceof ServerLevel server) || operator.isSpectator() || !acceptsCrank(port)
                 || level.getGameTime() < nextStroke || isFinished()) return false;
         if (job == null) {
+            if (!knowsPressing(server, operator)) return false;
             var recipe = recipeFor(getItem(INPUT));
             if (recipe.isEmpty()) return false;
             var holder = recipe.get();
             ItemStack result = holder.value().assemble(new SingleRecipeInput(getItem(INPUT)), level.registryAccess());
-            job = new Job(holder.id(), operator.getUUID(), getItem(INPUT).split(1), result, holder.value().work());
+            ItemStack blank = getItem(INPUT).split(1);
+            job = new Job(holder.id(), operator.getUUID(), blank, result, holder.value().work(),
+                    blank.is(WorkshopMaterials.METAL_BLANKS) && result.is(WorkshopMaterials.PRESSED_PLATES));
         }
         progress++;
         nextStroke = level.getGameTime() + STROKE_INTERVAL_TICKS;
@@ -78,18 +86,33 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         ItemStack result = job.result();
         if (!output.isEmpty() && (!ItemStack.isSameItemSameComponents(output, result)
                 || output.getCount() + result.getCount() > result.getMaxStackSize())) return;
+        Job finished = job;
         slots.set(OUTPUT, result.copyWithCount(output.getCount() + result.getCount()));
         job = null;
         progress = 0;
         setChanged();
+        if (finished.provesPressing() && level instanceof ServerLevel server) {
+            NeoForge.EVENT_BUS.post(new PlatePressedEvent(server, finished.operator()));
+        }
+    }
+
+    private static boolean knowsPressing(ServerLevel level, Player player) {
+        return WorkshopProgress.get(level).stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING);
+    }
+
+    @Override
+    public Component status(Player player) {
+        if (job == null && !getItem(INPUT).isEmpty() && level instanceof ServerLevel server && !knowsPressing(server, player))
+            return Component.translatable("press.exora.locked");
+        return status();
     }
 
     @Override
     public Component status() {
         if (isFinished()) return Component.translatable("press.exora.blocked", job.result().getHoverName());
         if (job != null) return Component.translatable("press.exora.progress", job.result().getHoverName(), progress, job.required());
-        if (!getItem(OUTPUT).isEmpty()) return Component.translatable("press.exora.collect", getItem(OUTPUT).getHoverName(), getItem(OUTPUT).getCount());
         ItemStack input = getItem(INPUT);
+        if (!getItem(OUTPUT).isEmpty()) return Component.translatable("press.exora.collect", getItem(OUTPUT).getHoverName(), getItem(OUTPUT).getCount());
         if (!input.isEmpty()) {
             if (recipeFor(input).isEmpty()) return Component.translatable("press.exora.missing_recipe", input.getHoverName());
             return Component.translatable("press.exora.loaded", input.getHoverName(), input.getCount());
@@ -112,6 +135,15 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     public void onLoad() {
         super.onLoad();
         scheduleCommit();
+    }
+
+    ItemStack cancelJob(Player player) {
+        if (job == null || !job.operator().equals(player.getUUID())) return ItemStack.EMPTY;
+        ItemStack blank = job.blank();
+        job = null;
+        progress = 0;
+        setChanged();
+        return blank;
     }
 
     void dropContents() {
@@ -137,6 +169,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
             active.put("Result", job.result().save(registries));
             active.putInt("Required", job.required());
             active.putInt("Progress", progress);
+            active.putBoolean("ProvesPressing", job.provesPressing());
             tag.put("Job", active);
         }
     }
@@ -153,7 +186,8 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
             CompoundTag active = tag.getCompound("Job");
             job = new Job(ResourceLocation.parse(active.getString("Recipe")), active.getUUID("Operator"),
                     ItemStack.parseOptional(registries, active.getCompound("Blank")),
-                    ItemStack.parseOptional(registries, active.getCompound("Result")), active.getInt("Required"));
+                    ItemStack.parseOptional(registries, active.getCompound("Result")), active.getInt("Required"),
+                    active.getBoolean("ProvesPressing"));
             progress = active.getInt("Progress");
         }
     }

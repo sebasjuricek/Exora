@@ -2,11 +2,14 @@ package exora.core;
 
 import exora.energy.client.HandCrankRenderer;
 import exora.industry.WorkshopMachines;
+import exora.science.WorkshopResearch;
+import exora.science.client.ResearchBenchScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
 public final class ExoraClient {
@@ -15,6 +18,11 @@ public final class ExoraClient {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
+    }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(WorkshopResearch.MENU.get(), ResearchBenchScreen::new);
     }
 
     @SubscribeEvent

@@ -94,7 +94,7 @@ public final class HandCrankBlock extends HorizontalDirectionalBlock implements 
                     level.blockEvent(pos, this, STROKE_EVENT, 0);
                     level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
                 }
-                player.displayClientMessage(receiver.status(), true);
+                player.displayClientMessage(receiver.status(player), true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

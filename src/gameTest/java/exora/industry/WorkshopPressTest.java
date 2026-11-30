@@ -2,6 +2,8 @@ package exora.industry;
 
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
+import exora.core.WorkshopProgress;
+import exora.core.WorkshopProgress.Stage;
 import exora.energy.HandCrankBlock;
 import exora.energy.HandCrankBlockEntity;
 import exora.materials.WorkshopMaterials;
@@ -45,6 +47,7 @@ public final class WorkshopPressTest {
             level.setBlockAndUpdate(pos, WorkshopMachines.MECHANICAL_PRESS.get().defaultBlockState());
             mount();
             player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "PressTester"));
+            WorkshopProgress.get(level).advance(player.getUUID(), Stage.MECHANICAL_WORKING);
         }
 
         void mount() {
@@ -159,6 +162,8 @@ public final class WorkshopPressTest {
                     rig.reload();
                     helper.assertTrue(rig.press().getItem(1).getCount() == 64 && rig.press().getItem(0).getCount() == 1,
                             "Blocked job overfilled output or started another blank");
+                    helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.MECHANICAL_WORKING,
+                            "Blocked job awarded evidence before depositing");
                     var port = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.pos, Direction.DOWN);
                     port.extractItem(0, 1, true);
                     helper.assertTrue(rig.press().getItem(1).getCount() == 64, "Simulated pull mutated output");
@@ -172,6 +177,8 @@ public final class WorkshopPressTest {
                     var hopper = (HopperBlockEntity) rig.level.getBlockEntity(rig.pos.below());
                     helper.assertTrue(rig.press().getItem(1).getCount() + hopper.countItem(WorkshopMaterials.IRON_PRESSED_PLATE.get()) == 65,
                             "Retry duplicated output");
+                    helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.POWERED_PRESSING,
+                            "Hopper commit failed to credit the absent operator");
                 }).thenSucceed();
     }
 
@@ -197,6 +204,43 @@ public final class WorkshopPressTest {
                             "Could not collect the finished iron plate");
                     helper.assertTrue(rig.press().getItem(1).isEmpty(), "Output remained after collection");
                 }).thenSucceed();
+    }
+
+    @GameTest(template = "press_rig")
+    public static void legacyJobFinishesWithoutResearchCredit(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.load(new ItemStack(WorkshopMaterials.IRON_METAL_BLANK.get()));
+        rig.turn(rig.player);
+        var saved = rig.press().saveWithFullMetadata(rig.level.registryAccess());
+        saved.getCompound("Job").remove("ProvesPressing"); // P2 job schema
+        rig.level.removeBlockEntity(rig.pos);
+        rig.level.setBlockEntity(BlockEntity.loadStatic(rig.pos, rig.level.getBlockState(rig.pos), saved, rig.level.registryAccess()));
+        helper.startSequence().thenExecuteAfter(4, () -> rig.turn(rig.player))
+                .thenExecuteAfter(4, () -> rig.turn(rig.player)).thenExecuteAfter(4, () -> {
+                    rig.turn(rig.player);
+                    helper.assertTrue(rig.press().getItem(1).is(WorkshopMaterials.IRON_PRESSED_PLATE), "Lost a P2 job");
+                    helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.MECHANICAL_WORKING,
+                            "Legacy job received retroactive evidence");
+                }).thenSucceed();
+    }
+
+    @GameTest(template = "press_rig")
+    public static void onlyOwnerCanCancelReservation(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var guest = new FakePlayer(rig.level, new GameProfile(UUID.randomUUID(), "Guest"));
+        rig.load(new ItemStack(WorkshopMaterials.IRON_METAL_BLANK.get()));
+        rig.turn(rig.player);
+        guest.setShiftKeyDown(true);
+        rig.level.getBlockState(rig.pos).useWithoutItem(rig.level, guest, Rig.hit(rig.pos));
+        helper.assertTrue(rig.press().saveWithoutMetadata(rig.level.registryAccess()).contains("Job"), "Guest cancelled a reservation");
+        rig.player.setShiftKeyDown(true);
+        rig.collect();
+        rig.collect();
+        helper.assertTrue(rig.player.getInventory().countItem(WorkshopMaterials.IRON_METAL_BLANK.get()) == 1
+                && !rig.press().saveWithoutMetadata(rig.level.registryAccess()).contains("Job"), "Cancellation did not settle once");
+        helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.MECHANICAL_WORKING,
+                "Cancelled job earned pressing credit");
+        helper.succeed();
     }
 
     @GameTest(template = "press_rig")

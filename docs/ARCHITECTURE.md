@@ -2,7 +2,7 @@
 
 ## Repository scaffold
 
-Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects Equipment, Materials and Workshop machine registrations to the mod event bus. The remaining package directories reserve ownership for planned modules.
+Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects Equipment, Materials, Workshop machine and Research Bench registrations to the mod event bus. The remaining package directories reserve ownership for planned modules.
 
 ## Package ownership
 
@@ -50,7 +50,11 @@ Use event-driven graph invalidation on block, chunk, or topology changes. Keep t
 
 ### Workshop press
 
-The adjacent crank calls the press on the logical server. The press checks its socket and a machine-wide stroke cooldown. A first stroke snapshots the recipe ID, operator UUID, reserved input, result and required work in the block entity. Further turns advance that job. A single commit deposits the full result and clears the reservation. The top item port accepts recipe inputs and the bottom port exposes committed output. Output removal schedules a retry after inventory transfers settle. Idle presses have no ticker. Breaking the press settles its queued and reserved blanks and committed output. P3 can attach evidence to the successful commit and check research before accepting a new job. [Workshop test route](ages/01-workshop.md#p2-survival-test)
+The adjacent crank calls the press on the logical server. The press checks its socket and a machine-wide stroke cooldown. A first stroke snapshots the recipe ID, operator UUID, reserved input, result and required work in the block entity. Further turns advance that job. A single commit deposits the full result and clears the reservation. The top item port accepts recipe inputs and the bottom port exposes committed output. Output removal schedules a retry after inventory transfers settle. Idle presses have no ticker. Breaking the press settles its queued and reserved blanks and committed output. A new job requires Mechanical Working. Its saved eligibility flag marks researched blank-to-plate work. P2 jobs load with that flag clear. On commitment, Science receives a `PlatePressedEvent` and advances the original operator's record, including when the operator is offline. [Workshop test route](ages/01-workshop.md#p3-survival-walkthrough)
+
+The Research Bench is stateless. Its menu syncs the viewer's checkpoint, crafting history and carried materials using vanilla menu data. A button action rechecks the active menu, owner, block, reach, samples and checkpoint on the server. The version-one overworld SavedData file `exora_workshop.dat` stores the highest earned checkpoint by UUID. A single forward transition makes repeat requests and repeated delivery events idempotent.
+
+Mechanical Working gates the two crafting recipe IDs at the vanilla grid's server-side result check, which has access to the crafting player. A second mixin filters the same IDs from the ownerless Crafter's preview and dispense. The recipe data stays available to JEI, and normal recipe-book discovery and limited crafting still apply.
 
 The crank uses a small `CrankReceiver` contract, so the press and later machines can accept strokes without the crank block depending on their classes. Its static mount and axle remain in the block model; a client block entity renderer turns the separate arm and handle model through a quarter revolution per accepted stroke, driven by a server-sent block event. The angle is cosmetic and starts at rest after a reload.
 
