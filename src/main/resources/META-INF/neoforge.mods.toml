@@ -8,6 +8,9 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 description = "Development scaffold for Exora, an original technology expansion."
 
+[[mixins]]
+config = "exora.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"

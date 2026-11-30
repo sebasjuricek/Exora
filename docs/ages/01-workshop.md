@@ -1,6 +1,6 @@
 # Age I · Workshop
 
-**Status** — P1 manual crafting and P2 hand-powered pressing are implemented. The press and both plate processes ship in base data, with optional JEI display, while P3 adds Mechanical Working and commissioning. The planned hand-powered route continues through Workshop Commissioned. The age also includes rotary power, buffering, forming, bulk processing, and material recovery through standard Research Bench discoveries.
+**Status** — P1–P3 are playable through Workshop Commissioned. The bench records per-player research, and both plate recipes accept hand power after Mechanical Working. Rotary power, buffering, forming, bulk processing and material recovery are planned Workshop discoveries.
 
 ## Identity and loop
 
@@ -68,8 +68,8 @@ The server GameTest (`./gradlew runGameTestServer`) also exercises the crafting 
 
 ## P2 survival test
 
-1. Install the Exora JAR in the instance’s `mods` folder and launch Minecraft 1.21.1 on NeoForge 21.1.268 with Java 21. Create a fresh Survival world; no development pack or command is needed. With JEI installed, the press should appear in the crafting category and both plate jobs under **Mechanical Pressing**. P3 will check Mechanical Working at the Research Bench and credit a completed job to its starting operator.
-2. Gather five cobblestone, two planks, three sticks, five iron ingots, and two copper ingots. Convert one iron ingot into nuggets. Craft the hammer, crank and press, then shape one iron blank and one copper blank with the hammer. Picking up iron reveals the equipment recipes. [Crafting patterns and costs](../catalog/01-workshop.md#hand-pressing-p2)
+1. Install the Exora JAR in the instance’s `mods` folder and launch Minecraft 1.21.1 on NeoForge 21.1.268 with Java 21. Create a fresh Survival world; no development pack or command is needed. With JEI installed, the press should appear in the crafting category and both plate jobs under **Mechanical Pressing**. On P3, first learn Mechanical Working using the walkthrough below.
+2. Gather five cobblestone, two planks, three sticks, five iron ingots, and two copper ingots. Convert one iron ingot into nuggets. Craft the hammer, crank and press, then shape one iron blank and one copper blank with the hammer. Picking up iron reveals the hammer and crank recipes. Mechanical Working reveals the press in P3. [Crafting patterns and costs](../catalog/01-workshop.md#hand-pressing-p2)
 3. Place the press. The copper socket faces you. Use the crank item on that face to mount it. Try the back first to check mounting. Use a stack of blanks on the press frame to load it. A hopper above can feed the same slot. The first accepted turn reserves one blank and identifies the operator.
 4. Turn the crank twice. Stop, read the work count, save and quit to the title, then reopen the world. Two more turns should produce one matching plate. The handle turns a quarter revolution smoothly and the press sounds on each accepted stroke; the mount and axle stay still. Use the frame with an empty hand to take output. Sneak-use with an empty hand to recover any queued input. Mining the press with a pickaxe returns its contents and the reserved blank and detaches the crank.
 5. Leave a copper plate in the output, then finish an iron blank. The press should report a blocked output. Extra turns should leave the same job waiting. Collect the copper, then collect exactly one iron plate. For a full-stack check, process 64 blanks of a single metal without collecting and process one more. A hopper below should release space for exactly the 65th plate. Reopen while blocked and repeat collection.
@@ -80,6 +80,20 @@ The server GameTest (`./gradlew runGameTestServer`) also exercises the crafting 
 On Minecraft 1.21.1 and NeoForge 21.1.268, a fresh single-player Survival world previously enabled the P2 test pack from the Data Packs screen. Commands supplied the machine items and blanks. The player placed the press, mounted the crank and loaded two copper blanks. Saving to title at 2/4 and reopening preserved the work count. Two further turns produced one copper plate and left one queued blank. With the output set to 64 copper plates by command, the next job stopped at 4/4. Repeated turns and collection yielded exactly 65 plates and left the machine empty. A separate iron job produced one iron plate.
 
 After moving the recipes into base data, the six server GameTests assert that the press and both pressing recipe IDs load and cover P1 crafting, valid and invalid insertion, end-to-end collection, sided work and item ports, two operators on one job, hopper recovery, block-entity reload and dismantling. A fresh client launch, the JEI display, and two live clients on a dedicated server remain manual test targets.
+
+## P3 survival walkthrough
+
+1. Start with a crafting table, furnace and ordinary mining tools. For the shortest iron-plate route, gather eight cobblestone, six planks, four sticks, six iron ingots and three copper ingots. Convert one iron ingot into nuggets.
+2. Craft the Workshop Hammer and shape one iron ingot into an Iron Metal Blank. Craft the Research Bench and Hand Crank. Use the bench to see Hand Tooling and the two sample requirements. Learning **Mechanical Working** spends one copper ingot and one iron ingot and reveals the press and shaft assembly recipes. [Crafting patterns](../catalog/01-workshop.md)
+3. Craft and place the press, mount the crank on its copper socket and load the blank. Start the job yourself. Another player may supply the remaining strokes. Credit arrives when the plate fits in the output, even if you logged out. If you need to cancel, sneak-use the frame with an empty hand to unload queued blanks, then repeat as the starting operator to recover the reserved blank.
+4. Collect the iron plate and craft it with a stick and an iron nugget. Carry the Workshop Shaft Assembly to any Research Bench and select **Commission Workshop**. The bench shows **Age II · Electrical** and the assembly stays in your inventory. Electrical machinery is a later slice.
+5. Share an assembly with a second researcher. Their bench still asks them to start a job that delivers a plate. Repeat after a world restart or after rebuilding the bench to check each player's own record.
+
+P2 worlds keep their worn hammers, press inventories and saved jobs. A previously crafted blank counts through the player's vanilla crafting statistics. Jobs already underway can finish with their original recipe and operator. Earn the first pressing record by starting a new researched job. Existing recipe-book discoveries, stockpiled plates and received components confer no research credit.
+
+### P3 verification
+
+The nine headless GameTests include the P1 crafting and P2 recovery checks, a P2-format job, owner-only cancellation, and commissioning from vanilla crafting ingredients. An automated Survival client also used the bench's research and commissioning buttons, saved at two of four strokes, reopened to finish the job, and reopened again after commissioning. Both the Age II record and the retained assembly survived. The client run supplied materials and equipment fixtures. Gathering everything from spawn remains a pacing playtest.
 
 ## Survival checks
 

@@ -16,4 +16,6 @@ public interface CrankReceiver {
     boolean crank(Direction port, Player operator);
 
     Component status();
+
+    default Component status(Player player) { return status(); }
 }

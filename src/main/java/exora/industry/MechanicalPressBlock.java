@@ -75,7 +75,7 @@ public final class MechanicalPressBlock extends HorizontalDirectionalBlock imple
                 int count = Math.min(held.getCount(), held.getMaxStackSize() - queued.getCount());
                 press.setItem(MechanicalPressEntity.INPUT, held.copyWithCount(queued.getCount() + count));
                 held.consume(count, player);
-                player.displayClientMessage(press.status(), true);
+                player.displayClientMessage(press.status(player), true);
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -86,9 +86,10 @@ public final class MechanicalPressBlock extends HorizontalDirectionalBlock imple
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MechanicalPressEntity press) {
             int slot = player.isShiftKeyDown() ? MechanicalPressEntity.INPUT : MechanicalPressEntity.OUTPUT;
             ItemStack taken = press.removeItem(slot, Integer.MAX_VALUE);
+            if (taken.isEmpty() && slot == MechanicalPressEntity.INPUT && !player.isSpectator()) taken = press.cancelJob(player);
             if (!taken.isEmpty()) player.getInventory().placeItemBackInInventory(taken);
             press.commitIfReady();
-            player.displayClientMessage(press.status(), true);
+            player.displayClientMessage(press.status(player), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

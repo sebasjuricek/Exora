@@ -2,7 +2,7 @@
 
 Exora is a planned industrial technology expansion for Minecraft Java Edition 1.21.1 and NeoForge. Its eight ages follow a workshop as it grows into an automated industry, then a civilization with infrastructure across worlds. Research unlocks knowledge. Machinery, materials, power, and engineering milestones make that knowledge usable.
 
-The first Workshop production line is playable. Shape a copper or iron ingot into a Metal Blank with the Workshop Hammer, mount a Hand Crank on the Mechanical Press, and turn it to stamp a matching plate. The press crafting recipe and both plate processes ship in the base mod; JEI shows them in its crafting and **Mechanical Pressing** categories when it is installed. Mechanical Working research and commissioning are next. [Survival walkthrough](docs/ages/01-workshop.md#p2-survival-test) · [Workshop recipes](docs/catalog/01-workshop.md#manual-crafting-p1)
+You can commission the Workshop in survival. Shape a Metal Blank with the Workshop Hammer, then bring a copper ingot and an iron ingot to the Research Bench to learn Mechanical Working. Start a hand-cranked press job, craft a Workshop Shaft Assembly from an iron plate, and present it at the bench to open Age II. You keep the assembly for future machinery. [Survival walkthrough](docs/ages/01-workshop.md#p3-survival-walkthrough) · [Workshop recipes](docs/catalog/01-workshop.md#manual-crafting-p1)
 
 The standard mod design includes all documented age technologies and projects, with survival research and engineering unlocks.
 
@@ -15,7 +15,7 @@ Install a Java 21 **JDK** and make it available to Gradle. Use the checked-in wr
 ./gradlew runClient
 ```
 
-The client needs a graphical display. Check for Exora in the Mods screen. Run `./gradlew runGameTestServer` to exercise the Workshop crafting, hammer wear and press recovery on the server. The Gradle development JAR is created in `build/libs/`. GitHub Actions runs the build on pushes and pull requests.
+The client needs a graphical display. Check for Exora in the Mods screen. Run `./gradlew runGameTestServer` to exercise the Workshop crafting, hammer wear, press recovery, shared research facilities and commissioning on the server. The Gradle development JAR is created in `build/libs/`. GitHub Actions runs the build on pushes and pull requests.
 
 To check the dedicated server, run `./gradlew runServer`. If Minecraft requests EULA acceptance, review `run/server/eula.txt` and accept the EULA yourself if you agree, then run the command again. Use `stop` to shut down a running server.
 

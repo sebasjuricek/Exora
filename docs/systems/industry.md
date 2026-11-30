@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — The Workshop Mechanical Press runs data-driven recipes, keeps a locked blank across interruptions, and releases a finished batch when space opens. Other machines and research unlocks are proposed. [Workshop catalog](../catalog/01-workshop.md#hand-pressing-p2)
+**Status** — The Workshop Mechanical Press runs data-driven recipes, keeps a locked blank across interruptions, and releases a finished batch when space opens. Mechanical Working authorizes new press jobs. A completed blank-to-plate job can certify its starting operator. Other machines are proposed. [Workshop catalog](../catalog/01-workshop.md#hand-pressing-p2)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 

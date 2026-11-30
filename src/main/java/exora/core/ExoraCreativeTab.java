@@ -3,6 +3,7 @@ package exora.core;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.materials.WorkshopMaterials;
+import exora.science.WorkshopResearch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -23,10 +24,12 @@ public final class ExoraCreativeTab {
                         output.accept(WorkshopEquipment.WORKSHOP_HAMMER.get());
                         output.accept(WorkshopMaterials.COPPER_METAL_BLANK.get());
                         output.accept(WorkshopMaterials.IRON_METAL_BLANK.get());
+                        output.accept(WorkshopResearch.BENCH.get());
                         output.accept(WorkshopMachines.HAND_CRANK.get());
                         output.accept(WorkshopMachines.MECHANICAL_PRESS.get());
                         output.accept(WorkshopMaterials.COPPER_PRESSED_PLATE.get());
                         output.accept(WorkshopMaterials.IRON_PRESSED_PLATE.get());
+                        output.accept(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get());
                     })
                     .build());
 
