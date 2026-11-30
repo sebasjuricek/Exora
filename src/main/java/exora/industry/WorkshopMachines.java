@@ -2,6 +2,7 @@ package exora.industry;
 
 import exora.core.Exora;
 import exora.energy.HandCrankBlock;
+import exora.energy.HandCrankBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +31,8 @@ public final class WorkshopMachines {
 
     public static final DeferredBlock<HandCrankBlock> HAND_CRANK = BLOCKS.register("hand_crank",
             () -> new HandCrankBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY).noOcclusion()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HandCrankBlockEntity>> HAND_CRANK_ENTITY =
+            ENTITIES.register("hand_crank", () -> BlockEntityType.Builder.of(HandCrankBlockEntity::new, HAND_CRANK.get()).build(null));
     public static final DeferredBlock<MechanicalPressBlock> MECHANICAL_PRESS = BLOCKS.register("mechanical_press",
             () -> new MechanicalPressBlock(BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.METAL)
                     .noOcclusion().requiresCorrectToolForDrops()));

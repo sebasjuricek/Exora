@@ -4,6 +4,8 @@
 
 - Implemented Workshop P2. Mount a Hand Crank on the press socket and stamp copper or iron blanks into matching plates. The press retains interrupted and output-blocked jobs, supports hoppers, and returns recoverable stock on dismantling. Added survival recipes, recipe-book discoveries, original models and textures, and creative tab entries. The press and both plate processes now load from the base mod instead of an opt-in development pack; Mechanical Working research will gate them in P3. [Recipes and costs](docs/catalog/01-workshop.md#hand-pressing-p2) · [Survival test](docs/ages/01-workshop.md#p2-survival-test)
 
+- Animated the Hand Crank. Each accepted press stroke sends a block event that turns the arm and handle a quarter revolution over four ticks, using a vanilla block entity renderer and a side-loaded arm model. The mount and axle stay fixed, so holding use produces a continuous turn instead of swapping between two static poses. The crank now drives any `CrankReceiver`, with the press implementing that contract.
+
 - Added optional JEI integration with a Mechanical Pressing category, the press as its workstation, and press usage info. The plugin loads only when JEI is present, and Exora continues to load and play without it.
 
 - Added an Exora creative inventory tab containing the Workshop Hammer and both Metal Blanks.

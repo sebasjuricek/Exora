@@ -3,6 +3,7 @@ package exora.industry;
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
 import exora.energy.HandCrankBlock;
+import exora.energy.HandCrankBlockEntity;
 import exora.materials.WorkshopMaterials;
 import java.util.List;
 import java.util.UUID;
@@ -107,9 +108,10 @@ public final class WorkshopPressTest {
         var helperPlayer = new FakePlayer(rig.level, new GameProfile(UUID.randomUUID(), "OtherSmith"));
         var crank = rig.level.getBlockState(rig.handle);
         helper.assertTrue(crank.canSurvive(rig.level, rig.handle), "Socket must support the crank");
+        helper.assertTrue(rig.level.getBlockEntity(rig.handle) instanceof HandCrankBlockEntity, "Crank has no block entity");
         helper.assertTrue(!crank.setValue(HandCrankBlock.FACING, Direction.EAST).canSurvive(rig.level, rig.pos.east()), "Wrong face supported crank");
         rig.turn(rig.player);
-        helper.assertTrue(!rig.level.getBlockState(rig.handle).getValue(HandCrankBlock.TURNED), "Empty turn stored work");
+        helper.assertTrue(!rig.press().saveWithoutMetadata(rig.level.registryAccess()).contains("Job"), "Empty turn stored work");
 
         rig.load(new ItemStack(WorkshopMaterials.COPPER_METAL_BLANK.get(), 2));
         helper.assertTrue(rig.player.getMainHandItem().isEmpty(), "Loading left blanks in hand");

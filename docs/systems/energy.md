@@ -16,7 +16,7 @@ Power starts with visible motion and develops into systems that can serve differ
 
 ## Workshop and Electrical
 
-- Aim a Hand Crank at a Mechanical Press. Each valid action transfers bounded work to the selected output face. The press displays recipe progress and stalls when motion stops. Cranking a blocked machine leaves its inventory unchanged.
+- Aim a Hand Crank at a Mechanical Press. Each valid action transfers bounded work to the selected output face. The press displays recipe progress and stalls when motion stops. Cranking a blocked machine leaves its inventory unchanged. The crank's arm and handle turn a quarter revolution on each accepted stroke while its mount and axle stay fixed; the angle is visual and starts at rest after a reload.
 - Mount a Mechanical Dynamo on a known working drive. In the starter grid, charge its internal work buffer with a Hand Crank, then feed the Circuit Bench through Low-Voltage Cable with a fitted Power Meter. A directly driven, supervised run can meet the first meter test. A Water Wheel and shaft drive support longer runs without ongoing input from a player.
 - Fit the Power Meter to the segment between the generator and the load. Its screen shows source rate, delivered rate, time under load, and the last outage reason. A usable circuit must deliver measured work to the active bench and produce an actual Basic Circuit. The demonstration requires an active job under measured load.
 - Once a Battery Bank is available, fit it with Lead-Free Cells and place it beside intermittent loads. A player can instead keep a second mechanical drive as a backup. Buffers report stored energy and current transfer separately.

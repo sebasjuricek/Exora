@@ -52,6 +52,8 @@ Use event-driven graph invalidation on block, chunk, or topology changes. Keep t
 
 The adjacent crank calls the press on the logical server. The press checks its socket and a machine-wide stroke cooldown. A first stroke snapshots the recipe ID, operator UUID, reserved input, result and required work in the block entity. Further turns advance that job. A single commit deposits the full result and clears the reservation. The top item port accepts recipe inputs and the bottom port exposes committed output. Output removal schedules a retry after inventory transfers settle. Idle presses have no ticker. Breaking the press settles its queued and reserved blanks and committed output. P3 can attach evidence to the successful commit and check research before accepting a new job. [Workshop test route](ages/01-workshop.md#p2-survival-test)
 
+The crank uses a small `CrankReceiver` contract, so the press and later machines can accept strokes without the crank block depending on their classes. Its static mount and axle remain in the block model; a client block entity renderer turns the separate arm and handle model through a quarter revolution per accepted stroke, driven by a server-sent block event. The angle is cosmetic and starts at rest after a reload.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

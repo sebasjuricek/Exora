@@ -34,7 +34,7 @@ The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, and Pressed Pla
 | Mechanical Press | Cobblestone / iron ingot / cobblestone, then plank / iron nugget / plank, then three cobblestone | One press |
 | Copper or iron Pressed Plate | One blank of the matching metal and four work units | One plate |
 
-A stroke supplies one work unit. The press accepts one stroke every four server ticks across all operators. Holding use works. The short first job lets a player see each stroke and stop halfway. One stack of feedstock and one stack of output are enough to try a small batch and to feel when a hopper would help. Costs, work and cooldown are playtest values.
+A stroke supplies one work unit. The press accepts one stroke every four server ticks across all operators. Holding use works. Each accepted stroke turns the handle a quarter revolution over four ticks, so holding use produces a continuous turn; the mount and axle stay fixed while the arm and handle rotate. The crank angle is cosmetic and starts at rest after a reload. The short first job lets a player see each stroke and stop halfway. One stack of feedstock and one stack of output are enough to try a small batch and to feel when a hopper would help. Costs, work and cooldown are playtest values.
 
 The base recipes are `exora:hand_crank`, `exora:mechanical_press`, `exora:pressing/copper_plate` and `exora:pressing/iron_plate`. The last two use recipe type `exora:pressing` with an `ingredient`, a stack-valued `result` and integer `work` (1–32767). Packs can replace these recipes and use `#exora:pressed_plates` where either metal serves. Existing jobs keep the result and work cost they started with when data changes. When JEI is installed, the press appears in the standard crafting category and both jobs appear under **Mechanical Pressing** with the press as the workstation. [Survival test route](../ages/01-workshop.md#p2-survival-test)
 
@@ -42,7 +42,7 @@ The base recipes are `exora:hand_crank`, `exora:mechanical_press`, `exora:pressi
 
 | Entry | Status and unlock | Inputs or source | Outputs and users |
 | --- | --- | --- | --- |
-| Hand Crank | Implemented · Route I-1 | One stick, one copper ingot and one iron nugget | Turns the adjacent press by hand. A later slice adds a compatible Age II Dynamo. |
+| Hand Crank | Implemented · Route I-1 | One stick, one copper ingot and one iron nugget | Turns the adjacent press by hand; the arm and handle animate on each accepted stroke. A later slice adds a compatible Age II Dynamo. |
 | Shaft Segment | Proposed · Technology unlock · Rotary Drives | Workshop Shaft Assembly, wood and fasteners | Transfers mechanical work between source, coupling, and machine. |
 | Shaft Coupler | Proposed · Technology unlock · Rotary Drives | Shaft Segment, Pressed Plate and bracket-compatible hardware | Provides a corner or adjustable disconnect, with redstone clutch control after Load Buffering. |
 | Water Wheel | Proposed · Technology unlock · Rotary Drives | Wood frame and buckets or paddles, Workshop Shaft Assembly, suitable flow | Sustained mechanical work for a workshop or Age II Dynamo. Age II has a catch-up unlock through Electrical Fundamentals. |

@@ -30,30 +30,6 @@
         "up": {"texture": "#crank_copper"},
         "down": {"texture": "#crank_copper"}
       }
-    },
-    {
-      "from": [3, 12, 9],
-      "to": [9, 14, 11],
-      "faces": {
-        "north": {"texture": "#press_iron"},
-        "south": {"texture": "#press_iron"},
-        "east": {"texture": "#press_iron"},
-        "west": {"texture": "#press_iron"},
-        "up": {"texture": "#press_iron"},
-        "down": {"texture": "#press_iron"}
-      }
-    },
-    {
-      "from": [2, 11, 5],
-      "to": [5, 15, 10],
-      "faces": {
-        "north": {"texture": "#press_timber"},
-        "south": {"texture": "#press_timber"},
-        "east": {"texture": "#press_timber"},
-        "west": {"texture": "#press_timber"},
-        "up": {"texture": "#press_timber"},
-        "down": {"texture": "#press_timber"}
-      }
     }
   ]
 }

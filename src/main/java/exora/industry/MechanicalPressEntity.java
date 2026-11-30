@@ -1,5 +1,6 @@
 package exora.industry;
 
+import exora.energy.CrankReceiver;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class MechanicalPressEntity extends BlockEntity implements WorldlyContainer {
+public final class MechanicalPressEntity extends BlockEntity implements WorldlyContainer, CrankReceiver {
     static final int INPUT = 0;
     static final int OUTPUT = 1;
     private static final int STROKE_INTERVAL_TICKS = 4;
@@ -44,8 +45,14 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         return level.getRecipeManager().getRecipeFor(WorkshopMachines.PRESSING.get(), new SingleRecipeInput(stack), level);
     }
 
+    @Override
+    public boolean acceptsCrank(Direction port) {
+        return port == getBlockState().getValue(MechanicalPressBlock.FACING);
+    }
+
+    @Override
     public boolean crank(Direction port, Player operator) {
-        if (level == null || level.isClientSide || port != getBlockState().getValue(MechanicalPressBlock.FACING)
+        if (level == null || level.isClientSide || !acceptsCrank(port)
                 || level.getGameTime() < nextStroke || isFinished()) return false;
         if (job == null) {
             var recipe = recipeFor(getItem(INPUT));
@@ -77,6 +84,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         setChanged();
     }
 
+    @Override
     public Component status() {
         if (isFinished()) return Component.translatable("press.exora.blocked", job.result().getHoverName());
         if (job != null) return Component.translatable("press.exora.progress", job.result().getHoverName(), progress, job.required());
