@@ -67,13 +67,18 @@ public final class ResearchBenchMenu extends AbstractContainerMenu {
         // Inventory and evidence can change after the client's last snapshot.
         refresh();
         var progress = WorkshopProgress.get(player.serverLevel());
-        if (button == RESEARCH && canResearch() && progress.advance(player.getUUID(), Stage.MECHANICAL_WORKING)) {
-            WorkshopResearch.carried(player, Items.COPPER_INGOT).shrink(1);
-            WorkshopResearch.carried(player, Items.IRON_INGOT).shrink(1);
-            player.getInventory().setChanged();
-            WorkshopResearch.grantRecipes(player);
-        } else if (button != COMMISSION || !canCommission() || !progress.advance(player.getUUID(), Stage.COMMISSIONED)) {
-            return false;
+        switch (button) {
+            case RESEARCH -> {
+                if (!canResearch() || !progress.advance(player.getUUID(), Stage.MECHANICAL_WORKING)) return false;
+                WorkshopResearch.carried(player, Items.COPPER_INGOT).shrink(1);
+                WorkshopResearch.carried(player, Items.IRON_INGOT).shrink(1);
+                player.getInventory().setChanged();
+                WorkshopResearch.grantRecipes(player);
+            }
+            case COMMISSION -> {
+                if (!canCommission() || !progress.advance(player.getUUID(), Stage.COMMISSIONED)) return false;
+            }
+            default -> { return false; }
         }
         broadcastChanges();
         return true;

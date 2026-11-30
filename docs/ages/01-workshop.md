@@ -95,6 +95,8 @@ P2 worlds keep their worn hammers, press inventories and saved jobs. A previousl
 
 The nine headless GameTests include the P1 crafting and P2 recovery checks, a P2-format job, owner-only cancellation, and commissioning from vanilla crafting ingredients. An automated Survival client also used the bench's research and commissioning buttons, saved at two of four strokes, reopened to finish the job, and reopened again after commissioning. Both the Age II record and the retained assembly survived. The client run supplied materials and equipment fixtures. Gathering everything from spawn remains a pacing playtest.
 
+Two Survival clients also connected to a separate headless NeoForge test server and researched at the same bench. One started a job, the other finished it and collected the plate. Both submitted commissioning requests with an assembly. Only the starting operator reached Age II, and both players kept their assemblies. One client ran with JEI 19.64.0.455 and the other ran with Exora alone.
+
 ## Survival checks
 
 - Start in standard survival using vanilla wood, stone, copper ore, iron ore, vanilla smelting fuel, and normal tools. Finish the required route without a custom ore, continuous source, advancement command, development data pack, or decorative structure.
