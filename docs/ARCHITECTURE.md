@@ -48,4 +48,40 @@ The logical server owns inventory, energy, ownership, machine progress, and rese
 
 Use event-driven graph invalidation on block, chunk, or topology changes. Keep tick work bounded and schedule by loaded network or active job where possible. Avoid loading chunks just to move items, process work, or deliver a client update. Handle split and merge transitions without duplicating stored resources.
 
+## Proposed simulation boundaries
+
+| Shared operation | Authoritative owner | State exchanged |
+| --- | --- | --- |
+| Allocate power, work or heat | Energy | Endpoint identity, accepted units and available capacity, and bounded transfer or storage results. Industry owns the job consuming the units. |
+| Manufacture a part | Industry | Recipe and machine IDs, committed inputs and outputs, current job owner, durable event for completed work. Logistics sees transfer ports and Computing sees an inspectable snapshot. |
+| Record progress | Science | Accepted evidence from validated game events, per-player discovery and milestones, and the unlock query. An owned part is a recipe input, whereas a verified operation can grant capability. |
+| Move resources or index stock | Logistics | Reservations and actual committed stock changes at permitted inventories. Computing issues controls and observes status. Robots perform physical routes with their own job state. |
+| Dispatch movement or a robot | Vehicles, Aerospace, or Robotics, according to operation | An operation ID, permissions, payload or cargo, route and reserve. Positions and claims follow the authoritative owner. |
+| Query exposure and protection | Worlds for environment, Equipment for suit | A local atmosphere/temperature/gravity snapshot, suit fitting and consumable state, and an exposure decision for the acting entity. |
+| Commission a phase or stellar connection | Frontiers | Paired endpoint IDs, reachability and safe landing status, transfer receipts, reserved power, and verified completion. Energy still governs local dispatch. |
+
+The API boundaries should follow a proved consumer. Start with concrete implementations for the first adjacent crank and press. Extract the endpoint contract when the Dynamo or another producer can use it. The same rule applies to advanced multiblocks, fictional fields and off-world jobs. Where the research module and a producing module would otherwise depend on each other, use an event or capability query at the existing boundary and bind the subscriber during registration.
+
+## State and lifecycle
+
+A process can be ready, active, paused, output-blocked, or finished. A pause keeps its reservation and progress, and a canceled process has an explicit settlement rule. Commit an output and mark its job complete under one authoritative operation. Derive evidence from confirmed completion. Put persistent state next to the authority that can recover it. Track IDs across persistence and synchronization so duplicate requests, reconnects and chunk unloads cannot grant an output twice.
+
+A network has a finite set of loaded endpoints and current route rules. Invalidate cached topology after a link, port mode or chunk changes. Keep buffers tied to block, inventory or controller state so a network split cannot copy them. Meter an actual committed transfer. Request restricted remote views on demand and expire them when the station becomes unavailable.
+
+A multiblock must identify one controller and unique port positions. Report missing, unloaded, invalid, or conflicting parts to the controller. Stop reserving new work when invalid. Finish or pause a checkpoint according to the documented process, and settle reserved items on dismantle. Capacity and speed changes are recipe or structure properties rather than new item identities.
+
+World-facing services can use separate checkpoints for departure, transit, arrival and reconciliation. Site records reference stable dimension, facility and route IDs. Resolving a route must respect permissions, snapshot freshness and destination safety. A persistent mission record can represent an abstract time in transit. Simulation of active entities, inventories and facility state remains bounded to loaded or explicitly budgeted sites. Off-world travel needs a clearly defined recovery location and transfer rules before adding scheduled freight. [Aerospace](systems/aerospace.md) · [Worlds](systems/worlds.md) · [Frontiers](systems/frontiers.md)
+
+## Data owners and editable scope
+
+| Definition | Likely source | Validation or policy |
+| --- | --- | --- |
+| Materials and part equivalence | Item and fluid tags, recipe data | Preserve semantic differences between interchangeable ingredient families, materials with different quality and evidence. |
+| Recipes and support requirements | Recipe manager or a scoped data reload | Validate a positive duration, available outputs, typed transfer operations and reproducible conditions. Persist a recoverable definition or settlement for jobs active during a change. |
+| Research, milestone predicates, and report types | Namespaced campaign data | Verify all references and cycles, an attainable main route, optional bypass rules, and stable references for existing saves. |
+| Bodies, biomes and site rules | Minecraft world data and Exora environment definitions | Default unknown local conditions predictably. Provision a travel and recovery path for each required destination. |
+| Limits and authority | Server config and durable world ownership | Bound route search, sync size, participant limits, tickets and active jobs. Keep access changes auditable where they affect another player. |
+
+Compose the first save and networking fixtures when a feature starts writing meaningful state. Future checks should cover repeated actions, one successful commit under concurrent requests, server restarts mid-operation, moved owners, blockers with full inventories, and readable reasons in the client. Any automatic JSON or datapack validation introduced later should be tested against the base survival route and a small modified pack. [Development roadmap](ROADMAP.md)
+
 [NeoForge 1.21.1 documentation](https://docs.neoforged.net/docs/1.21.1/) · [ModDevGradle](https://github.com/neoforged/ModDevGradle)

@@ -22,6 +22,6 @@ To check the dedicated server, run `./gradlew runServer`. If Minecraft requests 
 - [Vision](docs/VISION.md), [confirmed decisions](docs/DECISIONS.md), and [game design](docs/GAME_DESIGN.md)
 - [Architecture](docs/ARCHITECTURE.md), [system specifications](docs/systems/README.md), and [dependency evaluation](docs/DEPENDENCIES.md)
 - [Progression](docs/PROGRESSION.md), [research](docs/RESEARCH.md), [age specifications](docs/ages/README.md), and [content catalog](docs/CONTENT_CATALOG.md)
-- [Development roadmap](docs/ROADMAP.md), [contributing](CONTRIBUTING.md), and [changelog](CHANGELOG.md)
+- [Development roadmap](docs/ROADMAP.md), [design review](docs/DESIGN_REVIEW.md), [contributing](CONTRIBUTING.md), and [changelog](CHANGELOG.md)
 
 Exora is distributed under the MIT License. The Gradle Wrapper retains its Apache 2.0 terms. [Exora license](LICENSE) · [Wrapper license](gradle/wrapper/LICENSE)

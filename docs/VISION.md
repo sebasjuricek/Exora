@@ -13,4 +13,4 @@ Exora is an original Minecraft technology expansion about building the industria
 
 Industrial depth, automation, computing, access control, and extraterrestrial exploration are design references. Exora will use original mechanics, presentation, progression, and assets.
 
-The technical and gameplay commitments live in [confirmed decisions](DECISIONS.md). The planned player experience lives in [game design](GAME_DESIGN.md).
+The technical and gameplay commitments live in [confirmed decisions](DECISIONS.md). The planned player experience and campaign dependencies are described in [game design](GAME_DESIGN.md) and [progression](PROGRESSION.md).

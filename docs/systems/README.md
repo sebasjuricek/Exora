@@ -1,6 +1,6 @@
 # System specifications
 
-These documents map the planned responsibilities of each internal module. The build scaffold reserves their locations. [Architecture and dependency boundaries](../ARCHITECTURE.md)
+These documents specify gameplay rules shared across ages. The age specifications define the survival sequence. The age inventories list exact proposed content and its first use. [Architecture](../ARCHITECTURE.md) · [Age specifications](../ages/README.md) · [Content catalog](../CONTENT_CATALOG.md)
 
 | System | Responsibility |
 | --- | --- |
