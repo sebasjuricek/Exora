@@ -1,7 +1,36 @@
 # Materials
 
-**Status** — Proposed.
+**Status** — Proposed. The [content catalog](../CONTENT_CATALOG.md) indexes specific ingredients and equipment by age. Recipe amounts and substitute lists are provisional.
 
-The Workshop uses vanilla wood, stone, copper, and iron. The first Exora material forms are manual blanks and pressed plates. Use common tags where substitutes behave equivalently. Reserve stable Exora IDs for components with behavior or an explicit progression role.
+Exora introduces a form when it gives the player a different process or a useful way to divide production. A refinement step should affect output, flexibility, or automation. Reusable forms let a player keep the same component line while building a new type of machine.
 
-Add alloys, minerals, chemicals, polymers, ceramics, composites, electronic materials, extraterrestrial materials, and fictional exotic materials as processes need them. Define reusable shafts, plates, fasteners, and circuits alongside consumers. Use the game's datapack recipe, tag, and loot systems where they fit. Add new resource generation only when it supports a specific progression goal, with world-upgrade behavior considered. [Content catalog](../CONTENT_CATALOG.md)
+## Resource sources and processing
+
+| Age | Sources and processing | Products and demand |
+| --- | --- | --- |
+| I. Workshop | Gather wood and stone, mine copper and iron, and use vanilla smelting. Shape ingots into Metal Blanks using the starter process. Feed a blank into a Mechanical Press. | Pressed Plate supports housings and the Workshop Shaft Assembly. Shaft assemblies carry motion and later help build reusable actuators. |
+| II. Electrical | Draw a copper Pressed Plate into Copper Wire in a Wire Jig. Wrap wire with paper and string to make Insulated Cable. | Copper Wire serves circuit and actuator recipes. Insulated Cable builds Low-Voltage Cable and protects wiring in devices. The Circuit Bench consumes circuit inputs to produce Basic Circuit for control and measurement. |
+| III. Mechanized | An Industrial Furnace processes common iron and a supported carbon input into Steel Ingot. A Power Lathe turns Steel Ingot into Steel Rod. | Steel provides machine structures and later airframes. Steel Rod feeds the Assembly Bench for Linear Actuators and supports robotics, filters, vehicle mechanisms, and precision parts. |
+| IV. Aerospace | A Composite Layup Table makes Resin Binder from water and a compatible starter source such as a slimeball, then combines it with fiber into a Composite Preform for the Curing Autoclave. A Sensor Bench assembles a suitable sensing element with conductor and circuit inputs. | Composite Panel lightens aircraft and gives suit and space equipment a reusable shell form. Sensor Modules go into flight instruments, drones, and laboratory equipment. Control Modules build on basic electronic and motion parts. |
+| V. Atomic | A Wet Chemistry Vat turns accessible clay, water, and charcoal into Process Binder and Washwater. A Clarifier recovers water and mineral fines. A Ceramic Kiln uses Process Binder, clay, and quartz for Field Ceramic. | Process Binder serves ceramic fabrication. Recoverable process water returns to compatible feeders. Mineral Fines partially replace clay in the Vat or become bulk filler. Field Ceramic is a durable insulating material for advanced field systems and fabricators. |
+| VI. Fusion | A Nanofabricator processes templates, established composites and ceramics, and advanced control parts. Obtain optional Fusion Capsules separately from the required launch fabrication route. | Heat-Shield Tiles and Seal Kits support different parts of the first journey. An Assembly Bench uses qualified fabricated parts for the Launch Assembly. Field Coils serve advanced factories and provide an input for later energy systems. |
+| VII. Orbital and Planetary | Survey and mine Selenite Regolith at the off-world site. Process the material in a Field Furnace powered from installed supplies. | Selenite Glass makes Pressure Windows and Lens Stacks and becomes a usable off-world input for frontier fabrication. |
+| VIII. Cosmic Engineering | Deliver Selenite Glass, Field Ceramic, a Field Coil, and electricity to an Exotic Resonator. | Field Lattice supports Phase Gates and later optional megastructures. Run mature and off-world supply lines to sustain the project. |
+
+## Extraction, variants, and recycling
+
+**Ordinary sources first.** Fresh worlds use vanilla resource generation for the Workshop. Industrial requirements should give a usable route through ordinary, replaceable sources and clearly indicated sources elsewhere when travel is the point of the gate. Map markers or naturally visible terrain help locate the first off-world extraction site. World-generation additions respect existing worlds and get a defined retrofit or documented exploration path wherever a campaign gate depends on them.
+
+**Variants and alternate routes.** Define ingredient categories with common tags when units are interchangeable, such as vanilla metals used as a furnace feed. Use specific identifiers for functional parts, evidence, and materials with distinct survival properties. Recovered output enters a compatible general recipe only if it meets that recipe's role. A recipe can express direct processing and a recycling path as alternatives, each with its own identifiable constraints and time or input tradeoffs.
+
+**Waste earns a gameplay role.** Use Washwater recovery as an early closed-loop example. A small workshop should have a declared collection or outlet path for a common byproduct. When a robust factory can save water or recover a usable secondary input, publish that benefit at the original machine. The Clarifier's Mineral Fines have both a partial clay replacement route and a bulk filler route. Playtest whether each outlet earns a distinct place.
+
+**Extraction grows with the network.** Early prospecting is manual. The Mechanized and Aerospace designs can add optional mining equipment, hauling, and survey tools that reveal supply opportunities or reduce trips. Robots, rails, and cargo transport should improve coverage, handling, or reliability over manual pickup. The first off-world excursion remains completable with an appropriate suit and manual gathering.
+
+## Recipe and data conventions
+
+Tag-based input lists expose possible sources in the machine's recipe panel. Every important output teaches a first consumer and shows known alternatives. Machines retain generic slots for inputs that share handling rules, while field coils, seals, fluids, and template items retain identifiers where they communicate distinct behavior.
+
+Treat processing work, item counts, fluids, catalysts, and retained tools explicitly. A reusable die stays available after the cycle unless the recipe declares wear. A player can cancel before commitment and recover the inputs allowed by that machine. Recycling deconstructs to a declared set of recoverables and must cost time, feed, loss, or electrical work sufficient to avoid closed cycles that generate free output.
+
+Review each campaign material for a producer available by the age it first appears, at least one demonstrated consumer, and a storage or recovery route. Verify supported tag overrides, world-upgrade access, blocked secondary output, and repeated recycling with representative recipe overrides. [Industry](industry.md) · [Progression](../PROGRESSION.md)

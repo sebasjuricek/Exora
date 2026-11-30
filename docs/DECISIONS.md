@@ -12,10 +12,11 @@ This record reflects the master specification, the owner's scope clarification, 
 | EX-006 | Build functional vertical slices and validate them before expanding content. Prefer data-driven definitions and document known limitations alongside shipped changes. |
 | EX-007 | Develop original presentation, mechanics, assets, and progression. Use abstract atomic mechanics and game-balanced fictional combat. |
 | EX-008 | Provide eight ages, a major campaign finale, and continued open-ended engineering. Properly equipped powersuits are required in unprotected space and hazardous extraterrestrial environments. |
-| EX-009 | This task establishes the repository and designs the Workshop vertical slice. Gameplay implementation belongs to future development. |
+| EX-009 | The initial repository task establishes the repository and designs the Workshop vertical slice. Gameplay implementation belongs to future development. |
 | EX-010 | Exora uses the MIT License selected in the original GitHub repository. |
 
 ## Open decisions
 
-- Workshop names, tuning, and milestone details are proposed in the [Workshop specification](ages/01-workshop.md).
-- Team membership and progression sharing, recipe balance, later-age gates, and public integration APIs remain open. The [architecture](ARCHITECTURE.md) describes proposed seams for these decisions.
+- Concrete content, research nodes, age gates, alternatives, and the proposed finale are specified in the [age designs](ages/README.md) and [catalog](CONTENT_CATALOG.md). Their status remains proposed until approved.
+- Recipe costs, throughput, feedback thresholds, and alternative routes need playtesting. The [design review](DESIGN_REVIEW.md) records the remaining choices.
+- Team membership, progression sharing, and public integration APIs remain open. The [architecture](ARCHITECTURE.md) describes proposed seams for these decisions.

@@ -1,37 +1,39 @@
 # Research
 
-Research grants knowledge and reusable process improvements. The proposed model adds practical prerequisites and costs through materials, scientific samples, data, compute, electricity, and laboratory capability. A learned recipe still depends on a suitable production facility.
+Research gives players useful methods and tools. A starter sample can teach a process. Later experiments can consume specimens, machine time, power and compute to teach calibration, manufacturing modes, or operating limits. The result is knowledge associated with a progression scope. Subsequent manufacturing still consumes its own ingredients and infrastructure. Everything in this document describes proposed gameplay. [Science system](systems/science.md) · [Confirmed decisions](DECISIONS.md)
 
-## Proposed graph
+## From question to upgrade
 
-| Research domain | Typical first milestone link | Branch outcomes |
-| --- | --- | --- |
-| Mechanical and industrial engineering | Hand tooling → mechanical working → early electrical manufacturing | Better part production, assembly, recycling, process control |
-| Electrical engineering | Workshop commissioning → fundamentals → basic circuits and grid commissioning | Storage, meters, substations, power protection |
-| Materials science and chemistry | Basic metallurgy → electrical instrumentation → precision materials and process chemistry | Polymers, ceramics, composites, refining |
-| Computer science and robotics | Basic circuits → controllers and machine networking → industrial automation | Storage networks, compute, robotic arms, remote operation |
-| Aerospace engineering and cybernetics | Precision materials and controls → flight engineering and modular equipment | Lift, flight control, suit modules, drones |
-| Atomic science and particle physics | Precision instruments and laboratory infrastructure → atomic and particle research | Abstract generation, advanced instruments, scientific data |
-| Biotechnology and nanotechnology | Industrial chemistry and advanced instruments → habitat and fabrication research | Fictional closed-loop habitats, advanced materials, nanofabrication |
-| Quantum computing and fusion research | Advanced compute and scientific data → fusion and space readiness | Simulation capacity, advanced fabrication, life support |
-| Exotic and dimensional physics | Off-world manufacturing and exotic instruments → dimensional engineering | Teleportation, gravity control, replication, megaprojects |
+1. **Find the next opportunity.** The Research Bench first shows the required samples, required technology, and what the discovery enables. Later stations show experiment recipes, available equipment, missing references, and likely applications.
+2. **Prepare an in-world test.** Simple Workshop discoveries use representative materials. Advanced discoveries may require operating history, a recovered Flight Telemetry run, an instrument trace, or a known environmental condition.
+3. **Run and review.** The server reserves costs and records progress at the supplying station. A stalled test identifies whether a supply, instrument, calibration, or compute slot is missing. Completed tests grant knowledge once and record evidence where the age asks for it.
+4. **Use the result.** The next action is a useful process or infrastructure capability, such as pressing a plate, using a Circuit Bench, installing a controller, producing Field Ceramic, or commissioning paired Phase Gates. Milestone credit still requires actual demonstrated work.
 
-Biotechnology here is a fictional gameplay discipline. Specific placements after the Workshop are proposals. [Progression](PROGRESSION.md)
+## Mandatory spine and optional research
 
-## Proposed Workshop requirements
+Checkpoint IDs and exact equipment requirements live in the age specifications. Several checkpoints are production or engineering records. Research is spent only on an explicit discovery. The following map groups those records by the knowledge they build.
 
-| Record | Requires | Unlocks or demonstrates |
-| --- | --- | --- |
-| Hand tooling | Gather vanilla wood, copper, iron, and stone and craft the basic tools | Manual blanks, the Research Bench, and Hand Crank |
-| Mechanical Working | Research Bench and the server-validated sample cost | A recipe for the Mechanical Press and its first pressing process |
-| Pressed Plate | Complete the pressing process with mechanical energy | Evidence of powered manufacturing, plus a plate for assembly |
-| Workshop Commissioned | Mechanical Working, Pressed Plate evidence, and a shaft assembly | First age milestone and an entry point to future Electrical research |
-| Optional material recovery | Hand tooling and a separate sample cost | Proposed post-slice recovery process with no effect on the Workshop gate |
+| Age | Required knowledge and in-world source | Practical payoff | Optional research branches |
+| --- | --- | --- | --- |
+| [I](ages/01-workshop.md) | **Mechanical Working** · Supply copper and iron samples at the Research Bench after hand tooling. | Build a Mechanical Press, shape a plate with the Hand Crank, and make a shaft assembly. | Rotary Drives keeps small shops powered continuously. Material recovery makes offcuts useful. |
+| [II](ages/02-electrical.md) | **Electrical Fundamentals** · Apply Workshop commissioning to build and meter a physical circuit. | Wire, generation, grid monitoring and Basic Circuit production. | Storage, automatic switching, generation alternatives and thermal handling. |
+| [III](ages/03-mechanized.md) | **Foundry, motion and control methods** · Make usable steel and motion parts, then observe an operating line and its backpressure response. | Controller policies, repeatable manufacturing and readouts for local automation. | Logistics routing and fluid networks, fixed robot arms, permissions and digital storage. |
+| [IV](ages/04-aerospace.md) | **Composite and flight instrumentation methods** · Make cured panels and calibrate sensors, then recover a local survey flight. | Repairable Survey Plane, flight controls, and credible Flight Telemetry for the first research complex. | Drones, modular suits, mobility equipment and light cargo platforms. |
+| [V](ages/05-atomic.md) | **Instrument calibration and materials methods** · Combine flight records and known reference material in a powered instrument run, bind and fire specialty ceramic. | Verified Instrument Data and Field Ceramic for field engineering and advanced fabrication. | Fictional atomic generation, additional probe instruments, advanced chemistry and recovery routes. |
+| [VI](ages/06-fusion.md) | **Field-coil qualification, precision fabrication, and life support** · Use powered equipment on existing supplies, qualify a sealed suit in a chamber, and fabricate launch hardware. | Nanofabrication, usable sealed equipment, and trip preparation. | Fictional Fusion Cell generation and larger compute/production installations. |
+| [VII](ages/07-orbital-and-planetary.md) | **Expedition and off-world processing methods** · Assess shelter and freight operation and process material at its off-world source. | Local production and Selenite Glass for seals, optics and later field equipment. | Orbital assembly, asteroid materials, surveying satellites and programmable freight. |
+| [VIII](ages/08-cosmic-engineering.md) | **Lattice stability, phase routing, and stellar distribution** · Manufacture a lattice, pair endpoints, and verify a sustained powered trip. | Safe interworld logistics and expansion to megastructures. | Replication, localized gravity control, large habitats and later stellar projects. |
 
-The research node and operating capability form two separate requirements. Learning Mechanical Working lets players build the press. A valid source, available input, and room for output allow it to run. [Workshop playthrough](ages/01-workshop.md)
+Later specialties can add computer science, fictional biotechnology for closed habitats, cybernetics, chemistry, particle science, nanotechnology, and exotic physics. Introduce them when they unlock a real recipe, operating mode or new interaction. Reuse the same station or instrumentation where the input and output semantics fit. [Game design](GAME_DESIGN.md) · [Catalog](CONTENT_CATALOG.md)
 
-## Data model
+## Experiment records and sharing
 
-A proposed node records a namespaced ID, age, discipline, prerequisite IDs, required capabilities, typed costs, grants, and localization keys. Grant types should describe specific gameplay behavior, such as access to a recipe. Validate duplicate IDs where applicable, missing references, prerequisite cycles, invalid costs, and references to unavailable capabilities when loading data. Reject invalid graphs with actionable IDs and diagnostics before activating them.
+Distinguish reference ingredients, shareable samples or documents, and authenticated campaign evidence. Players may trade parts and samples and use a shared lab. A consumed record grants or proves something only under the scope rules written for that research node. A flight result records its operator, experiment or route, completed outcome, station context, and stable result ID. The server can use that evidence again for a later discovery without rerunning a long flight. Spending a sample or operating a lab consumes its own inputs once. Invalidated or revoked authorization has a defined recovery path and does not strand reserved inventory.
 
-Research transactions should validate costs, requirements, and previous unlocks before debiting inputs. A repeated request must leave already completed work and inventories unchanged. Report unmet prerequisites through a server-supplied view. [Core](systems/core.md) · [Science](systems/science.md)
+Short tests teach quickly. Long experiments can queue at a configured lab once the player has established power and compute. Allow pauses on shortages, display available capacity, and preserve work on unload. An operating lab can be a sustained player project, with follow-up experiments that yield better recoveries, stronger environmental measurements, or useful process variants. Avoid randomly withholding a required discovery after the documented conditions are met.
+
+## Data and world changes
+
+A proposed research definition has a namespaced ID, age, discipline, prerequisite IDs, required capability predicates, typed costs, grants, and localization keys. A milestone definition can consume or inspect records, but commissioning normally retains the engineering component and reads durable work evidence. Use explicit alternative prerequisites when multiple paths can satisfy a capability. Reload validates references, duplicate identities, cycles, invalid costs, and required progression reachability before activating new definitions. Persist stable identities and original ownership with an explicit migration when names or membership models change.
+
+Duplicate unlock requests, reconnects, simultaneous lab actions, and stale menu state leave completed research and inventories consistent. Present a deterministic reason when a node is locked, including the relevant station or physical prerequisite. Keep exact costs and rates provisional until survival and multiplayer tests. [Progression](PROGRESSION.md) · [Architecture](ARCHITECTURE.md)

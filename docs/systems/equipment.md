@@ -1,7 +1,46 @@
 # Equipment
 
-**Status** — Proposed.
+**Status** — Proposed. Suit modules, work tools, and service recipes are gameplay specifications. Slot counts, consumption rates, and wear thresholds are provisional.
 
-Powersuit platforms accept modules for energy storage, mobility, sensors, shielding, environmental protection, life support, and cosmetic parts. Progression adds fitting, charging, and servicing infrastructure. Present clear energy and environmental status in the HUD. Balance power and loadout tradeoffs for industrial work, flight, hazardous environments, and fictional combat.
+## Tools and platforms
 
-Worlds provides local exposure information and Equipment calculates the protection of the equipped loadout on the server. Use early specialized tools and later energy tools in industrial and exploration loops. Keep optional accessory APIs at the integration edge. [Worlds](worlds.md) · [Dependency evaluation](../DEPENDENCIES.md)
+A tool earns a place in Exora when it changes what the player can do at a worksite. The Workshop Hammer establishes manual manufacture and remains useful for repairs and remote staging. Suit diagnostics report machine conditions. The portable Survey Instrument reports deposits and local hazards. A powered service tool can inspect multiple accessible ports from one position and perform approved service recipes. Tool readouts report the block, side, and owner-visible condition so players can diagnose a problem on site.
+
+An Exploration Suit is a reusable platform introduced as an Aerospace option. The player makes its rigid fittings from Steel Rods and Composite Panels, adds wool as lining and uses standard charged cells for powered fittings. The same platform takes a Seal Kit and Life Support Module in Fusion. A first launch therefore reuses the same industrial base and suit fitting process. A player who skipped suits in Aerospace can build the platform in Fusion using earlier recipes.
+
+| Equipment or station | Inputs and role | Player interaction |
+| --- | --- | --- |
+| Workshop Hammer | Vanilla starter materials make a manual work tool for Age I Metal Blank production | Use the manual manufacturing recipe. Later field service recipes can use the same tool to stage replacement parts. |
+| Survey Instrument | Sensor Module, housing and stored power support targeted sampling or navigation | Point at a surface or map marker. View the deposit grade, position, and local environmental warnings before committing a vehicle or rig. |
+| Suit Fitting Station | Composite Panel, Basic Circuit and mechanical fittings make a powered service bench | Insert a suit and compatible modules. Compare fit, available charge, and protection before confirming a server-side change. Removed modules go back to a designated output slot. |
+| Charge Bay | LV power supplies compatible Flight Batteries, suit cells, jetpacks, and vehicle docks. The Suit Fitting Station also accepts a compatible LV connection. | See per-port charge, allocation and draw. Set reserve for critical loads such as a settlement airlock. |
+| Seal Kit | Advanced fabrication makes replaceable seals for suit and habitat service | Install at the Suit Fitting Station. The UI shows the hazards the fitted suit can handle and any outstanding inspection. |
+| Life Support Module | Advanced fabrication combines environmental sensors, Field Ceramic insulation, seals, and capacity for consumable supply | Provide air in rated environments while the fitted suit remains sealed and charged. Swap an Air Cartridge at a safe service point. |
+| Air Service Rack | Clean, breathable Overworld air or an upgraded off-world water intake, power, and refillable Air Cartridges | Fill and exchange cartridges. A powered local refill option uses Selenite Glass from the first lunar industry. |
+| Life Support Test Chamber | A powered controlled test simulates a known hazardous environmental profile | Reserve the chamber and qualify the equipped configuration. Interrupted tests retain diagnostics and can be rerun after service. |
+
+## Loadouts and resources
+
+The suit has a reusable frame with environment, mobility, utility, power, and back-slot roles. Modules in the same role can compete for a slot. Compatibility is data-defined by platform, interface, and hazard rating. The environmental role has a dedicated seal and life support interface so a utility tool can be removed without disassembling protection. The fitting preview shows the resulting ratings and expected service needs before applying changes.
+
+| Loadout | Typical work | Tradeoff and dependency |
+| --- | --- | --- |
+| Industrial | Inspect machinery, perform service, place or recover heavy components | Service and handling modules share carried charge. Routine operation is possible with Workshop tools. |
+| Survey | Locate deposits, tag routes, and read environmental conditions | Sensor sweeps spend charge. Waypoints remain useful when a scanner has no charge. |
+| Flight utility | Short controlled movement bursts from a Survey Jetpack fitted at the back-slot interface | Travel uses charge or an approved pack resource and leaves room for a mobility reserve rather than large utility storage. The Survey Plane remains the campaign flight path. |
+| Extraterrestrial | Suit seals, rated environmental protection, charged Life Support Module, and supply reserve | Exposure consumes resources based on site conditions. The Air Service Rack and dedicated test chamber support safe refilling and preparation. |
+| Frontier service | Gravity assistance, survey overlays, or higher reserves in late-game builds | Controlled fields and installed equipment improve the rate and reach of work. A basic certified off-world loadout can operate inside rated environments. |
+
+Charge, life-support supply, and seal condition are distinct readouts. Certifiable equipment should display its expected duration for the selected environment and the reserve that persists after the planned excursion. Consumption responds to exposure and enabled functions. Flight or utility mode can throttle when reserve is reached. Life support keeps its priority under the proposed default power policy.
+
+## Service and failure
+
+A player leaves a safe room through an airlock after checking the local rating, protection, supply, and return reserve. Stations reuse compatible inventory and energy ports so a factory can stock seals and cartridges. Equipped alterations require the player to be in a safe fitting context. The server checks compatibility, bench access and available output before replacing anything. Ordinary servicing restores usable equipment rather than removing progress or research. Intentionally venting a proposed pressurized room follows the protective rules in Worlds.
+
+Qualification credits the player for a successful test. Each actual suit still needs a valid fit and resource reserve at departure. Damage, lost charge, low supply and unsuitable protection report separate causes. Low-resource and boundary alerts precede exposure penalties wherever possible. After loading or dimension transfer, inspect protection and local conditions before applying an effect. Required protective gear must be equipped in dangerous areas, including unprotected space. A safe airlock interior or protected vehicle cabin lets the player recover supplies and check faults. [Worlds](worlds.md) · [Aerospace](aerospace.md)
+
+## Authority and verification
+
+Worlds reports the local environment. Equipment evaluates actual fitted modules, active configuration, charge, and supply on the server. Guidance, HUD animations, and range overlays are client presentation. Equipment records persist across relog and dimension transfers. Station changes and refills commit once, including when a player disconnects at confirmation. Passive readouts use bounded polling or dirty-state updates.
+
+Tests should exercise safe and hazardous zones, loss of power during fitting, interrupted qualification, two players sharing a bench, a suit removed at a boundary, and emergency return with low supplies. Check that swapping modules cannot copy a charge or qualify an invalid configuration. Track exact slot and resource tuning in playtests. [Aerospace Age](../ages/04-aerospace.md) · [Fusion Age](../ages/06-fusion.md) · [Dependency evaluation](../DEPENDENCIES.md)
