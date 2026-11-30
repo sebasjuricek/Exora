@@ -1,0 +1,112 @@
+package exora.energy;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+public final class HandCrankBlock extends HorizontalDirectionalBlock implements EntityBlock {
+    private static final MapCodec<HandCrankBlock> CODEC = simpleCodec(HandCrankBlock::new);
+    public static final int STROKE_EVENT = 0;
+    private static final VoxelShape NORTH = box(2, 9, 6, 14, 16, 16);
+    private static final VoxelShape SOUTH = box(2, 9, 0, 14, 16, 10);
+    private static final VoxelShape EAST = box(0, 9, 2, 10, 16, 14);
+    private static final VoxelShape WEST = box(6, 9, 2, 16, 16, 14);
+
+    public HandCrankBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected MapCodec<HandCrankBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction face = context.getClickedFace();
+        if (!face.getAxis().isHorizontal()) return null;
+        BlockState mounted = defaultBlockState().setValue(FACING, face);
+        return mounted.canSurvive(context.getLevel(), context.getClickedPos()) ? mounted : null;
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        Direction face = state.getValue(FACING);
+        return level.getBlockEntity(pos.relative(face.getOpposite())) instanceof CrankReceiver receiver
+                && receiver.acceptsCrank(face);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+            BlockPos pos, BlockPos neighborPos) {
+        if (side == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
+        return super.updateShape(state, side, neighbor, level, pos, neighborPos);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return switch (state.getValue(FACING)) {
+            case NORTH -> NORTH;
+            case SOUTH -> SOUTH;
+            case EAST -> EAST;
+            default -> WEST;
+        };
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new HandCrankBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide) {
+            Direction face = state.getValue(FACING);
+            BlockPos target = pos.relative(face.getOpposite());
+            if (level.hasChunkAt(target) && level.getBlockEntity(target) instanceof CrankReceiver receiver
+                    && receiver.acceptsCrank(face)) {
+                if (receiver.crank(face, player)) {
+                    level.blockEvent(pos, this, STROKE_EVENT, 0);
+                    level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
+                }
+                player.displayClientMessage(receiver.status(), true);
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+        super.triggerEvent(state, level, pos, id, param);
+        if (id == STROKE_EVENT && level.getBlockEntity(pos) instanceof HandCrankBlockEntity crank) {
+            crank.stroke();
+            return true;
+        }
+        return false;
+    }
+}

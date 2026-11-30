@@ -1,0 +1,10 @@
+{
+  "type": "exora:pressing",
+  "ingredient": {
+    "item": "exora:iron_metal_blank"
+  },
+  "result": {
+    "id": "exora:iron_pressed_plate"
+  },
+  "work": 4
+}

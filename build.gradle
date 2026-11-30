@@ -11,7 +11,15 @@ sourceSets {
     gameTest
 }
 
+repositories {
+    maven {
+        name = 'BlameJared'
+        url = uri('https://maven.blamejared.com')
+    }
+}
+
 dependencies {
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
     gameTestImplementation sourceSets.main.output
 }
 
@@ -53,6 +61,7 @@ tasks.named('processResources') {
     def tokens = [
         minecraft_version: minecraft_version,
         neo_version: neo_version,
+        jei_version: jei_version,
         loader_version_range: loader_version_range,
         mod_id: mod_id,
         mod_name: mod_name,

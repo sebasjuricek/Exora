@@ -1,6 +1,6 @@
 # Materials
 
-**Status** — Copper and iron Metal Blanks and their shared ingredient tag are implemented. Later processing chains are proposed. The [content catalog](../CONTENT_CATALOG.md) indexes specific ingredients and equipment by age. Recipe amounts and substitute lists are provisional.
+**Status** — Copper and iron Metal Blanks and Pressed Plates and their family tags are implemented. Later processing chains are proposed. Recipe amounts and substitute lists are provisional. [Workshop catalog](../catalog/01-workshop.md#hand-pressing-p2)
 
 Exora introduces a form when it gives the player a different process or a useful way to divide production. A refinement step should affect output, flexibility, or automation. Reusable forms let a player keep the same component line while building a new type of machine.
 

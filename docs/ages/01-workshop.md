@@ -1,6 +1,6 @@
 # Age I · Workshop
 
-**Status** — P1 manual crafting is implemented. The Hand Crank and Mechanical Press come next. The planned hand-powered route continues through Workshop Commissioned. The age also includes rotary power, buffering, forming, bulk processing, and material recovery through standard Research Bench discoveries.
+**Status** — P1 manual crafting and P2 hand-powered pressing are implemented. The press and both plate processes ship in base data, with optional JEI display, while P3 adds Mechanical Working and commissioning. The planned hand-powered route continues through Workshop Commissioned. The age also includes rotary power, buffering, forming, bulk processing, and material recovery through standard Research Bench discoveries.
 
 ## Identity and loop
 
@@ -66,9 +66,24 @@ In a fresh Minecraft 1.21.1 survival world on NeoForge 21.1.268, commands suppli
 
 The server GameTest (`./gradlew runGameTestServer`) also exercises the crafting menu, including the final use and the return of a named hammer. Gathering and smelting the starting stock and two-player use on a dedicated server remain playtest targets.
 
+## P2 survival test
+
+1. Install the Exora JAR in the instance’s `mods` folder and launch Minecraft 1.21.1 on NeoForge 21.1.268 with Java 21. Create a fresh Survival world; no development pack or command is needed. With JEI installed, the press should appear in the crafting category and both plate jobs under **Mechanical Pressing**. P3 will check Mechanical Working at the Research Bench and credit a completed job to its starting operator.
+2. Gather five cobblestone, two planks, three sticks, five iron ingots, and two copper ingots. Convert one iron ingot into nuggets. Craft the hammer, crank and press, then shape one iron blank and one copper blank with the hammer. Picking up iron reveals the equipment recipes. [Crafting patterns and costs](../catalog/01-workshop.md#hand-pressing-p2)
+3. Place the press. The copper socket faces you. Use the crank item on that face to mount it. Try the back first to check mounting. Use a stack of blanks on the press frame to load it. A hopper above can feed the same slot. The first accepted turn reserves one blank and identifies the operator.
+4. Turn the crank twice. Stop, read the work count, save and quit to the title, then reopen the world. Two more turns should produce one matching plate. The handle turns a quarter revolution smoothly and the press sounds on each accepted stroke; the mount and axle stay still. Use the frame with an empty hand to take output. Sneak-use with an empty hand to recover any queued input. Mining the press with a pickaxe returns its contents and the reserved blank and detaches the crank.
+5. Leave a copper plate in the output, then finish an iron blank. The press should report a blocked output. Extra turns should leave the same job waiting. Collect the copper, then collect exactly one iron plate. For a full-stack check, process 64 blanks of a single metal without collecting and process one more. A hopper below should release space for exactly the 65th plate. Reopen while blocked and repeat collection.
+6. Repeat with a second player turning the crank after the first stroke. The original operator should stay with the job. This P2 slice awards no research or milestone. Iron plates are future shaft-assembly stock, and copper plates are future wiring stock.
+
+### P2 playthrough results
+
+On Minecraft 1.21.1 and NeoForge 21.1.268, a fresh single-player Survival world previously enabled the P2 test pack from the Data Packs screen. Commands supplied the machine items and blanks. The player placed the press, mounted the crank and loaded two copper blanks. Saving to title at 2/4 and reopening preserved the work count. Two further turns produced one copper plate and left one queued blank. With the output set to 64 copper plates by command, the next job stopped at 4/4. Repeated turns and collection yielded exactly 65 plates and left the machine empty. A separate iron job produced one iron plate.
+
+After moving the recipes into base data, the six server GameTests assert that the press and both pressing recipe IDs load and cover P1 crafting, valid and invalid insertion, end-to-end collection, sided work and item ports, two operators on one job, hopper recovery, block-entity reload and dismantling. A fresh client launch, the JEI display, and two live clients on a dedicated server remain manual test targets.
+
 ## Survival checks
 
-- Start in standard survival using vanilla wood, stone, copper ore, iron ore, vanilla smelting fuel, and normal tools. Finish the required route without a custom ore, continuous source, advancement command, or decorative structure.
+- Start in standard survival using vanilla wood, stone, copper ore, iron ore, vanilla smelting fuel, and normal tools. Finish the required route without a custom ore, continuous source, advancement command, development data pack, or decorative structure.
 - Verify that research consumes samples once and that the press explains a missing unlock. Try to commission with a traded assembly and no pressing result, then confirm the legitimate owner can commission with the same assembly after operating the machine.
 - Fill the output, reopen the machine, unload its chunk during work, and reload the world. Verify that progress, accepted inputs, outputs, research, and milestone records survive without extra awards or changed job ownership.
 - Run the same sequence on a dedicated server with two players sharing a bench and press. Credit the operator who starts the valid work order. Allow a stalled job to be cancelled safely under permission rules and return any uncommitted input once.

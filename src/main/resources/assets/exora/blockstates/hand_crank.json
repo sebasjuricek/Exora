@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exora:block/hand_crank_base"
+    },
+    "facing=east": {
+      "model": "exora:block/hand_crank_base",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exora:block/hand_crank_base",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exora:block/hand_crank_base",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/press_timber",
+    "crank_copper": "exora:block/crank_copper",
+    "press_iron": "exora:block/press_iron",
+    "press_timber": "exora:block/press_timber"
+  },
+  "elements": [
+    {
+      "from": [6, 11, 14],
+      "to": [10, 15, 16],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
+      "from": [7, 12, 10],
+      "to": [9, 14, 14],
+      "faces": {
+        "north": {"texture": "#crank_copper"},
+        "south": {"texture": "#crank_copper"},
+        "east": {"texture": "#crank_copper"},
+        "west": {"texture": "#crank_copper"},
+        "up": {"texture": "#crank_copper"},
+        "down": {"texture": "#crank_copper"}
+      }
+    },
+    {
+      "from": [7, 12, 9],
+      "to": [13, 14, 11],
+      "faces": {
+        "north": {"texture": "#press_iron"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
+      "from": [11, 11, 5],
+      "to": [14, 15, 10],
+      "faces": {
+        "north": {"texture": "#press_timber"},
+        "south": {"texture": "#press_timber"},
+        "east": {"texture": "#press_timber"},
+        "west": {"texture": "#press_timber"},
+        "up": {"texture": "#press_timber"},
+        "down": {"texture": "#press_timber"}
+      }
+    }
+  ]
+}
