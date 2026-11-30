@@ -91,7 +91,13 @@ public final class WorkshopPressTest {
                 .orElse(false), "Survival crank pattern failed");
         helper.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, press, level)
                 .map(r -> r.value().assemble(press, level.registryAccess()).is(WorkshopMachines.MECHANICAL_PRESS.get().asItem()))
-                .orElse(false), "Development pack press pattern failed");
+                .orElse(false), "Base press pattern failed");
+        var pressing = recipes.getAllRecipesFor(WorkshopMachines.PRESSING.get());
+        helper.assertTrue(pressing.size() == 2, "Expected both base pressing recipes, found " + pressing.size());
+        helper.assertTrue(pressing.stream().anyMatch(holder -> holder.id().getPath().equals("pressing/iron_plate")),
+                "Base iron pressing recipe is missing");
+        helper.assertTrue(pressing.stream().anyMatch(holder -> holder.id().getPath().equals("pressing/copper_plate")),
+                "Base copper pressing recipe is missing");
         helper.succeed();
     }
 
@@ -164,6 +170,30 @@ public final class WorkshopPressTest {
                     var hopper = (HopperBlockEntity) rig.level.getBlockEntity(rig.pos.below());
                     helper.assertTrue(rig.press().getItem(1).getCount() + hopper.countItem(WorkshopMaterials.IRON_PRESSED_PLATE.get()) == 65,
                             "Retry duplicated output");
+                }).thenSucceed();
+    }
+
+    @GameTest(template = "press_rig")
+    public static void insertAndCollectIronPlate(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.load(new ItemStack(WorkshopMaterials.IRON_METAL_BLANK.get(), 2));
+        helper.assertTrue(rig.press().getItem(0).getCount() == 2 && rig.player.getMainHandItem().isEmpty(),
+                "Press rejected a valid iron blank");
+        rig.load(new ItemStack(Items.DIRT));
+        helper.assertTrue(rig.press().getItem(0).getCount() == 2, "Invalid input changed the press inventory");
+        helper.assertTrue(rig.player.getMainHandItem().is(Items.DIRT), "Invalid input was consumed");
+        helper.startSequence()
+                .thenExecuteAfter(4, () -> rig.turn(rig.player))
+                .thenExecuteAfter(4, () -> rig.turn(rig.player))
+                .thenExecuteAfter(4, () -> rig.turn(rig.player))
+                .thenExecuteAfter(4, () -> rig.turn(rig.player))
+                .thenExecuteAfter(1, () -> {
+                    helper.assertTrue(rig.press().getItem(1).getCount() == 1, "Four turns did not produce an iron plate");
+                    helper.assertTrue(rig.press().getItem(0).getCount() == 1, "Wrong number of iron blanks consumed");
+                    rig.collect();
+                    helper.assertTrue(rig.player.getInventory().countItem(WorkshopMaterials.IRON_PRESSED_PLATE.get()) == 1,
+                            "Could not collect the finished iron plate");
+                    helper.assertTrue(rig.press().getItem(1).isEmpty(), "Output remained after collection");
                 }).thenSucceed();
     }
 

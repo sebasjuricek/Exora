@@ -2,7 +2,7 @@
 
 Exora is a planned industrial technology expansion for Minecraft Java Edition 1.21.1 and NeoForge. Its eight ages follow a workshop as it grows into an automated industry, then a civilization with infrastructure across worlds. Research unlocks knowledge. Machinery, materials, power, and engineering milestones make that knowledge usable.
 
-The first Workshop production line is playable. Shape a copper or iron ingot into a Metal Blank with the Workshop Hammer, mount a Hand Crank on the Mechanical Press, and turn it to stamp a matching plate. Enable **Workshop P2 Development** in the test world’s Data Packs screen for the press recipes. Mechanical Working research and commissioning are next. [Survival walkthrough](docs/ages/01-workshop.md#p2-survival-test) · [Workshop recipes](docs/catalog/01-workshop.md#manual-crafting-p1)
+The first Workshop production line is playable. Shape a copper or iron ingot into a Metal Blank with the Workshop Hammer, mount a Hand Crank on the Mechanical Press, and turn it to stamp a matching plate. The press crafting recipe and both plate processes ship in the base mod; JEI shows them in its crafting and **Mechanical Pressing** categories when it is installed. Mechanical Working research and commissioning are next. [Survival walkthrough](docs/ages/01-workshop.md#p2-survival-test) · [Workshop recipes](docs/catalog/01-workshop.md#manual-crafting-p1)
 
 The standard mod design includes all documented age technologies and projects, with survival research and engineering unlocks.
 

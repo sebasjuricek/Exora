@@ -4,11 +4,7 @@ import exora.core.Exora;
 import exora.energy.HandCrankBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
@@ -18,7 +14,6 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -55,14 +50,7 @@ public final class WorkshopMachines {
         ENTITIES.register(bus);
         TYPES.register(bus);
         SERIALIZERS.register(bus);
-        bus.addListener(WorkshopMachines::addDevelopmentPack);
         bus.addListener(WorkshopMachines::registerPorts);
-    }
-
-    private static void addDevelopmentPack(AddPackFindersEvent event) {
-        event.addPackFinders(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "packs/workshop_p2"),
-                PackType.SERVER_DATA, Component.translatable("pack.exora.workshop_p2"), PackSource.FEATURE,
-                false, Pack.Position.TOP);
     }
 
     private static void registerPorts(RegisterCapabilitiesEvent event) {

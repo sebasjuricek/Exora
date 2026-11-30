@@ -1,6 +1,6 @@
 # Content catalog · Age I · Workshop
 
-The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, and Pressed Plates are **Implemented**. Enable the P2 development data pack in a test world to craft the press and run its two jobs. The remaining Exora entries are **Proposed** standard content for later slices. **Route** identifies pieces used by the first Workshop completion path. **Technology unlock** identifies standard Workshop content unlocked through research. **Reused** identifies vanilla content used by the design. Milestone IDs resolve in the [age specification](../ages/01-workshop.md#progression).
+The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, and Pressed Plates are **Implemented**. The press crafting recipe and both plate processes load from base data, and JEI lists them when installed. The remaining Exora entries are **Proposed** standard content for later slices. **Route** identifies pieces used by the first Workshop completion path. **Technology unlock** identifies standard Workshop content unlocked through research. **Reused** identifies vanilla content used by the design. Milestone IDs resolve in the [age specification](../ages/01-workshop.md#progression).
 
 ## Materials and fabrication
 
@@ -9,8 +9,8 @@ The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, and Pressed Pla
 | Wood, stone, copper, iron, fuel, and clay | Reused · survival | Trees, stone, Overworld ores, vanilla fuel sources, and river or cave clay | Starter structures, copper and iron ingots, firing, and clay ceramics. Clay supplies the ceramic recipes in Age I. |
 | Workshop Hammer | Implemented · Route I-1 | Two iron ingots and two sticks at a crafting table | A reusable tool for manual blank recipes. Later shapes Fired Ceramic Tile from a vanilla Brick. |
 | Metal Blank · copper and iron | Implemented · Route I-1 | One matching ingot with the Workshop Hammer | One Copper Metal Blank or Iron Metal Blank. Both feed the Mechanical Press. |
-| Mechanical Press | Implemented · Route I-2 (P2 test pack) | Five cobblestone, two planks, one iron ingot and one iron nugget | Reserves a blank and stamps its matching plate. Mechanical Working will grant the press and initial pressing recipes in P3. |
-| Pressed Plate · copper and iron | Implemented · Route I-3 (P2 test pack) | One matching Metal Blank and four crank turns | Planned uses include iron structural parts, couplers and housings, and copper contacts and wire stock. |
+| Mechanical Press | Implemented · Route I-2 | Five cobblestone, two planks, one iron ingot and one iron nugget | Reserves a blank and stamps its matching plate. Mechanical Working will gate the press and initial pressing recipes in P3. |
+| Pressed Plate · copper and iron | Implemented · Route I-3 | One matching Metal Blank and four crank turns | Planned uses include iron structural parts, couplers and housings, and copper contacts and wire stock. |
 | Workshop Shaft Assembly | Proposed · Route I-4 | Pressed Plate, iron fastener, wooden spindle | Bench commissioning proof retained as a drive component in Shaft Segments, the Mechanical Dynamo, and later machinery. |
 | Die Set and mounting bracket | Proposed · Technology unlock · Workshop Forming | Pressed Plate and iron stock for the durable tool. Blank and a powered press for each bracket. | Tool selects formed profiles. Brackets mount machines, pipes, and shaft supports without adding a different input for every casing. |
 | Metal Offcuts | Proposed · Technology unlock · Workshop Forming | Co-output of selected forming jobs | Feed the Workshop Kiln's recovery recipe as material-specific scrap. |
@@ -36,7 +36,7 @@ The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, and Pressed Pla
 
 A stroke supplies one work unit. The press accepts one stroke every four server ticks across all operators. Holding use works. The short first job lets a player see each stroke and stop halfway. One stack of feedstock and one stack of output are enough to try a small batch and to feel when a hopper would help. Costs, work and cooldown are playtest values.
 
-The base recipe is `exora:hand_crank`. The opt-in **Workshop P2 Development** pack supplies `exora:mechanical_press` and `exora:pressing/copper_plate` and `exora:pressing/iron_plate`. These last two use recipe type `exora:pressing` with an `ingredient`, a stack-valued `result` and integer `work` (1–32767). Packs can replace these recipes and use `#exora:pressed_plates` where either metal serves. Existing jobs keep the result and work cost they started with when data changes. [Survival test route](../ages/01-workshop.md#p2-survival-test)
+The base recipes are `exora:hand_crank`, `exora:mechanical_press`, `exora:pressing/copper_plate` and `exora:pressing/iron_plate`. The last two use recipe type `exora:pressing` with an `ingredient`, a stack-valued `result` and integer `work` (1–32767). Packs can replace these recipes and use `#exora:pressed_plates` where either metal serves. Existing jobs keep the result and work cost they started with when data changes. When JEI is installed, the press appears in the standard crafting category and both jobs appear under **Mechanical Pressing** with the press as the workstation. [Survival test route](../ages/01-workshop.md#p2-survival-test)
 
 ## Power, movement, and storage
 
