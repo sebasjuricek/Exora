@@ -41,3 +41,13 @@ When topology changes, invalidate only affected loaded routes. Rebuild or rescan
 ## Validation targets
 
 Test valid and mismatched filters, saturated outputs, partial accepts, multiple concurrent sources, load boundaries, valve changes, blocked fluid return, and transfer recovery after save and reload. Split a storage network, remove a drive while a request is pending, cancel a remote job, and confirm that the measured change in real inventory equals the committed transfer. Validate authorization for route configuration, withdrawal, and delivery. [Industry](industry.md) · [Computing](computing.md) · [Robotics](robotics.md)
+
+## Dispatch from worksites to planets
+
+Loading bays, rail yards and mooring ports share berth locks and cargo receipts. Road trucks serve flexible local routes, rail carries dense predictable loads, and barges move bulk material along rivers. Payload and loading space determine trip margins. A routine route can hold an approved program or manual schedule to fill a production quota.
+
+Orbital freight adds departure and receiving reserves across worlds. A Nexus service groups the site, route and authorization for a freight request, then calls the same manifest flow. A delivery is complete when actual stock is credited to the registered receiver. A computing request or a reservation alone never creates cargo. [Nexus](../ages/08-cosmic-engineering.md#viii-4--exora-nexus-commissioned)
+
+## Rail and water traffic
+
+Register track blocks, junctions, dock approaches and cargo bays with explicit capacities. A train holds its current section and waits before an occupied block. A boat waits at the marked holding point until its berth or lock chamber opens. An unloaded segment keeps its last reservation with the manifest until reconciliation. Match the destination, authorized cargo and physical unloading space before departing. [Rail and marine products](../catalog/industrial-products.md#rail-and-marine-products)

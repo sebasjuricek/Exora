@@ -45,3 +45,17 @@ All Exora content below is **Proposed**. **Route** identifies the required elect
 | Electrical Test Stand | Proposed · Technology unlock · Electrical Instrumentation | Basic Circuit, Power Meter, Pressed Plates, electrical supply, component under test | Tests cells, circuits, and motors; manufactures Probe Heads and generates Load Trace reports. |
 | Probe Head and Load Trace | Proposed · Technology unlock · Electrical Instrumentation | Contact and coil for probe; measured component under load for report | Probe serves as a diagnostic or later sensor input. Trace supports elective research. |
 | Powered Cart | Proposed · Technology unlock · Local Haulage | Iron frame, Basic Circuit, shaft assembly, removable charged cell, existing rail | Local bulk transport on rail. A hopper loads or unloads a parked cart. |
+
+## Rechargeable tools, armor and field equipment
+
+The Copper-Ceramic Electric set begins the [material equipment progression](tool-and-armor-sets.md). The [industrial product catalog](industrial-products.md) lists site power, water and service variants.
+
+**Portable Power** follows Stored Charge and a completed charging cycle. The Circuit Bench makes a common control board with a Basic Circuit and Wound Coil. Fit it with a Lead-Free Cell socket and a Pressed Plate housing at the Electrical Test Stand. Vanilla tools and charger-independent spares remain useful far from a grid.
+
+| Content | Manufacturing route | Utility and trade-off |
+| --- | --- | --- |
+| Electric pickaxe, axe, shovel and hoe | Fit interchangeable iron heads and the shared powered grip at the Test Stand. | Select single-block, vein-assist, felling, clearing or tilling profiles as appropriate. Range and charge cost are shown before activation. A depleted grip keeps basic manual use. |
+| Electric sword | Fit an iron blade and a protected powered grip. | Optional pulse mode trades charge for a short game-only knockback effect against mobs. |
+| Electric helmet, chestplate, leggings and boots | Copper wiring, ceramic tiles and Pressed Plates become four independently serviceable frames with cell sockets. | Helmet powers a lamp, chest distributes charge, leggings assist sprinting and boots soften falls. Each piece works independently. Extra frames increase carrying weight and consume cells when active. |
+| Jobsite battery, work light and portable pump | House cells, a Basic Circuit and coil or lamp in the Test Stand's portable fixtures. | Light a site and transfer water or low-voltage power in bounded amounts. Priority cutoffs leave the reserve required for retrieval. |
+| Diagnostic probe and portable charger | Add Probe Heads or Insulated Cable to the service frame. | Inspect a cable or charge one compatible cell from a carried pack. Both ends meter charge. |

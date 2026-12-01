@@ -53,6 +53,10 @@ Storage and controls expand after the first circuit. A Battery Bank lets the pla
 
 An Intake Pump and Fluid Pipe support water movement in Wet Processing or Steam Services. A test machine can start from buckets. A blocked output or full tank pauses a processor. Automatic pumping and fluid buffering make it easier to run an unattended batch. The Steam Engine can run the original Mechanical Press or feed a Dynamo, while an Electric Drive Motor lets another source power the same Workshop shaft. Energy conversion consumes input and applies losses in both directions.
 
+## Portable Power
+
+After Stored Charge, use a confirmed charging cycle to unlock powered tools, a four-piece rechargeable armor set and portable service equipment. Standard cell sockets share the same charging infrastructure. Keep charge visible and provide a basic manual mode for empty tool grips. Work lights, pumps and diagnostic probes make mobile workshops and field jobs practical. The metered Basic Circuit run remains the age project. [Portable equipment inventory](../catalog/02-electrical.md#rechargeable-tools-armor-and-field-equipment)
+
 ## Factory example
 
 A player places a Water Wheel under the mill, drives the press and the Mechanical Dynamo through a coupler, and runs one cable up to a room with a Circuit Bench. Copper blanks go to the press. A hand batch at the Wire Jig stocks the circuit chest. With the meter fitted near the Circuit Bench, the player can see why starting the press and circuit job together slows the system. They can open the mechanical coupler for the electrical test, move the meter to locate the constraint, or add a storage branch once the circuit is available.

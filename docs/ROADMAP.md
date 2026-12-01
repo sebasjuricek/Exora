@@ -1,6 +1,6 @@
 # Development roadmap
 
-The repository has a Java 21 and NeoForge scaffold. The eight-age campaign is a proposed gameplay design. Build order follows the smallest working player experience and its technical dependencies. [Progression](PROGRESSION.md) describes what happens in a survival game. [Content catalog](CONTENT_CATALOG.md) describes the planned scope.
+Workshop P0–P3 ship on Java 21 and NeoForge. P4 remains next. The applied technologies and later milestones below are proposed. Build order follows the smallest working player experience and its technical dependencies. [Progression](PROGRESSION.md) describes what happens in a survival game. [Content catalog](CONTENT_CATALOG.md) describes the planned scope.
 
 ## Next implementation milestone
 
@@ -20,34 +20,21 @@ Workshop playable, from vanilla survival ingredients to verified mechanical manu
 
 ## Later vertical slices
 
-Each row is an independently reviewable target. Build the first playable loop for an age, then deliver its full standard technology set in follow-up slices.
+Exercise the smallest usable subsystem before introducing content variants. Current code and P3 saves anchor the Workshop-to-grid transition.
 
-| Slice | Smallest replayable experience | Dependencies to prove and main risk |
+| Slice | Prototype and exit check | Expand after the check |
 | --- | --- | --- |
-| Mechanized line | Build steel and actuators, then run a monitored two-stage line that waits for output space and resumes automatically. | Electrical supply, reusable job and item-transfer rules, topology invalidation, and restart without duplicates. |
-| Aerospace field mission | Manufacture a composite and flight instrumentation, assemble a Survey Plane, fly a marked local route, recover its data and service it. | Stable parts and control network, distinct vehicle assembly and runtime state, ownership and server-authoritative movement. |
-| Atomic research installation | Calibrate one instrument, record Verified Instrument Data, and make Field Ceramic using established power. | Research inputs and verification, bounded fluid/heat processing, fluid reservations, and supported alternatives before abstract generation. |
-| Fusion launch qualification | Schedule a Nanofabricator with compute, fabricate launch hardware, and prove suit protection in the test chamber. | Field Ceramic and quality records, meaningful compute limits, suit persistence, exposure feedback and safe failure. |
-| First off-world expedition | Build and visit one reachable Moon site, return safely, complete resupply and make Selenite Glass locally. | Clear launch and return state, vehicle and cargo persistence, isolated habitat and hazard handling, dimension and ticket budgets. |
-| First interworld corridor | Pair two sites, store and route stellar power, and validate a trip and the receiving site's persistent service. | Cross-dimension authority, matched transfer records, reserves and idempotent recovery after either endpoint unloads. |
-| Expansion and scale work | Expand automation, fabrication, vehicle families, settlements, late equipment and megaprojects around proved systems. | Large-factory tick and sync budgets, migration stability and worthwhile reasons for additional blocks and items. |
+| II · Portable Power | Charge, remove and refit one cell through the same storage path. Confirm a tool's active mode and low-charge fallback. | Full tool and armor sets, diagnostics, portable pumps and backup supply. |
+| III · Applied factory | Build the controlled steel line and prove backpressure recovery. Assemble one utility vehicle and one autonomous dock job using shared parts. | Family variants, heavy worksites, rail, marine, crop service, Server Rack and wireless. Verify bounded programs and access revocation. |
+| IV · First aerospace expedition | Recover a Survey Plane trial, then complete a Moon round trip with earlier materials, a sealed cabin and a separate return reserve. Restart during travel and verify one vehicle and sample receipt. | Rotorcraft, jets, drones, advanced flight gear and specialist jobs. |
+| V · Materials, suits and atomic heat | Produce verified ceramic on an existing grid. Qualify the Shield frame and return Cinder Ferrite without later parts. Separately test a modular Atomic Reactor through safe stop and restart. | Exposure tuning, residue cleanup, alternative plant configurations and all three frame definitions. |
+| VI · Productive fusion | Qualify a coil, bootstrap a Nanofabricator on earlier power and meter a useful reactor-powered batch. | Deep-range refit, rights-aware chunk excavation and blueprint placement with stock settlement. |
+| VII · Supplied planetary industry | Test Nacre then Prism with a steel tool and prior equipment. Prove operated pressure, a local glass batch and later resupply on the Moon. | Station variants, shipyard fabrication, satellites, flying cars, asteroid supply and local terraforming. |
+| VIII · Nexus corridor | Prove energy, safe transit, authorized remote work and separate freight on one corridor with a solo player. Unload either site and reconcile each service exactly once. | Multi-site power and freight, Dyson Swarm, Space Elevator, settlements and the conditional Valkron collection. |
 
-## Complete each age
+Prototype one civilian chassis and one serviced work order before adding more variants. Validate a complete set's shared socket, repair path and individual item modes before tuning the later material sets. Add one optional planetary deposit with a working use in local production before expanding side expeditions. Verify the range controls and server presets separately from civilian vehicle work. Test Valkron conversion on an expendable copy after source and asset terms are agreed. [Applied inventories](CONTENT_CATALOG.md#applied-product-catalogs)
 
-A playable milestone proves the advancement loop. The age’s delivery scope also includes its inventory and survival unlocks. Group related technologies into follow-up changes that reuse the tested systems.
-
-| Age | Standard content to deliver alongside its milestone |
-| --- | --- |
-| [I · Workshop](catalog/01-workshop.md) | Rotary drives and wind power, shaft couplers and load buffering, dies and forming, chutes, kiln salvage, and milling. |
-| [II · Electrical](catalog/02-electrical.md) | Storage and charging, motor and winding work, steam and backup generation, ore washing and fluid handling, instrumentation, and powered hauling. |
-| [III · Mechanized](catalog/03-mechanized.md) | Scrap and slag recovery, fluid networks and mixing, workcell robots, filters and batch control, stock terminals and permissions, and local freight. |
-| [IV · Aerospace](catalog/04-aerospace.md) | Survey and cargo drones, cargo aviation, modular suits and fitting, and assisted mobility. |
-| [V · Atomic](catalog/05-atomic.md) | The complete lab and materials processes, washwater recovery, durable sealant, and abstract atomic generation. |
-| [VI · Fusion](catalog/06-fusion.md) | Fictional fusion generation, advanced robotic service and handling, and wear-resistant precision tools. |
-| [VII · Orbital and Planetary](catalog/07-orbital-and-planetary.md) | Surface operations, scheduled freight, satellite surveys, stations and shipyards, asteroid nickel, and additional settlements and planetary engineering. |
-| [VIII · Cosmic Engineering](catalog/08-cosmic-engineering.md) | Dimensional freight, gravity equipment, holographic planning, reclamation and replication, artificial habitats, orbital rings, and staged Dyson construction. |
-
-Record progress against each age inventory. A standard unlock needs an attainable research or operating requirement and at least one documented use. Use the same recipes, power, ownership, and transfer rules proved by the first slice wherever they apply.
+Add prototype acceptance cases for the default solo route, an existing save, shared permissions and the advertised fallback. Before adding variants, check whether the original family has distinct cargo, terrain or work roles. Design constraints and unresolved choices live in the [design review](DESIGN_REVIEW.md).
 
 ## Evidence needed for a playable release
 

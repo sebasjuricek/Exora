@@ -10,21 +10,21 @@ All new entries are gameplay proposals. Prior entries identify the materials and
 | Industrial Controller and shared inventory routes | Prior-age proposals | Mechanized | Control the Launch Pad and separate habitat and factory service. Carry bulk material to dispatch and receiving buffers. |
 | Flight Hangar, Control Module, Composite Panel, and Sensor Module | Prior-age proposals | Aerospace | Fit vehicle and payload bodies. Supply structural panels, guidance, feedback, solar alignment, and field optics. |
 | Field Ceramic | Prior-age proposal | Atomic | Use durable ceramic panels in Pressure Hull and as a reusable Field Furnace lining. |
-| Launch Assembly, Heat-Shield Tile, Seal Kit, Nanofabricator | Prior-age proposals | Fusion | Create fit assemblies, insulation, and replaceable seals required by the first Rocket and Lander. |
-| Exploration Suit with Life Support Module, Air Cartridge and Air Service Rack | Prior-age proposals | Fusion | Bootstrap breathing, suit service, and safety for the first trip. Build a local replenishment branch after processing Selenite Glass. |
+| Launch Assembly, Heat-Shield Tile, Seal Kit, Nanofabricator | Prior-age proposals | Fusion | Create fit assemblies, insulation, and replaceable seals for the deep-range refit and habitats. |
+| Exploration Suit with Life Support Module, Air Cartridge and Air Service Rack | Prior-age proposals | Aerospace | Reuse lunar life support and charging. Build a local replenishment branch after processing Selenite Glass. |
 | Electrical cabling, Power Meter, Flight Battery, and Charge Bay | Prior-age proposals | Electrical and Aerospace | Bring charged Flight Batteries for first habitat setup. Expand local distribution using old designs and route fixtures. |
 
 ## Travel and logistics
 
 | Content | Status | Unlock | Production chain and applications |
 | --- | --- | --- | --- |
-| Lunar Route and surveyed landing beacon | Proposed | Expedition Planning | Select an available surveyed Moon point at the Flight Console. The starter beacon provides an authorized landing and return departure point with no player-built destination pad. |
-| Launch Pad | Proposed | Expedition Planning | Workshop Shaft Assemblies, Steel, Industrial Controller → staging and qualified departure position. The pad supports all same-class routes. |
-| Flight Console | Proposed reuse | Expedition Planning catch-up, or earlier Remote Survey | Control Module and Sensor Module → the existing console handles aerospace routes, warnings, readiness checks, and manifest booking at the pad. |
-| Service Port | Proposed | Expedition Planning | Steel and Basic Circuits → cargo intake and return reserve, Flight Battery charging and local grid connection, and Launch Charge preparation. |
-| Launch Charge | Proposed | Expedition Planning | Reusable Steel casing, charcoal, and electricity at the Service Port → abstract route consumable. Reserve distinct consumables for outbound and return transitions. |
-| Survey Rocket | Proposed | Expedition Planning | Fit Launch Assembly, Steel, Composite Panels, Control Module, Flight Battery, and Heat-Shield Tiles at the Flight Hangar → reusable carrier for the starter route. |
-| Pressurized Lander | Proposed | Expedition Planning | Pressure Hull, Seal Kits, fitted Life Support Module → safe staging cabin, passengers, and reserved return cargo. |
+| Lunar Route and surveyed landing beacon | Reused · IV | Starter Spaceflight | Select an available surveyed Moon point at the Flight Console. The starter beacon provides an authorized landing and return departure point with no player-built destination pad. |
+| Launch Pad | Reused · IV | Starter Spaceflight | Workshop Shaft Assemblies, Steel, Industrial Controller → staging and qualified departure position. The pad supports all same-class routes. |
+| Flight Console | Proposed reuse | Starter Spaceflight or Remote Survey | Control Module and Sensor Module → the existing console handles aerospace routes, warnings, readiness checks, and manifest booking at the pad. |
+| Service Port | Reused · IV | Starter Spaceflight | Steel and Basic Circuits → cargo intake and return reserve, Flight Battery charging and local grid connection, and Launch Charge preparation. |
+| Launch Charge | Reused · IV | Starter Spaceflight | Reusable Steel casing, charcoal, and electricity at the Service Port → abstract route consumable. Reserve distinct consumables for outbound and return transitions. |
+| Survey Rocket | Reused · IV | Starter Spaceflight | Refit the IV rocket with a VI Launch Assembly and a rated route kit. |
+| Pressurized Lander | Reused · IV | Starter Spaceflight | Reuse the IV staging cabin. Larger refits use Pressure Hull and VI Seal Kits. |
 | Supply Beacon | Proposed | Supply Operations | Sensor Module, Lens Stack, Basic Circuit → registered receiving inventory, route authorization, and delivery receipts. |
 | Cargo Capsule | Proposed | Scheduled Freight | Pressure-safe frame, cargo module, and scheduled booking → repeatable cargo delivery between registered Supply Beacons. |
 | Cargo Rover, Survey and Cargo Modules, and Dock | Proposed | Surface Operations | Steel, older actuators, vehicle framing, Flight Batteries, and fitted module → bounded local extraction or freight support. A powered Dock charges and services the platform. |
@@ -60,3 +60,15 @@ All new entries are gameplay proposals. Prior entries identify the materials and
 | Orbital Fabricator and lightweight station panels | Proposed | Orbital Fabrication | Control Modules and ceramic heat fixtures plus metal feedstock → lightweight frames and large panels for stations and shipyards. |
 
 [Age VII progression and checks](../ages/07-orbital-and-planetary.md) · [Content catalog](../CONTENT_CATALOG.md)
+
+## Deep routes and local mobility
+
+See the [planetary resources and side expeditions](destinations.md), [individual Vector Lift builds](vehicle-families.md#aerospace-and-orbital-fleets) and [Nacre Alloy equipment](tool-and-armor-sets.md).
+
+| Entry | Unlock | Manufacturing and purpose |
+| --- | --- | --- |
+| Nacre and Prism | Expedition Planning and sequential suit qualification | Return Nacre Mineral using the Expedition Powersuit. Refine it with steel and Field Ceramic into Nacre Alloy. Use the alloy in the Phase Powersuit and Prism route kit, then return Prism Crystal. |
+| Vector Lift car · commuter, courier, survey | Orbital Mobility after a powered berth trial and Nacre Alloy | Fit an original wedge-shaped chassis with alloy frame, composite hull, Field Coils, Flight Batteries and controls at the Flight Hangar. Road wheels and hover drive share a power reserve. The commuter carries passengers, the courier manages crate docks and the survey variant carries instruments. Near-surface hover gives local mobility at a higher draw than road mode. |
+| Satellite · survey, relay, service | Orbital Surveying | Lens Stacks, Control Modules and charged packs fit survey sensors, telecom transceivers or repair fixtures. Reveal mapped deposits, link authorized receiving sites or inspect orbital project modules. |
+| Station · transfer hub, fabrication hub, habitat hub | Orbital Surveying and supplied docking test | Pressure Hull and Docking Collars form the starter frame. Add powered berths, fabrication arms or protected living districts. Swap service modules with a safe reserve on hand. |
+| Far-world gear | After Nacre Alloy, shape alloys, ceramics and cells at the Nanofabricator and Fitting Station. End Stone and Chorus Fruit supply an elective field damping liner at the Ceramic Kiln. | Cold-rated pickaxe, axe, shovel, hoe and sword use the same service grip. Helmet, chestplate, leggings and boots can fit field tools or protection, with higher draw and heavier modules. The three qualified expedition frames retain separate route rules. |

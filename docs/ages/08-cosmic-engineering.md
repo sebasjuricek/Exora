@@ -2,13 +2,13 @@
 
 **Status** — Proposed. The campaign enters this age after **Off-World Industry Certified**. Exotic physics, phase behavior, and stellar technologies are fictional gameplay abstractions.
 
-The player builds dependable links between specialized sites. The core loop is fabricate field hardware, commission a route, test real transfers, use the resulting infrastructure to grow an industrial network, and choose new engineering projects. The finale links a surface installation on the Moon with the Overworld. A space station, Dyson project, or larger construction project can make the network larger after commissioning.
+The player builds dependable links between specialized sites. The core loop is fabricate field hardware, commission a route, test real transfers, use the resulting infrastructure to grow an industrial network, and choose new engineering projects. The Exora Nexus begins with a surface installation on the Moon and an Overworld factory, then adds other planets and services. A space station, Dyson project, or larger construction project can make the network larger after commissioning.
 
 ## Progression
 
 ### VIII-1 · Stable Lattice
 
-Learn **Exotic Resonance** from the off-world commissioning record, Verified Instrument Data, and a Selenite Glass sample. Use the existing Research Bench with the Quantum Compute Rack supplying compute where required. Build an **Exotic Resonator** with Heat-Shield Tiles, a Field Coil, Control Modules, and a protected electrical supply. Fit a replaceable Selenite Glass optical fixture and use the Resonator to fabricate a **Field Lattice** from Selenite Glass, Field Ceramic, and a Field Coil.
+Learn **Exotic Resonance** from the off-world commissioning record, Verified Instrument Data, a returned Prism Crystal and a Selenite Glass sample. Use the existing Research Bench with the Quantum Compute Rack supplying compute where required. Build an **Exotic Resonator** with Heat-Shield Tiles, a Field Coil, Control Modules, and a protected electrical supply. Fit a replaceable Selenite Glass optical fixture and use the Resonator to fabricate a **Field Lattice** from Prism Crystal, Selenite Glass, Field Ceramic and a Field Coil.
 
 A Lattice is a durable building part in gate assemblies, stellar relays, and project modules. Run a stable first Lattice batch to unlock **Phase Engineering** and the Resonator's charging operation. That operation uses electricity and a Lattice fixture to charge reusable **Field Cells**, built from a Field Coil, Selenite Glass, and a Steel Frame. Stored fictional exotic energy has its own capacity and serves field actuators and transit pulses. Grid electricity still powers computers, pumps, shops, buffers, and other conventional loads. A field fixture can be serviced at the Resonator with replacement optics when flagged by the controller.
 
@@ -30,17 +30,19 @@ Attach a **Stellar Relay** and **Reserve Buffer** at the collector end. The Rela
 
 Run a sustained collection interval, confirm one verified delivery, and power the test load from the imported reserve. The initial chain uses the Moon surface to reach Age VIII stellar collection without a station or deep-space deposit.
 
-### VIII-4 · Interworld Network Commissioned
+### VIII-4 · Exora Nexus Commissioned
 
-The Research Bench offers **Interworld Commissioning** after Stellar Supply. Choose one registered Moon–Overworld endpoint pair with a stable path and enough reserves for a complete test. The route passes when server evidence records all of the following for that pair during the commissioning operation.
+The Research Bench offers **Nexus Engineering** after Stellar Supply. Assemble Nexus Coordinators from Field Lattices, Industrial Controllers, Quantum Compute Rack components and Nacre Alloy. Install a node at each endpoint and attach the phase route, dedicated receivers and local compute service. Choose one registered Moon–Overworld endpoint pair with a stable path and enough reserves for a complete test. The route passes when server evidence records all of the following for that pair during the commissioning operation.
 
 - The collector fed a sustained metered export interval and the Relay reserved a real quantity of generated electricity.
 - The destination Coupler received and discharged verified imported energy into a dedicated powered machine or test load for a complete stable interval. Provenance at the dedicated port verifies that the current batch was supplied by the Relay.
-- The paired Phase Gates carried a player or bounded freight manifest across the dimension boundary while supported by their local reserves. The destination acknowledged delivery and verified current site safety.
+- The paired Phase Gates carried an authorized player to a verified safe arrival point.
+- One Nexus node sent a permitted work order to a linked site. The remote node accepted it and returned a completion receipt for the actual destination job.
+- The scheduler moved a separate physical cargo manifest through the same phase corridor and acknowledged unload once. Nexus Engineering grants freight adapters, a basic coordinator queue and job templates. Equip the freight adapter with a Control Module and Seal Kit and connect authorized stock at each end. An initial work order can ask the receiving node to run a metered Field Furnace batch from staged inputs. Further console and server upgrades expand scheduling.
 
-A solo player can stage the source reserve while the Moon is loaded, commit a flight or Gate trip, then run the imported test load after the Overworld loads. The evidence draws from the same commissioned route and export reservation. A staffed pair may perform live concurrent transfer while both sites are loaded. Timing requirements use active-operation intervals with clearly shown progress. Break a port or exhaust a reserve and the current test pauses or resets, with unused energy closed out and all completed milestones preserved.
+A solo player can stage the source reserve while the Moon is loaded, commit a flight or Gate trip, then run the imported test load after the Overworld loads. The same route ties the evidence together. A remote order or shipment can wait until its owner travels to the receiving site. Reserved energy, stock and job state persist separately. A staffed pair may perform live concurrent transfer while both sites are loaded. Timing requirements use active-operation intervals with clearly shown progress. Break a port or exhaust a reserve and the current test pauses or resets, with unused energy closed out and all completed milestones preserved.
 
-The finale grants a campaign completion record and unlocks **Civilization Projects**. Both endpoints remain valid factory sites and can be expanded according to ownership and capacity. It requires one successful network and a demonstrated industrial supply chain across worlds.
+The bench awards **Exora Nexus Commissioned** and unlocks Civilization Projects. Both endpoints remain valid factory sites and can be expanded according to ownership and capacity. As sites join, the Nexus can add alternate routes and schedule expansion projects across the same industrial supply chain.
 
 ## Operating model
 
@@ -72,10 +74,22 @@ Keep a conventional grid and factory on the Overworld and build the first Exotic
 
 ## Survival checks
 
-- Make the first Field Lattice from Selenite Glass available from the certified Moon process and prior-age materials. Bootstrap the Gate pair with earlier local power and conventional flights.
+- Make the first Field Lattice from the certified Moon glass, verified Prism export and earlier field parts. Bootstrap the Gate pair with earlier local power and conventional flights.
 - Commission a surface Collector and Relay using the Age VII Moon site and the existing Survey Rocket. Verify the dedicated receiver can power its load from actual imported energy with no locally sourced contribution during the test.
 - Perform the solo buffered verification and the staffed live route. Test depleted reserves, duplicate receipts, a blocked vacuum arrival, lost permissions, and reload during both export credit and committed transit.
 - Complete the finale without orbital surveying, additional planets, terraforming, replication, or a megastructure. For each continuing project, check that its first useful build has a budget and materials available after the finale.
 - Trade or replicate eligible inventory parts and verify the game credits commissioned work to its valid source. Validate that dismantling a project preserves earlier achievements and releases only unconsumed reserves.
 
 [Content inventory](../catalog/08-cosmic-engineering.md) · [Frontiers](../systems/frontiers.md) · [Energy](../systems/energy.md) · [Computing](../systems/computing.md) · [Progression](../PROGRESSION.md)
+
+## Nexus expansion after commissioning
+
+New planets and orbital settlements join through registered sites, tested routes and separate allocations for power, compute and freight. Add alternate paths for priority deliveries. Accept recurring construction and supply orders and scale them with capacity installed at real factories. Unloaded sites keep their bookings until they can accept work.
+
+| Project | Prerequisite and manufacturing | Service |
+| --- | --- | --- |
+| Dyson Swarm | Stellar Engineering, orbital construction and a Nexus export node. Assemble collector satellites from lenses, lattice, station panels and control boards at the Orbital Shipyard. | Each surveyed sector supplies metered electricity to an assigned receiver. Add sectors and receivers as demand grows. |
+| Space Elevator | Commissioned Nexus, Orbital Shipyard and aligned surface and orbital sites. Assemble Nacre Alloy anchors, composite tethers, field counterweights and freight climbers at the shipyard. | Sustained cargo service between a planet and its station, with rocket trips available during maintenance. |
+| Orbital Shipyard expansion | Orbital Fabrication and a supplied Station Hub. Add precision fabrication arms, alloy frames and pressure bays. | Assemble larger configurable spacecraft with staged hull work and physical cargo orders. |
+| Terraforming district and settlement | Planetary Engineering and a certified habitat. Use ceramic and field parts for Environment Stations, water and heat plants and Terraforming Arrays. | Condition a marked district. Add farms, housing and utility branches. Keep refuge and reserves for outages. |
+| Valkron collection | Proposed elective unlock after Nexus commissioning and ownership review. Use an assembler with precision boards, lattice offcuts and optical stock. | Exora-exclusive endgame collection with server-controlled fictional game effects. [Integration review](../DEPENDENCIES.md) |

@@ -6,7 +6,7 @@
 
 A tool earns a place in Exora when it changes what the player can do at a worksite. The Workshop Hammer establishes manual manufacture and remains useful for repairs and remote staging. Suit diagnostics report machine conditions. The portable Survey Instrument reports deposits and local hazards. A powered service tool can inspect multiple accessible ports from one position and perform approved service recipes. Tool readouts report the block, side, and owner-visible condition so players can diagnose a problem on site.
 
-An Exploration Suit is a reusable platform introduced through Aerospace Exploration Systems. The player makes its rigid fittings from Steel Rods and Composite Panels, adds wool as lining and uses standard charged cells for powered fittings. The same platform takes a Seal Kit and Life Support Module in Fusion. A first launch therefore reuses the same industrial base and suit fitting process. A player who skipped suits in Aerospace can build the platform in Fusion using earlier recipes.
+Aerospace introduces the reusable Exploration Suit. Steel Rods, Composite Panels, wool and standard cells form its chassis. Starter Spaceflight grants the basic seal and life support for a lunar sortie. Atomic Suit Engineering introduces the Shield, Expedition and Phase frames with separate qualifications. Each uses the same fitting, air and charge services. [Suit progression](../ages/05-atomic.md#suit-engineering-and-cinder)
 
 | Equipment or station | Inputs and role | Player interaction |
 | --- | --- | --- |
@@ -44,3 +44,11 @@ Qualification credits the player for a successful test. Each actual suit still n
 Worlds reports the local environment. Equipment evaluates actual fitted modules, active configuration, charge, and supply on the server. Guidance, HUD animations, and range overlays are client presentation. Equipment records persist across relog and dimension transfers. Station changes and refills commit once, including when a player disconnects at confirmation. Passive readouts use bounded polling or dirty-state updates.
 
 Tests should exercise safe and hazardous zones, loss of power during fitting, interrupted qualification, two players sharing a bench, a suit removed at a boundary, and emergency return with low supplies. Check that swapping modules cannot copy a charge or qualify an invalid configuration. Track exact slot and resource tuning in playtests. [Aerospace Age](../ages/04-aerospace.md) · [Fusion Age](../ages/06-fusion.md) · [Dependency evaluation](../DEPENDENCIES.md)
+
+## Material-specific sets
+
+Electrical tools and armor use replaceable cells and shared low-voltage charging. Powered work modes extend how many blocks a tool can service. Foundry steel offers passive durability and utility in remote places. Nacre equipment provides cold-rated work and field shielding through compatible liners, with a higher mass and charge budget. Matching sets share components but individual pieces stay useful. Show passive rating, active modes and energy draw on each part. [Electrical set](../catalog/02-electrical.md#rechargeable-tools-armor-and-field-equipment) · [Mechanized sets](../catalog/03-mechanized.md#applied-vehicles-and-worksites) · [Orbital gear](../catalog/07-orbital-and-planetary.md#deep-routes-and-local-mobility)
+
+## Equipment profiles and retrofit
+
+The [set catalog](../catalog/tool-and-armor-sets.md) specifies the full slot coverage, manufacturing order and trade-offs. The station previews passive protection, motion effect, active draw and socket eligibility for the assembled piece. A repair returns the same named item, installed modules and reserve within the new capacity. A swap returns removed modules. A changed certified loadout rechecks its pressure and hazard requirements before booking travel.

@@ -1,6 +1,6 @@
 # Aerospace
 
-**Status** — Proposed. Age IV establishes atmospheric flight and service. Ages VI and VII extend these loops to qualification, launch, landing, and off-world logistics.
+**Status** — Proposed. Age IV introduces flight and lunar launch. Age V adds Cinder protection and Age VI fabricates the deep-range refit for Age VII.
 
 ## Atmospheric flight and development chain
 
@@ -15,11 +15,11 @@ For certification, the server associates a player, craft, flight route and depar
 | Life Support Test Chamber | Powered station, safe entrance, fitted Exploration Suit, charged cell and Air Cartridge | Tests a real suit in a simulated exposure profile. An abort or power interruption opens the safe exit and records a failed or incomplete run. |
 | Air Service Rack | Air Cartridges, accessible breathable air source, power and a compatible service port | Refills portable supply for the suit and first settlement. A local refill upgrade in Age VII installs a Pressure Window made from Selenite Glass and reuses a Life Support Module. It processes water from accessible ice or carried supplies and gives the site a second supply route. |
 | Launch Pad, Flight Console and Service Port | Earlier Steel framing, Workshop Shaft Assemblies, an Industrial Controller, and a clear launch and recovery zone | Join the Hangar-built Rocket and Lander, check readiness, load the craft, and reserve return supplies. The Service Port runs the powered Launch Charge recipe and provides charging and servicing. |
-| Survey Rocket and Pressurized Lander | Launch Assembly, Heat-Shield Tile, Seal Kit, Composite Panel, Steel and Control Module from ages I–VI | Carry the player and supplies straight from the Overworld to the first lunar site. The lander provides protected accommodation, a recovery point and a return capability. |
+| Survey Rocket and Pressurized Lander | Starter Launch Frame, Fired Ceramic Tiles, Composite Panels, steel, gaskets and controls from Ages I–IV | Carry the player and supplies straight from the Overworld to the first lunar site. The lander provides protected accommodation, a recovery point and a return capability. |
 | Habitat and Supply Beacon | Pressure Hull, Airlock, Atmosphere Controller, stock and a local power source. After local manufacture, Lens Stack, Sensor Module and Basic Circuit provide the Beacon. | Establish independent habitation and designate a receiving inventory for distinct resupply. Later docks and freight automation coordinate repeated deliveries. |
 | Orbital Shipyard | Serviced orbital facility, serviced berths, fabrication and supply contracts | Assemble larger craft from existing fabrication processes and stage cargo for more distant destinations. |
 
-First launch reserves use fictional Launch Charges and ordinary manufactured stock. An outbound Launch Charge and a sealed return allocation serve different legs. Pad service relies on the Overworld grid and prior supply chains. A charged battery and validated return stock travel in the initial convoy. Fusion Cells, orbital solar, automation, or lunar fabrication can improve later routes from a working bootstrap. [Fusion Age](../ages/06-fusion.md) · [Orbital and Planetary Age](../ages/07-orbital-and-planetary.md)
+First launch reserves use fictional Launch Charges and ordinary manufactured stock. An outbound Launch Charge and a sealed return allocation serve different legs. Pad service relies on the Overworld grid and prior supply chains. A charged battery and validated return stock travel in the initial convoy. Fusion Reactors, orbital solar, automation, or lunar fabrication can improve later routes from a working bootstrap. [Fusion Age](../ages/06-fusion.md) · [Orbital and Planetary Age](../ages/07-orbital-and-planetary.md)
 
 ## Mission lifecycle
 
@@ -40,4 +40,4 @@ A Survey Satellite supports remote survey or relay services backed by power allo
 
 Aerospace owns mission records and the transition from docked vehicle to active transfer. Equipment provides fit and reserve queries. Worlds provides destination validity and local habitat or exposure state. Use bounded launch-site, berth and destination checks and stable location references. Handle pre-commit abort, crash after departure commitment, unavailable destination, blocked arrival, duplicate arrival delivery, and passenger relog. Concurrent routes compete for visible reservations. Use timed jobs and loaded active locations to avoid simulating long flights or remote entities in unloaded chunks.
 
-Test a complete first Moon round trip with only pre-VII resources. Test a blocked landing zone, protected wait, cabin evacuation or reserve return, disconnect in transit, restart during arrival, two pilots reserving one pad, and local processing fed by a distinct resupply. Verify that the duplicate or aborted deliveries cannot advance the campaign. [Architecture](../ARCHITECTURE.md) · [Progression](../PROGRESSION.md)
+Test a complete first Moon round trip with Age I–IV resources. Test a blocked landing zone, protected wait, cabin evacuation or reserve return, disconnect in transit, restart during arrival, two pilots reserving one pad, and local processing fed by a distinct resupply. Verify that the duplicate or aborted deliveries cannot advance the campaign. [Architecture](../ARCHITECTURE.md) · [Progression](../PROGRESSION.md)

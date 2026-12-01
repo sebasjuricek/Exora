@@ -44,3 +44,26 @@ Every new entry is proposed. **Path** identifies the certification route. **Tech
 | Cargo Pod, Cargo Plane, and Freight Pad | Vehicles | Proposed · Technology unlock | Air Freight | Structural aircraft assemblies and recognized cargo inventory. Aircraft and eligible drones reserve room at destinations before taking cargo. |
 
 [Catalog index](../CONTENT_CATALOG.md) · [Aerospace progression](../ages/04-aerospace.md)
+
+## Starter Spaceflight
+
+| Entry | Unlock | Production and use |
+| --- | --- | --- |
+| Launch Pad, Flight Console and Service Port | Starter Spaceflight after Flight Telemetry | Steel, shafts and control parts form the serviced dispatch point with a published readiness and reserve checklist. |
+| Survey Rocket and Pressurized Lander | Starter Spaceflight | Steel, composites and Fired Ceramic Tiles form a Starter Launch Frame. Flight Hangar adds the battery and controls. The Lander uses composites, steel and starter gaskets. |
+| Launch Charge | Starter Spaceflight | Recharge a reusable steel casing with charcoal and electricity at the Service Port. Reserve two for the round trip. |
+| Basic seal, Life Support Module and cartridge | Starter Spaceflight | Wool and Resin Binder make gaskets. Combine with steel, sensors and controls to prepare the Exploration Suit and refillable air supply. |
+| Air Service Rack and Life Support Test Chamber | Starter Spaceflight | Composite enclosure, powered tray, gaskets and sensors provide refill and fitted suit qualification. |
+| Moon, Selenite Regolith and specimen record | Qualified Starter Spaceflight | A surveyed beacon provides an accessible selenite deposit, mineable with iron tools. Return with the attributed sample to certify flight. |
+
+## Vehicle families and advanced flight gear
+
+See the [vehicle catalog](vehicle-families.md#aerospace-and-orbital-fleets) for the individual builds and the [range branch](vehicle-families.md#fictional-range-vehicles-and-payloads) for player-controlled fictional payloads. [Composite Weave equipment](tool-and-armor-sets.md) and [lunar side routes](destinations.md) extend the flight program.
+
+| Family and variants | Unlock and manufacture | Work that earns their space |
+| --- | --- | --- |
+| Fixed wing · Survey Plane, cargo plane, bush plane | Flight Systems for survey, Air Freight for cargo, recovered flight for bush. Fit composites, Flight Drive, controls and battery at Flight Hangar. | Survey records and mapping, crate delivery, or low-speed rough-field service. Cargo and short-field layouts trade some range. |
+| Rotorcraft · utility helicopter, lift helicopter, rescue helicopter | Rotorcraft after Flight Telemetry. Fit rotor gearbox from shafts and actuators, composite frame, controls and an electric drive or fictional cartridge engine using the Mechanized Fuel Service Port. | Hover near work, lower prefab modules at configured sites, or recover gear and players from an authorized marker. Hover has a rising energy cost with load. |
+| Jets · survey jet, cargo jet, fighter jet | High-Speed Flight after recovered trial and an autoclave heat run. Fit reinforced composites, ceramic-lined drive and fictional Flight Cartridges at the Hangar. Charge the cartridge shell at the Fuel Service Port with charcoal, Copper Wire and power. | Rapid mapping, long-route freight, or elective server-controlled patrol scenarios. Fast craft need longer runways and service intervals. |
+| Rockets · survey, cargo and crew shuttle | Survey at Starter Spaceflight. Cargo and crew plans follow VII Scheduled Freight and Orbital Fabrication. Use the existing launch frame or VI Launch Assembly with interchangeable lander and payload. | Short sorties, container freight or higher passenger capacity. Payload margins and service reserves differ. |
+| Flight gear | After Flight Instruments, fit lenses, sensors, cells and composites at the Fitting Station or Sensor Bench. | Survey visor shows permitted waypoints, powered descent pack reserves charge for landing, and tether reel helps construction near authorized anchors. Gear shares limited utility slots. |

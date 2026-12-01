@@ -9,14 +9,14 @@ All new entries are gameplay proposals. Age VIII starts after **Off-World Indust
 | Field Ceramic and Verified Instrument Data | Prior-age proposals | Atomic | Ceramic stabilizes the lattice frame. Instrument evidence supports research into fictional resonant fields. |
 | Nanofabricator, Field Coil, Heat-Shield Tile, and Quantum Compute Rack | Prior-age proposals | Fusion | Fabricate advanced housing and fixtures. Provide protected control and compute for exotic research and design systems. |
 | Selenite Glass and Lens Stack | Prior-age proposals | Orbital and Planetary | The Field Furnace produces glass for exotic fixtures and combines it with sensors for stellar optics. |
-| Survey Rocket, habitat, Solar Mast, and Supply Beacon | Prior-age proposals | Orbital and Planetary | Travel to install the first lunar endpoint. Maintain air and local backup independently of the collector's export schedule. |
+| Survey Rocket, habitat, Solar Mast, and Supply Beacon | Prior-age proposals | Aerospace and Orbital | Travel to install the first lunar endpoint. Maintain air and local backup independently of the collector's export schedule. |
 
 ## Field fabrication and transport
 
 | Content | Status | Unlock | Production chain and applications |
 | --- | --- | --- | --- |
 | Exotic Resonator | Proposed | Exotic Resonance | Heat-Shield Tiles, Field Coil, Control Modules, and optical fixture → fabricate and service field components and charge Field Cells. |
-| Field Lattice | Proposed | Exotic Resonance | Selenite Glass, Field Ceramic, Field Coil, and electricity in the Exotic Resonator → durable element for Gates, Relays, Collectors, and advanced project modules. |
+| Field Lattice | Proposed | Exotic Resonance | Prism Crystal, Selenite Glass, Field Ceramic, Field Coil, and electricity in the Exotic Resonator → durable element for Gates, Relays, Collectors, and advanced project modules. |
 | Field Cell | Proposed | Phase Engineering | A Field Coil, Selenite Glass, and a Steel Frame form a cell. It charges at a powered Exotic Resonator with its Lattice fixture. A reusable unit stores fictional field charge for transit and project machines. |
 | Phase Gate | Proposed | Phase Engineering | Nanofabricated housing, Composite Panels, Control Modules, Field Lattice, Reserve Buffer, and Field Cell → paired player or booked cargo transfer with clear and permitted destination. |
 | Routing Console | Proposed | Civilization Projects | Industrial Controller, optical link, and a linked storage or dock inventory → station quotas, reservations, and freight scheduling for several Gates. |
@@ -42,3 +42,14 @@ All new entries are gameplay proposals. Age VIII starts after **Off-World Indust
 | Swarm Coordinator, Dyson collector modules, and shell sectors | Proposed | Dyson Swarm and Dyson Sphere | Orbital collector clusters, Relay infrastructure, and a structural fabrication supply chain → phased stellar export with independent sectors and phased shell completion. |
 
 [Age VIII progression and checks](../ages/08-cosmic-engineering.md) · [Content catalog](../CONTENT_CATALOG.md)
+
+## Exora Nexus and later projects
+
+See the [Prism-Lattice material set](tool-and-armor-sets.md), [Nexus equipment and district services](industrial-products.md) and [Valkron collection and migration](valkron-collection.md).
+
+| Entry | Unlock | Production and use |
+| --- | --- | --- |
+| Prism Crystal | Phase Powersuit and Prism route in VII | Mine the marked deposit with steel and return an attributed specimen. Use with Selenite Glass in the first Field Lattice. |
+| Nexus Coordinator | Nexus Engineering after Stellar Supply | Lattice, Nacre Alloy, Industrial Controller and Quantum Compute components support site schedules, freight and combined route status. |
+| Elevator anchor, tether and climber | Commissioned Nexus and Orbital Shipyard | Assemble Nacre Alloy, station panels, composites and lattice for cargo service between surface and orbital berths. |
+| Valkron collection | Proposed after Nexus commissioning and integration review | Field equipment assembler uses lattice offcuts, precision boards and optical stock. Server rules govern availability and effects. |

@@ -13,7 +13,7 @@ Factories grow from making one part by hand to running connected lines and const
 | III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
 | IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and commission a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
 | V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside research on a known power budget. |
-| VI. Fusion | Quantum Compute Rack, Nanofabricator, Life Support Test Chamber, and service infrastructure | Fabricate Heat-Shield Tiles and Seal Kits using established inputs and validated patterns. Build the Launch Assembly at an Assembly Bench. Demonstrate that parallel fabrication and life support can be sustained. |
+| VI. Fusion | Quantum Compute Rack, Nanofabricator, Fusion Reactor and optional worksites | Qualify Field Coils and fabricate precision stock. Meter a real reactor-powered fabrication job. Launch Assembly refits an existing rocket for deep range. |
 | VII. Orbital and Planetary | Transportable machines, Field Furnace, safe shelter, and supply links | Use transported infrastructure to produce Selenite Glass from local Selenite Regolith and qualify the site's industrial capability. |
 | VIII. Cosmic Engineering | Exotic Resonator and site assembly infrastructure | Produce Field Lattice, assemble gate and relay components, and prove coordinated operation across established sites. |
 
@@ -59,3 +59,13 @@ Build a Steel Ingot buffer with a manual supply port beside the Industrial Furna
 - Verify incorrect ingredients, recipe switching, too little power, blocked secondary output, cancellation, removal, recipe reload, and legacy recipe definitions.
 - On the Mechanized line, test replenishment, capped multi-port throughput, backpressure, empty inputs, restoration, and chunk unload across the transfer boundary.
 - For later multiblocks, test partial structure unload, replacement, fluid return saturation, and diagnostics. Measure active idle and saturated workloads on a dedicated server. [Architecture](../ARCHITECTURE.md) · [Energy](energy.md) · [Logistics](logistics.md)
+
+## Applied assembly and construction
+
+The Assembly Bench makes repeatable frames, controls, actuators and service kits. A Vehicle Works selects a predefined configuration and reserves those parts before it creates one persistent vehicle identity. Flight Hangars and Orbital Shipyards apply the same staging rules at a different scale. Shipyard sections and surface worksites can enter service in completed phases.
+
+A Fusion Constructor previews bill of materials, placement extent and excluded blocks before committing. Reserve items within a phase, place only authorized matching blocks and record the placement cursor. An interrupted phase retains committed construction and releases unspent stock through one settlement path. The Fusion Miner shares the worksite boundary and records actual extraction before issuing material. Use throughput limits per worksite and across the server. [Fusion worksites](../ages/06-fusion.md#applied-fabrication)
+
+## Products from shared production lines
+
+Use common machine profiles for small-batch utility goods, manufactured parts and large assemblies. A Press can form deck fittings or crates with a new die. The Kiln can fire reactor liners and optical covers. The Autoclave builds light shelter panels and fairings. The same Assembly Bench fits electronics into controllers and service kits. Use portable jigs and field processing when distance matters, and ship bulky projects on pallets through existing logistics. [Industrial products and services](../catalog/industrial-products.md)

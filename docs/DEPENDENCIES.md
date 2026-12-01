@@ -20,3 +20,11 @@ No additional gameplay library is required at runtime. JEI is an optional, clien
 Use vanilla rendering, model assets, and NeoForge hooks for the Workshop; the Hand Crank's quarter-turn is a vanilla block entity renderer with a side-loaded arm model. Review an advanced rendering library only once render requirements and profiling results exist. NeoForge covers payloads, energy interoperability, configuration, and other low-level needs without a separate library dependency.
 
 Before adding a candidate, verify the exact artifact and its terms, test it on a dedicated server where applicable, and measure the relevant client, server, or reload costs. Preserve core gameplay with the candidate absent when it is an optional integration.
+
+## Proposed Valkron integration and vehicle identity
+
+The reviewed Valkron repository at [commit 87eb536](https://github.com/sebasjuricek/Valkron/tree/87eb536d907bcbecce4728409c7754a198220557) describes five original sci-fi equipment items and their ammunition families. Its metadata names Minecraft 1.21.1, NeoForge 21.1.267 or later within the 21.1 range, and All Rights Reserved. The matching Minecraft version makes the project a candidate for a future compatibility review. The source and assets remain under Valkron's terms.
+
+The proposal is an internal Exora content collection unlocked after Nexus commissioning. Before carrying code or assets into the Exora JAR, confirm redistribution terms with the rights holder and document notices, content ID mapping, standalone coexistence, migration, networking and server policy. Build the gate around the campaign's own fictional parts and capability evidence. The migration design covers legacy inventory and saved rounds, separate registries and protocol, source-world verification and rollback before standalone retirement. [Collection and migration](catalog/valkron-collection.md)
+
+The requested Tesla Cybertruck is the target for one electric pickup configuration. Confirm naming, logo and design permissions before distributing branded assets. Use an original electric utility pickup as the viable alternate design. The proposed Vector Lift car draws on the retrofuturistic road-to-flight concept associated with the DeLorean and Deluxo, with original models, names and art.

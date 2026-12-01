@@ -20,10 +20,10 @@ A material and the proof of its manufacture are separate records. Trade and shar
 
 1. **Workshop.** Craft a Research Bench from starter resources. Use accessible copper and iron samples to learn Mechanical Working. Get the Mechanical Press and use a Hand Crank on an authorized job. Workshop commissioning combines the scope's own recorded powered work, learned knowledge, and a Workshop Shaft Assembly. The reusable assembly can then serve other factories.
 2. **Electrical and Mechanized.** Develop Electrical Fundamentals after Workshop commissioning. Record actual delivery from a measured grid to a productive Circuit Bench. In Mechanized production, an Industrial Controller observes a linked line and reports successful repeated production and its handling of backpressure. A single machine's screen still works independently of the controller.
-3. **Aerospace.** A valid flight project combines locally made structures and instruments. The Survey Plane demonstrates takeoff, a selected route, recovery, and service. Flight Telemetry is useful later and repeatable if lost.
-4. **Atomic.** Use Flight Telemetry to unlock the Spectrum Analyzer and calibrate it with copper and steel reference samples. Characterize quartz under power to obtain Verified Instrument Data. Make Field Ceramic in a real production process. The resulting evidence and material enable certification even for a player using conventional generation.
-5. **Fusion.** The Quantum Compute Rack runs defined design or validation jobs using advanced power and instrument results. Validate Nanofabricator applications and complete the Life Support Test Chamber run. Display whether a barrier is missing evidence, usable energy, field components, or a verified seal.
-6. **Orbital and Cosmic.** Survey a destination, prove delivered supplies and safe site operation, then qualify local processing. Later use distinct sites and verified power/transport operations to commission a Phase Gate network. Site evidence references observed state and actual transfers, rather than a generic number of blocks placed.
+3. **Aerospace.** Recover the Survey Plane to earn Flight Telemetry, then qualify vacuum fittings and return a Moon specimen.
+4. **Atomic.** Verify instrument data and Field Ceramic, then qualify the Shield Powersuit and bring back a Cinder sample.
+5. **Fusion.** Qualify a coil, reserve compute for precision work and meter a productive Fusion Reactor load.
+6. **Orbital and Cosmic.** Qualify the Nacre and Prism routes. Verify shelter, glass and resupply at the Moon factory. The Nexus verifies all four services on a shared corridor. [Campaign gates](../PROGRESSION.md)
 
 ### A productive laboratory
 
