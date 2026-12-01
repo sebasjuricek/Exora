@@ -1,7 +1,10 @@
 package exora.core;
 
+import exora.energy.ElectricalBlocks;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
+import exora.industry.ElectricalMachines;
+import exora.materials.ElectricalMaterials;
 import exora.materials.WorkshopMaterials;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -14,6 +17,9 @@ public final class Exora {
         WorkshopEquipment.register(modBus);
         WorkshopMaterials.register(modBus);
         WorkshopMachines.register(modBus);
+        ElectricalMaterials.register(modBus);
+        ElectricalBlocks.register(modBus);
+        ElectricalMachines.register(modBus);
         ExoraCreativeTab.register(modBus);
     }
 }

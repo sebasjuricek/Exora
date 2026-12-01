@@ -1,9 +1,15 @@
 package exora.core;
 
 import exora.energy.client.HandCrankRenderer;
+import exora.energy.ElectricalBlocks;
+import exora.energy.client.DynamoRenderer;
+import exora.energy.client.DynamoScreen;
+import exora.industry.ElectricalMachines;
 import exora.industry.WorkshopMachines;
 import exora.industry.client.MechanicalPressRenderer;
 import exora.industry.client.MechanicalPressScreen;
+import exora.industry.client.ElectricPressRenderer;
+import exora.industry.client.ElectricPressScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -19,16 +25,22 @@ public final class ExoraClient {
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
         event.register(MechanicalPressRenderer.RAM_MODEL);
+        event.register(DynamoRenderer.ROTOR);
+        event.register(ElectricPressRenderer.RAM);
     }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
+        event.register(ElectricalBlocks.DYNAMO_MENU.get(), DynamoScreen::new);
+        event.register(ElectricalMachines.PRESS_MENU.get(), ElectricPressScreen::new);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(WorkshopMachines.HAND_CRANK_ENTITY.get(), HandCrankRenderer::new);
         event.registerBlockEntityRenderer(WorkshopMachines.PRESS_ENTITY.get(), MechanicalPressRenderer::new);
+        event.registerBlockEntityRenderer(ElectricalBlocks.DYNAMO_ENTITY.get(), DynamoRenderer::new);
+        event.registerBlockEntityRenderer(ElectricalMachines.PRESS_ENTITY.get(), ElectricPressRenderer::new);
     }
 }

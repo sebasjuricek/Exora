@@ -1,0 +1,10 @@
+{
+  "type": "exora:electric_pressing",
+  "ingredient": {
+    "item": "exora:iron_metal_blank"
+  },
+  "result": {
+    "id": "exora:iron_pressed_plate"
+  },
+  "energy": 640
+}

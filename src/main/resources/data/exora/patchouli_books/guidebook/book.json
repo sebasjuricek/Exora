@@ -1,6 +1,6 @@
 {
   "name": "Exora Guidebook",
-  "landing_text": "Begin at the Workshop and follow the materials through eight technological ages. Workshop is playable. Later chapters describe planned equipment.",
+  "landing_text": "Start with a hand-cranked Workshop, then build your first Electrical circuit. The later chapters describe proposed equipment and projects.",
   "book_texture": "patchouli:textures/gui/book_brown.png",
   "version": 1,
   "creative_tab": "exora:exora",

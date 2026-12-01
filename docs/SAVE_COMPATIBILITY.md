@@ -6,6 +6,8 @@ Presses keep their inventories, recipe snapshot, reserved blank, operator and wo
 
 The old Research Bench and Electrical starter grid have been removed from the registries. Removed blocks and items have no replacement. Existing placements, their inventories and FE buffers, and any copies of their items can be discarded by Minecraft when the world loads. Retrieve any recoverable stock with the previous build before updating a world you want to keep. Exora leaves the old exora_workshop.dat file alone. The refactor does not load it or rely on its contents.
 
+Electrical Phase A adds new device IDs, `exora:dynamo` and `exora:electric_press`, and a new `exora:local_cable` implementation. Dynamo FE and Electric Press inventory, reserved stock, energy and progress are saved with the block entities. The earlier Workshop block IDs and stored fields are unchanged. The pre-Workshop-refactor Electrical world format is unsupported.
+
 Patchouli is optional. A guidebook uses a Patchouli-owned item and needs Patchouli on both sides of a multiplayer game.
 
 A disposable world from the old Electrical build opened with the new Workshop. The loader logged removed registry IDs and skipped the old Electrical blocks, block entities and circuit item. Keep a backup if your world uses that build. A saved legacy press job is also exercised by the server tests.

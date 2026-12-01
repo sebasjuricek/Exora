@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CWC",
+    "ISI",
+    "WB "
+  ],
+  "key": {
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "B": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "exora:dynamo"
+  },
+  "category": "misc"
+}

@@ -4,9 +4,9 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Playable now.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/ages/01-workshop.md) · [Workshop recipes](docs/catalog/01-workshop.md)
 
-**In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. Its eight age chapters include illustrated Workshop setup and troubleshooting. JEI shows vanilla crafting recipes and the Mechanical Pressing category. Both integrations are optional for Workshop gameplay. [Dependency versions](docs/DEPENDENCIES.md)
+**In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. The age chapters show illustrated Workshop and Electrical setups. JEI lists vanilla crafting recipes, Mechanical Pressing and Electric Pressing. Both integrations are optional. [Dependency versions](docs/DEPENDENCIES.md)
 
-**Proposed next age.** Electrical extends hand manufacturing into compact FE grids, independent machines, practical electronics, and local automation. Mechanized expands those parts into steel, material handling and controller-driven lines. [Electrical proposal](docs/ages/02-electrical.md) · [Eight-age route](docs/PROGRESSION.md)
+**Electrical Phase A.** Use Workshop plates, shaft assemblies and tools to build a hand-cranked Dynamo, Local Cable and Electric Press. The first circuit makes iron and copper plates with Forge Energy. Repeat production and electronics are proposed for Phase B. [Electrical specification](docs/ages/02-electrical.md) · [Eight-age route](docs/PROGRESSION.md)
 
 ## Development
 

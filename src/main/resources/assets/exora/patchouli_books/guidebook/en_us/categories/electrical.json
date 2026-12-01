@@ -1,6 +1,6 @@
 {
   "name": "II · Electrical",
-  "description": "Planned. Local power, electrical machines and early electronics.",
-  "icon": "minecraft:redstone",
+  "description": "Build a hand-powered circuit and press plates with electricity.",
+  "icon": "exora:dynamo",
   "sortnum": 1
 }

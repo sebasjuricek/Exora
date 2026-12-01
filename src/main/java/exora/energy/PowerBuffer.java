@@ -1,0 +1,68 @@
+package exora.energy;
+
+import java.util.function.LongSupplier;
+import net.neoforged.neoforge.energy.EnergyStorage;
+
+/** A sided device's storage. Its shared rate allowance is renewed by the world's tick clock. */
+public final class PowerBuffer extends EnergyStorage {
+    private final LongSupplier clock;
+    private final Runnable onChange;
+    private long tick = Long.MIN_VALUE;
+    private int received;
+    private int extracted;
+
+    public PowerBuffer(int capacity, int receive, int extract, LongSupplier clock, Runnable onChange) {
+        super(capacity, receive, extract);
+        this.clock = clock;
+        this.onChange = onChange;
+    }
+
+    private void refreshRate() {
+        long now = clock.getAsLong();
+        if (tick != now) {
+            tick = now;
+            received = 0;
+            extracted = 0;
+        }
+    }
+
+    @Override
+    public int receiveEnergy(int amount, boolean simulate) {
+        refreshRate();
+        int moved = super.receiveEnergy(Math.max(0, Math.min(amount, maxReceive - received)), simulate);
+        if (!simulate && moved > 0) {
+            received += moved;
+            onChange.run();
+        }
+        return moved;
+    }
+
+    @Override
+    public int extractEnergy(int amount, boolean simulate) {
+        refreshRate();
+        int moved = super.extractEnergy(Math.max(0, Math.min(amount, maxExtract - extracted)), simulate);
+        if (!simulate && moved > 0) {
+            extracted += moved;
+            onChange.run();
+        }
+        return moved;
+    }
+
+    public void restore(int amount) {
+        energy = Math.clamp(amount, 0, capacity);
+    }
+
+    public void addGenerated(int amount) {
+        restore(energy + amount);
+        onChange.run();
+    }
+
+    public int spend(int demand) {
+        int used = Math.min(energy, demand);
+        if (used > 0) {
+            energy -= used;
+            onChange.run();
+        }
+        return used;
+    }
+}

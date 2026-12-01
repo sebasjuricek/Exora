@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Implemented Electrical Phase A. Shape wire and ceramic insulators with the Workshop Hammer, then build a hand-cranked Dynamo, Local Cable and Electric Press. The press makes iron and copper plates with Forge Energy and keeps its in-flight work across interruptions. Includes optional JEI recipes and a Patchouli circuit guide. [Electrical Phase A](docs/ages/02-electrical.md#phase-a-first-local-circuit)
+
 - Refined the proposed Electrical manufacturing, ore-doubling and Engineer’s rechargeable equipment design; reviewed applied technologies and removed artificial technology gates. No new gameplay is implemented.
 
 - Added an inventory and progress panel, a visible ram and stock, local redstone pause, and comparator output to the Mechanical Press. Added the optional Patchouli guidebook and direct JEI recipe access. [Workshop controls](docs/ages/01-workshop.md)
