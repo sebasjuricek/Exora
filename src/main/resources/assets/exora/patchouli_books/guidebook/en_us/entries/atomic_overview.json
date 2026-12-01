@@ -1,0 +1,12 @@
+{
+  "category": "exora:atomic",
+  "name": "Build for harsh sites",
+  "icon": "minecraft:glowstone_dust",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Dedicate heat, ceramics and sealed equipment to demanding work. Controlled heat and shielding support a new supply chain and protected expeditions."
+    }
+  ]
+}

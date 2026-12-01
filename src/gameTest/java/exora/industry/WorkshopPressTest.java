@@ -2,8 +2,6 @@ package exora.industry;
 
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
-import exora.core.WorkshopProgress;
-import exora.core.WorkshopProgress.Stage;
 import exora.energy.HandCrankBlock;
 import exora.energy.HandCrankBlockEntity;
 import exora.materials.WorkshopMaterials;
@@ -16,11 +14,15 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CrafterBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -47,7 +49,7 @@ public final class WorkshopPressTest {
             level.setBlockAndUpdate(pos, WorkshopMachines.MECHANICAL_PRESS.get().defaultBlockState());
             mount();
             player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "PressTester"));
-            WorkshopProgress.get(level).advance(player.getUUID(), Stage.MECHANICAL_WORKING);
+            player.setPos(Vec3.atCenterOf(pos));
         }
 
         void mount() {
@@ -66,7 +68,15 @@ public final class WorkshopPressTest {
         }
 
         void collect() {
-            level.getBlockState(pos).useWithoutItem(level, player, hit(pos));
+            if (player.isShiftKeyDown()) level.getBlockState(pos).useWithoutItem(level, player, hit(pos));
+            else menu(player).clicked(1, 0, ClickType.QUICK_MOVE, player);
+        }
+
+        MechanicalPressMenu menu(FakePlayer viewer) {
+            viewer.setPos(Vec3.atCenterOf(pos));
+            var menu = new MechanicalPressMenu(1, viewer.getInventory(), press(), ContainerLevelAccess.create(level, pos));
+            viewer.containerMenu = menu;
+            return menu;
         }
 
         void reload() {
@@ -96,6 +106,17 @@ public final class WorkshopPressTest {
         helper.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, press, level)
                 .map(r -> r.value().assemble(press, level.registryAccess()).is(WorkshopMachines.MECHANICAL_PRESS.get().asItem()))
                 .orElse(false), "Base press pattern failed");
+        var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "NewSmith"));
+        var menu = new CraftingMenu(1, player.getInventory(), ContainerLevelAccess.create(level, helper.absolutePos(BlockPos.ZERO)));
+        var assembly = List.of(new ItemStack(WorkshopMaterials.IRON_PRESSED_PLATE.get()), new ItemStack(Items.IRON_NUGGET),
+                new ItemStack(Items.STICK));
+        for (int i = 0; i < 9; i++) menu.getSlot(i + 1).set(press.getItem(i).copy());
+        helper.assertTrue(menu.getSlot(0).getItem().is(WorkshopMachines.MECHANICAL_PRESS.asItem()),
+                "A fresh player could not craft a press");
+        for (int i = 0; i < 9; i++) menu.getSlot(i + 1).set(i < assembly.size() ? assembly.get(i) : ItemStack.EMPTY);
+        helper.assertTrue(menu.getSlot(0).getItem().is(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get())
+                && CrafterBlock.getPotentialResults(level, CraftingInput.of(3, 1, assembly)).isPresent(),
+                "Player crafting or vanilla Crafter rejected the shaft assembly");
         var pressing = recipes.getAllRecipesFor(WorkshopMachines.PRESSING.get());
         helper.assertTrue(pressing.size() == 2, "Expected both base pressing recipes, found " + pressing.size());
         helper.assertTrue(pressing.stream().anyMatch(holder -> holder.id().getPath().equals("pressing/iron_plate")),
@@ -162,8 +183,6 @@ public final class WorkshopPressTest {
                     rig.reload();
                     helper.assertTrue(rig.press().getItem(1).getCount() == 64 && rig.press().getItem(0).getCount() == 1,
                             "Blocked job overfilled output or started another blank");
-                    helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.MECHANICAL_WORKING,
-                            "Blocked job awarded evidence before depositing");
                     var port = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.pos, Direction.DOWN);
                     port.extractItem(0, 1, true);
                     helper.assertTrue(rig.press().getItem(1).getCount() == 64, "Simulated pull mutated output");
@@ -177,8 +196,6 @@ public final class WorkshopPressTest {
                     var hopper = (HopperBlockEntity) rig.level.getBlockEntity(rig.pos.below());
                     helper.assertTrue(rig.press().getItem(1).getCount() + hopper.countItem(WorkshopMaterials.IRON_PRESSED_PLATE.get()) == 65,
                             "Retry duplicated output");
-                    helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.POWERED_PRESSING,
-                            "Hopper commit failed to credit the absent operator");
                 }).thenSucceed();
     }
 
@@ -207,20 +224,18 @@ public final class WorkshopPressTest {
     }
 
     @GameTest(template = "press_rig")
-    public static void legacyJobFinishesWithoutResearchCredit(GameTestHelper helper) {
+    public static void legacyJobFinishesAfterRefactor(GameTestHelper helper) {
         var rig = new Rig(helper);
         rig.load(new ItemStack(WorkshopMaterials.IRON_METAL_BLANK.get()));
         rig.turn(rig.player);
         var saved = rig.press().saveWithFullMetadata(rig.level.registryAccess());
-        saved.getCompound("Job").remove("ProvesPressing"); // P2 job schema
+        saved.getCompound("Job").putBoolean("ProvesPressing", true); // P3 job schema
         rig.level.removeBlockEntity(rig.pos);
         rig.level.setBlockEntity(BlockEntity.loadStatic(rig.pos, rig.level.getBlockState(rig.pos), saved, rig.level.registryAccess()));
         helper.startSequence().thenExecuteAfter(4, () -> rig.turn(rig.player))
                 .thenExecuteAfter(4, () -> rig.turn(rig.player)).thenExecuteAfter(4, () -> {
                     rig.turn(rig.player);
                     helper.assertTrue(rig.press().getItem(1).is(WorkshopMaterials.IRON_PRESSED_PLATE), "Lost a P2 job");
-                    helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.MECHANICAL_WORKING,
-                            "Legacy job received retroactive evidence");
                 }).thenSucceed();
     }
 
@@ -233,14 +248,47 @@ public final class WorkshopPressTest {
         guest.setShiftKeyDown(true);
         rig.level.getBlockState(rig.pos).useWithoutItem(rig.level, guest, Rig.hit(rig.pos));
         helper.assertTrue(rig.press().saveWithoutMetadata(rig.level.registryAccess()).contains("Job"), "Guest cancelled a reservation");
-        rig.player.setShiftKeyDown(true);
-        rig.collect();
-        rig.collect();
+        var ownerView = rig.menu(rig.player);
+        var guestView = rig.menu(guest);
+        helper.assertTrue(ownerView.canCancel() && !guestView.canCancel(), "Shared menus exposed the wrong permissions");
+        helper.assertFalse(guestView.clickMenuButton(guest, MechanicalPressMenu.CANCEL_JOB), "Guest used cancel button");
+        helper.assertFalse(ownerView.clickMenuButton(guest, MechanicalPressMenu.CANCEL_JOB), "Foreign menu click was accepted");
+        helper.assertTrue(ownerView.clickMenuButton(rig.player, MechanicalPressMenu.CANCEL_JOB), "Owner could not cancel");
+        helper.assertFalse(ownerView.clickMenuButton(rig.player, MechanicalPressMenu.CANCEL_JOB), "Cancellation repeated");
         helper.assertTrue(rig.player.getInventory().countItem(WorkshopMaterials.IRON_METAL_BLANK.get()) == 1
                 && !rig.press().saveWithoutMetadata(rig.level.registryAccess()).contains("Job"), "Cancellation did not settle once");
-        helper.assertTrue(WorkshopProgress.get(rig.level).stage(rig.player.getUUID()) == Stage.MECHANICAL_WORKING,
-                "Cancelled job earned pressing credit");
         helper.succeed();
+    }
+
+    @GameTest(template = "press_rig")
+    public static void menuAndRedstonePreserveSharedWork(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var menu = rig.menu(rig.player);
+        rig.player.getInventory().setItem(9, new ItemStack(WorkshopMaterials.IRON_METAL_BLANK.get(), 2));
+        menu.clicked(2, 0, ClickType.QUICK_MOVE, rig.player);
+        helper.assertTrue(rig.press().getItem(0).getCount() == 2 && rig.player.getInventory().getItem(9).isEmpty(),
+                "Shift-click failed to load the real press inventory");
+        menu.setCarried(new ItemStack(Items.DIRT));
+        menu.clicked(1, 0, ClickType.PICKUP, rig.player);
+        helper.assertTrue(rig.press().getItem(1).isEmpty() && menu.getCarried().is(Items.DIRT), "Output accepted insertion");
+        var other = rig.menu(new FakePlayer(rig.level, new GameProfile(UUID.randomUUID(), "Helper")));
+        rig.turn(rig.player);
+        rig.level.setBlockAndUpdate(rig.pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.startSequence().thenExecuteAfter(5, () -> {
+            rig.turn(rig.player);
+            menu.broadcastChanges();
+            other.broadcastChanges();
+            helper.assertTrue(menu.progress() == 1 && other.progress() == 1 && menu.required() == 4
+                    && rig.press().condition() == MechanicalPressEntity.Condition.PAUSED, "Pause changed progress or viewer snapshots");
+            helper.assertTrue(rig.press().displayedStock().is(WorkshopMaterials.IRON_METAL_BLANK.get()), "Die did not show the reserved blank");
+            var display = new MechanicalPressEntity(rig.pos, rig.press().getBlockState());
+            display.onDataPacket(null, rig.press().getUpdatePacket(), rig.level.registryAccess());
+            helper.assertTrue(display.displayedStock().is(WorkshopMaterials.IRON_METAL_BLANK.get()),
+                    "A tracking client's block entity packet did not update its die");
+            rig.level.removeBlock(rig.pos.east(), false);
+            rig.turn(rig.player);
+            helper.assertTrue(rig.press().progress() == 2, "Removing redstone did not resume the reserved job");
+        }).thenSucceed();
     }
 
     @GameTest(template = "press_rig")

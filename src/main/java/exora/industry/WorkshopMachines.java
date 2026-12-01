@@ -6,6 +6,8 @@ import exora.energy.HandCrankBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
@@ -28,6 +30,7 @@ public final class WorkshopMachines {
     private static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Exora.MOD_ID);
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, Exora.MOD_ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Exora.MOD_ID);
 
     public static final DeferredBlock<HandCrankBlock> HAND_CRANK = BLOCKS.register("hand_crank",
             () -> new HandCrankBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY).noOcclusion()));
@@ -42,6 +45,8 @@ public final class WorkshopMachines {
             TYPES.register("pressing", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "pressing")));
     public static final DeferredHolder<RecipeSerializer<?>, PressingRecipe.Serializer> PRESSING_SERIALIZER =
             SERIALIZERS.register("pressing", PressingRecipe.Serializer::new);
+    public static final DeferredHolder<MenuType<?>, MenuType<MechanicalPressMenu>> PRESS_MENU = MENUS.register("mechanical_press",
+            () -> new MenuType<>(MechanicalPressMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private WorkshopMachines() {}
 
@@ -53,6 +58,7 @@ public final class WorkshopMachines {
         ENTITIES.register(bus);
         TYPES.register(bus);
         SERIALIZERS.register(bus);
+        MENUS.register(bus);
         bus.addListener(WorkshopMachines::registerPorts);
     }
 

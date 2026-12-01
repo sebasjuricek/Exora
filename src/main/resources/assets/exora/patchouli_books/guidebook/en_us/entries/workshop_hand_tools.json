@@ -1,0 +1,21 @@
+{
+  "category": "exora:workshop",
+  "name": "Shape the first blanks",
+  "icon": "exora:workshop_hammer",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Smelt vanilla iron and copper. Craft a Workshop Hammer from two iron ingots and two sticks. Put the hammer and a matching ingot in the crafting grid and take the blank. The hammer returns with one use spent."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:workshop_hammer"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:iron_metal_blank",
+      "recipe2": "exora:copper_metal_blank"
+    }
+  ]
+}

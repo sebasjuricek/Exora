@@ -1,0 +1,12 @@
+{
+  "category": "exora:orbital",
+  "name": "Supply a remote factory",
+  "icon": "minecraft:ender_pearl",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Carry power, seals and tools to distant worksites. Make local materials and prove a practical freight and resupply loop."
+    }
+  ]
+}

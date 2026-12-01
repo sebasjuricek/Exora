@@ -6,10 +6,7 @@ license = "${mod_license}"
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
-description = "Development scaffold for Exora, an original technology expansion."
-
-[[mixins]]
-config = "exora.mixins.json"
+description = "Build a workshop from hand tools and mechanical equipment."
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"
@@ -31,3 +28,10 @@ type = "optional"
 versionRange = "[${jei_version},)"
 ordering = "AFTER"
 side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "patchouli"
+type = "optional"
+versionRange = "[${patchouli_version},)"
+ordering = "AFTER"
+side = "BOTH"

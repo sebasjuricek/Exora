@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {"particle":"exora:block/press_iron","iron":"exora:block/press_iron","copper":"exora:block/crank_copper","stone":"exora:block/press_stone","wood":"exora:block/press_timber","insulation":"minecraft:block/gray_wool","ceramic":"minecraft:block/white_terracotta","contact":"minecraft:block/redstone_block"},
-  "elements": [
-    { "from": [6,6,0], "to": [10,10,6],
-      "faces": {"north":{"texture":"#insulation"},"east":{"texture":"#insulation"},"south":{"texture":"#insulation"},"west":{"texture":"#insulation"},"up":{"texture":"#insulation"},"down":{"texture":"#insulation"}} }
-  ]
-}

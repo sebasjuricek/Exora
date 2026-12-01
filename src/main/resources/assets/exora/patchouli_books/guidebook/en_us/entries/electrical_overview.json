@@ -1,0 +1,16 @@
+{
+  "category": "exora:electrical",
+  "name": "Start a local grid",
+  "icon": "minecraft:redstone",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Crank a dynamo to charge the first equipment, then build a fuel generator for repeated work. Small grids link independent machines. Steam, batteries, and basic controls would extend the same system."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)An electric press supplies parts. An electronics workbench makes contacts, coils, capacitors and circuits for motors, storage and practical control. Read the repository specification for the proposed stages."
+    }
+  ]
+}

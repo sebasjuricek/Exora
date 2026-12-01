@@ -1,0 +1,12 @@
+{
+  "category": "exora:cosmic",
+  "name": "Connect the sites",
+  "icon": "minecraft:end_crystal",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Combine independently supplied bases with transport, freight, power and remote work. The Exora Nexus is a capstone project for an already functioning network."
+    }
+  ]
+}

@@ -17,5 +17,4 @@ public interface CrankReceiver {
 
     Component status();
 
-    default Component status(Player player) { return status(); }
 }
