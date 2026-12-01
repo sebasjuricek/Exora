@@ -1,0 +1,11 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {"item": "exora:formed_case"},
+    {"item": "exora:capacitor"},
+    {"item": "exora:ceramic_insulator"},
+    {"item": "exora:electrical_contact"}
+  ],
+  "results": [{"id": "exora:battery_cell"}],
+  "energy": 1280
+}

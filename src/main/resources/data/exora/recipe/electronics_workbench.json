@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ICI",
+    "WPW",
+    "PPP"
+  ],
+  "key": {
+    "P": {"item": "exora:iron_pressed_plate"},
+    "C": {"item": "exora:contact_strip"},
+    "W": {"item": "exora:copper_wire"},
+    "I": {"item": "minecraft:paper"}
+  },
+  "result": {"id": "exora:electronics_workbench"}
+}

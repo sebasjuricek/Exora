@@ -1,0 +1,20 @@
+{
+  "category": "exora:electrical",
+  "name": "Steam and water",
+  "icon": "exora:steam_boiler",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)A boiler makes rotation$() $(br2)Fill the $(l)Steam Boiler$() with water by right clicking a water bucket on it, stoke it with coal, and it builds steam while it burns. Place a $(l)Steam Engine$() against the dynamo's hub face with its arrow pointing at the hub: it turns steam into electrical work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Pipes$() $(br2)$(l)Steam Pipes$() and $(l)Water Pipes$() are the same fitting: a short buffered run that carries water one way and steam the other. Right click a boiler to read water, steam and heat; shift use vents excess steam to atmosphere.$(br2)A $(l)Electric Pump$() beside a water source lifts water into a boiler or a pipe for 8 FE per 100 mB."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Stall states$() $(br2)No water, no steam space, no fuel, no electrical destination and a redstone pause are all distinct. A stalled boiler keeps its fuel: the burn only advances while the water tank has water and the steam tank has room."
+    }
+  ]
+}

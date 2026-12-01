@@ -1,0 +1,6 @@
+{
+  "type": "exora:crushing",
+  "ingredients": [{"item": "minecraft:raw_copper"}],
+  "results": [{"id": "exora:crushed_copper", "count": 2}, {"id": "exora:tailings"}],
+  "energy": 960
+}

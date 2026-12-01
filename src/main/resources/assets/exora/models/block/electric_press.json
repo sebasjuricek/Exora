@@ -1,0 +1,9 @@
+{
+  "parent": "exora:block/machine_box",
+  "textures": {
+    "casing": "exora:block/press_iron",
+    "panel": "exora:block/crank_copper",
+    "trim": "exora:block/press_timber",
+    "stone": "exora:block/press_stone"
+  }
+}

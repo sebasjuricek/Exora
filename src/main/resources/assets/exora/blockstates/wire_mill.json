@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exora:block/wire_mill"},
+    "facing=east": {"model": "exora:block/wire_mill", "y": 90},
+    "facing=south": {"model": "exora:block/wire_mill", "y": 180},
+    "facing=west": {"model": "exora:block/wire_mill", "y": 270}
+  }
+}

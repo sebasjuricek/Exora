@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "exora:engineer_drive"},
+    {"item": "exora:engineer_armor_panel"},
+    {"item": "exora:engineer_armor_panel"},
+    {"item": "minecraft:leather"}
+  ],
+  "result": {"id": "exora:engineer_helmet"}
+}

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": {"model": "exora:block/steam_boiler"},
+    "lit=true": {"model": "exora:block/steam_boiler"}
+  }
+}

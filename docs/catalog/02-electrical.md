@@ -1,6 +1,6 @@
 # Content catalog · Age II · Electrical
 
-**All entries are proposed.** These are the initial buildable entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
+**Implemented.** Every entry below ships with a recipe, an item or block model, a name and, where it matters, a JEI category and a guidebook page. Quantities remain the starting balance targets from the proposal and are the first things to tune in playtests. [Electrical specification](../ages/02-electrical.md)
 
 ## Materials and components
 

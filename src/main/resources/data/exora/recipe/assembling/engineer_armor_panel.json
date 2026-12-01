@@ -1,0 +1,10 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {"item": "exora:iron_pressed_plate"},
+    {"item": "exora:iron_pressed_plate"},
+    {"item": "exora:ceramic_insulator"}
+  ],
+  "results": [{"id": "exora:engineer_armor_panel"}],
+  "energy": 960
+}

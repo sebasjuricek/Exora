@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CMC",
+    "GFG"
+  ],
+  "key": {
+    "C": {"item": "exora:copper_wire"},
+    "M": {"item": "exora:electric_motor"},
+    "G": {"tag": "c:glass_blocks"},
+    "F": {"item": "exora:formed_case"}
+  },
+  "result": {"id": "exora:electric_pump"}
+}

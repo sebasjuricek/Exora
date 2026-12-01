@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "exora:copper_pressed_plate"},
+    {"item": "exora:workshop_hammer"}
+  ],
+  "result": {"id": "exora:copper_wire", "count": 2}
+}

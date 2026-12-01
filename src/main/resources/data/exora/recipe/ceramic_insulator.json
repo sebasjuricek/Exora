@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "minecraft:brick"},
+    {"item": "exora:workshop_hammer"}
+  ],
+  "result": {"id": "exora:ceramic_insulator"}
+}

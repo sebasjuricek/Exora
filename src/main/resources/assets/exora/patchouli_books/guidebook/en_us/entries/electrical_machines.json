@@ -1,0 +1,24 @@
+{
+  "category": "exora:electrical",
+  "name": "Powered production",
+  "icon": "exora:electric_press",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Five powered stations$() $(br2)$(l)Electric Press$() stamps the same blanks as the Workshop press. $(l)Electric Furnace$() reads ordinary smelting recipes. $(l)Wire Mill$() draws six wire from one copper plate. $(l)Ore Crusher$() doubles raw iron and copper. $(l)Electronics Workbench$() turns parts into contacts, coils, capacitors, circuits and relays."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)One job at a time$() $(br2)A machine reserves its stock when a job starts and commits every output together when the job finishes. If the output slot fills, the job waits and the inputs stay reserved.$(br2)Press $(italic)Cancel and return stock$() on the panel to take the reservation back; nothing is lost."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Ore doubling$() $(br2)One raw iron or copper plus 960 FE at the Ore Crusher gives two matching $(l)Crushed$() items and one $(l)Tailings$(). Smelt each crushed item in a normal furnace or the Electric Furnace for one ingot, so one raw ore yields two ingots. Tailings are an aggregate, not extra metal."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Feeding a line$() $(br2)Hopper into the top or the sides; pull products from the bottom. The panel shows the same inventory a hopper sees.$(br2)Machines accept power from any face, so a cable can reach the nearest side rather than a marked port."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#casing",
+    "casing": "exora:block/press_iron",
+    "face": "exora:block/crank_copper"
+  },
+  "elements": [
+    {
+      "from": [4, 4, 8],
+      "to": [12, 12, 14],
+      "faces": {
+        "north": {"texture": "#face"},
+        "south": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#casing"},
+        "down": {"texture": "#casing"}
+      }
+    },
+    {
+      "from": [6, 6, 14],
+      "to": [10, 10, 16],
+      "faces": {
+        "north": {"texture": "#face"},
+        "south": {"texture": "#face"},
+        "east": {"texture": "#face"},
+        "west": {"texture": "#face"},
+        "up": {"texture": "#face"},
+        "down": {"texture": "#face"}
+      }
+    }
+  ]
+}

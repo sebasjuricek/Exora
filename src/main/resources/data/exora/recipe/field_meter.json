@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "exora:basic_circuit"},
+    {"item": "exora:electrical_contact"},
+    {"item": "exora:ceramic_insulator"},
+    {"item": "exora:battery_cell"}
+  ],
+  "result": {"id": "exora:field_meter"}
+}

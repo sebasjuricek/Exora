@@ -1,0 +1,11 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {"item": "exora:electric_motor"},
+    {"item": "exora:basic_circuit"},
+    {"item": "exora:battery_cell"},
+    {"item": "exora:copper_wire"}
+  ],
+  "results": [{"id": "exora:engineer_drive"}],
+  "energy": 1280
+}

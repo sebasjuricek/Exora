@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CIC",
+    "PLP"
+  ],
+  "key": {
+    "C": {"item": "exora:electrical_contact"},
+    "I": {"item": "exora:insulated_cable"},
+    "P": {"item": "exora:iron_pressed_plate"},
+    "L": {"item": "minecraft:lever"}
+  },
+  "result": {"id": "exora:disconnect_switch"}
+}

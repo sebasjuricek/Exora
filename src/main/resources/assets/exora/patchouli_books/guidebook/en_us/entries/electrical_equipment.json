@@ -1,0 +1,20 @@
+{
+  "category": "exora:electrical",
+  "name": "Engineer's equipment",
+  "icon": "exora:engineer_pickaxe",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Charged tools$() $(br2)Each pickaxe, axe, shovel, hoe, sword and armour piece holds its own 4,000 FE. While it has charge it works at the netherite tier, with matching protection and attack. Below the cost of one action it falls back to iron and stays usable forever: nothing breaks and nothing disappears."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Wear and service$() $(br2)Every powered action also adds one unit of wear. Each 100 wear removes 100 FE of maximum capacity down to a floor of 2,000.$(br2)Charge a piece in a $(l)Charging Dock$(). Service one in the $(l)Electronics Workbench$() with one Contact Strip and one Iron Pressed Plate and 640 FE: that clears all wear and restores the original capacity."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Manufacture$() $(br2)Assemble an $(l)Engineer Tool Head$() and an $(l)Engineer Armor Panel$() in the workbench, and an $(l)Engineer Drive$() from a motor, a circuit, a cell and wire. Combine a drive with a head and a Workshop Shaft Assembly for a tool, or with panels and leather for armour.$(br2)Every piece needs its own drive and cell."
+    }
+  ]
+}

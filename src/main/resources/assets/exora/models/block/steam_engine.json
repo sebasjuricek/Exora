@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#casing",
+    "casing": "exora:block/press_iron",
+    "piston": "exora:block/crank_copper",
+    "base": "exora:block/press_stone"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 2],
+      "to": [15, 6, 14],
+      "faces": {
+        "north": {"texture": "#base"},
+        "south": {"texture": "#base"},
+        "east": {"texture": "#base"},
+        "west": {"texture": "#base"},
+        "up": {"texture": "#base"},
+        "down": {"texture": "#base"}
+      }
+    },
+    {
+      "from": [4, 6, 3],
+      "to": [12, 12, 13],
+      "faces": {
+        "north": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#casing"},
+        "down": {"texture": "#casing"}
+      }
+    },
+    {
+      "from": [7, 8, 1],
+      "to": [9, 10, 3],
+      "faces": {
+        "north": {"texture": "#piston"},
+        "south": {"texture": "#piston"},
+        "east": {"texture": "#piston"},
+        "west": {"texture": "#piston"},
+        "up": {"texture": "#piston"},
+        "down": {"texture": "#piston"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PSP",
+    "HMH",
+    "SSS"
+  ],
+  "key": {
+    "P": {"item": "exora:iron_pressed_plate"},
+    "S": {"item": "exora:workshop_shaft_assembly"},
+    "H": {"item": "exora:formed_case"},
+    "M": {"item": "exora:electric_motor"}
+  },
+  "result": {"id": "exora:ore_crusher"}
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ICI",
+    "CRC",
+    "PFP"
+  ],
+  "key": {
+    "I": {"item": "exora:ceramic_insulator"},
+    "C": {"item": "exora:copper_wire"},
+    "R": {"item": "exora:control_relay"},
+    "P": {"item": "exora:iron_pressed_plate"},
+    "F": {"item": "exora:formed_case"}
+  },
+  "result": {"id": "exora:fuse_box"}
+}

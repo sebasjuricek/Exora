@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "exora:engineer_drive"},
+    {"item": "exora:engineer_tool_head"},
+    {"item": "exora:workshop_shaft_assembly"}
+  ],
+  "result": {"id": "exora:engineer_hoe"}
+}

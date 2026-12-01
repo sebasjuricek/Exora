@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exora:block/ore_crusher"},
+    "facing=east": {"model": "exora:block/ore_crusher", "y": 90},
+    "facing=south": {"model": "exora:block/ore_crusher", "y": 180},
+    "facing=west": {"model": "exora:block/ore_crusher", "y": 270}
+  }
+}

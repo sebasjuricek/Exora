@@ -1,16 +1,24 @@
 {
   "category": "exora:electrical",
   "name": "Start a local grid",
-  "icon": "minecraft:redstone",
+  "icon": "exora:dynamo",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planned$() $(br2)Crank a dynamo to charge the first equipment, then build a fuel generator for repeated work. Small grids link independent machines. Steam, batteries, and basic controls would extend the same system."
+      "text": "$(bold)The first circuit$() $(br2)Shape $(l)Copper Wire$() from a Copper Pressed Plate with the Workshop Hammer, fire a clay brick and hammer it into a $(l)Ceramic Insulator$(), then wind insulated cable. Build a $(l)Dynamo$() and an $(l)Electric Press$().$(br2)Mount a Hand Crank on the dynamo's copper hub and turn it: each stroke stores 80 FE. Connect cable to any other face."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planned$() $(br2)An electric press supplies parts. An electronics workbench makes contacts, coils, capacitors and circuits for motors, storage and practical control. Read the repository specification for the proposed stages."
+      "text": "$(bold)Reading the line$() $(br2)Local Cable carries 32 FE/t per connected run; Reinforced Cable carries 128 FE/t. A mixed run behaves like its narrowest cable, so one weak section limits everything behind it.$(br2)Place a $(l)Power Meter$() with its arrow pointing at the load and right click to read the last transfer and the limit. A comparator reads the same number as a signal."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)When power stops$() $(br2)Open the machine and read the status line: $(italic)No power$() means the buffer is empty, $(italic)Output blocked$() means the result has nowhere to go.$(br2)A nearby powered block pauses new work without losing progress. A lit face on a machine means it is working; a dark one is idle."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Storage and safety$() $(br2)Fill a $(l)Battery Bank$() with cells and choose charge or discharge on the panel button. A $(l)Disconnect Switch$() isolates one span for maintenance. A $(l)Fuse Box$() trips when a branch keeps asking for more than its rating; hold a Fuse Cartridge to reset it.$(br2)Batteries, cells and the Engineer's set keep their charge on the item."
     }
   ]
 }

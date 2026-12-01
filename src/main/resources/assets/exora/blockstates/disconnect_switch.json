@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,open=true": {"model": "exora:block/bridge"},
+    "facing=east,open=true": {"model": "exora:block/bridge", "y": 90},
+    "facing=south,open=true": {"model": "exora:block/bridge", "y": 180},
+    "facing=west,open=true": {"model": "exora:block/bridge", "y": 270},
+    "facing=north,open=false": {"model": "exora:block/bridge", "y": 180},
+    "facing=east,open=false": {"model": "exora:block/bridge", "y": 270},
+    "facing=south,open=false": {"model": "exora:block/bridge"},
+    "facing=west,open=false": {"model": "exora:block/bridge", "y": 90}
+  }
+}

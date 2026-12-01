@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Implemented Age II · Electrical, phases A–F. A connected cable run moves energy between the devices that offer it and the devices that ask for it, bounded by the narrowest cable in the run; the Dynamo, Coal Generator, Steam Boiler and Steam Engine supply charge, and the Battery Bank, Battery Cell, Portable Battery and Charging Dock store and move it. Diagnostics are an inline Power Meter, a Disconnect Switch and a Fuse Box with replaceable cartridges. [Electrical specification](docs/ages/02-electrical.md)
+- Added the powered production line: Electric Press, Electric Furnace, Ore Crusher, Wire Mill and Electronics Workbench, all data-driven and all sharing one panel, sided inventory and job cycle. Ore doubling runs through the Crusher and either furnace path. [Electrical catalog](docs/catalog/02-electrical.md)
+- Added the Engineer's rechargeable tools and armour with per-piece charge, wear, service at the Electronics Workbench, iron fallback when depleted, netherite-equivalent attributes while charged, and tooltips that report charge and condition.
+- Added the water and steam branch: Steam Boiler, Steam Engine, Electric Pump, Steam Pipe, Water Pipe and boiler venting, with explicit stall states and no destructive overload.
+- Extended JEI with Ore Crushing, Wire Drawing and Electronics Assembly categories and machine usage notes, and the guidebook with four Electrical chapters.
+- Existing Workshop saves keep loading: the press job format is unchanged, `PressingRecipe` gained an optional `energy` field that defaults to 640 for older files, and the new machines only add blocks and items.
+
 - Refined the proposed Electrical manufacturing, ore-doubling and Engineer’s rechargeable equipment design; reviewed applied technologies and removed artificial technology gates. No new gameplay is implemented.
 
 - Added an inventory and progress panel, a visible ram and stock, local redstone pause, and comparator output to the Mechanical Press. Added the optional Patchouli guidebook and direct JEI recipe access. [Workshop controls](docs/ages/01-workshop.md)

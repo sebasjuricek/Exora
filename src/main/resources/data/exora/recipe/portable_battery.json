@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "exora:battery_cell"},
+    {"item": "exora:battery_cell"},
+    {"item": "exora:formed_case"},
+    {"item": "exora:insulated_cable"}
+  ],
+  "result": {"id": "exora:portable_battery"}
+}

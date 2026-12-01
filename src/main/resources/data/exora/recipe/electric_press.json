@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PSP",
+    "PHP",
+    "ICI"
+  ],
+  "key": {
+    "P": {"item": "exora:iron_pressed_plate"},
+    "S": {"item": "exora:workshop_shaft_assembly"},
+    "H": {"item": "minecraft:iron_block"},
+    "I": {"item": "exora:ceramic_insulator"},
+    "C": {"item": "exora:copper_wire"}
+  },
+  "result": {"id": "exora:electric_press"}
+}

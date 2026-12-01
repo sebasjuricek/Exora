@@ -1,0 +1,6 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [{"item": "exora:contact_strip"}, {"item": "exora:copper_wire"}],
+  "results": [{"id": "exora:electrical_contact", "count": 2}],
+  "energy": 320
+}

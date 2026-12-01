@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — The Workshop press provides persistent work and physical controls for data-driven recipes. Larger machines are proposed. [Machine interaction standard](machine-interaction.md)
+**Status** — The Workshop press and the five Electrical powered stations are implemented; larger machines are proposed. [Machine interaction standard](machine-interaction.md)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 

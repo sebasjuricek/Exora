@@ -1,0 +1,10 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {"item": "exora:basic_circuit"},
+    {"item": "exora:wound_coil"},
+    {"item": "exora:electrical_contact"}
+  ],
+  "results": [{"id": "exora:control_relay"}],
+  "energy": 960
+}

@@ -1,0 +1,10 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {"item": "exora:iron_pressed_plate"},
+    {"item": "exora:iron_pressed_plate"},
+    {"item": "exora:contact_strip"}
+  ],
+  "results": [{"id": "exora:engineer_tool_head"}],
+  "energy": 960
+}

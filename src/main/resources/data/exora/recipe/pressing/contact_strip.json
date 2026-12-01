@@ -1,0 +1,7 @@
+{
+  "type": "exora:pressing",
+  "ingredient": {"item": "exora:copper_pressed_plate"},
+  "result": {"id": "exora:contact_strip", "count": 2},
+  "work": 5,
+  "energy": 960
+}

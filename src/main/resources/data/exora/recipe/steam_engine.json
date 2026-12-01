@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PCP",
+    "SHS",
+    "IFI"
+  ],
+  "key": {
+    "P": {"item": "exora:iron_pressed_plate"},
+    "C": {"item": "exora:copper_pressed_plate"},
+    "S": {"item": "exora:workshop_shaft_assembly"},
+    "H": {"item": "exora:formed_case"},
+    "I": {"item": "exora:copper_wire"},
+    "F": {"item": "exora:ceramic_insulator"}
+  },
+  "result": {"id": "exora:steam_engine"}
+}

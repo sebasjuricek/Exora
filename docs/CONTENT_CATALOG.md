@@ -40,4 +40,4 @@ The catalogs distinguish implemented Workshop content from later proposals. Play
 
 - **Confirmed** applies to project requirements, such as eight ages, the hybrid energy architecture, suitable powersuits in hazardous environments and a campaign finale. See [confirmed decisions](DECISIONS.md).
 - **Proposed** identifies future content and provisional balance. **Route** or **Path** identifies useful projects or manufacturing branches.
-- **Implemented** identifies the Workshop tooling and press line, including the optional Guidebook and JEI integration. [Development roadmap](ROADMAP.md)
+- **Implemented** identifies the Workshop tooling and press line and the whole Electrical age: generation, cable distribution, storage, diagnostics, steam, the five powered stations, ore doubling and the Engineer's rechargeable set, with their recipes, assets, Optional JEI categories and guidebook chapters. [Development roadmap](ROADMAP.md) · [Electrical age](ages/02-electrical.md)

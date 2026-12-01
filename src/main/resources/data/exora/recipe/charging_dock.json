@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CFC",
+    "PPP"
+  ],
+  "key": {
+    "C": {"item": "exora:electrical_contact"},
+    "B": {"item": "exora:basic_circuit"},
+    "F": {"item": "exora:formed_case"},
+    "P": {"item": "exora:copper_wire"}
+  },
+  "result": {"id": "exora:charging_dock"}
+}

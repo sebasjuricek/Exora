@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PFP",
+    "PHP",
+    "ICI"
+  ],
+  "key": {
+    "P": {"item": "exora:iron_pressed_plate"},
+    "F": {"item": "minecraft:furnace"},
+    "H": {"item": "exora:workshop_shaft_assembly"},
+    "I": {"item": "exora:ceramic_insulator"},
+    "C": {"item": "exora:copper_wire"}
+  },
+  "result": {"id": "exora:coal_generator"}
+}

@@ -52,6 +52,14 @@ The server accepts discrete crank strokes on the copper socket. The first stroke
 
 The menu validates distance, the exact block entity, viewer and cancellation ownership. Vanilla menu data syncs progress and status. The renderer receives one representative stock item and a block event per stroke. Press save IDs and job fields are stable. [Machine standard](systems/machine-interaction.md) · [Existing saves](SAVE_COMPATIBILITY.md)
 
+### Electrical grid and powered machines
+
+`exora.energy` owns transfer: `EnergyStore` is the only electrical buffer type, `CableNetworks` is the per-dimension index of loaded conductors, and `CableSegment` resolves endpoints and moves energy once per tick. Cables hold no charge and keep one block entity only so the index follows chunk load and unload. `EnergyFlow` performs every native move as simulate-then-commit with a refund, so a bounded pass can neither create nor destroy energy. `BridgeEntity` is the shared directional fitting behind the Power Meter, Disconnect Switch and Fuse Box.
+
+`exora.core.machine` owns the panel scaffolding: `MachineKind` carries the layout, `MachineMenu` and `MachineScreen` render it, and `AbstractMachineEntity` supplies the sided inventory, buffer, status and persistence. `ProcessingMachineEntity` adds the reserve/commit job cycle used by the five powered stations. `exora.industry` adds the recipe families, and `exora.fluid` behaviour lives in `exora.energy` alongside the boiler, engine, pump and pipes.
+
+The logical server owns every buffer, job and reading. The client receives the menu snapshot, the displayed stock and small block events. Charges on items live in the stack's custom data. No new payloads were required for this age.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

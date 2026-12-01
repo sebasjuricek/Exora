@@ -1,6 +1,20 @@
 # Age II · Electrical
 
-**Status** — Proposed. The catalog and phases below are a specification for approval. Workshop plates, the hammer, hand crank and shaft assembly provide the starting stock. The age describes a scale of equipment and production that players can build wherever the materials and infrastructure are available. [Catalog and recipe dependencies](../catalog/02-electrical.md) · [Machine interaction standard](../systems/machine-interaction.md)
+**Status** — Implemented (phases A–F). The age is playable from existing Workshop stock: crank a Dynamo, cable it to an Electric Press, then build out generation, production, storage, diagnostics, steam and the Engineer's set. [Catalog and recipe dependencies](../catalog/02-electrical.md) · [Machine interaction standard](../systems/machine-interaction.md)
+
+## Implementation notes and departures from the proposal
+
+The shipped implementation follows the proposed route, values and interfaces. These points differ and are deliberate:
+
+- **One job cycle, one panel.** Electric Press, Electric Furnace, Ore Crusher, Wire Mill, Electronics Workbench, Coal Generator, Battery Bank and Charging Dock share one menu, one screen and one reservation model (`AbstractMachineEntity`/`ProcessingMachineEntity`). A machine reserves its stock when a job starts, spends FE until the job's listed cost is covered, and commits every output together. The panel offers *Cancel and return stock* instead of a per-machine button.
+- **Run rating instead of per-block accounting.** A connected run of cable behaves like its narrowest cable: 32 FE/t for Local Cable, 128 FE/t for Reinforced Cable. This is the number the Power Meter and the machine gauges report. The run index is capped at 256 conductors.
+- **The Power Meter, Disconnect Switch and Fuse Box are directional bridges.** They join the runs on their two axial faces and pass energy from the back face to the face the arrow points at, which is what makes an inline reading and a branch limit meaningful. They carry no third-party energy capability, so a machine must connect to a cable rather than to a bridge's side.
+- **Steam is Exora's own buffered gas.** It has fixed millibucket units and tank capacities and is never placed in the world as a fluid block. Water is ordinary Minecraft water moved through NeoForge fluid handlers; boilers expose water fill-only and pumps drain-only so a pipe cannot pump a line backwards.
+- **Engineer's heads and panels form at the Electronics Workbench.** The press stamps one blank at a time; the workbench already matches multi-part recipes, so the two kit recipes live there and cost the specification's 960 FE.
+- **The Engineer's Drive uses four parts** (motor, Basic Circuit, cell, wire) so it fits the workbench's four component slots; the resulting cost stays at 1,280 FE.
+- **The Relief Valve is folded into the boiler.** Shift-use vents a boiler's steam to atmosphere, which is the declared relief path; a separate fitting would add a block without adding a decision.
+- **Charge is item data, not an item capability.** Charge and wear live in the stack's custom data so tools survive crafting, containers, death and reload without a registry, and so the Charging Dock and Battery Bank are the only paths that move charge.
+
 
 ## Survival route
 

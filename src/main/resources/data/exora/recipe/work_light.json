@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CBC",
+    "GFG"
+  ],
+  "key": {
+    "C": {"item": "exora:copper_wire"},
+    "B": {"item": "exora:battery_cell"},
+    "G": {"tag": "c:glass_blocks"},
+    "F": {"item": "exora:basic_circuit"}
+  },
+  "result": {"id": "exora:work_light"}
+}

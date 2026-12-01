@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PIP",
+    "IFI",
+    "PCP"
+  ],
+  "key": {
+    "P": {"item": "exora:iron_pressed_plate"},
+    "I": {"item": "exora:ceramic_insulator"},
+    "F": {"item": "minecraft:furnace"},
+    "C": {"item": "exora:copper_wire"}
+  },
+  "result": {"id": "exora:electric_furnace"}
+}

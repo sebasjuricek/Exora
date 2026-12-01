@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ICI",
+    "CBC",
+    "IFI"
+  ],
+  "key": {
+    "I": {"item": "exora:ceramic_insulator"},
+    "C": {"item": "exora:capacitor"},
+    "B": {"item": "exora:basic_circuit"},
+    "F": {"item": "exora:formed_case"}
+  },
+  "result": {"id": "exora:battery_bank"}
+}

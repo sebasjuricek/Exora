@@ -1,0 +1,11 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {"item": "exora:ceramic_insulator"},
+    {"item": "exora:electrical_contact"},
+    {"item": "minecraft:redstone"},
+    {"tag": "c:nuggets/iron"}
+  ],
+  "results": [{"id": "exora:fuse_cartridge"}],
+  "energy": 320
+}

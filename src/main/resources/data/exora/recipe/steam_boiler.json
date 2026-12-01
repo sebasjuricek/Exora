@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PCP",
+    "IFI",
+    "PIP"
+  ],
+  "key": {
+    "P": {"item": "exora:copper_pressed_plate"},
+    "C": {"item": "exora:copper_wire"},
+    "I": {"item": "exora:ceramic_insulator"},
+    "F": {"item": "minecraft:furnace"}
+  },
+  "result": {"id": "exora:steam_boiler"}
+}

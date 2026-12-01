@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exora:block/battery_bank"},
+    "facing=east": {"model": "exora:block/battery_bank", "y": 90},
+    "facing=south": {"model": "exora:block/battery_bank", "y": 180},
+    "facing=west": {"model": "exora:block/battery_bank", "y": 270}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exora:block/charging_dock"},
+    "facing=east": {"model": "exora:block/charging_dock", "y": 90},
+    "facing=south": {"model": "exora:block/charging_dock", "y": 180},
+    "facing=west": {"model": "exora:block/charging_dock", "y": 270}
+  }
+}

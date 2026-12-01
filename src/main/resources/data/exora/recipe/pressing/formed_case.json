@@ -1,0 +1,7 @@
+{
+  "type": "exora:pressing",
+  "ingredient": {"item": "exora:iron_pressed_plate"},
+  "result": {"id": "exora:formed_case"},
+  "work": 6,
+  "energy": 960
+}

@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — The Hand Crank supplies bounded mechanical work to an adjacent press. The proposed Electrical design covers future FE generation, transfer and storage. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
+**Status** — Implemented for Age II. The Hand Crank, Dynamo, Coal Generator, Steam Boiler and Steam Engine generate; cable runs distribute; the Battery Bank, cells, Portable Battery and Charging Dock store and move charge; the Power Meter, Disconnect Switch and Fuse Box diagnose and protect. Thermal and exotic forms remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 

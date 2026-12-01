@@ -1,5 +1,23 @@
 {
   "values": [
-    "exora:mechanical_press"
+    "exora:mechanical_press",
+    "exora:dynamo",
+    "exora:coal_generator",
+    "exora:electric_press",
+    "exora:electric_furnace",
+    "exora:ore_crusher",
+    "exora:wire_mill",
+    "exora:electronics_workbench",
+    "exora:battery_bank",
+    "exora:charging_dock",
+    "exora:power_meter",
+    "exora:disconnect_switch",
+    "exora:fuse_box",
+    "exora:steam_boiler",
+    "exora:steam_engine",
+    "exora:electric_pump",
+    "exora:steam_pipe",
+    "exora:water_pipe",
+    "exora:work_light"
   ]
 }

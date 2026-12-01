@@ -1,5 +1,13 @@
 # Existing saves
 
+The Electrical age only adds registry entries. Workshop worlds keep their blocks, items and press jobs, and no existing ID, block state or saved field changed.
+
+**Electrical additions.** The Dynamo, Coal Generator, Battery Bank, Charging Dock, Work Light, Power Meter, Disconnect Switch, Fuse Box, Steam Boiler, Steam Engine, Electric Pump, Steam Pipe, Water Pipe, the five powered stations and the Engineer's set are new IDs. A world that never placed them loads exactly as before. Machine state is stored in each block entity: its inventory, buffer, job snapshot and progress. A removed machine drops its inventory and returns a reserved job's inputs, so removing an Electrical machine cannot duplicate or strand stock. Cable runs store no charge, so splitting or reloading a run cannot create energy.
+
+**Recipe format.** `exora:pressing` gained an optional `energy` field. Files that predate it still load and default to 640 FE, which is why the existing Workshop pressing recipes needed no change. The three new recipe types (`exora:crushing`, `exora:winding`, `exora:assembling`) are additive.
+
+**Item charge.** Charge and wear live in each stack's custom data under stable keys. A piece made before this release has no charge and reports 0 FE, which is the same state as a freshly crafted piece.
+
 Make a backup before replacing a build that contained the old Electrical starter grid or research blocks. Existing Workshop IDs are retained, including the hammer, blanks, crank, press, plates and shaft assembly.
 
 Presses keep their inventories, recipe snapshot, reserved blank, operator and work count. The old eligibility field is ignored when reading a job. The operator UUID still limits cancellation of a reserved blank. Anyone can craft Workshop recipes, use the machine or collect finished output.

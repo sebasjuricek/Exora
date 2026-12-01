@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "exora:copper_pressed_plate"},
+    {"item": "exora:copper_pressed_plate"},
+    {"item": "exora:ceramic_insulator"},
+    {"tag": "c:nuggets/iron"}
+  ],
+  "result": {"id": "exora:steam_pipe", "count": 8}
+}
