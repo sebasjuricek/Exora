@@ -32,5 +32,5 @@ Workshop plates, shafts and Electrical circuits remain standard inputs for later
 
 - A milestone checks completed operations, available infrastructure and the player's role. Recipe knowledge and material trades have their own uses. A purchased vehicle, suit or specimen can supply hardware while the player still performs the required test.
 - Evidence begins per player, including in shared facilities. Credit uses the authorized operator at start and the committed result at completion. Shared research ownership and migration need a separate design decision.
-- Earlier equipment remains useful. Workshop shafts drive isolated Dynamos. Basic Circuits run low-level controls on later vehicles and machines. Steel carries heavy loads while composites reduce mass. Flight and freight routes continue to supply sites during a phase outage.
+- Earlier equipment remains useful. Workshop cranks drive isolated Dynamos. Basic Circuits run low-level controls on later vehicles and machines. Steel carries heavy loads while composites reduce mass. Flight and freight routes continue to supply sites during a phase outage.
 - Build the selected projects in the table to advance. Full tool sets, fleet variants, programmable factories, Atomic power, mass excavation and most megaprojects are elective survival unlocks. [Research](RESEARCH.md) · [Design review](DESIGN_REVIEW.md)

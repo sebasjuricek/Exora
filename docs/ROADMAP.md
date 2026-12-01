@@ -1,6 +1,6 @@
 # Development roadmap
 
-Workshop P0–P3 ship on Java 21 and NeoForge. P4 remains next. The applied technologies and later milestones below are proposed. Build order follows the smallest working player experience and its technical dependencies. [Progression](PROGRESSION.md) describes what happens in a survival game. [Content catalog](CONTENT_CATALOG.md) describes the planned scope.
+Workshop P0–P3 ship on Java 21 and NeoForge. The Electrical starter grid follows Workshop commissioning. The applied technologies and later milestones below are proposed. Build order follows the smallest working player experience and its technical dependencies. [Progression](PROGRESSION.md) describes what happens in a survival game. [Content catalog](CONTENT_CATALOG.md) describes the planned scope.
 
 ## Next implementation milestone
 
@@ -12,9 +12,8 @@ Workshop playable, from vanilla survival ingredients to verified mechanical manu
 | P1 · Implemented | Workshop Hammer, copper and iron Metal Blanks, survival recipes, original textures, names and ingredient tags. [Recipes and costs](catalog/01-workshop.md#manual-crafting-p1) | Crafted both blanks in a fresh survival world and verified hammer wear, breakage, and save/reload. [Playthrough](ages/01-workshop.md#p1-playthrough) |
 | P2 · Implemented | Mounted Hand Crank drives the adjacent Mechanical Press. Copper and iron blanks each yield a matching plate. | GameTests cover base recipe loading, insertion and collection, sided work, interruption, a full output, hopper recovery, reload and dismantling. [Survival test](ages/01-workshop.md#p2-survival-test) |
 | P3 · Implemented | Learn Mechanical Working at the Research Bench, earn pressing evidence and present a Workshop Shaft Assembly to open Age II. | The server tests cover crafting, cost retries, shared equipment, job reload, output commitment and commissioning. [Survival walkthrough](ages/01-workshop.md#p3-survival-walkthrough) |
-| P4 · Next | Improve shop feedback, add basic shaft routing and a sustained drive. | Continue a P3 save. Use an earlier crank for a temporary job and a shaft for continuous work. Verify predictable disconnection and restarting. |
-| P5 · Proposed | Mechanical Dynamo, Low-Voltage Cable, Power Meter and Circuit Bench. | Commission the Electrical grid using a real load and a Basic Circuit. Verify transfer, split/rejoin, overload feedback and the NeoForge energy adapter. |
-| P6 · Proposed | Small electrical storage and control options with reliability and usability work. | Keep a compact grid viable, continue the earlier save, and transfer a stable Basic Circuit supply to the first Mechanized prototype. |
+| Electrical starter grid · Implemented | Build the hand-cranked Dynamo, Low-Voltage Cable, Power Meter and Circuit Bench. | Commission using a metered Basic Circuit and verify disconnect recovery and the NeoForge energy adapter. |
+| Electrical storage · Proposed | Small electrical storage and control options with reliability and usability work. | Keep a compact grid viable, continue the earlier save, and transfer a stable Basic Circuit supply to the first Mechanized prototype. |
 
 [Workshop details](ages/01-workshop.md) · [Electrical details](ages/02-electrical.md)
 

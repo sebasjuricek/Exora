@@ -65,7 +65,7 @@ Practical Automation turns the Industrial Controller's production data into boun
 
 ## Factory example
 
-A player puts an Industrial Furnace beside a charcoal farm and keeps a chest of steel ingots near the factory floor. A Water Wheel and Mechanical Dynamo energize the bench and lathe. The original press sits on its own spur and fills the sheet-metal barrel. A short conveyor joins the lathe to the bench, and the controller shows when the actuator chest fills. The player drains the chest to build a Workcell Arm. In a second room, the same control network starts a frame order only when the rod buffer has stock.
+A player puts an Industrial Furnace beside a charcoal farm and keeps a chest of steel ingots near the factory floor. An Electrical grid energizes the bench and lathe. The original press fills the sheet-metal barrel. A short conveyor joins the lathe to the bench, and the controller shows when the actuator chest fills. The player drains the chest to build a Workcell Arm. In a second room, the same control network starts a frame order only when the rod buffer has stock.
 
 The next age consumes Steel Frames, Steel Rods, Linear Actuators, Workshop Shaft Assemblies, Basic Circuits, and controlled assembly. The plant can keep manufacturing those parts while a flight shop adds new specialized machines.
 

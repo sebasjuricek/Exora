@@ -11,6 +11,10 @@ import net.minecraft.world.entity.player.Inventory;
 public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchBenchMenu> {
     private Button research;
     private Button commission;
+    private Button fundamentals;
+    private Button grid;
+    private Button page;
+    private boolean electrical;
 
     public ResearchBenchScreen(ResearchBenchMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -23,6 +27,12 @@ public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchB
         super.init();
         research = action("research", ResearchBenchMenu.RESEARCH, 105);
         commission = action("commission", ResearchBenchMenu.COMMISSION, 180);
+        fundamentals = action("fundamentals", ResearchBenchMenu.ELECTRICAL, 105);
+        grid = action("grid", ResearchBenchMenu.COMMISSION_GRID, 180);
+        page = addRenderableWidget(Button.builder(Component.empty(), button -> {
+            electrical = !electrical;
+            updateButtons();
+        }).bounds(leftPos + imageWidth - 100, topPos + 6, 88, 18).build());
         updateButtons();
     }
 
@@ -35,6 +45,11 @@ public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchB
     private void updateButtons() {
         research.active = menu.canResearch();
         commission.active = menu.canCommission();
+        research.visible = commission.visible = !electrical;
+        fundamentals.visible = grid.visible = electrical;
+        fundamentals.active = menu.canLearnElectrical();
+        grid.active = menu.canCommissionGrid();
+        page.setMessage(Component.translatable(electrical ? "bench.exora.tab_workshop" : "bench.exora.tab_electrical"));
     }
 
     @Override
@@ -52,7 +67,19 @@ public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchB
         graphics.drawString(font, title, 12, 9, 0x342a20, false);
         boolean learned = menu.stage().includes(Stage.MECHANICAL_WORKING);
         boolean pressed = menu.stage().includes(Stage.POWERED_PRESSING);
-        boolean complete = menu.stage() == Stage.COMMISSIONED;
+        boolean complete = menu.stage().includes(Stage.COMMISSIONED);
+        if (electrical) {
+            boolean fundamentalsLearned = menu.stage().includes(Stage.ELECTRICAL_FUNDAMENTALS);
+            boolean commissioned = menu.stage().includes(Stage.GRID_COMMISSIONED);
+            line(graphics, commissioned ? "grid_complete" : "tab_electrical", 25);
+            condition(graphics, "workshop_required", complete, 45);
+            condition(graphics, "plate", fundamentalsLearned || menu.hasPlate(), 60);
+            condition(graphics, "redstone", fundamentalsLearned || menu.hasRedstone(), 75);
+            line(graphics, fundamentalsLearned ? "fundamentals_learned" : "electrical_cost", 92);
+            condition(graphics, "metered_job", menu.stage().includes(Stage.METERED_CIRCUIT), 145);
+            condition(graphics, "circuit", commissioned || menu.hasCircuit(), 163);
+            return;
+        }
         line(graphics, complete ? "electrical" : "workshop", 23);
         line(graphics, "grants", 40);
         condition(graphics, "blank", learned || menu.shapedBlank(), 55);

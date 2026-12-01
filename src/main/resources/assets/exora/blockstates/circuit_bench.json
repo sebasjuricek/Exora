@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exora:block/circuit_bench"
+    }
+  }
+}

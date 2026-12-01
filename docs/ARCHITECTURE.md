@@ -58,6 +58,10 @@ Mechanical Working gates the two crafting recipe IDs at the vanilla grid's serve
 
 The crank uses a small `CrankReceiver` contract, so the press and later machines can accept strokes without the crank block depending on their classes. Its static mount and axle remain in the block model; a client block entity renderer turns the separate arm and handle model through a quarter revolution per accepted stroke, driven by a server-sent block event. The angle is cosmetic and starts at rest after a reload.
 
+### Electrical starter grid
+
+The Dynamo is a second crank receiver and owns a persistent FE reserve with a sided NeoForge extraction capability. A running Circuit Bench requests a bounded transfer on a four-tick cadence. The loaded cable search carries no power balances. Each actual transfer and its meter observations refer to the same path. The Circuit Bench owns its reserved inputs and progress. On verified completion it posts a production event that Science credits to the original player's record. The existing version-one progression record keeps its string IDs and adds three later Electrical stages.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

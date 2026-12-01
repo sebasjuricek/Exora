@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "WRW",
+    " I "
+  ],
+  "key": {
+    "P": {
+      "item": "exora:fired_ceramic_tile"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:power_meter",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exora:block/mechanical_dynamo"
+    },
+    "facing=east": {
+      "model": "exora:block/mechanical_dynamo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exora:block/mechanical_dynamo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exora:block/mechanical_dynamo",
+      "y": 270
+    }
+  }
+}

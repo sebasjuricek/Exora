@@ -10,7 +10,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class WorkshopProgress extends SavedData {
     public enum Stage {
         NEW("new"), MECHANICAL_WORKING("mechanical_working"), POWERED_PRESSING("powered_pressing"),
-        COMMISSIONED("workshop_commissioned");
+        COMMISSIONED("workshop_commissioned"), ELECTRICAL_FUNDAMENTALS("electrical_fundamentals"),
+        METERED_CIRCUIT("metered_circuit"), GRID_COMMISSIONED("grid_commissioned");
 
         private final String id;
 

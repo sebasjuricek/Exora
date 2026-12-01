@@ -4,7 +4,7 @@ This review traces the proposed applied technologies back to the playable Worksh
 
 | Age | Dependency checked | Design and acceptance case |
 | --- | --- | --- |
-| I · Workshop | The first tool, bench and press must start from vanilla stock. | P3 already verifies a researched press job and retained shaft assembly. Use a P3 save to start P4 and verify the Electrical transition. |
+| I · Workshop | The first tool, bench and press must start from vanilla stock. | P3 already verifies a researched press job and retained shaft assembly. Continue from Workshop Commissioned into Electrical Fundamentals and prove a circuit on the metered grid. |
 | II · Electrical | The first generator and Circuit Bench must work before batteries or circuits exist. | Original shaft and wire route bootstraps the circuit. Meter actual production. Portable Power is elective and charges through the same low-voltage supply. |
 | III · Mechanized | Factory automation must bootstrap before vehicle or robot production. | Make the first steel and actuators on hand-fed machines, prove basic control and output recovery, then reuse the stock at vehicle and robot worksites. |
 | IV · Aerospace | A rocket or life-support fitting must never depend on later seals, alloys or lunar production. | Launch with fired ceramic, composites, wool-based gaskets and standard batteries. Starter Spaceflight grants skipped prerequisites. Return a reachable specimen with the starter cabin and a separate reserve. |

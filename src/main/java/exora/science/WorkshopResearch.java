@@ -4,6 +4,7 @@ import exora.core.Exora;
 import exora.core.WorkshopProgress;
 import exora.core.WorkshopProgress.Stage;
 import exora.industry.PlatePressedEvent;
+import exora.industry.CircuitProductionEvent;
 import exora.materials.WorkshopMaterials;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +36,9 @@ public final class WorkshopResearch {
     private static final List<ResourceLocation> GRANTS = List.of(
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "mechanical_press"),
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "workshop_shaft_assembly"));
+    private static final List<ResourceLocation> ELECTRICAL_GRANTS = List.of("copper_wire", "insulated_cable", "fired_ceramic_tile",
+            "mechanical_dynamo", "low_voltage_cable", "power_meter", "circuit_bench").stream()
+            .map(path -> ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, path)).toList();
 
     private WorkshopResearch() {}
 
@@ -44,10 +48,21 @@ public final class WorkshopResearch {
         ITEMS.register(bus);
         MENUS.register(bus);
         NeoForge.EVENT_BUS.addListener(WorkshopResearch::platePressed);
+        NeoForge.EVENT_BUS.addListener(WorkshopResearch::circuitProduced);
         NeoForge.EVENT_BUS.addListener(WorkshopResearch::syncRecipeBook);
     }
 
-    public static boolean requiresMechanicalWorking(ResourceLocation recipe) { return GRANTS.contains(recipe); }
+    public static boolean requiresOperator(ResourceLocation recipe) { return GRANTS.contains(recipe) || ELECTRICAL_GRANTS.contains(recipe); }
+
+    public static boolean mayCraft(ServerPlayer player, ResourceLocation recipe) {
+        if (!requiresOperator(recipe)) return true;
+        var stage = WorkshopProgress.get(player.serverLevel()).stage(player.getUUID());
+        return stage.includes(ELECTRICAL_GRANTS.contains(recipe) ? Stage.ELECTRICAL_FUNDAMENTALS : Stage.MECHANICAL_WORKING);
+    }
+
+    private static void circuitProduced(CircuitProductionEvent event) {
+        WorkshopProgress.get(event.level()).advance(event.operator(), Stage.METERED_CIRCUIT);
+    }
 
     private static void platePressed(PlatePressedEvent event) {
         WorkshopProgress.get(event.level()).advance(event.operator(), Stage.POWERED_PRESSING);
@@ -72,6 +87,10 @@ public final class WorkshopResearch {
         player.awardRecipesByKey(GRANTS);
     }
 
+    static void grantElectricalRecipes(ServerPlayer player) {
+        player.awardRecipesByKey(ELECTRICAL_GRANTS);
+    }
+
     private static void syncRecipeBook(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (WorkshopProgress.get(player.serverLevel()).stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING)) {
@@ -81,5 +100,7 @@ public final class WorkshopResearch {
             var recipes = player.serverLevel().getRecipeManager();
             player.resetRecipes(GRANTS.stream().flatMap(id -> recipes.byKey(id).stream()).toList());
         }
+        if (WorkshopProgress.get(player.serverLevel()).stage(player.getUUID()).includes(Stage.ELECTRICAL_FUNDAMENTALS))
+            grantElectricalRecipes(player);
     }
 }

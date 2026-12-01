@@ -1,6 +1,6 @@
 # Research
 
-Research gives players useful methods and tools. A starter sample can teach a process. Later experiments can consume specimens, machine time, power and compute to teach calibration, manufacturing modes, or operating limits. The result is knowledge associated with a progression scope. Subsequent manufacturing still consumes its own ingredients and infrastructure. The Workshop bench currently supports Mechanical Working and commissioning. Later discoveries and the general research graph are proposed. [Science system](systems/science.md) · [Confirmed decisions](DECISIONS.md)
+Research gives players useful methods and tools. A starter sample can teach a process. Later experiments can consume specimens, machine time, power and compute to teach calibration, manufacturing modes, or operating limits. The result is knowledge associated with a progression scope. Subsequent manufacturing still consumes its own ingredients and infrastructure. The Research Bench supports Mechanical Working, Electrical Fundamentals and certification of both ages. Later discoveries and the general research graph are proposed. [Science system](systems/science.md) · [Confirmed decisions](DECISIONS.md)
 
 ## From question to upgrade
 
@@ -15,7 +15,7 @@ Checkpoint IDs and exact equipment requirements live in the age specifications. 
 
 | Age | Required knowledge and in-world source | Practical payoff | Standard age technologies |
 | --- | --- | --- | --- |
-| [I](ages/01-workshop.md) | **Mechanical Working** · Supply copper and iron samples at the Research Bench after hand tooling. | Build a Mechanical Press, shape a plate with the Hand Crank, and make a shaft assembly. | Rotary Drives keeps small shops powered continuously. Material recovery makes offcuts useful. |
+| [I](ages/01-workshop.md) | **Mechanical Working** · Supply copper and iron samples at the Research Bench after hand tooling. | Build a Mechanical Press, shape a plate with the Hand Crank, and make a shaft assembly. | Material Recovery is a proposed way to reclaim offcuts. |
 | [II](ages/02-electrical.md) | **Electrical Fundamentals** · Apply Workshop commissioning to build and meter a physical circuit. | Wire, generation, grid monitoring and Basic Circuit production. | Storage, automatic switching, generation alternatives and thermal handling. |
 | [III](ages/03-mechanized.md) | **Foundry, motion and control methods** · Make usable steel and motion parts, then observe an operating line and its backpressure response. | Controller policies, repeatable manufacturing and readouts for local automation. | Logistics routing and fluid networks, fixed robot arms, permissions and digital storage. |
 | [IV](ages/04-aerospace.md) | **Starter Spaceflight** follows recovered Flight Telemetry. | First lunar route after suit qualification. | Helicopters, jets, drone freight and flight gear. |

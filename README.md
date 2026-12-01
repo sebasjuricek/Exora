@@ -6,6 +6,8 @@ You can commission the Workshop in survival. Shape a Metal Blank with the Worksh
 
 The proposed campaign grows from a rechargeable field kit to programmable factories, reusable spacecraft and the Exora Nexus. Each age requires a selected engineering project. Vehicles, equipment families, industrial branches and most megaprojects are elective survival unlocks. [Campaign path](docs/PROGRESSION.md) · [Development roadmap](docs/ROADMAP.md)
 
+The Electrical starter route is playable. Use the Research Bench's Electrical tab after Workshop commissioning, turn a Mechanical Dynamo with the existing Hand Crank, and power a metered circuit job to reach Age III. [Starter grid](docs/ages/02-electrical-starter.md)
+
 ## Development
 
 Install a Java 21 **JDK** and make it available to Gradle. Use the checked-in wrapper. On Windows, substitute `gradlew.bat` for `./gradlew`.

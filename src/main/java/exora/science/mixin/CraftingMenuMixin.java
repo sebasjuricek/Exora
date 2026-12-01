@@ -2,8 +2,6 @@ package exora.science.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import exora.core.WorkshopProgress;
-import exora.core.WorkshopProgress.Stage;
 import exora.science.WorkshopResearch;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.CraftingMenu;
@@ -20,10 +18,6 @@ abstract class CraftingMenuMixin {
             target = "Lnet/minecraft/world/inventory/ResultContainer;setRecipeUsed(Lnet/minecraft/world/level/Level;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/crafting/RecipeHolder;)Z"))
     private static boolean exora$checkKnowledge(ResultContainer result, Level level, ServerPlayer player,
             RecipeHolder<?> recipe, Operation<Boolean> original) {
-        if (WorkshopResearch.requiresMechanicalWorking(recipe.id())
-                && !WorkshopProgress.get(player.serverLevel()).stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING)) {
-            return false;
-        }
-        return original.call(result, level, player, recipe);
+        return WorkshopResearch.mayCraft(player, recipe.id()) && original.call(result, level, player, recipe);
     }
 }
