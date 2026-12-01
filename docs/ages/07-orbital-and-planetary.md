@@ -8,9 +8,9 @@ The player becomes an expedition engineer. The first industrial expedition leave
 
 ### VII-1 · Deep routes and habitat preparation
 
-Mount the VI Launch Assembly on the IV Survey Rocket and reuse the Pressurized Lander. Qualify the Expedition Powersuit for Nacre. Use a steel tool on its first marked Nacre Mineral deposit, then return it with the flight and specimen receipt. Process it with steel and Field Ceramic at the Industrial Furnace to make **Nacre Alloy**. The Phase Powersuit and Prism route kit use the alloy. Both routes use marked beacons and independent return reserves.
+Mount the VI Launch Assembly on the IV Survey Rocket and reuse the Pressurized Lander. Fit the Expedition Powersuit for Nacre’s cold environment. Use a steel tool on its first marked Nacre Mineral deposit, then carry it home. Process it with steel and Field Ceramic at the Industrial Furnace to make **Nacre Alloy**. The Phase Powersuit and Prism route kit use the alloy. Both routes use marked beacons and independent return reserves.
 
-Expedition Planning also grants Pressure Hull, Airlock, Atmosphere Controller, Survey Instrument and Solar Mast. Return to the established lunar beacon with the starter Exploration Suit or a qualified higher frame, charged Flight Batteries, air and the shelter kit. Pack steel, Field Ceramic and Basic Circuits for the Field Furnace. The console keeps return and emergency reserves separate. Carried charge can finish the first habitat trial and furnace batch in darkness.
+Manufacture Pressure Hull, Airlock, Atmosphere Controller, Survey Instrument and Solar Mast from their physical ingredients. Return to the established lunar beacon with the starter Exploration Suit or a physically rated higher frame, charged Flight Batteries, air and the shelter kit. Pack steel, Field Ceramic and Basic Circuits for the Field Furnace. The console keeps return and emergency reserves separate. Carried charge can finish the first habitat trial and furnace batch in darkness.
 
 ### VII-2 · Safe Shelter
 
@@ -77,13 +77,13 @@ These two elective projects reward players who turn their first station into a s
 
 ### Orbital Strike Gun
 
-After Orbital Surveying and Orbital Fabrication, demonstrate a harmless light display from the Flight Console using a service satellite, a supplied Station Hub and a marked practice arena. Bring a Lens Stack and a precision control board to fit the station optics module before the demonstration. The **Orbital Strike Gun** is a hand-held sci-fi instrument paired to the station's service channel at a Flight Console. Build its Nacre Alloy housing at the Assembly Bench, finish the Selenite Lens Stack at the Sensor Bench, and use a powered Orbital Fabricator to fit a precision control board and buffered cell socket. The finished hand-held instrument requests the station's existing display service from the practice arena.
+With the physical facilities, demonstrate a harmless light display from the Flight Console using a service satellite, a supplied Station Hub and a marked practice arena. Bring a Lens Stack and a precision control board to fit the station optics module before the demonstration. The **Orbital Strike Gun** is a hand-held sci-fi instrument paired to the station's service channel at a Flight Console. Build its Nacre Alloy housing at the Assembly Bench, finish the Selenite Lens Stack at the Sensor Bench, and use a powered Orbital Fabricator to fit a precision control board and buffered cell socket. The finished hand-held instrument requests the station's existing display service from the practice arena.
 
 Use the device at an approved arena beacon during a visible satellite service window. The station reserves a charge and shows the player a preview of the pending game effect. On confirmation, a pillar of color and concentric light rings can clear multiple virtual shield layers or light a team objective in one event. Each confirmed event draws one station allocation. Power loss, an expired window or a suspended arena cancels pending work and releases unspent charge. Server presets control availability, visuals and practice effects. The default scenario uses arena props, and the effect leaves terrain intact.
 
 ### Vector Lift Meridian
 
-After Orbital Mobility and a supplied Orbital Shipyard trial, build the **Vector Lift Meridian**. Its original silhouette uses a split glass canopy, swept fenders, retracting wheels and a luminous tail. Start with a Nacre Alloy road frame. Add cured composite body panels, a matched Field Coil lift assembly, a precision flight controller and two removable Flight Battery packs. Machine the light frame fittings at the Orbital Fabricator, then fit the vehicle at the Shipyard. An ordinary Charge Bay services the packs after delivery.
+At a supplied Orbital Shipyard, build the **Vector Lift Meridian**. Its original silhouette uses a split glass canopy, swept fenders, retracting wheels and a luminous tail. Start with a Nacre Alloy road frame. Add cured composite body panels, a matched Field Coil lift assembly, a precision flight controller and two removable Flight Battery packs. Machine the light frame fittings at the Orbital Fabricator, then fit the vehicle at the Shipyard. An ordinary Charge Bay services the packs after delivery.
 
 Drive on wheels for efficient travel, switch to hover for gaps or ground work, and engage powered atmospheric flight for sustained travel between registered landing sites. Road, hover and flight share the same charge meter. Flight draws the most and reserves enough energy for a controlled descent. Fit a survey rack, courier locker or rescue cradle in the interchangeable utility bay. Paint, accent lighting and wheel finish use separate cosmetic slots.
 
@@ -95,11 +95,11 @@ Build an Overworld maintenance hangar beside a Steel, component, and circuit lin
 
 ## Survival checks
 
-- Complete Nacre and Prism in order with the IV craft, VI refit and qualified suits. Test blocked arrival, expired qualification and reserve return.
+- Complete Nacre and Prism in order with the IV craft, VI refit and appropriately rated suits. Test blocked arrival, inadequate protection and reserve return.
 - Confirm that inventory, reserve charge, Lander, and crew appear at one valid location across disconnects or server restarts during flight. Check blocked and originally unloaded destinations.
 - Vary solar access and breach a pressure hull. Verify clear warnings, reserve-backed recovery, bounded room validation, safe Airlock operation, and suit requirements outside the boundary.
-- Complete the Field Furnace batch using nearby resources, then deliver a subsequent cargo manifest in a piloted craft. A finished glass item made elsewhere, a booked shipment, or another player's machine event cannot substitute for a verified site record.
-- Follow the Talus Belt and Tessera routes using Moon-qualified flight and pressure equipment. Verify asteroid nickel can be harvested by hand and Tessera's first stable work zone can be supplied from an earlier thermal plant.
+- Complete the Field Furnace batch using nearby resources, then deliver a subsequent cargo manifest in a piloted craft. Local glass is useful for local construction; imported glass and shared machinery remain valid alternatives.
+- Follow the Talus Belt and Tessera routes using rated flight and pressure equipment. Verify asteroid nickel can be harvested by hand and Tessera's first stable work zone can be supplied from an earlier thermal plant.
 - Test a local glass run and restock without a satellite, station, Cargo Capsule, Rover, or other specialized facilities. Test shared read access and explicit permission for shared import and operation.
 
 - Prove the station service window and arena checks, then close the window during a pending request and verify that charge settles once. Run the Meridian through all three modes with a loaded utility bay and low charge. Verify that a disabled Aurora Lens Pod leaves road, hover and flight service available.

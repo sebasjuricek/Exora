@@ -43,5 +43,5 @@ See the [reactor configurations and products](industrial-products.md#power-and-t
 | --- | --- |
 | Modular Atomic Reactor and Cleanup Station | Configure ceramic casing, controller, temperature service and output. Token Cores use ceramic shells and lab catalyst. A filter, ceramic housing and circuit collect fictional site residue. |
 | Shield Powersuit and Cinder route kit | Fit ceramic-lined steel, standard life support and controls. Fit a ceramic/composite kit to the Survey Rocket. Cinder's ferrite outcrop supplies VI field components. |
-| Expedition Powersuit | Heat-Shield Tiles, composites, precision sensor and Seal Kits. Qualify the Nacre cold profile. |
-| Phase Powersuit | Shape alloy with Field Coil, precision control board and Seal Kits at the Nanofabricator. Qualify Prism's interference profile. |
+| Expedition Powersuit | Heat-Shield Tiles, composites, precision sensor and Seal Kits. Fit protection for the Nacre cold profile. |
+| Phase Powersuit | Shape alloy with Field Coil, precision control board and Seal Kits at the Nanofabricator. Fit protection for Prism interference. |

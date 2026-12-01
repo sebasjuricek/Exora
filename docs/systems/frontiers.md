@@ -8,14 +8,14 @@ Field engineering adds a managed type of work with tuning and a finite local res
 
 | Machine or facility | Inputs and equipment | Output or purpose |
 | --- | --- | --- |
-| Exotic Resonator | Off-world industry certification, Prism Crystal, Selenite Glass, Field Coil, Field Ceramic and existing electrical supply | Tunes and produces Field Lattice. Display current draw, stability window, queued batch and a reason for any halt. Preserve accounted work on safe pause. |
+| Exotic Resonator | Prism Crystal, Selenite Glass, Field Coil, Field Ceramic and existing electrical supply | Tunes and produces Field Lattice. Display current draw, stability window, queued batch and a reason for any halt. Preserve accounted work on safe pause. |
 | Field Cell | Reusable cell charged at the Exotic Resonator using electricity and a Field Lattice fixture | Supplies a measured exotic pulse for a gate or local field device. Consume the required charge while keeping the cell available for reuse. |
 | Reserve Buffer | Conventional electrical storage with a defined charge interface | Holds a bounded electrical reserve for standby, dispatch and measured export. The owner can set local priorities and inspect recharge state. |
 | Phase Gate | Field Lattice, physical frame, Field Cell, Reserve Buffer, authorized endpoint and established local grid | Moves an approved player or bounded shipment between linked endpoints. A diagnostic run exercises a world-to-world route. |
-| Stellar Collector | Surface installation built from existing industrial components and exotic fabrication | Generates a measurable supply under the site's supported profile. Orbit allows larger structures after surface certification. |
+| Stellar Collector | Surface installation built from existing industrial components and exotic fabrication | Generates a measurable supply under the site's supported profile. Orbital structures require suitable orbital construction facilities. |
 | Stellar Relay and Grid Coupler | Existing grids, paired relays, buffer and link permission | Route accounted energy to a compatible metered load in another world. Support live delivery or bounded pre-funded export with visible remaining energy. |
 
-## Build and certify the network
+## Build and test the network
 
 1. Produce and use the first stable Field Lattice. The player can see whether inputs, electrical reserve or stability condition is holding up a batch.
 2. Prepare safe arrival areas on the Moon and Overworld. Use a pressurized destination at a hazardous site and wear the equipped suit when servicing exposed parts. Set each Phase Gate's public or private access, reserve policy, arrival pad and recovery endpoint. Pair and test the link. Show worst-case reserve and available arrival capacity before opening transport.
@@ -42,4 +42,4 @@ On a gate obstruction, low reserve, changed destination, or unsafe arrival, the 
 
 Represent multiblock segments as owned persistent modules with capacities and linked ports. Recompute affected parts on structural changes. Use graph summaries and bounded schedules for inactive regions, and preserve real accounting during split, merge and transfer. Prevent a giant structure from issuing work across unloaded regions without an explicit valid transfer record. Inspect through the same controller interface as a local factory.
 
-Test a two-world run performed solo and with two active operators. Cover linked paths that loop, a full receiving buffer, rapid reconnection, restart between export and receipt, authorization change in transit, obstructed landing, broken modules, and rebuilding a gate after certification. Check a baseline where the player reaches the finale with the minimum surface infrastructure, and verify that branches remain useful after the finale. [Energy](energy.md) · [Computing](computing.md) · [Architecture](../ARCHITECTURE.md)
+Test a two-world run performed solo and with two active operators. Cover linked paths that loop, a full receiving buffer, rapid reconnection, restart between export and receipt, authorization change in transit, obstructed landing, broken modules, and rebuilding a gate after a test. Check a baseline where the player reaches the finale with the minimum surface infrastructure, and verify that branches remain useful after the finale. [Energy](energy.md) · [Computing](computing.md) · [Architecture](../ARCHITECTURE.md)

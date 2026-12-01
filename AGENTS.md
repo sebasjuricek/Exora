@@ -9,3 +9,7 @@
 - Run `./gradlew build` for implementation changes. Add targeted unit tests or NeoForge GameTests where they cover meaningful behavior. Record the launch, multiplayer, and save/reload checks relevant to the change and note any checks still pending.
 - Update the affected design documents, content statuses, and [changelog](CHANGELOG.md). Identify known limitations and the next development task.
 - Use original assets or assets with documented permission. Keep atomic, exotic, and combat mechanics abstract and game-focused.
+
+# Developer Notes
+
+- Please make sure that all implemented items are compatible with Just Enough Items and the Patchouli Guidebook.

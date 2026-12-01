@@ -6,7 +6,7 @@
 
 Aircraft provide a player-controlled way to survey and link distant facilities. The Composite Layup Table and Curing Autoclave make lightweight Composite Panels. The Sensor Bench produces Sensor Modules for navigation and inspection. The Assembly Bench uses Basic Circuits, Copper Wire and Steel Rods for Control Modules. The flight assembly uses control hardware and calibrated sensors as separate inputs. In the Flight Hangar, a player fits the Survey Plane with its airframe, drive, controls, sensor and Flight Battery. The nearby Charge Bay pulls electrical power at a manageable rate.
 
-For certification, the server associates a player, craft, flight route and departure. The player launches a serviceable powered Survey Plane, flies past a Survey Beacon, returns the craft to the designated hangar zone and runs the service or inspection step. Successful takeoff, movement, route and landing are verified from craft state. Flight Telemetry becomes useful for subsequent laboratory work. A failed course leaves the player free to recover the craft and repeat the test. Survey Drones cover loaded waypoint routes with the Drone Dock and Flight Console. They reuse sensors and control hardware. [Aerospace Age](../ages/04-aerospace.md) · [Vehicles](vehicles.md) · [Robotics](robotics.md)
+A player may fly a Survey Plane past a beacon and return for a voluntary handling test. Telemetry provides diagnostics and never grants recipes or operating permissions. Survey Drones cover loaded waypoint routes with the Drone Dock and Flight Console. They reuse sensors and control hardware. [Aerospace Age](../ages/04-aerospace.md) · [Vehicles](vehicles.md) · [Robotics](robotics.md)
 
 ## From production to launch
 

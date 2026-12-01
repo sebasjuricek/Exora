@@ -48,7 +48,7 @@ If charge drops below the return reserve, the aircraft warns the pilot and maint
 
 Build the Flight Console, Suit Fitting Station and vacuum fittings from their physical components. Build the Launch Pad and Service Port from steel, Workshop Shaft Assemblies, Control Modules and Basic Circuits. At the Assembly Bench make a Starter Launch Frame with steel, composites and Fired Ceramic Tiles. The Flight Hangar combines that frame, a Flight Battery and a Control Module into a **Survey Rocket**. It assembles the **Pressurized Lander** from composites, steel and gaskets made from Resin Binder and wool.
 
-Fit a basic seal and a Life Support Module to the Exploration Suit. Fill reusable Air Cartridges at a powered Air Service Rack in a breathable area. The Life Support Test Chamber verifies the fitted Moon profile and opens a safe exit on interruption. Starter fittings use composites, steel, gaskets, circuits, cells and sensors. The same service equipment supports later suit qualifications.
+Fit a basic seal and a Life Support Module to the Exploration Suit. Fill reusable Air Cartridges at a powered Air Service Rack in a breathable area. The Life Support Test Chamber verifies the fitted Moon profile and opens a safe exit on interruption. Starter fittings use composites, steel, gaskets, circuits, cells and sensors. The same service equipment supports later suit diagnostics.
 
 Book the surveyed Moon beacon at the Flight Console. Reserve separate outbound and return Launch Charges prepared from reusable steel casings, charcoal and power. Carry a charged pack and enough air for the sortie. Land, collect the marked Selenite Regolith with an iron pickaxe and return to the dispatch pad. The cabin serves as the refuge, so surface construction can wait until Orbital. Test the round trip without any Atomic or Fusion stock and verify safe return after a blocked landing. [Mission lifecycle](../systems/aerospace.md)
 
@@ -76,7 +76,7 @@ The Suit Fitting Station gives the **Exploration Suit** power, utility, mobility
 
 ## Factory example
 
-A player links a wool farm to the Layup Table, then notices the autoclave competes with the main actuator line. They run two curing batches in the morning and let the Charge Bay fill the Survey Plane over the rest of the day. The plane flies out to a beacon on a nearby plain and returns with telemetry. After certification the player adds a Survey Drone so the same sensors can report distance and terrain data for their next outpost. In later ages, that factory can send Composite Panels to a laboratory and keep supplying portable tooling for remote installations.
+A player links a wool farm to the Layup Table, then notices the autoclave competes with the main actuator line. They run two curing batches in the morning and let the Charge Bay fill the Survey Plane over the rest of the day. The plane flies out to a beacon on a nearby plain and returns with telemetry. The player builds a Survey Drone so the same sensors can report distance and terrain data for their next outpost. In later ages, that factory can send Composite Panels to a laboratory and keep supplying portable tooling for remote installations.
 
 The Age V handoff supplies Composite Panels, Sensor Modules, Control Modules, verified Flight Telemetry and an attributed lunar specimen. The Flight Hangar, Charge Bay, and reusable survey tools continue to serve remote operations as the scientific base expands.
 

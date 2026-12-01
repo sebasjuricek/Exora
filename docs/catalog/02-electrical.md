@@ -18,7 +18,7 @@
 | Control Relay | Basic Circuit, Wound Coil and Electrical Contact on the Electronics Workbench. | Fuse Box and Mechanized controllers. |
 | Electric Motor | Wound Coil, Workshop Shaft Assembly and Formed Case at a crafting table. | Electric Pump and later actuators, motors and machine drives. |
 | Ash | Coal Generator byproduct. | Use in a vanilla-compatible aggregate recipe alongside Tailings. |
-| Crushed Copper and Crushed Iron | Ore Crusher from matching raw ore. Starter output is one concentrate and optional fixed tailings per raw ore by recipe. | Smelt the concentrate with vanilla or Electric Furnace. Tune yield during playtests. |
+| Crushed Copper and Crushed Iron | Ore Crusher from matching raw ore. One raw iron or copper produces two matching crushed items and one Tailings for 960 FE. | Smelt each crushed item to one ingot in a vanilla or Electric Furnace; two ingots per raw ore. |
 | Tailings | Ore Crusher secondary output. | Compact construction aggregate with ordinary stone or ash. |
 
 ## Blocks and machines
@@ -56,4 +56,4 @@
 | Rechargeable Work Light | Battery Cell, Basic Circuit, glass and copper parts. | Short-range work light for installation, repairs and outposts. |
 | Field Meter | Basic Circuit, Electrical Contact, Ceramic Insulator and Battery Cell. | Local FE test and fault diagnosis. |
 
-Leave broad armor families, large networks, remote regulation, process orchestration, multiple fuel chemistries and advanced storage modules to later design. The catalog uses each new component in a buildable early device before asking the player to produce it in quantity.
+The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment--proposed-balance) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The catalog uses each new component in a buildable early device before asking the player to produce it in quantity.

@@ -6,7 +6,7 @@
 
 Build a scientific complex that observes materials and changes how the factory makes them. Use the flight program's sensors and telemetry to build a calibrated instrument. Measure familiar samples, learn to formulate a process fluid, then manufacture a ceramic that insulates high-load equipment. Afterward the same complex can characterize new recipes and feed a steady supply of advanced materials into Fusion and off-world production.
 
-The manufacturing loop is **collect samples → calibrate and measure → improve the process → manufacture and qualify the material**. Operators balance a measured power supply, an instrument schedule, and fluid buffers. Material analysis, batch processing and a protected Cinder expedition form the required path. Atomic generation is elective.
+The manufacturing loop is **collect samples → calibrate and measure → improve the process → manufacture the material**. Operators balance a measured power supply, an instrument schedule, and fluid buffers. Material analysis is optional; batch processing and physical protection support a Cinder expedition. Atomic generation is elective.
 
 ## Progression
 
@@ -15,20 +15,20 @@ The manufacturing loop is **collect samples → calibrate and measure → improv
 | **V-1 · Instrument Calibration** | Power a Spectrum Analyzer and apply copper and steel references. | Stored instrument calibration. | Characterize samples. |
 | **V-2 · Characterization** | Measure quartz in a calibrated analyzer. | Practical material profile. | Explain properties and later calibration options. |
 | **V-3 · Field Ceramic Production** | Route Process Binder from a Wet Chemistry Vat to a Ceramic Kiln, load clay and quartz, and finish a batch of Field Ceramic. Manual transfer between machines works and a configured pipe route can repeat it. | Field Ceramic and an attributed successful Field Ceramic batch. | Access to insulating materials for later high-load components. |
-| **V-4 · Shield Suit Qualified** | Fit a Shield Powersuit, verify the Cinder profile in the chamber and install the Cinder kit on the Survey Rocket. | Verified protection and the initial Cinder permit. | Cinder extraction. |
+| **V-4 · Shield Suit** | Fit a Shield Powersuit and install the Cinder kit on the Survey Rocket; optionally test the suit in the chamber. | Physical protection and a rated craft. | Cinder extraction. |
 | **V-5 · Cinder expedition** | Fit a Shield suit and use a rated craft. | Return with Cinder Ferrite. | Supply Fusion field hardware. |
 
-A failed scan reports whether the instrument needs calibration, an available sample, sustained power, or output room. Output from jobs started under an authorized scope counts for that scope, including jobs served by shared pipes and power. Player-owned checkpoints persist when a block is moved. A relocated Analyzer must establish a new local calibration before issuing fresh data.
+A failed scan reports whether the instrument needs calibration, an available sample, sustained power, or output room. Measurements are optional diagnostics and grant no recipe or travel permission. A relocated Analyzer must establish a new local calibration before issuing fresh data.
 
 ## Suit Engineering and Cinder
 
 The Fitting Station shows compatible modules, air and charge. The Life Support Test Chamber verifies the fitted equipment's current environment profile. Routes check the protections and reserves used on the trip.
 
-| Frame | Assembly and qualification | Use and trade-off |
+| Frame | Assembly and physical protection | Use and trade-off |
 | --- | --- | --- |
-| Shield Powersuit · V | Ceramic-lined steel, Control Module, charged cell and standard life support. Qualify Cinder's heat and fictional exposure profile. | Cinder protection trades movement speed for shielding. A ceramic and composite route kit fits the existing Survey Rocket. |
-| Expedition Powersuit · VII | After useful Fusion power, fit composites, Heat-Shield Tiles, Seal Kits and a precision sensor. Qualify cold endurance and air reserve. | Reach Nacre in the deep-range Survey Rocket. Extra reserve and a utility slot support long surveys at the cost of mobility modules. |
-| Phase Powersuit · VII | After Nacre return and the first Nacre Alloy batch, shape an alloy frame with Field Coil, precision board and Seal Kits at a Nanofabricator. Qualify the Prism interference profile. | Stabilize the wearer on Prism at a high electrical draw. Fit an alloy and field-component route kit to the same deep-range craft. |
+| Shield Powersuit · V | Ceramic-lined steel, Control Module, charged cell and standard life support. Fit modules rated for Cinder heat and fictional exposure. | Cinder protection trades movement speed for shielding. A ceramic and composite route kit fits the existing Survey Rocket. |
+| Expedition Powersuit · VII | Fit composites, Heat-Shield Tiles, Seal Kits and a precision sensor. Fit cold protection and sufficient air reserve. | Reach Nacre in the deep-range Survey Rocket. Extra reserve and a utility slot support long surveys at the cost of mobility modules. |
+| Phase Powersuit · VII | Shape an alloy frame with Field Coil, precision board and Seal Kits at a Nanofabricator. Fit protection for Prism interference. | Stabilize the wearer on Prism at a high electrical draw. Fit an alloy and field-component route kit to the same deep-range craft. |
 
 Cinder has a marked ferrite outcrop within reach of the starting beacon. Mine with a steel tool and return with the expedition receipt. Prior materials supply every fitting and the route kit. Rebuild lost frames with the same inputs. Air cartridges, standard cells and compatible service modules transfer between frames.
 
@@ -49,9 +49,9 @@ Field Ceramic can be made entirely with inputs from the Overworld or Nether. Qua
 
 ## Configurable Atomic Reactor
 
-After a ceramic batch and a ceramic comparison at the Spectrum Analyzer, Core Engineering grants a controller built from an Industrial Controller, Field Ceramic and a Sensor Module. Build the minimum ceramic-lined casing with a fictional Token Core slot, heat port and rated electrical output. Add shielding banks, casing segments or heat ports to trade room and service capacity for output and reserve. The plant uses the existing industrial heat loop or a standalone buffer. The game recipe for catalyst uses redstone and quartz at the calibrated lab. Form reusable Token Cores with the catalyst and ceramic shells at the Kiln and Assembly Bench. Service spent shells with fresh catalyst and power.
+Build a reactor controller from an Industrial Controller, Field Ceramic and a Sensor Module. Build the minimum ceramic-lined casing with a fictional Token Core slot, heat port and rated electrical output. Add shielding banks, casing segments or heat ports to trade room and service capacity for output and reserve. The plant uses the existing industrial heat loop or a standalone buffer. The game recipe for catalyst uses redstone and quartz at the calibrated lab. Form reusable Token Cores with the catalyst and ceramic shells at the Kiln and Assembly Bench. Service spent shells with fresh catalyst and power.
 
-The panel has Ready, Running, Cooling and Service states with Start, Pause and Safe Stop. A short checklist shows the current blocker. Fictional radiation uses readable local exposure bands. Contamination appears as tagged residue near a service fault. A Cleanup Station from a filter, ceramic housing and Basic Circuit collects residue into a service buffer. Server presets tune exposure and faults. The chamber qualifies equipment by its fitted profile and reserves even when local hazards are disabled.
+The panel has Ready, Running, Cooling and Service states with Start, Pause and Safe Stop. A short checklist shows the current blocker. Fictional radiation uses readable local exposure bands. Contamination appears as tagged residue near a service fault. A Cleanup Station from a filter, ceramic housing and Basic Circuit collects residue into a service buffer. Server presets tune exposure and faults. The chamber optionally reports the fitted profile and reserves even when local hazards are disabled.
 
 ## Energy and routing
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refined the proposed Electrical manufacturing, ore-doubling and Engineer’s rechargeable equipment design; reviewed applied technologies and removed artificial technology gates. No new gameplay is implemented.
+
 - Added an inventory and progress panel, a visible ram and stock, local redstone pause, and comparator output to the Mechanical Press. Added the optional Patchouli guidebook and direct JEI recipe access. [Workshop controls](docs/ages/01-workshop.md)
 
 - Removed the former Electrical grid and research progression. Workshop manufacturing remains available through physical inputs and equipment. The new Electrical approach is a [design proposal](docs/ages/02-electrical.md).

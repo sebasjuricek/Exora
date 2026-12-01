@@ -7,7 +7,7 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
 | Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
 | Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop with actual recipes, an illustrated setup and planned age chapters. |
-| Electrical redesign | Proposed specification | Review the [Electrical specification](ages/02-electrical.md#development-phases-and-acceptance) before starting phase A. |
+| Electrical redesign | Proposed specification | Review [phases A–F](ages/02-electrical.md#development-phases-and-acceptance), including ore doubling and nine Engineer’s pieces, before implementation. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
