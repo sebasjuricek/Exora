@@ -1,0 +1,20 @@
+{
+  "category": "exora:workshop",
+  "name": "Pause and recover work",
+  "icon": "exora:hand_crank",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "If the panel says output blocked, make space in the output. A lever beside the press pauses strokes until switched off. No crank means the drive is missing or misplaced. The press keeps its reserved blank and work through pauses and restarts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The job starter can cancel and reclaim the reserved blank. Queued blanks remain in the input slot. Sneak-use with an empty hand to unload queued blanks. Mining the press with a pickaxe returns the press and its contents and detaches the crank."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Point a hopper down into the press to feed it. A hopper below takes plates. A comparator measures the output slot. Look up Mechanical Pressing in JEI to see the available materials and stroke counts."
+    }
+  ]
+}

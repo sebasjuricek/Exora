@@ -1,0 +1,12 @@
+{
+  "category": "exora:aerospace",
+  "name": "Leave the ground",
+  "icon": "minecraft:spyglass",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Build a survey aircraft with actuators, controls and light materials. Reuse equipped flight systems for the first vacuum-safe expedition and sample return."
+    }
+  ]
+}

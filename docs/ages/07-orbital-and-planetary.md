@@ -1,6 +1,6 @@
 # Age VII · Orbital and Planetary
 
-**Status** — Proposed. The campaign enters this age after **Fusion Works Certified**. Detailed content names, route parameters, and balancing values are provisional.
+**Status** — Proposed. Deep-range parts, sealed transport and carried reserves support these expeditions.
 
 The player becomes an expedition engineer. The first industrial expedition leaves a known home grid, carries a finite manifest, and turns a dangerous site into a dependable second factory. The repeatable loop is plan a route, pack supplies, travel, establish protection, process local resources, and ship the parts or supplies that each site makes best. Orbit, asteroids, stations, and other planets add choices once this loop works on the Moon.
 
@@ -8,24 +8,24 @@ The player becomes an expedition engineer. The first industrial expedition leave
 
 ### VII-1 · Deep routes and habitat preparation
 
-Learn **Expedition Planning** after Fusion Works Certified. Mount the VI Launch Assembly on the IV Survey Rocket and reuse the Pressurized Lander. Qualify the Expedition Powersuit for Nacre. Use a steel tool on its first marked Nacre Mineral deposit, then return it with the flight and specimen receipt. Process it with steel and Field Ceramic at the Industrial Furnace to make **Nacre Alloy**. The alloy opens Phase Powersuit fabrication and the Prism route kit. Both routes use marked beacons and independent return reserves.
+Mount the VI Launch Assembly on the IV Survey Rocket and reuse the Pressurized Lander. Qualify the Expedition Powersuit for Nacre. Use a steel tool on its first marked Nacre Mineral deposit, then return it with the flight and specimen receipt. Process it with steel and Field Ceramic at the Industrial Furnace to make **Nacre Alloy**. The Phase Powersuit and Prism route kit use the alloy. Both routes use marked beacons and independent return reserves.
 
 Expedition Planning also grants Pressure Hull, Airlock, Atmosphere Controller, Survey Instrument and Solar Mast. Return to the established lunar beacon with the starter Exploration Suit or a qualified higher frame, charged Flight Batteries, air and the shelter kit. Pack steel, Field Ceramic and Basic Circuits for the Field Furnace. The console keeps return and emergency reserves separate. Carried charge can finish the first habitat trial and furnace batch in darkness.
 
 ### VII-2 · Safe Shelter
 
-Study **Habitat Engineering** using the prior life-support certification and a new Survey Instrument reading taken at the landing site. The hand-held instrument, made from a Sensor Module and a Basic Circuit and powered by a rechargeable Lead-Free Cell, reports pressure, temperature risk, gravity class, and sky exposure. Each reading offers a practical building cue. Low pressure requires a sealed boundary, difficult thermal bands increase suit or habitat demand, and reduced gravity changes movement and vehicle handling.
+The hand-held Survey Instrument, made from a Sensor Module and a Basic Circuit and powered by a rechargeable Battery Cell, reports pressure, temperature risk, gravity class, and sky exposure. Each reading offers a practical building cue. Low pressure requires a sealed boundary, difficult thermal bands increase suit or habitat demand, and reduced gravity changes movement and vehicle handling.
 
 1. Enter the Lander to recover energy and replace Air Cartridges. Its small cabin supplies a safe staging room while building. Set a distinct outdoor route to the Airlock and keep a charged reserve in the cabin.
 2. Enclose a room with Pressure Hull and Airlock blocks. Use Field Ceramic and Composite Panels for the pressure shell and a Seal Kit for replaceable door seals. The Atmosphere Controller uses power and installed Air Cartridges to fill a bounded room. It displays room capacity, leaks, pressure, and backup time. A charge or air shortage drops the warning level before automatic safe shutdown.
-3. Unpack the Solar Mast, made from Age II electrical parts and Age IV sensors, and connect it through earlier wiring and storage. The Atmosphere Controller accepts the carried Flight Battery in its service slot and can start in the shade or during darkness. Age IV Flight Systems already supplies that battery and its charger. Solar output depends on sky access and the destination's daylight cycle. A second mast or a stock of charged Flight Batteries keeps the habitat operating through longer interruptions. A previously unlocked Battery Bank may replace manual battery exchanges.
+3. Unpack the Solar Mast, made from Age II electrical parts and Age IV sensors, and connect it through earlier wiring and storage. The Atmosphere Controller accepts the carried Flight Battery in its service slot and can start in the shade or during darkness. Age IV Flight Systems already supplies that battery and its charger. Solar output depends on sky access and the destination's daylight cycle. A second mast or a stock of charged Flight Batteries keeps the habitat operating through longer interruptions. A Battery Bank may replace manual battery exchanges.
 4. Demonstrate one stable occupied pressure cycle and a successful Airlock operation at the same site. Safe interior rooms support normal player movement and suit servicing. An Exploration Suit with fitted life support is required outside the pressure boundary.
 
 Habitat volume is a build constraint the controller can explain. Larger settlements connect independent sections with Airlocks. Opening an internal service door or detaching a cable reports the affected section. The sealed Lander remains the first fallback shelter.
 
 ### VII-3 · Local Industry
 
-Learn **Extraterrestrial Materials** by presenting a Selenite Regolith sample at the Research Bench with a Survey Instrument location record and habitat evidence. The research unlocks local processing, optical uses for Selenite Glass, and field servicing. The starter biome exposes a guaranteed accessible selenite deposit within the landing area's exploration range. Mark a route on the map, collect regolith with a standard iron pickaxe or an Age VI tool, and bring it back to the shelter.
+The starter biome exposes a guaranteed accessible selenite deposit within the landing area's exploration range. Mark a route on the map, collect regolith with a standard iron pickaxe or an Age VI tool, and bring it back to the shelter.
 
 - Install a powered **Field Furnace** consisting of a Steel frame, a Field Ceramic lining, and a Basic Circuit. Feed it Selenite Regolith to make **Selenite Glass**. The furnace accepts standard electrical service delivered from the habitat grid or a dedicated circuit and can run in an unpressurized machine bay. Its recipes also fuse cracked Selenite Glass back into usable glass and perform a subset of earlier heat processes at remote sites. Confirm the glass recipe ran at the Moon site.
 - Make a **Pressure Window** from Selenite Glass and Seal Kits. Its sealed transparent face works in a habitat or vehicle. Fit a **Lens Stack** made from Selenite Glass and a Sensor Module to improve survey arrays, relay optics, and flight beacons.
@@ -33,11 +33,11 @@ Learn **Extraterrestrial Materials** by presenting a Selenite Regolith sample at
 
 Power the furnace on a separate branch with circuit priority where protection is needed. A factory outage should stall the furnace while the habitat stays on its reserved service. Keep furnace output chests accessible and use earlier filtered belts or robotic jobs to take fresh glass to the window and optics benches. Store intermediate stocks locally so mined regolith remains useful even when no launch is scheduled.
 
-### VII-4 · Off-World Industry Certified
+### VII-4 · Off-world restock
 
-Learn **Supply Operations** after the first local production run. Use a **Supply Beacon** from a Sensor Module, Lens Stack, and Basic Circuit to designate the habitat's receiving inventory and display route availability. Establish a documented subsequent Overworld-to-Moon delivery with the same site. Dock with enough empty receiving capacity and complete the unload. A piloted round trip satisfies this step. Scheduled Freight automates the delivery with a Cargo Capsule.
+Use a **Supply Beacon** from a Sensor Module, Lens Stack, and Basic Circuit to designate the habitat's receiving inventory and display route availability. Establish a documented subsequent Overworld-to-Moon delivery with the same site. Dock with enough empty receiving capacity and complete the unload. A piloted round trip satisfies this step. Scheduled Freight automates the delivery with a Cargo Capsule.
 
-The Research Bench reads three server records for the same progression owner and registered Moon site. It requires successful shelter operation, a locally completed Selenite Glass batch, and a subsequent delivered supply manifest. Bring the site to current safe pressure to run the commissioning check. Also verify a returned Prism Crystal specimen from a qualified Prism sortie. Its marked deposit is mineable with steel tools. The bench then awards **Off-World Industry Certified** and opens Exotic Resonance. The Moon power branch, safe airlock, and service dock provide the staging ground for installing a first stellar exporter.
+A safe shelter, local glass production and a restock make a usable off-world site. The Prism expedition supplies Prism Crystal. The same habitat, power and docks can support a stellar exporter.
 
 ## Infrastructure and constraints
 
@@ -54,9 +54,9 @@ The flight lifecycle runs from packing to a committed departure, then arrival an
 
 A stranded pilot can use a clearly marked recovery service at the Lander or Supply Beacon after destination safety checks. The rescue returns eligible players to a previously authorized safe shelter. The stranded vehicle and cargo remain tied to one salvage or pending shipment record. Expired Air Cartridges give staged visual and audio warnings, and the cabin or habitat gives a reliable re-entry target.
 
-## Technology unlocks
+## Additional equipment
 
-| Research branch | What the player builds and gains |
+| Application | What the player builds |
 | --- | --- |
 | **Orbital Surveying** | Fit Lens Stacks, a Control Module, and charged batteries into a Survey Satellite. The Flight Console uses its pass windows to reveal orbit transfer routes and scan asteroid targets. A Station Hub with Pressure Hull, an Airlock, a Docking Collar, and arrays becomes a pressurized transfer point. The first transfer brings a pressurized starter cabin and its reserve from a prior surveyed site. |
 | **Asteroid Prospecting** | A verified satellite survey reveals a route to the **Talus Belt**. Bring a Survey Instrument and portable shelter to an anchored transit point. Hand-mine nickel-bearing stone or deploy a powered Mining Head built from Steel, a Linear Actuator, and a Sensor Module. Bolt its ore buffer to a surveyed outcrop and configure the working face and stock limit. It stops if its buffer is full, the surveyed deposit is depleted, or the equipment has lost its anchor. Process it in the Field Furnace to recover **Nickel Concentrate**. An Industrial Furnace combines the concentrate with Steel to make **Nickel Alloy**, a durable substitute in heavy drive housings and cold-zone machine casings. |
@@ -65,7 +65,7 @@ A stranded pilot can use a clearly marked recovery service at the Lander or Supp
 | **Orbital Fabrication** | Install an Orbital Fabricator on a supplied Station Hub. Use earlier Control Modules and ceramic heat equipment to make correctly shaped lightweight frames and large station panels from transported metal or asteroid ore. An Orbital Shipyard assembles modular spacecraft from those panels, surveyed route data, hab modules, drive assemblies, and cargo frames. |
 | **Planetary Engineering** | Use a Survey Satellite to chart **Tessera**, a cold destination with accessible local ice and limited solar windows. Establish buffered thermal service and an Atmosphere Controller. An Environment Station combines Survey Instrument readings and a registered district outline. A Terraforming Array spends power, water and Field Ceramic panels to condition a covered work zone. Suit or habitat protection still covers work outside verified safe areas. |
 
-In orbit, dock a Station Hub to the registered rendezvous marker and use independent habitat modules for crew and freight. The shipyard takes stocked shipping orders rather than pulling from a crew reserve. The Tessera starter study uses the Environment Station to compare a conditioned zone with ambient readings. The array has service ports for the existing V thermal plant, so players can schedule work around periods of generation and cover interruptions with batteries. Later cosmic projects can link several commissioned zones.
+In orbit, dock a Station Hub to the registered rendezvous marker and use independent habitat modules for crew and freight. The shipyard takes stocked shipping orders rather than pulling from a crew reserve. The Tessera starter study uses the Environment Station to compare a conditioned zone with ambient readings. The array has service ports for the existing V thermal plant, so players can schedule work around periods of generation and cover interruptions with batteries. Later cosmic projects can link several operating zones.
 
 The industrial expedition reuses VI precision fabrication, IV launch hardware and hangars, Flight Batteries and control electronics, III routes and actuators, and II circuits. A possible long-lived layout keeps high-volume Steel and circuits in the Overworld, builds pressure and optical products on the Moon, and adds orbital stages for heavy cargo and deep-space plans.
 
@@ -91,7 +91,7 @@ An optional **Aurora Lens Pod** gives the Meridian a bright violet-white laser s
 
 ## Factory example
 
-Build an Overworld maintenance hangar beside a Steel, component, and circuit line. Set its dispatch buffer to hold Air Cartridges, Seal Kits, and spare batteries. Land with a Survey Rocket and a basic shelter pallet. Route one Solar Mast circuit to the Atmosphere Controller and an air refill bay, and route the workshop branch to the Field Furnace and optics bench. Dig a short selenite trench near the marked return beacon and carry the first batch by hand. Use its glass to add sightlines and beacon optics, then return home and fly a restock through the verified receiving inventory. Once the Moon settlement is certified, freight capsules and a rover can take over that route.
+Build an Overworld maintenance hangar beside a Steel, component, and circuit line. Set its dispatch buffer to hold Air Cartridges, Seal Kits, and spare batteries. Land with a Survey Rocket and a basic shelter pallet. Route one Solar Mast circuit to the Atmosphere Controller and an air refill bay, and route the workshop branch to the Field Furnace and optics bench. Dig a short selenite trench near the marked return beacon and carry the first batch by hand. Use its glass to add sightlines and beacon optics, then return home and fly a restock through the verified receiving inventory. Once the receiving bay works, freight capsules and a rover can take over that route.
 
 ## Survival checks
 
@@ -100,7 +100,7 @@ Build an Overworld maintenance hangar beside a Steel, component, and circuit lin
 - Vary solar access and breach a pressure hull. Verify clear warnings, reserve-backed recovery, bounded room validation, safe Airlock operation, and suit requirements outside the boundary.
 - Complete the Field Furnace batch using nearby resources, then deliver a subsequent cargo manifest in a piloted craft. A finished glass item made elsewhere, a booked shipment, or another player's machine event cannot substitute for a verified site record.
 - Follow the Talus Belt and Tessera routes using Moon-qualified flight and pressure equipment. Verify asteroid nickel can be harvested by hand and Tessera's first stable work zone can be supplied from an earlier thermal plant.
-- Complete commissioning with no satellite, station, Cargo Capsule, Rover, or other specialized facilities. Test shared read access and explicit permission for shared import and operation.
+- Test a local glass run and restock without a satellite, station, Cargo Capsule, Rover, or other specialized facilities. Test shared read access and explicit permission for shared import and operation.
 
 - Prove the station service window and arena checks, then close the window during a pending request and verify that charge settles once. Run the Meridian through all three modes with a loaded utility bay and low charge. Verify that a disabled Aurora Lens Pod leaves road, hover and flight service available.
 

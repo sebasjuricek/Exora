@@ -20,6 +20,12 @@ repositories {
 
 dependencies {
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
+    if (providers.gradleProperty('withPatchouli').isPresent()) {
+        runtimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+    }
+    if (providers.gradleProperty('withJei').isPresent()) {
+        runtimeOnly "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
+    }
     gameTestImplementation sourceSets.main.output
 }
 
@@ -62,6 +68,7 @@ tasks.named('processResources') {
         minecraft_version: minecraft_version,
         neo_version: neo_version,
         jei_version: jei_version,
+        patchouli_version: patchouli_version,
         loader_version_range: loader_version_range,
         mod_id: mod_id,
         mod_name: mod_name,

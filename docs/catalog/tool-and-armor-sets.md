@@ -4,10 +4,10 @@ Workshop uses vanilla equipment and the implemented Workshop Hammer. The propose
 
 ## Access and manufacturing
 
-| Age and set | Unlock and production | Trade-off and upkeep |
+| Age and set | Manufacturing and inputs | Trade-off and upkeep |
 | --- | --- | --- |
 | I · Vanilla iron and leather | Use normal survival crafting and smelting. The Workshop Hammer forms blanks for industry. | Iron is the repairable field baseline. Leather is light and accessible. |
-| II · Copper-Ceramic Electric | Portable Power after Stored Charge and a charging cycle. Form iron heads and iron or copper plates, then fit Fired Ceramic Tile, a Circuit Bench control board and removable Lead-Free Cell at the Electrical Test Stand. | Charge enables the active mode. Depleted tools keep manual operation. Basic wearable protection remains available with depleted cells. |
+| II · Copper-Ceramic Electric | Portable Power after Stored Charge and a charging cycle. Form iron heads and iron or copper plates, then fit Fired Ceramic Tile, a Electronics Workbench control board and removable Battery Cell at the Electrical Test Stand. | Charge enables the active mode. Depleted tools keep manual operation. Basic wearable protection remains available with depleted cells. |
 | III · Foundry Steel | Foundry Ready. Use the Power Lathe for forged heads, the Mechanical Press for armor panels and the Assembly Bench for Workshop fittings and straps. | Passive durability and work stability. Weight costs sprint and climbing agility. Service at the Assembly Bench with steel stock. |
 | IV · Composite Weave | Flight Instrumentation and a successful composite cure. Lay up fiber and resin, cure Composite Panels, then fit steel edges, sensors and a removable pack at the Fitting Station. | Low mass helps flight and mobility. Thin edges wear faster in sustained hard-rock work. Replace the edge separately from the frame. |
 | V · Field Ceramic | Field Materials and a successful ceramic batch. The Ceramic Kiln makes liners and edges, the Press and Assembly Bench make steel cores, and the Fitting Station attaches seals and power sockets. | Works around heat and fictional residue. Ceramic needs repair after repeated heavy impacts. Offers hazard assistance for industry and can supply parts for the specialized Shield frame. |

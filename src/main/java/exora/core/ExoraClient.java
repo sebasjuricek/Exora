@@ -2,8 +2,8 @@ package exora.core;
 
 import exora.energy.client.HandCrankRenderer;
 import exora.industry.WorkshopMachines;
-import exora.science.WorkshopResearch;
-import exora.science.client.ResearchBenchScreen;
+import exora.industry.client.MechanicalPressRenderer;
+import exora.industry.client.MechanicalPressScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -18,15 +18,17 @@ public final class ExoraClient {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
+        event.register(MechanicalPressRenderer.RAM_MODEL);
     }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(WorkshopResearch.MENU.get(), ResearchBenchScreen::new);
+        event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(WorkshopMachines.HAND_CRANK_ENTITY.get(), HandCrankRenderer::new);
+        event.registerBlockEntityRenderer(WorkshopMachines.PRESS_ENTITY.get(), MechanicalPressRenderer::new);
     }
 }

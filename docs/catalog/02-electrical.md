@@ -1,60 +1,59 @@
 # Content catalog · Age II · Electrical
 
-**Implemented** marks playable content. **Route** identifies the required electrical commissioning path. **Technology unlock** identifies a standard age technology available through its listed prerequisites. **Reused** entries are earlier or vanilla inputs. See the [age specification](../ages/02-electrical.md#progression) for checkpoint definitions.
+**All entries are proposed.** These are the initial buildable entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
 
-## Materials, components, and machines
+## Materials and components
 
-| Entry | Status and unlock | Inputs or source | Outputs and users |
-| --- | --- | --- | --- |
-| Redstone, clay, paper, string, fuel | Reused · survival | Overworld mining, clay deposits, crafted paper, vanilla thread and fuel | Electrical research and circuits, insulators, cable wraps, and fuel-burning systems. |
-| Pressed Plates and Workshop Shaft Assembly | Reused Age I content · Workshop Commissioned | Metal Blank in a Mechanical Press, and early shaft assembly crafting | Dynamo, wire, housings, machinery, and later machinery. |
-| Wire Jig | Implemented · Route II-1 | Iron stock, Workshop Hammer during forming, copper plate guides | Unpowered tool for drawing wire. A manual coil option uses wire and iron fittings. |
-| Copper Wire | Implemented · Route II-1 | Copper Pressed Plate and Workshop Hammer | Contacts, Basic Circuits, cable, meters, and coils. |
-| Insulated Cable | Implemented · Route II-1 | Copper Wire wrapped with paper and string | A crafting component for machine wiring and Low-Voltage Cable. |
-| Fired Ceramic Tile | Implemented · Route II-1 | Vanilla Brick and Workshop Hammer, or a bulk batch in the Workshop Kiln | Insulating substrate for Basic Circuits, cells, and instrumentation. |
-| Circuit Bench | Implemented · Route II-1 | Pressed Plate, Insulated Cable, Fired Ceramic Tile, redstone | Low-voltage workstation for Basic Circuits and later small electrical components. |
-| Basic Circuit | Implemented · Route II-3 | Copper Wire, redstone, Fired Ceramic Tile, powered Circuit Bench | Grid commissioning proof and basic electronic control in Age III and beyond. |
-| Wound Coil | Proposed · Technology unlock · Electromechanical Drives | Copper Wire and iron fittings at a crafting table or Winding Station | Motor drives, pump actuators, probe heads, and later controls. The manual route avoids a dependency on making the machine first. |
-| Winding Station | Proposed · Technology unlock · Electromechanical Drives | Basic Circuit, shaft hardware, coil, plates, electrical power | Draws wire in batches and winds coils for repeated manufacturing. |
-| Ore Washer, Washed Ore and Settled Grit | Proposed · Technology unlock · Wet Processing | Raw ore or Ore Concentrate, clean water, low-voltage work | Washed Ore smelts in a Furnace. Settled Grit can supplement aggregate for Mechanized road blocks and repaired refractory casings. |
-| Intake Pump and Fluid Pipe | Proposed · Technology unlock · Wet Processing or Steam Services | Copper or iron plates for pipe, plus Wound Coil or vanilla-workable pump parts for the intake | Carries water from a suitable source to washers or boilers. The two branches provide an alternate coil or simple intake recipe if Electromechanical Drives is skipped. |
-
-## Generation, distribution, and storage
-
-| Entry | Status and unlock | Inputs or source | Outputs and users |
-| --- | --- | --- | --- |
-| Mechanical Dynamo | Implemented · Route II-1 | Workshop Shaft Assembly, Copper Wire, Pressed Plates, and fasteners | Converts Hand Crank work to low-voltage power. A short integrated reserve supports the first metered job. |
-| Low-Voltage Cable | Implemented · Route II-1 | Insulated Cable and iron fittings | Placeable electrical link from a source to a supported sink. Compatible with the meter and grid accessories. |
-| Power Meter | Implemented · Route II-1 | Copper Wire, redstone, and housing | Shows the most recent accepted transfer. Records a qualifying route under useful load. |
-| Lead-Free Cell | Proposed · Technology unlock · Stored Charge | Pressed Plate case, Fired Ceramic Tile, redstone, Copper Wire in Circuit Bench | Rechargeable capacity for Battery Banks and removable equipment or vehicle cells. Assembles empty. |
-| Battery Bank and Charging Dock | Proposed · Technology unlock · Stored Charge | Pressed Plate housing, Basic Circuit, cell contacts, and a live supply | The bank adds grid capacity; the dock charges portable cells. |
-| Circuit Breaker and Load Priority Relay | Proposed · Technology unlock · Grid Protection | Insulated Cable, Basic Circuit, and metal housing | Isolates unsafe or overloaded segments and allocates constrained throughput deliberately. |
-| Electric Drive Motor | Proposed · Technology unlock · Electromechanical Drives | Wound Coil, Basic Circuit, Pressed Plates, Shaft Assembly, low-voltage input | Drives existing Workshop press, or Millstone under a load budget. |
-| Steam Boiler, Rated Steam Pipe, and Relief Valve | Proposed · Technology unlock · Steam Services | Ceramic and copper structure, water, vanilla burnable fuel | Makes and delivers game steam, buffers small interruptions, and safely vents surplus pressure. |
-| Steam Engine | Proposed · Technology unlock · Steam Services | Workshop Shaft Assembly, Pressed Plates, steam supply | Provides sustained mechanical work to Workshop machines or the Mechanical Dynamo. |
-| Compact Fuel Generator | Proposed · Technology unlock · Backup Generation | Pressed Plates, Copper Wire, insulated fittings, burnable vanilla fuel | Standalone low-voltage generation for temporary or backup use. |
-
-## Research, instrumentation, and transport
-
-| Entry | Status and unlock | Inputs or source | Outputs and users |
-| --- | --- | --- | --- |
-| Electrical Fundamentals | Implemented · Route II-1 | Research Bench, Workshop Commissioned, copper Pressed Plate, vanilla redstone | Unlocks starter grid equipment and electronics. |
-| Metered Power and Circuit Production | Implemented · Route II-2 and II-3 | Recorded route draw and completed Basic Circuit job | Evidence for work, electrical branches, and commissioning. |
-| Grid Commissioned | Implemented · Route II-4 | Qualifying metered route and completed circuit, evaluated at the Research Bench | Opens Age III while leaving the player with a usable grid and controller stock. |
-| Electrical Test Stand | Proposed · Technology unlock · Electrical Instrumentation | Basic Circuit, Power Meter, Pressed Plates, electrical supply, component under test | Tests cells, circuits, and motors; manufactures Probe Heads and generates Load Trace reports. |
-| Probe Head and Load Trace | Proposed · Technology unlock · Electrical Instrumentation | Contact and coil for probe; measured component under load for report | Probe serves as a diagnostic or later sensor input. Trace supports elective research. |
-| Powered Cart | Proposed · Technology unlock · Local Haulage | Iron frame, Basic Circuit, shaft assembly, removable charged cell, existing rail | Local bulk transport on rail. A hopper loads or unloads a parked cart. |
-
-## Rechargeable tools, armor and field equipment
-
-The Copper-Ceramic Electric set begins the [material equipment progression](tool-and-armor-sets.md). The [industrial product catalog](industrial-products.md) lists site power, water and service variants.
-
-**Portable Power** follows Stored Charge and a completed charging cycle. The Circuit Bench makes a common control board with a Basic Circuit and Wound Coil. Fit it with a Lead-Free Cell socket and a Pressed Plate housing at the Electrical Test Stand. Vanilla tools and charger-independent spares remain useful far from a grid.
-
-| Content | Manufacturing route | Utility and trade-off |
+| Item | Proposed supply and baseline yield | First uses |
 | --- | --- | --- |
-| Electric pickaxe, axe, shovel and hoe | Fit interchangeable iron heads and the shared powered grip at the Test Stand. | Select single-block, vein-assist, felling, clearing or tilling profiles as appropriate. Range and charge cost are shown before activation. A depleted grip keeps basic manual use. |
-| Electric sword | Fit an iron blade and a protected powered grip. | Optional pulse mode trades charge for a short game-only knockback effect against mobs. |
-| Electric helmet, chestplate, leggings and boots | Copper wiring, ceramic tiles and Pressed Plates become four independently serviceable frames with cell sockets. | Helmet powers a lamp, chest distributes charge, leggings assist sprinting and boots soften falls. Each piece works independently. Extra frames increase carrying weight and consume cells when active. |
-| Jobsite battery, work light and portable pump | House cells, a Basic Circuit and coil or lamp in the Test Stand's portable fixtures. | Light a site and transfer water or low-voltage power in bounded amounts. Priority cutoffs leave the reserve required for retrieval. |
-| Diagnostic probe and portable charger | Add Probe Heads or Insulated Cable to the service frame. | Inspect a cable or charge one compatible cell from a carried pack. Both ends meter charge. |
+| Copper Wire | Workshop Hammer and Copper Pressed Plate make 2. Wire Mill and a copper plate make 6. | Local Cable, contacts, coils, circuit traces. |
+| Insulated Cable | One Copper Wire, one paper and one string make 2. | Cable blocks, battery and machine wiring. |
+| Ceramic Insulator | Fire vanilla clay into a brick and shape it with the Workshop Hammer. Electric Furnace later batch-fires the same clay. | Terminals, maker trays, capacitor cores and fuse housings. |
+| Formed Case | Electric Press shapes an Iron Pressed Plate with a vanilla iron nugget as an assembly fitting. | Battery, pump and machine housings. |
+| Contact Strip | Electric Press stamps one Copper Pressed Plate into two strips. | Relays, portable tool sockets, contacts and fuse stock. |
+| Electrical Contact | Electronics Workbench uses a Contact Strip and copper wire to make two contacts. | Fuse Box, switches, battery and Basic Circuit. |
+| Wound Coil | Two Copper Wire and an iron nugget on the Electronics Workbench. | Electric Motor, capacitors and high-rate power hardware. |
+| Capacitor | Ceramic Insulator, Electrical Contact and Copper Wire on the Electronics Workbench. | Battery Bank, Control Relay, power smoothing on later machines. |
+| Basic Circuit | Ceramic Insulator, Copper Wire, Electrical Contact and vanilla redstone on the Electronics Workbench. | Controls, docks, sensors and later machines. |
+| Control Relay | Basic Circuit, Wound Coil and Electrical Contact on the Electronics Workbench. | Fuse Box and Mechanized controllers. |
+| Electric Motor | Wound Coil, Workshop Shaft Assembly and Formed Case at a crafting table. | Electric Pump and later actuators, motors and machine drives. |
+| Ash | Coal Generator byproduct. | Use in a vanilla-compatible aggregate recipe alongside Tailings. |
+| Crushed Copper and Crushed Iron | Ore Crusher from matching raw ore. Starter output is one concentrate and optional fixed tailings per raw ore by recipe. | Smelt the concentrate with vanilla or Electric Furnace. Tune yield during playtests. |
+| Tailings | Ore Crusher secondary output. | Compact construction aggregate with ordinary stone or ash. |
+
+## Blocks and machines
+
+| Block | Suggested recipe resources | Inventory and interfaces |
+| --- | --- | --- |
+| Dynamo | Workshop Shaft Assembly, two Workshop iron plates, two hand-made Copper Wire, two Ceramic Insulators, iron fasteners. | Front mechanical port for crank or adjacent engine, rear FE output, reserve readout. |
+| Coal Generator | Iron plates, Workshop Shaft Assembly, Copper Wire, ceramic and vanilla Furnace. | Fuel and ash slots, burn state, work reserve, sided FE export. |
+| Local Cable | Insulated Cable, one Ceramic Insulator and an iron nugget make 4. | Connected faces and 32 FE/t shared transfer per block. |
+| Reinforced Cable | Two Insulated Cable, one Copper Pressed Plate, one Ceramic Insulator and a Formed Case make 4. | 128 FE/t shared transfer per block. |
+| Electric Press | Iron plates, copper wiring, Workshop Shaft Assembly, two Ceramic Insulators and a cobblestone base. | Blank and fitting inputs, formed output, FE port, powered ram. Standard recipe can run before electronics. |
+| Electric Furnace | Furnace, iron plates, two Ceramic Insulators and Copper Wire. | Recipe input and output, FE port, temperature indicator. |
+| Ore Crusher | Iron plates, Formed Case, Workshop Shaft Assembly, Electric Motor and stone jaw fixture. | Raw ore input, concentrate and tailings outputs, FE connection. |
+| Wire Mill | Iron plates, Workshop Shaft Assembly, Contact Strip, insulated wire and ceramic fixture. | Copper plate input and wire output, visible roller and FE port. |
+| Electronics Workbench | Copper Wire, Contact Strip, Ceramic Insulators, paper and iron plates. | Component inputs, output and simple recipe selector, FE port. |
+| Power Meter | Copper Wire, vanilla redstone, Ceramic Insulator, iron plate and glass. | Inline face pair, FE readout, peak and recent direction. |
+| Battery Bank | Formed Cases, Capacitors, Basic Circuit and Ceramic Insulators. | Sided FE I/O, optional cell slots, adjustable reserve. |
+| Charging Dock | Basic Circuit, Electrical Contact, Formed Case and Copper Wire. | One chargeable item slot with extract rule, FE input. |
+| Disconnect Switch | Electrical Contacts, Insulated Cable and vanilla lever. | Face pair and explicit open/closed position. |
+| Fuse Box | Formed Case, Control Relay, reinforced terminal components and Fuse Cartridge. | Branch protection, selected limit, trip/reset panel and fuse slot. |
+| Steam Boiler | Copper and iron plates, Ceramic Insulators, vanilla Furnace and copper fittings. | Fuel slot, water and steam tanks, manual filling and dedicated fluid ports. |
+| Steam Engine | Workshop Shaft Assembly, iron plates, Formed Case and copper fittings. | Steam buffer, mechanical coupling at one face. |
+| Steam Pipe | Copper plates, Ceramic Insulators and fasteners; fluid-only and pressure-rated in gameplay. | Visible fluid connection with directional fittings. |
+| Water Pipe | Copper plates and iron fasteners. | Transfers water to local appliances or boiler. |
+| Relief Valve | Copper and iron fittings, vanilla lever and Ceramic Insulator. | Vents approved game steam, visible open or closed state. |
+| Electric Pump | Electric Motor, Formed Case, Copper Wire and glass or iron inlet fitting. | Water intake, fluid output, small inspection buffer and FE input. |
+
+## Handheld and service parts
+
+| Entry | Suggested recipe | Use |
+| --- | --- | --- |
+| Fuse Cartridge | Ceramic Insulator, Electrical Contact, vanilla redstone and iron nugget in the Electronics Workbench. | Reset or service a tripped Fuse Box. |
+| Battery Cell | Formed Case, Capacitor, Ceramic Insulator and Electrical Contact in the Electronics Workbench. | Rechargeable 4,000 FE supply, manufactured empty. |
+| Portable Battery | Two empty Battery Cells, Formed Case and Insulated Cable. | 8,000 FE carried power and low-rate local backup through a Charging Dock or compatible port. |
+| Rechargeable Work Light | Battery Cell, Basic Circuit, glass and copper parts. | Short-range work light for installation, repairs and outposts. |
+| Field Meter | Basic Circuit, Electrical Contact, Ceramic Insulator and Battery Cell. | Local FE test and fault diagnosis. |
+
+Leave broad armor families, large networks, remote regulation, process orchestration, multiple fuel chemistries and advanced storage modules to later design. The catalog uses each new component in a buildable early device before asking the player to produce it in quantity.

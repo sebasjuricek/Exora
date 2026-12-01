@@ -4,11 +4,11 @@ Exora is an original Minecraft technology expansion about building the industria
 
 ## Design pillars
 
-- **Learn by building.** Players advance by demonstrating manufacturing, processing, infrastructure, and exploration capabilities. Research should pay off in equipment, new processes, or better resource use.
+- **Learn by building.** Materials, equipment and operating conditions give each new manufacturing process its purpose.
 - **Make each age change what players can do.** Progression moves from hand work to mechanical power, then rechargeable equipment, automated factories, flight and space exploration, industrial outposts and cosmic engineering.
 - **Connect the systems.** Manufacturing supplies laboratories, robots, vehicles, and spaceflight. Computing connects facilities. Equipment and transport make new resources accessible.
 - **Keep earlier investments useful.** Earlier tools, power sources, and machines can support backup systems, specialist processes, and remote workshops. Players can automate routine logistics and servicing as their industry grows.
-- **Allow specialization.** Linear ages provide a shared campaign with a full set of technologies in the standard mod. Players choose which unlocked facilities to build and how to use them.
+- **Allow specialization.** Eight ages describe a shared technology roadmap. Players and groups choose which production projects meet their needs.
 - **Make engineering readable.** Start with recognizable principles and introduce fictional science as the campaign advances. Favor Minecraft-friendly interaction and clear feedback over exhaustive simulation.
 
 Industrial depth, automation, computing, access control, and extraterrestrial exploration are design references. Exora will use original mechanics, presentation, progression, and assets.

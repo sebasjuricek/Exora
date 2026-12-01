@@ -1,0 +1,45 @@
+{
+  "category": "exora:workshop",
+  "name": "Set up a press",
+  "icon": "exora:mechanical_press",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Craft the Mechanical Press and place it with its copper socket facing you. Use the Hand Crank item on that socket. Use the press with an empty hand to see its inventory, or use a Metal Blank directly on the frame to load the input."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:hand_crank",
+      "recipe2": "exora:mechanical_press"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Press setup",
+      "enable_visualize": false,
+      "text": "Upper hopper feeds blanks. Lower hopper pulls plates. The crank fits the copper face.",
+      "multiblock": {
+        "pattern": [
+          [
+            " H"
+          ],
+          [
+            "C0"
+          ],
+          [
+            " H"
+          ]
+        ],
+        "mapping": {
+          "0": "exora:mechanical_press[facing=north]",
+          "C": "exora:hand_crank[facing=north]",
+          "H": "minecraft:hopper[facing=down]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Turn the crank four times per standard plate. The ram moves on each accepted stroke. Use the press again and take the plate from the output slot. Keep the crank clear so you can reach it and leave space for the hoppers."
+    }
+  ]
+}

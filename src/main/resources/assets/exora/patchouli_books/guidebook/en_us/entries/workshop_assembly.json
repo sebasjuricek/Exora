@@ -1,0 +1,16 @@
+{
+  "category": "exora:workshop",
+  "name": "Assemble a shaft",
+  "icon": "exora:workshop_shaft_assembly",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Craft an Iron Pressed Plate with a stick and an iron nugget. The Workshop Shaft Assembly is a reusable component for planned machinery. Keep stock for future machines or share it with other builders."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:workshop_shaft_assembly"
+    }
+  ]
+}

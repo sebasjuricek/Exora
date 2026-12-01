@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "exora:block/mechanical_press"
+      "model": "exora:block/mechanical_press_frame"
     },
     "facing=east": {
-      "model": "exora:block/mechanical_press",
+      "model": "exora:block/mechanical_press_frame",
       "y": 90
     },
     "facing=south": {
-      "model": "exora:block/mechanical_press",
+      "model": "exora:block/mechanical_press_frame",
       "y": 180
     },
     "facing=west": {
-      "model": "exora:block/mechanical_press",
+      "model": "exora:block/mechanical_press_frame",
       "y": 270
     }
   }

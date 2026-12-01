@@ -1,0 +1,12 @@
+{
+  "category": "exora:mechanized",
+  "name": "Link the production floor",
+  "icon": "minecraft:piston",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Use Electrical parts, motors and steel to link machines with conveyors, buffers and controllers. A Mechanized line moves stock between stages and recovers from full outputs."
+    }
+  ]
+}

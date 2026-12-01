@@ -1,0 +1,12 @@
+{
+  "category": "exora:fusion",
+  "name": "Apply precision power",
+  "icon": "minecraft:beacon",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Planned$() $(br2)Use field coils and precision fabrication to put a high-output plant to work. The resulting parts support a refit for deeper travel and construction."
+    }
+  ]
+}

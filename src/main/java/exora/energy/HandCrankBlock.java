@@ -3,6 +3,8 @@ package exora.energy;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -85,16 +87,19 @@ public final class HandCrankBlock extends HorizontalDirectionalBlock implements 
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide) {
+        if (player.isSpectator()) return InteractionResult.PASS;
+        if (level instanceof ServerLevel server) {
             Direction face = state.getValue(FACING);
             BlockPos target = pos.relative(face.getOpposite());
-            if (level.hasChunkAt(target) && level.getBlockEntity(target) instanceof CrankReceiver receiver
+            if (server.isLoaded(target) && server.getBlockEntity(target) instanceof CrankReceiver receiver
                     && receiver.acceptsCrank(face)) {
                 if (receiver.crank(face, player)) {
                     level.blockEvent(pos, this, STROKE_EVENT, 0);
                     level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
                 }
-                player.displayClientMessage(receiver.status(player), true);
+                player.displayClientMessage(receiver.status(), true);
+            } else {
+                player.displayClientMessage(Component.translatable("crank.exora.no_machine"), true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

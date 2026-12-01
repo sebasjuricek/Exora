@@ -6,14 +6,14 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 
 | Age | Player interaction | Factory or outpost the player can build |
 | --- | --- | --- |
-| [Workshop](ages/01-workshop.md) | Shape blanks, learn a process from samples, connect and drive a press, commission working tooling. | A bench-and-press shop where a crank can later give way to a shaft and a sustained drive. |
-| [Electrical](ages/02-electrical.md) | Commission a metered grid and charge equipment. | A circuit shop and dock for tools, armor, lights and pumps. |
+| [Workshop](ages/01-workshop.md) | Shape blanks, mount a crank, stamp plates and build shaft assemblies. | A hand-fed shop with a press, tool stock and optional hoppers. |
+| [Electrical](ages/02-electrical.md) | Supply a local grid and manufacture electronic components. | A compact FE shop with standalone machines, early storage and charging. |
 | [Mechanized](ages/03-mechanized.md) | Restore a blocked production line and automate physical work. | A foundry, vehicle yard, server rack and worksites for mining, construction and farm supply. |
 | [Aerospace](ages/04-aerospace.md) | Recover a survey flight, qualify a suit and return from the Moon. | A composites shop, flight hangar and launch service. |
 | [Atomic](ages/05-atomic.md) | Verify instrument data, make ceramic and recover a Cinder sample. | A lab, optional modular Atomic Reactor and powersuit program. |
 | [Fusion](ages/06-fusion.md) | Run a precision job on metered reactor power. | A reactor and compute-backed shop with optional mining and blueprint worksites. |
 | [Orbital and Planetary](ages/07-orbital-and-planetary.md) | Qualify Nacre and Prism, operate a Moon factory and resupply it. | A pressurized outpost, stations, orbital assembly and scheduled routes. |
-| [Cosmic Engineering](ages/08-cosmic-engineering.md) | Commission all four services of the Exora Nexus. | A cross-world utility network that grows into planetary settlements and megaprojects. |
+| [Cosmic Engineering](ages/08-cosmic-engineering.md) | Operate all four services of the Exora Nexus. | A cross-world utility network that grows into planetary settlements and megaprojects. |
 
 ## Four ways to improve a factory
 
@@ -23,7 +23,7 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 
 **Move work to the right place.** A workshop near the mine can form simple shapes and send bulk stock onward. An industrial line can make actuators in quantity while a small aviation shop keeps a local repair supply. Lunar processing saves a return trip when remote panels or optics consume local glass. Distant sites have a reason to exist and a visible cost when transport or power is interrupted. [Logistics](systems/logistics.md) · [Aerospace](systems/aerospace.md)
 
-**Reduce manual work.** A crank teaches local work input. A shaft, electrical grid, machine buffer, controller, robotic arm, drone, and freight service each removes a different repetitive action. Physical routes reveal where goods go. Digital storage indexes inventory and accepts authorized requests. A robot serves a configured task such as delivering an item or loading a machine. Their roles can cooperate on one factory without requiring all three for a simple route. [Computing](systems/computing.md) · [Robotics](systems/robotics.md)
+**Reduce manual work.** A crank teaches local work input. An electrical grid, machine buffer, controller, robotic arm, drone, and freight service each removes a different repetitive action. Physical routes reveal where goods go. Digital storage indexes inventory and accepts authorized requests. A robot serves a configured task such as delivering an item or loading a machine. Their roles can cooperate on one factory without requiring all three for a simple route. [Computing](systems/computing.md) · [Robotics](systems/robotics.md)
 
 ## Status, controls, and recovery
 
@@ -31,13 +31,13 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 - Mechanics should be inspectable in place. A shaft shows which side accepts a drive. A filter shows matched items and route priority. A controller shows the named machines it can start or pause. A powered meter describes what it actually measured.
 - A process that needs several supplies can predict what it will reserve and which output slots it expects to use. Defaults work for a single machine. Gradually expose sided ports, thresholds, filters, manual priorities and route schedules.
 - Repair, recharge and return are part of operating advanced equipment. Make shortages visible before a trip starts. A nonessential module can shut off gracefully when energy is low. Established roads, original workshop tools, previous generators and cached spares remain practical recovery paths.
-- Recommissioning a damaged facility restores operation. The successful engineering record stays in the player's progression. A terminal makes durable evidence and currently available services separately visible. [Progression and evidence](PROGRESSION.md) · [Core](systems/core.md)
+- Restore damaged hardware through repairs, stocked reservations and safe restart. A terminal should distinguish actual services from historical readings. [Progression](PROGRESSION.md) · [Core](systems/core.md)
 
 ## Ownership and ways to play
 
-A solo player can create each milestone with ready ingredients, repeatable experiments and local resources. Players on the same server can share power, freight and facilities while keeping first-pass campaign evidence scoped to the player. Place and serve access controls without forcing an entire factory to use a complex permission scheme. Support a reasonable default network that accepts its local machines, then add finer controls for shared, remote and hazardous operations.
+A solo player can build with available ingredients and equipment. Multiplayer can share power, freight and facilities and assign useful control permissions locally or remotely.
 
-Every age includes technologies for different ways to build and play. A metallurgy-focused shop can improve material yield, a logistics player can build a dispatch yard, and a flight player can survey distant builds. A player can trade manufactured parts and still demonstrate the required operation with permissions. Research is earned by working with the relevant process. Earlier infrastructure remains a feasible path for the mandatory tests. [Research](RESEARCH.md) · [Progression](PROGRESSION.md)
+Every age supports several ways to build and play. Players can improve yields, deliver freight, build equipment or survey distant sites. Traded parts can supply any normal manufacturing recipe. [Progression](PROGRESSION.md)
 
 ## Equipment and expeditions
 
@@ -47,7 +47,7 @@ Local and off-world vehicles share a build, inspect, load, drive, land, unload a
 
 ## Finale and open-ended engineering
 
-The Exora Nexus begins with a two-site corridor. Players commission actual electricity delivery, safe transport, remote work and automated material delivery. Later they add routes with different capacity, fallback plans and service priorities. Orbital shipyards, space elevators, terraforming districts and Dyson swarms supply new work for the network. [Cosmic Engineering](ages/08-cosmic-engineering.md) · [Frontiers](systems/frontiers.md)
+The Exora Nexus begins with a two-site corridor. Players operate electricity delivery, safe transport, remote work and automated material delivery. Later they add routes with different capacity, fallback plans and service priorities. Orbital shipyards, space elevators, terraforming districts and Dyson swarms supply new work for the network. [Cosmic Engineering](ages/08-cosmic-engineering.md) · [Frontiers](systems/frontiers.md)
 
 ## Presentation
 
