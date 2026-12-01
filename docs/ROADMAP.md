@@ -6,8 +6,10 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | --- | --- | --- |
 | Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
 | Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
-| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop with actual recipes, an illustrated setup and planned age chapters. |
-| Electrical redesign | Proposed specification | Review [phases A–F](ages/02-electrical.md#development-phases-and-acceptance), including ore doubling and nine Engineer’s pieces, before implementation. |
+| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop and the first Electrical circuit with recipes and illustrated setups. |
+| Electrical A · First Local Circuit | Implemented | Drive the Dynamo by hand, route FE and finish an iron or copper plate. Verify transfer accounting and saved job recovery. |
+| Electrical B · Repeat Production | Next proposal | Review Phase A playtest feedback and approve the [Phase B specification](ages/02-electrical.md#development-phases-and-acceptance) before starting. |
+| Electrical C–F | Proposed | Extend storage, steam and ore production, then build and balance the equipment set. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
@@ -22,6 +24,10 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | VIII · Cosmic Engineering | Demonstrate a two-site utility corridor with safe travel, delivered power, authorized remote work and distinct freight. Verify recovery after either site unloads. |
 
 ## Evidence for a release
+
+Phase A validation passed on Java 21 and NeoForge 21.1.268. The Gradle build passed, and seven Phase A GameTests passed in each dedicated-server run, with and without optional integrations. They cover survival crafting, FE accounting and limits, disconnect and block-entity reload, hopper and redstone behavior, recovery on dismantling, and two simulated players sharing the crank and press. A Minecraft client with JEI and Patchouli displayed both machine panels, produced a copper plate, opened both pressing recipes from the progress bar, and displayed the guide's recipes and circuit diagram.
+
+Two networked clients, opening a legacy Workshop world, and sustained profiling of many simultaneous large circuits remain manual checks. Phase B can build on the sided FE and saved-job contracts after approval and review of Phase A playtest feedback.
 
 - Reproduce the production loop from a fresh save and an earlier supported save. Record fixtures and remaining playtests.
 - Verify interruptions, persistent reservations, authorized actions and output commitment with GameTests. Exercise the normal client interactions and a shared dedicated-server fixture when those paths change.

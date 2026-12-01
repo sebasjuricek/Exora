@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:insulated_cable"
+    },
+    {
+      "item": "exora:ceramic_insulator"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "id": "exora:local_cable",
+    "count": 4
+  },
+  "category": "misc"
+}

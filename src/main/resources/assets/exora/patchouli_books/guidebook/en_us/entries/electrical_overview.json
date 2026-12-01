@@ -1,16 +1,58 @@
 {
   "category": "exora:electrical",
-  "name": "Start a local grid",
-  "icon": "minecraft:redstone",
+  "name": "Your first circuit",
+  "icon": "exora:dynamo",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planned$() $(br2)Crank a dynamo to charge the first equipment, then build a fuel generator for repeated work. Small grids link independent machines. Steam, batteries, and basic controls would extend the same system."
+      "text": "Use the Mechanical Press to make iron and copper plates. Use a Workshop Hammer to shape copper plates into wire. Smelt clay balls into bricks and shape a brick to make a ceramic insulator. Each forming recipe spends one hammer use."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:copper_wire",
+      "recipe2": "exora:ceramic_insulator"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:insulated_cable",
+      "recipe2": "exora:local_cable"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:dynamo",
+      "recipe2": "exora:electric_press"
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planned$() $(br2)An electric press supplies parts. An electronics workbench makes contacts, coils, capacitors and circuits for motors, storage and practical control. Read the repository specification for the proposed stages."
+      "text": "Fit a Hand Crank to the front of the Dynamo. Connect its rear ceramic terminal to the rear terminal of the Electric Press with Local Cable. With no cable between them, the two rear terminals also connect directly. Use an empty hand on the Dynamo to inspect charge and power output."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "First local circuit",
+      "enable_visualize": false,
+      "text": "The machines face outward so their rear terminals meet the cable.",
+      "multiblock": {
+        "pattern": [
+          [
+            "CDW0"
+          ]
+        ],
+        "mapping": {
+          "C": "exora:hand_crank[facing=west]",
+          "D": "exora:dynamo[facing=west]",
+          "W": "exora:local_cable[west=true,east=true]",
+          "0": "exora:electric_press[facing=east,lit=false]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Put a copper or iron Metal Blank in the Electric Press. Turn the crank eight times. Each accepted turn makes 80 FE and the press spends 640 FE per plate. Wait for the lamp and ram, then collect the plate from the output slot. The press progress bar opens its recipes when JEI is installed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "An upper hopper feeds blanks and a lower hopper pulls plates. Redstone pauses new jobs. A cut cable leaves work and charge where they are. Reconnect to resume. Cable branches share bandwidth. Use a smaller circuit if the status panel reports more than 256 loaded cables."
     }
   ]
 }

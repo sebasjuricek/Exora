@@ -67,7 +67,7 @@ Setup defines an owner, zone, service berth, tool and output. Autonomous work us
 
 | Age | Station and inputs | Product and reason to make it |
 | --- | --- | --- |
-| II · Electrical Instrumentation | Wire Jig and Test Stand, Copper Wire, ceramic tiles, Basic Circuit | Cable reels, wall lamps and clamp meters for cleaner installation and repair. |
+| II · Electrical Instrumentation | Phase A uses Workshop tooling for Copper Wire and Ceramic Insulators. Later phases add the Wire Mill and Electronics Workbench for volume and Basic Circuits. | Build a local circuit for the Electric Press. Portable work lights and field meters remain proposed. |
 | III · Foundry Ready | Mechanical Press and Assembly Bench, steel or iron stock, reusable die and fasteners | Stackable steel crates, work stairs, safety rails, ventilation grilles and bridge fittings. Shared patterns reduce repeated crafting. |
 | IV · Flight Materials | Layup Table and Autoclave, resin, fiber and ceramic tiles | Lightweight shelter panels, insulated crates, launch pad markings and replaceable fairings. |
 | V · Field Materials | Ceramic Kiln and Press, Field Ceramic, seals and lens stock | Inspection ports, replaceable heat liners and workshop fume hoods. Retrofit a working machine instead of replacing its controller. |

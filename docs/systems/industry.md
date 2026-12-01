@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — The Workshop press provides persistent work and physical controls for data-driven recipes. Larger machines are proposed. [Machine interaction standard](machine-interaction.md)
+**Status** — The Mechanical and Electric Presses provide persistent work and physical controls for data-driven plate recipes. Later machines remain proposed. [Machine interaction standard](machine-interaction.md)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 
@@ -9,7 +9,7 @@ Factories grow from making one part by hand to running connected lines and const
 | Age | Player builds | Factory outcome |
 | --- | --- | --- |
 | I. Workshop | Workshop Hammer, Hand Crank, and Mechanical Press | Make a Metal Blank, drive the press to stamp a Pressed Plate, and build a Workshop Shaft Assembly. |
-| II. Electrical | Wire Jig, power feed, and Electronics Workbench | Draw Copper Wire using a manual route. Perform the first continuously powered recipe on a measured grid to make a Basic Circuit. |
+| II. Electrical | Workshop Hammer, Dynamo, Local Cable and Electric Press | Make wire with Workshop tools and press copper or iron plates with FE. Later proposals add metered production and a Basic Circuit line. |
 | III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
 | IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and assemble a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
 | V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside material measurements on a shared power budget. |

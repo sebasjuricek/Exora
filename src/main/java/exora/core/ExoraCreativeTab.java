@@ -1,7 +1,10 @@
 package exora.core;
 
+import exora.energy.ElectricalBlocks;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
+import exora.industry.ElectricalMachines;
+import exora.materials.ElectricalMaterials;
 import exora.materials.WorkshopMaterials;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -28,6 +31,12 @@ public final class ExoraCreativeTab {
                         output.accept(WorkshopMaterials.COPPER_PRESSED_PLATE.get());
                         output.accept(WorkshopMaterials.IRON_PRESSED_PLATE.get());
                         output.accept(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get());
+                        output.accept(ElectricalMaterials.COPPER_WIRE.get());
+                        output.accept(ElectricalMaterials.CERAMIC_INSULATOR.get());
+                        output.accept(ElectricalMaterials.INSULATED_CABLE.get());
+                        output.accept(ElectricalBlocks.LOCAL_CABLE.get());
+                        output.accept(ElectricalBlocks.DYNAMO.get());
+                        output.accept(ElectricalMachines.ELECTRIC_PRESS.get());
                     })
                     .build());
 

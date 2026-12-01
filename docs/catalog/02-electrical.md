@@ -1,14 +1,14 @@
 # Content catalog · Age II · Electrical
 
-**All entries are proposed.** These are the initial buildable entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
+**Phase A is implemented.** Unmarked entries and future uses remain proposed. These are the initial entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
 
 ## Materials and components
 
 | Item | Proposed supply and baseline yield | First uses |
 | --- | --- | --- |
-| Copper Wire | Workshop Hammer and Copper Pressed Plate make 2. Wire Mill and a copper plate make 6. | Local Cable, contacts, coils, circuit traces. |
-| Insulated Cable | One Copper Wire, one paper and one string make 2. | Cable blocks, battery and machine wiring. |
-| Ceramic Insulator | Fire vanilla clay into a brick and shape it with the Workshop Hammer. Electric Furnace later batch-fires the same clay. | Terminals, maker trays, capacitor cores and fuse housings. |
+| Copper Wire · Phase A | Workshop Hammer and Copper Pressed Plate make 2. Wire Mill and a copper plate make 6. | Local Cable, contacts, coils, circuit traces. |
+| Insulated Cable · Phase A | One Copper Wire, one paper and one string make 2. | Cable blocks, battery and machine wiring. |
+| Ceramic Insulator · Phase A | Fire vanilla clay into a brick and shape it with the Workshop Hammer. Electric Furnace later batch-fires the same clay. | Terminals, maker trays, capacitor cores and fuse housings. |
 | Formed Case | Electric Press shapes an Iron Pressed Plate with a vanilla iron nugget as an assembly fitting. | Battery, pump and machine housings. |
 | Contact Strip | Electric Press stamps one Copper Pressed Plate into two strips. | Relays, portable tool sockets, contacts and fuse stock. |
 | Electrical Contact | Electronics Workbench uses a Contact Strip and copper wire to make two contacts. | Fuse Box, switches, battery and Basic Circuit. |
@@ -25,11 +25,11 @@
 
 | Block | Suggested recipe resources | Inventory and interfaces |
 | --- | --- | --- |
-| Dynamo | Workshop Shaft Assembly, two Workshop iron plates, two hand-made Copper Wire, two Ceramic Insulators, iron fasteners. | Front mechanical port for crank or adjacent engine, rear FE output, reserve readout. |
+| Dynamo · Phase A | One Shaft Assembly, two Iron Pressed Plates, two Copper Wire, two Ceramic Insulators, one iron nugget. | Front Hand Crank port, rear FE output, reserve and transfer panel. Steam Engine coupling remains proposed. |
 | Coal Generator | Iron plates, Workshop Shaft Assembly, Copper Wire, ceramic and vanilla Furnace. | Fuel and ash slots, burn state, work reserve, sided FE export. |
-| Local Cable | Insulated Cable, one Ceramic Insulator and an iron nugget make 4. | Connected faces and 32 FE/t shared transfer per block. |
+| Local Cable · Phase A | Insulated Cable, one Ceramic Insulator and an iron nugget make 4. | Connected faces and 32 FE/t shared transfer per block. |
 | Reinforced Cable | Two Insulated Cable, one Copper Pressed Plate, one Ceramic Insulator and a Formed Case make 4. | 128 FE/t shared transfer per block. |
-| Electric Press | Iron plates, copper wiring, Workshop Shaft Assembly, two Ceramic Insulators and a cobblestone base. | Blank and fitting inputs, formed output, FE port, powered ram. Standard recipe can run before electronics. |
+| Electric Press · Phase A | One Shaft Assembly, two Iron Pressed Plates, two Copper Wire, two Ceramic Insulators, one cobblestone. | Blank input, plate output, rear FE port, powered ram and status panel. Fittings and forming jobs remain proposed. |
 | Electric Furnace | Furnace, iron plates, two Ceramic Insulators and Copper Wire. | Recipe input and output, FE port, temperature indicator. |
 | Ore Crusher | Iron plates, Formed Case, Workshop Shaft Assembly, Electric Motor and stone jaw fixture. | Raw ore input, concentrate and tailings outputs, FE connection. |
 | Wire Mill | Iron plates, Workshop Shaft Assembly, Contact Strip, insulated wire and ceramic fixture. | Copper plate input and wire output, visible roller and FE port. |

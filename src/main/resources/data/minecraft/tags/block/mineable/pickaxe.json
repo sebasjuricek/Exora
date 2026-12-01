@@ -1,5 +1,7 @@
 {
   "values": [
-    "exora:mechanical_press"
+    "exora:mechanical_press",
+    "exora:dynamo",
+    "exora:electric_press"
   ]
 }

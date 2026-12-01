@@ -52,6 +52,12 @@ The server accepts discrete crank strokes on the copper socket. The first stroke
 
 The menu validates distance, the exact block entity, viewer and cancellation ownership. Vanilla menu data syncs progress and status. The renderer receives one representative stock item and a block event per stroke. Press save IDs and job fields are stable. [Machine standard](systems/machine-interaction.md) · [Existing saves](SAVE_COMPATIBILITY.md)
 
+### First local circuit
+
+The Dynamo’s existing crank receiver converts accepted strokes to a persisted FE reserve. Native dynamos push through sided FE capabilities after machine ticks. The Electric Press can also receive an external push or pull from an external FE source. Cables discover bounded loaded routes on demand. Transfer counters apply to each cable block for the server tick and never become saved energy. Device ports and the grid both enforce their rate limits on simulated and committed calls.
+
+The Electric Press snapshots its blank, output, FE cost and progress after receiving its first FE. The server commits an output once. Menu slots and sided item capabilities share the same inventory. Saved energy and active recipe state remain with their respective block entities. Client menus and renderers read synchronized state.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |
