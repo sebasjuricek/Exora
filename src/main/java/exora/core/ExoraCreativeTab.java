@@ -1,5 +1,6 @@
 package exora.core;
 
+import exora.energy.WorkshopDrives;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.materials.WorkshopMaterials;
@@ -30,6 +31,9 @@ public final class ExoraCreativeTab {
                         output.accept(WorkshopMaterials.COPPER_PRESSED_PLATE.get());
                         output.accept(WorkshopMaterials.IRON_PRESSED_PLATE.get());
                         output.accept(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get());
+                        output.accept(WorkshopDrives.SHAFT_SEGMENT.get());
+                        output.accept(WorkshopDrives.SHAFT_COUPLER.get());
+                        output.accept(WorkshopDrives.WATER_WHEEL.get());
                     })
                     .build());
 

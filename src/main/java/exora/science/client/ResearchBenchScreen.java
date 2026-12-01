@@ -11,11 +11,12 @@ import net.minecraft.world.entity.player.Inventory;
 public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchBenchMenu> {
     private Button research;
     private Button commission;
+    private Button rotary;
 
     public ResearchBenchScreen(ResearchBenchMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 274;
-        imageHeight = 208;
+        imageHeight = 244;
     }
 
     @Override
@@ -23,6 +24,7 @@ public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchB
         super.init();
         research = action("research", ResearchBenchMenu.RESEARCH, 105);
         commission = action("commission", ResearchBenchMenu.COMMISSION, 180);
+        rotary = action("rotary", ResearchBenchMenu.ROTARY_DRIVES, 216);
         updateButtons();
     }
 
@@ -35,6 +37,7 @@ public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchB
     private void updateButtons() {
         research.active = menu.canResearch();
         commission.active = menu.canCommission();
+        rotary.active = menu.canLearnRotaryDrives();
     }
 
     @Override
@@ -62,6 +65,7 @@ public final class ResearchBenchScreen extends AbstractContainerScreen<ResearchB
         condition(graphics, "knowledge", learned, 140);
         condition(graphics, "job", pressed, 153);
         condition(graphics, "assembly", complete || menu.hasAssembly(), 166);
+        line(graphics, menu.knowsRotaryDrives() ? "rotary_learned" : "rotary_requirements", 205);
     }
 
     private void line(GuiGraphics graphics, String key, int y) {

@@ -14,6 +14,6 @@ abstract class CrafterBlockMixin {
     // A vanilla Crafter has no research owner. Filter both its preview and its actual dispense.
     @ModifyReturnValue(method = "getPotentialResults", at = @At("RETURN"))
     private static Optional<RecipeHolder<CraftingRecipe>> exora$requireOperator(Optional<RecipeHolder<CraftingRecipe>> result) {
-        return result.filter(recipe -> !WorkshopResearch.requiresMechanicalWorking(recipe.id()));
+        return result.filter(recipe -> !WorkshopResearch.requiresOperator(recipe.id()));
     }
 }

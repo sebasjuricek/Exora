@@ -1,6 +1,6 @@
 # Science
 
-**Status** — The Workshop Research Bench, Mechanical Working, Powered Pressing and Workshop Commissioned are implemented. Later research is proposed. The [research graph](../RESEARCH.md) tracks technology dependencies. [Progression](../PROGRESSION.md) defines what the player demonstrates to complete an age.
+**Status** — The Workshop Research Bench, Mechanical Working, Powered Pressing, Workshop Commissioned and Rotary Drives are implemented. Later research is proposed. The [research graph](../RESEARCH.md) tracks technology dependencies. [Progression](../PROGRESSION.md) defines what the player demonstrates to complete an age.
 
 Science turns machine results and observations into the ability to build or operate a new process. A player should be able to open a Research Bench or instrument view, see which facts they have established, and know exactly what to make or measure next. A sample cost is reasonable when a research task has a clear factory use.
 

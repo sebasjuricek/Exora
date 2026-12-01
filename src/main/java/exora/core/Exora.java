@@ -1,5 +1,6 @@
 package exora.core;
 
+import exora.energy.WorkshopDrives;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.materials.WorkshopMaterials;
@@ -14,6 +15,7 @@ public final class Exora {
     public Exora(IEventBus modBus) {
         WorkshopEquipment.register(modBus);
         WorkshopMaterials.register(modBus);
+        WorkshopDrives.register(modBus);
         WorkshopMachines.register(modBus);
         WorkshopResearch.register(modBus);
         ExoraCreativeTab.register(modBus);

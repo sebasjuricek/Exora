@@ -1,6 +1,6 @@
 # Age I · Workshop
 
-**Status** — P1–P3 are playable through Workshop Commissioned. The bench records per-player research, and both plate recipes accept hand power after Mechanical Working. Rotary power, buffering, forming, bulk processing and material recovery are planned Workshop discoveries.
+**Status** — P1–P4 are playable through Workshop Commissioned and the optional Rotary Drives discovery. Both plate recipes accept hand power and sustained rotary work. Buffering, wind power, forming, bulk processing and material recovery are planned Workshop discoveries.
 
 ## Identity and loop
 
@@ -35,20 +35,20 @@ Manual shaping spends one hammer use when the player takes the blank. The return
 
 | Equipment | Operation | Limits and feedback |
 | --- | --- | --- |
-| Hand Crank | A player turns a crank mounted on the input face of a press. The assembled world later also supports local shaft-driven work. | An interaction supplies bounded work. The player can stop and resume without losing progress. A redstone signal alone cannot generate work. |
-| Water Wheel and Windmill | The Water Wheel checks nearby usable flow. The Windmill checks clearance around its sails and sky exposure. Both drive a Shaft Segment. | The output is governed to a workshop-scale budget. The placement preview shows useful flow or blocked sail clearance. A dry or blocked rotor pauses its loads. |
-| Shaft Segment and Shaft Coupler | Carry work along connected faces. A coupler turns a corner or disengages a branch, with redstone control from Load Buffering. | Rotation and load can be seen at the coupler. A split shares available work. A stalled or over-subscribed branch slows down without destroying the line. |
-| Flywheel | Absorbs excess work through a shaft and returns it when work falls below demand. | Holds a short reserve. A raised flag indicates that a station is charged even when the source has stopped. |
+| Hand Crank | Turn a crank mounted on the input face of a press. | An interaction supplies bounded work. Stop and resume without losing progress. |
+| Water Wheel | Place the wheel above flowing water with its copper hub facing the shaft line. | One work unit per eight ticks. Empty-hand use reports flow and the condition of the route or machine. |
+| Shaft Segment and Shaft Coupler | Align straight shafts along the clicked face. A coupler turns a corner and can disengage with sneak-use and an empty hand. | A line carries work up to 16 connectors to one machine. Misalignment, disconnection or lost flow pauses the job. |
+| Windmill and Flywheel · proposed | The Windmill would support dry sites. The Flywheel would absorb excess work and return it as demand changes. | Wind placement, split loads, redstone clutches and stored mechanical work belong to later slices. |
 | Hoppers and Chute | Use vanilla hoppers for input and output. A gravity-fed Chute sends parts into a lower buffer or a loading point. | Slot rules separate valid inputs and outputs. A full buffer turns the line idle. Manual output access remains available. |
 
-The first workshop works with as few as one crank and one press. After Rotary Drives, a player can route one source to a press and Millstone. A coupler lets the player dedicate output to the station in use. Hoppers or chutes reduce the handling of repeated batches. Later electrical motors can reuse this shaft line and its machines. [Energy](../systems/energy.md) · [Industry](../systems/industry.md) · [Logistics](../systems/logistics.md)
+The first workshop works with as few as one crank and one press. After Rotary Drives, route a wheel to the existing press and use vanilla hoppers to feed blanks and take plates. The same shafts can serve later mechanical receivers such as the planned Age II Dynamo. [Energy](../systems/energy.md) · [Industry](../systems/industry.md) · [Logistics](../systems/logistics.md)
 
 ## Workshop research and unlocks
 
 | Discovery | How the player learns it | Practical effect |
 | --- | --- | --- |
 | **Mechanical Working** | Submit copper and iron samples at the Research Bench. | Unlock the Mechanical Press, its initial recipes, and the shaft assembly recipe. |
-| Rotary Drives | Show a Workshop Shaft Assembly and recorded pressing work. | Unlock Shaft Segments, couplers, a Water Wheel, and the mounting rules for continuous power. Age II Electrical Fundamentals also makes that basic line available. |
+| **Rotary Drives** | Select the discovery while carrying a Workshop Shaft Assembly after a press job delivers a plate. The bench keeps the proof intact. | Unlock the Shaft Segment, Shaft Coupler and Water Wheel recipes. The planned Age II Electrical Fundamentals provides a second route to the recipes. |
 | Load Buffering | Run a shaft from a sustained source to a working station and inspect the connection at a coupler. | Unlock Flywheels, redstone-controlled clutches, and sensible pause behavior for a shared line. |
 | Workshop Forming | Show a finished Pressed Plate and submit metal stock for the first dies. | Unlock the Die Set, shaped bracket recipes, and the Chute for vertical item transfer. Later fabrication recipes can accept the brackets. |
 | Material Recovery | Examine Metal Offcuts from a forming batch or contribute ordinary ore to study the lower-yield route. | Unlock the Kiln's salvage recipe and the Millstone's concentrating recipes. A player specializing in a compact hand workshop can finish the required route without either machine. |
@@ -58,7 +58,7 @@ The first workshop works with as few as one crank and one press. After Rotary Dr
 
 A player starts with a furnace, a crafting table, and a Research Bench near the mine entrance. They shape copper and iron blanks together, crank out iron plates for the press attachments, then use a copper blank for a trial plate. They commission the Workshop and keep the assembly to build a drive for the Age II dynamo.
 
-A riverside player can instead fit an axle under a floor, put a clutch beside the press, and direct spare work to a Millstone. One chest takes feedstock from the mine and a second receives plates or concentrate. The crank stays in a side room to make emergency parts when the water line is being rebuilt. The same design works at a cliff base with a Windmill on the roof.
+A riverside player can route an axle around a corner to the press and feed the shop from a chest above it. A second chest receives plates from the bottom hopper. The player can disconnect the line at the coupler or swap the shaft next to the press for the original crank during repairs. Future equipment extends that layout to dry sites and additional machines.
 
 ## P1 playthrough
 
@@ -99,11 +99,23 @@ Two Survival clients also connected to a separate headless NeoForge test server 
 
 ## Survival checks
 
+### P4 survival walkthrough
+
+1. Open a P3 world and bring your existing Workshop Shaft Assembly to the Research Bench. If you have delivered a plate through a job you started after Mechanical Working, select **Learn Rotary Drives**. The bench leaves your assembly and commissioning record intact. Commissioning and Rotary Drives are separate choices.
+2. Use the original Hand Crank for a few iron plates. Craft a Water Wheel, Shaft Segments and a Shaft Coupler. Keep a Workshop Shaft Assembly for enabling rotary feed. [Recipes and placement rules](../catalog/01-workshop.md#rotary-drives-p4)
+3. Give water room to flow under the wheel. A water source next to an open channel with a solid floor makes a flowing block. Put the wheel directly above that flowing block with its copper hub facing the shaft. Route the line to the copper face of the press. Empty-hand use on the wheel reports flow, routing and press status.
+4. Use the spare assembly on an exposed face of the press to enable rotary feed. Supply multiple copper or iron blanks by hand or through a hopper above. Take plates by hand or with a hopper below. Another player with Mechanical Working can turn the shared setting off and back on. The authorizing player owns new automatic jobs, and each active job keeps its original operator.
+5. During a run, sneak-use the coupler with an empty hand to disengage it or remove a shaft. Check that the press retains its work, then reconnect it and watch the batch continue. Block or restore the water below the wheel to check the same recovery. Use the assembly on the press again to disable automatic feed. Swap the nearest connector back to a crank for hand work.
+
+The P4 GameTests cover version-one P3 progression data, P3 crank jobs, two player identities, routing limits and unloaded boundaries, a press block-entity reload, flow and coupling interruptions, backpressure and exactly-once output. The NeoForge client loaded a scratch Survival world with progression written by the P3 build. A complete live Survival run and a two-client dedicated-server session remain playtest targets.
+
+### Continued and proposed checks
+
 - Start in standard survival using vanilla wood, stone, copper ore, iron ore, vanilla smelting fuel, and normal tools. Finish the required route without a custom ore, continuous source, advancement command, development data pack, or decorative structure.
 - Verify that research consumes samples once and that the press explains a missing unlock. Try to commission with a traded assembly and no pressing result, then confirm the legitimate owner can commission with the same assembly after operating the machine.
 - Fill the output, reopen the machine, unload its chunk during work, and reload the world. Verify that progress, accepted inputs, outputs, research, and milestone records survive without extra awards or changed job ownership.
 - Run the same sequence on a dedicated server with two players sharing a bench and press. Credit the operator who starts the valid work order. Allow a stalled job to be cancelled safely under permission rules and return any uncommitted input once.
-- Learn Rotary Drives, Wind Power, Load Buffering, Workshop Forming, and Material Recovery in survival. Verify the Water Wheel and Windmill can each drive a load, the buffer and clutch handle changing demand, and the press, Chute, Kiln, and Millstone form a working production line. Repeat research access after opening Age II.
+- When their slices are available, learn Wind Power, Load Buffering, Workshop Forming, and Material Recovery in survival. Exercise a Windmill, buffered branch, and the press, Chute, Kiln, and Millstone on a working line. Repeat research access after opening Age II.
 - Exercise recovery with a harvestable press, rebuildable crank, and replaceable bench. Earned evidence persists when a workshop is moved. Restore equipment from the same starter ingredients before retrying a failed run.
 
-Workshop Commissioned leads directly to [Electrical Fundamentals](02-electrical.md). The [development roadmap](../ROADMAP.md) keeps the hand-powered slice ahead of shaft networks, recovery, and sustained sources.
+Workshop Commissioned opens the planned [Electrical Fundamentals](02-electrical.md). The next slice pairs an existing crank or routed drive with a Mechanical Dynamo so the Workshop's copper plates and shaft assemblies can help bootstrap the first grid. [Development roadmap](../ROADMAP.md)

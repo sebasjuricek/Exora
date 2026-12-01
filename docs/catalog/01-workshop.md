@@ -1,6 +1,6 @@
 # Content catalog · Age I · Workshop
 
-The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, Pressed Plates, Research Bench and Workshop Shaft Assembly are **Implemented**. The press crafting recipe and both plate processes load from base data, and JEI lists them when installed. The remaining Exora entries are **Proposed** standard content for later slices. **Route** identifies pieces used by the first Workshop completion path. **Technology unlock** identifies standard Workshop content unlocked through research. **Reused** identifies vanilla content used by the design. Milestone IDs resolve in the [age specification](../ages/01-workshop.md#progression).
+The Workshop Hammer, Metal Blanks, Hand Crank, Mechanical Press, Pressed Plates, Research Bench, Workshop Shaft Assembly, Shaft Segment, Shaft Coupler and Water Wheel are **Implemented**. The press crafting recipe and both plate processes load from base data, and JEI lists them when installed. **Route** identifies pieces used by the first Workshop completion path. **Technology unlock** identifies standard Workshop content unlocked through research. **Reused** identifies vanilla content used by the design. Milestone IDs resolve in the [age specification](../ages/01-workshop.md#progression).
 
 ## Materials and fabrication
 
@@ -43,13 +43,27 @@ The base recipes are `exora:hand_crank`, `exora:mechanical_press`, `exora:pressi
 | Entry | Status and unlock | Inputs or source | Outputs and users |
 | --- | --- | --- | --- |
 | Hand Crank | Implemented · Route I-1 | One stick, one copper ingot and one iron nugget | Turns the adjacent press by hand; the arm and handle animate on each accepted stroke. A later slice adds a compatible Age II Dynamo. |
-| Shaft Segment | Proposed · Technology unlock · Rotary Drives | Workshop Shaft Assembly, wood and fasteners | Transfers mechanical work between source, coupling, and machine. |
-| Shaft Coupler | Proposed · Technology unlock · Rotary Drives | Shaft Segment, Pressed Plate and bracket-compatible hardware | Provides a corner or adjustable disconnect, with redstone clutch control after Load Buffering. |
-| Water Wheel | Proposed · Technology unlock · Rotary Drives | Wood frame and buckets or paddles, Workshop Shaft Assembly, suitable flow | Sustained mechanical work for a workshop or Age II Dynamo. Age II has a catch-up unlock through Electrical Fundamentals. |
+| Shaft Segment | Implemented · Technology unlock · Rotary Drives | Workshop Shaft Assembly, two planks and one iron nugget | Transfers work along a straight axis. Yields four segments. |
+| Shaft Coupler | Implemented · Technology unlock · Rotary Drives | Two Shaft Segments, one Iron Pressed Plate and one iron nugget | Carries work around a corner and allows a manual disconnect. Redstone control is planned. |
+| Water Wheel | Implemented · Technology unlock · Rotary Drives | Workshop Shaft Assembly, four planks, four sticks and flowing water at the site | Supplies sustained work to the press. The Age II Dynamo and Electrical Fundamentals catch-up are planned. |
 | Windmill | Proposed · Technology unlock · Wind Power | Cloth sails, wooden frame, Workshop Shaft Assembly, open sweep | Sustained mechanical work for dry or elevated sites. |
 | Flywheel | Proposed · Technology unlock · Load Buffering | Iron Pressed Plates and Workshop Shaft Assembly | Stores brief bursts of mechanical work to smooth crank or rotor input and bridge a short competing load. |
 | Chute | Proposed · Technology unlock · Workshop Forming | Pressed Plates and fasteners | Vertical item delivery to a chest or machine. Provides a passive transfer alternative when layout permits. |
 | Chest, Furnace, hopper, and crafting table | Reused · survival | Vanilla crafting and smelting | Initial storage and manufacturing. Hoppers support machine feeding and removal under slot rules. |
+
+### Rotary Drives (P4)
+
+| Crafting rows | Output |
+| --- | --- |
+| Plank / iron nugget / plank, then empty / Workshop Shaft Assembly / empty | Four Shaft Segments |
+| Shaft Segment / Iron Pressed Plate / Shaft Segment, then empty / iron nugget / empty | One Shaft Coupler |
+| Plank / stick / plank, then stick / Workshop Shaft Assembly / stick, then plank / stick / plank | One Water Wheel |
+
+- A segment's axle follows the face clicked during placement. The coupler's first arm meets the clicked face. Look toward the intended exit as you place it to select the closest perpendicular direction. Use the arms to check alignment. Sneak-use with an empty hand to raise or lower its disconnect handle.
+- The Water Wheel's copper hub faces the player on placement. A flowing water block directly beneath it turns the wheel. The route can include up to 16 connectors and ends at one rotary input. The wheel offers one work unit every eight ticks while flowing. A base four-unit plate takes four offers when the press can accept them.
+- Use a Workshop Shaft Assembly on the press to toggle automatic feed after Mechanical Working. This does not spend the assembly. The press keeps its work when the source stops or a connector is removed. Space in the output is required to commit any finished plate.
+
+The gated recipe IDs are `exora:shaft_segment`, `exora:shaft_coupler` and `exora:water_wheel`. [Survival walkthrough](../ages/01-workshop.md#p4-survival-walkthrough)
 
 ## Research and commissioning
 
@@ -59,5 +73,6 @@ The base recipes are `exora:hand_crank`, `exora:mechanical_press`, `exora:pressi
 | Copper and iron research samples | Implemented · Route I-2 | One vanilla copper ingot and one vanilla iron ingot | A cost for Mechanical Working. They share the existing material items. |
 | Mechanical Working | Implemented · Route I-2 | A previously crafted Metal Blank and both samples paid at the Research Bench | Unlocks the press, plate recipes, and assembly recipe. |
 | Powered Pressing and Workshop Commissioned | Implemented · Route I-3 and I-4 | Server-verified completed press work, Mechanical Working, and a Workshop Shaft Assembly | Records operational capability and opens Age II. The credited player can keep using the assembly. |
+| Rotary Drives | Implemented · Elective discovery | A completed pressing job and a carried Workshop Shaft Assembly | Unlocks recipes for all three rotary blocks. The player retains the assembly. |
 
-Packs can override the crafting ingredients at `exora:research_bench`, `exora:mechanical_press` and `exora:workshop_shaft_assembly`. The last two recipe IDs require personal research in the crafting grid. A vanilla Crafter has no operator for those recipes. Both base pressing recipes use the P2 data format. A researched job that consumes a `#exora:metal_blanks` item and commits a `#exora:pressed_plates` result qualifies for evidence. The sample costs and ordered Workshop checkpoints are fixed in P3. [Survival walkthrough](../ages/01-workshop.md#p3-survival-walkthrough)
+Packs can override the crafting ingredients at `exora:research_bench`, `exora:mechanical_press` and `exora:workshop_shaft_assembly`. The last two recipe IDs and the rotary recipes require personal research in the crafting grid. A vanilla Crafter has no operator for those recipes. Both base pressing recipes use the P2 data format. A researched job that consumes a `#exora:metal_blanks` item and commits a `#exora:pressed_plates` result qualifies for evidence. [Survival walkthrough](../ages/01-workshop.md#p3-survival-walkthrough)

@@ -1,6 +1,8 @@
 package exora.core;
 
+import exora.energy.WorkshopDrives;
 import exora.energy.client.HandCrankRenderer;
+import exora.energy.client.WaterWheelRenderer;
 import exora.industry.WorkshopMachines;
 import exora.science.WorkshopResearch;
 import exora.science.client.ResearchBenchScreen;
@@ -18,6 +20,7 @@ public final class ExoraClient {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
+        event.register(WaterWheelRenderer.ROTOR_MODEL);
     }
 
     @SubscribeEvent
@@ -28,5 +31,6 @@ public final class ExoraClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(WorkshopMachines.HAND_CRANK_ENTITY.get(), HandCrankRenderer::new);
+        event.registerBlockEntityRenderer(WorkshopDrives.WATER_WHEEL_ENTITY.get(), WaterWheelRenderer::new);
     }
 }

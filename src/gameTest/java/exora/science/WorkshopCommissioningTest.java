@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
 import exora.core.WorkshopProgress;
 import exora.core.WorkshopProgress.Stage;
+import exora.energy.WorkshopDrives;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.materials.WorkshopMaterials;
@@ -77,6 +78,64 @@ public final class WorkshopCommissioningTest {
 
     private static BlockHitResult hit(BlockPos pos) {
         return new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
+    }
+
+    @GameTest(template = "press_rig")
+    public static void researchRotaryDrivesFromP3(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 2));
+        level.setBlockAndUpdate(pos, WorkshopResearch.BENCH.get().defaultBlockState());
+        var smith = smith(level, pos);
+        var guest = smith(level, pos);
+        var progress = WorkshopProgress.get(level);
+        progress.advance(smith.getUUID(), Stage.MECHANICAL_WORKING);
+        progress.advance(smith.getUUID(), Stage.POWERED_PRESSING);
+        progress.advance(smith.getUUID(), Stage.COMMISSIONED);
+        var legacy = progress.save(new CompoundTag(), level.registryAccess());
+        legacy.remove("RotaryDrives");
+        legacy.putInt("Version", 1);
+        var restored = WorkshopProgress.load(legacy, level.registryAccess());
+        helper.assertTrue(restored.stage(smith.getUUID()) == Stage.COMMISSIONED && !restored.knowsRotaryDrives(smith.getUUID()),
+                "A P3 record lost commissioning or learned Rotary Drives on upgrade");
+
+        var bench = openBench(smith, pos);
+        helper.assertFalse(bench.clickMenuButton(smith, ResearchBenchMenu.ROTARY_DRIVES), "Research skipped the shaft assembly");
+        var assembly = stack(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get());
+        smith.getInventory().add(assembly.copy());
+        guest.getInventory().add(assembly.copy());
+        progress.advance(guest.getUUID(), Stage.MECHANICAL_WORKING);
+        var guestBench = openBench(guest, pos);
+        helper.assertFalse(guestBench.clickMenuButton(guest, ResearchBenchMenu.ROTARY_DRIVES), "A borrowed assembly granted research");
+        var locked = pattern(smith, pos, stack(Items.OAK_PLANKS), stack(Items.IRON_NUGGET), stack(Items.OAK_PLANKS),
+                ItemStack.EMPTY, assembly.copy(), ItemStack.EMPTY);
+        helper.assertFalse(locked.getSlot(0).hasItem(), "P3 commissioning alone unlocked the shaft recipe");
+        helper.assertTrue(CrafterBlock.getPotentialResults(level, CraftingInput.of(3, 3, locked.getItems().subList(1, 10))).isEmpty(),
+                "An ownerless Crafter offered rotary hardware");
+
+        helper.assertTrue(bench.clickMenuButton(smith, ResearchBenchMenu.ROTARY_DRIVES), "P3 player could not learn Rotary Drives");
+        helper.assertFalse(bench.clickMenuButton(smith, ResearchBenchMenu.ROTARY_DRIVES), "Research succeeded twice");
+        helper.assertTrue(smith.getInventory().countItem(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get()) == 1,
+                "The bench consumed the proof assembly");
+        var shafts = pattern(smith, pos, stack(Items.OAK_PLANKS), stack(Items.IRON_NUGGET), stack(Items.OAK_PLANKS),
+                ItemStack.EMPTY, assembly.copy(), ItemStack.EMPTY);
+        shafts.clicked(0, 0, ClickType.PICKUP, smith);
+        helper.assertTrue(shafts.getCarried().is(WorkshopDrives.SHAFT_SEGMENT.asItem()) && shafts.getCarried().getCount() == 4,
+                "Could not craft four shaft segments after research");
+        var shaft = stack(WorkshopDrives.SHAFT_SEGMENT.asItem());
+        take(helper, smith, pattern(smith, pos, shaft.copy(), stack(WorkshopMaterials.IRON_PRESSED_PLATE.get()), shaft.copy(),
+                ItemStack.EMPTY, stack(Items.IRON_NUGGET), ItemStack.EMPTY), WorkshopDrives.SHAFT_COUPLER.asItem());
+        take(helper, smith, pattern(smith, pos, stack(Items.OAK_PLANKS), stack(Items.STICK), stack(Items.OAK_PLANKS),
+                stack(Items.STICK), assembly.copy(), stack(Items.STICK), stack(Items.OAK_PLANKS), stack(Items.STICK),
+                stack(Items.OAK_PLANKS)), WorkshopDrives.WATER_WHEEL.asItem());
+        for (String path : new String[]{"shaft_segment", "shaft_coupler", "water_wheel"}) {
+            var recipe = level.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, path)).orElseThrow();
+            helper.assertTrue(smith.getRecipeBook().contains(recipe) && !guest.getRecipeBook().contains(recipe),
+                    "Recipe book did not respect individual rotary research");
+        }
+        var saved = WorkshopProgress.load(progress.save(new CompoundTag(), level.registryAccess()), level.registryAccess());
+        helper.assertTrue(saved.knowsRotaryDrives(smith.getUUID()) && !saved.knowsRotaryDrives(guest.getUUID())
+                && saved.stage(smith.getUUID()) == Stage.COMMISSIONED, "Reload changed rotary research or the Workshop milestone");
+        helper.succeed();
     }
 
     @GameTest(template = "press_rig")

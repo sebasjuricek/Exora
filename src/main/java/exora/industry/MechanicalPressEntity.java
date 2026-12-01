@@ -3,6 +3,9 @@ package exora.industry;
 import exora.core.WorkshopProgress;
 import exora.core.WorkshopProgress.Stage;
 import exora.energy.CrankReceiver;
+import exora.energy.RotaryReceiver;
+import exora.energy.ShaftRoute;
+import exora.energy.WaterWheelBlock;
 import exora.materials.WorkshopMaterials;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,7 +29,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 
-public final class MechanicalPressEntity extends BlockEntity implements WorldlyContainer, CrankReceiver {
+public final class MechanicalPressEntity extends BlockEntity implements WorldlyContainer, CrankReceiver, RotaryReceiver {
     static final int INPUT = 0;
     static final int OUTPUT = 1;
     private static final int STROKE_INTERVAL_TICKS = 4;
@@ -40,6 +43,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     private Job job;
     private int progress;
     private long nextStroke;
+    private UUID rotaryOperator;
 
     public MechanicalPressEntity(BlockPos pos, BlockState state) {
         super(WorkshopMachines.PRESS_ENTITY.get(), pos, state);
@@ -52,13 +56,27 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public boolean acceptsCrank(Direction port) {
+        return acceptsRotary(port);
+    }
+
+    @Override
+    public boolean acceptsRotary(Direction port) {
         return port == getBlockState().getValue(MechanicalPressBlock.FACING);
     }
 
     @Override
     public boolean crank(Direction port, Player operator) {
-        if (!(level instanceof ServerLevel server) || operator.isSpectator() || !acceptsCrank(port)
-                || level.getGameTime() < nextStroke || isFinished()) return false;
+        return !operator.isSpectator() && applyWork(port, operator.getUUID());
+    }
+
+    @Override
+    public boolean receiveRotaryWork(Direction port) {
+        return rotaryOperator != null && applyWork(port, rotaryOperator);
+    }
+
+    private boolean applyWork(Direction port, UUID operator) {
+        if (!(level instanceof ServerLevel server) || !acceptsRotary(port)
+                || server.getGameTime() < nextStroke || isFinished()) return false;
         if (job == null) {
             if (!knowsPressing(server, operator)) return false;
             var recipe = recipeFor(getItem(INPUT));
@@ -66,7 +84,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
             var holder = recipe.get();
             ItemStack result = holder.value().assemble(new SingleRecipeInput(getItem(INPUT)), level.registryAccess());
             ItemStack blank = getItem(INPUT).split(1);
-            job = new Job(holder.id(), operator.getUUID(), blank, result, holder.value().work(),
+            job = new Job(holder.id(), operator, blank, result, holder.value().work(),
                     blank.is(WorkshopMaterials.METAL_BLANKS) && result.is(WorkshopMaterials.PRESSED_PLATES));
         }
         progress++;
@@ -96,13 +114,42 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         }
     }
 
-    private static boolean knowsPressing(ServerLevel level, Player player) {
-        return WorkshopProgress.get(level).stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING);
+    private static boolean knowsPressing(ServerLevel level, UUID player) {
+        return WorkshopProgress.get(level).stage(player).includes(Stage.MECHANICAL_WORKING);
+    }
+
+    Component toggleRotary(Player player) {
+        if (!(level instanceof ServerLevel server) || player.isSpectator() || !knowsPressing(server, player.getUUID()))
+            return Component.translatable("press.exora.locked");
+        if (rotaryOperator != null) {
+            rotaryOperator = null;
+            setChanged();
+            return Component.translatable("press.exora.rotary_disabled");
+        }
+        rotaryOperator = player.getUUID();
+        setChanged();
+        return workshopStatus(player);
+    }
+
+    Component workshopStatus(Player player) {
+        Component jobStatus = status(player);
+        if (!(level instanceof ServerLevel server)) return jobStatus;
+        var end = ShaftRoute.trace(server, worldPosition, getBlockState().getValue(MechanicalPressBlock.FACING));
+        if (rotaryOperator == null && !end.reachesWheel()) return jobStatus;
+        Component drive = rotaryOperator == null ? Component.translatable("press.exora.rotary_idle")
+                : end.reachesWheel() ? WaterWheelBlock.flowStatus(server, end.pos()) : end.status();
+        return Component.translatable("press.exora.status_with_drive", jobStatus, drive);
+    }
+
+    @Override
+    public Component rotaryStatus() {
+        return rotaryOperator == null ? Component.translatable("press.exora.rotary_idle") : status();
     }
 
     @Override
     public Component status(Player player) {
-        if (job == null && !getItem(INPUT).isEmpty() && level instanceof ServerLevel server && !knowsPressing(server, player))
+        if (job == null && rotaryOperator == null && !getItem(INPUT).isEmpty()
+                && level instanceof ServerLevel server && !knowsPressing(server, player.getUUID()))
             return Component.translatable("press.exora.locked");
         return status();
     }
@@ -115,7 +162,8 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         if (!getItem(OUTPUT).isEmpty()) return Component.translatable("press.exora.collect", getItem(OUTPUT).getHoverName(), getItem(OUTPUT).getCount());
         if (!input.isEmpty()) {
             if (recipeFor(input).isEmpty()) return Component.translatable("press.exora.missing_recipe", input.getHoverName());
-            return Component.translatable("press.exora.loaded", input.getHoverName(), input.getCount());
+            return Component.translatable(rotaryOperator == null ? "press.exora.loaded" : "press.exora.rotary_loaded",
+                    input.getHoverName(), input.getCount());
         }
         return Component.translatable("press.exora.empty");
     }
@@ -161,6 +209,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, slots, registries);
         tag.putLong("NextStroke", nextStroke);
+        if (rotaryOperator != null) tag.putUUID("RotaryOperator", rotaryOperator);
         if (job != null) {
             CompoundTag active = new CompoundTag();
             active.putString("Recipe", job.recipe().toString());
@@ -180,6 +229,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         slots.clear();
         ContainerHelper.loadAllItems(tag, slots, registries);
         nextStroke = tag.getLong("NextStroke");
+        rotaryOperator = tag.hasUUID("RotaryOperator") ? tag.getUUID("RotaryOperator") : null;
         job = null;
         progress = 0;
         if (tag.contains("Job")) {

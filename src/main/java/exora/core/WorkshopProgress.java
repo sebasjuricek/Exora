@@ -21,10 +21,14 @@ public final class WorkshopProgress extends SavedData {
 
     private static final Factory<WorkshopProgress> FACTORY = new Factory<>(WorkshopProgress::new, WorkshopProgress::load);
     private final CompoundTag players;
+    private final CompoundTag rotaryDrives;
 
-    private WorkshopProgress() { this(new CompoundTag()); }
+    private WorkshopProgress() { this(new CompoundTag(), new CompoundTag()); }
 
-    private WorkshopProgress(CompoundTag players) { this.players = players; }
+    private WorkshopProgress(CompoundTag players, CompoundTag rotaryDrives) {
+        this.players = players;
+        this.rotaryDrives = rotaryDrives;
+    }
 
     public static WorkshopProgress get(ServerLevel level) {
         return level.getServer().overworld().getDataStorage().computeIfAbsent(FACTORY, "exora_workshop");
@@ -45,14 +49,26 @@ public final class WorkshopProgress extends SavedData {
         return true;
     }
 
+    public boolean knowsRotaryDrives(UUID owner) {
+        return rotaryDrives.getBoolean(owner.toString());
+    }
+
+    public boolean learnRotaryDrives(UUID owner) {
+        if (!stage(owner).includes(Stage.POWERED_PRESSING) || knowsRotaryDrives(owner)) return false;
+        rotaryDrives.putBoolean(owner.toString(), true);
+        setDirty();
+        return true;
+    }
+
     public static WorkshopProgress load(CompoundTag tag, HolderLookup.Provider registries) {
-        return new WorkshopProgress(tag.getCompound("Players").copy());
+        return new WorkshopProgress(tag.getCompound("Players").copy(), tag.getCompound("RotaryDrives").copy());
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("Version", 1);
+        tag.putInt("Version", 2);
         tag.put("Players", players.copy());
+        tag.put("RotaryDrives", rotaryDrives.copy());
         return tag;
     }
 }

@@ -9,6 +9,18 @@
   },
   "elements": [
     {
+      "from": [5, 5, 0],
+      "to": [11, 11, 3],
+      "faces": {
+        "north": {"texture": "#crank_copper"},
+        "south": {"texture": "#press_iron"},
+        "east": {"texture": "#press_iron"},
+        "west": {"texture": "#press_iron"},
+        "up": {"texture": "#press_iron"},
+        "down": {"texture": "#press_iron"}
+      }
+    },
+    {
       "from": [0, 0, 0],
       "to": [16, 3, 16],
       "faces": {

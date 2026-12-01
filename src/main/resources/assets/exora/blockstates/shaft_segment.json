@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "exora:block/shaft_segment",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "exora:block/shaft_segment"
+    },
+    "axis=z": {
+      "model": "exora:block/shaft_segment",
+      "x": 90
+    }
+  }
+}

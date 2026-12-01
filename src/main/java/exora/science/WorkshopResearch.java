@@ -32,9 +32,13 @@ public final class WorkshopResearch {
     public static final DeferredHolder<MenuType<?>, MenuType<ResearchBenchMenu>> MENU = MENUS.register("research_bench",
             () -> new MenuType<>(ResearchBenchMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
-    private static final List<ResourceLocation> GRANTS = List.of(
+    private static final List<ResourceLocation> PRESS_RECIPES = List.of(
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "mechanical_press"),
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "workshop_shaft_assembly"));
+    private static final List<ResourceLocation> ROTARY_RECIPES = List.of(
+            ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "shaft_segment"),
+            ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "shaft_coupler"),
+            ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "water_wheel"));
 
     private WorkshopResearch() {}
 
@@ -47,7 +51,16 @@ public final class WorkshopResearch {
         NeoForge.EVENT_BUS.addListener(WorkshopResearch::syncRecipeBook);
     }
 
-    public static boolean requiresMechanicalWorking(ResourceLocation recipe) { return GRANTS.contains(recipe); }
+    public static boolean requiresOperator(ResourceLocation recipe) {
+        return PRESS_RECIPES.contains(recipe) || ROTARY_RECIPES.contains(recipe);
+    }
+
+    public static boolean mayCraft(ServerPlayer player, ResourceLocation recipe) {
+        if (!requiresOperator(recipe)) return true;
+        var progress = WorkshopProgress.get(player.serverLevel());
+        return PRESS_RECIPES.contains(recipe) ? progress.stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING)
+                : progress.knowsRotaryDrives(player.getUUID());
+    }
 
     private static void platePressed(PlatePressedEvent event) {
         WorkshopProgress.get(event.level()).advance(event.operator(), Stage.POWERED_PRESSING);
@@ -69,17 +82,22 @@ public final class WorkshopResearch {
     }
 
     static void grantRecipes(ServerPlayer player) {
-        player.awardRecipesByKey(GRANTS);
+        player.awardRecipesByKey(PRESS_RECIPES);
+    }
+
+    static void grantRotaryRecipes(ServerPlayer player) {
+        player.awardRecipesByKey(ROTARY_RECIPES);
     }
 
     private static void syncRecipeBook(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (WorkshopProgress.get(player.serverLevel()).stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING)) {
-            grantRecipes(player);
-        } else {
-            // A P2 player may already have discovered the press by picking up iron.
-            var recipes = player.serverLevel().getRecipeManager();
-            player.resetRecipes(GRANTS.stream().flatMap(id -> recipes.byKey(id).stream()).toList());
-        }
+        var progress = WorkshopProgress.get(player.serverLevel());
+        syncRecipes(player, PRESS_RECIPES, progress.stage(player.getUUID()).includes(Stage.MECHANICAL_WORKING));
+        syncRecipes(player, ROTARY_RECIPES, progress.knowsRotaryDrives(player.getUUID()));
+    }
+
+    private static void syncRecipes(ServerPlayer player, List<ResourceLocation> ids, boolean unlocked) {
+        if (unlocked) player.awardRecipesByKey(ids);
+        else player.resetRecipes(ids.stream().flatMap(id -> player.serverLevel().getRecipeManager().byKey(id).stream()).toList());
     }
 }

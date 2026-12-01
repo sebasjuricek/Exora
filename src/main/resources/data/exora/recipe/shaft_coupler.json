@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SPS",
+    " N "
+  ],
+  "key": {
+    "S": {
+      "item": "exora:shaft_segment"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "exora:shaft_coupler",
+    "count": 1
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "engaged": "true"
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_closed"
+      }
+    },
+    {
+      "when": {
+        "engaged": "false"
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_open"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "inlet": "north"
+          },
+          {
+            "outlet": "north"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_arm"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "inlet": "south"
+          },
+          {
+            "outlet": "south"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "inlet": "east"
+          },
+          {
+            "outlet": "east"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "inlet": "west"
+          },
+          {
+            "outlet": "west"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "inlet": "up"
+          },
+          {
+            "outlet": "up"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "inlet": "down"
+          },
+          {
+            "outlet": "down"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/shaft_coupler_arm",
+        "x": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exora:block/water_wheel"
+    },
+    "facing=east": {
+      "model": "exora:block/water_wheel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exora:block/water_wheel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exora:block/water_wheel",
+      "y": 270
+    }
+  }
+}

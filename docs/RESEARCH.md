@@ -1,6 +1,6 @@
 # Research
 
-Research gives players useful methods and tools. A starter sample can teach a process. Later experiments can consume specimens, machine time, power and compute to teach calibration, manufacturing modes, or operating limits. The result is knowledge associated with a progression scope. Subsequent manufacturing still consumes its own ingredients and infrastructure. The Workshop bench currently supports Mechanical Working and commissioning. Later discoveries and the general research graph are proposed. [Science system](systems/science.md) · [Confirmed decisions](DECISIONS.md)
+Research gives players useful methods and tools. A starter sample can teach a process. Later experiments can consume specimens, machine time, power and compute to teach calibration, manufacturing modes, or operating limits. The result is knowledge associated with a progression scope. Subsequent manufacturing still consumes its own ingredients and infrastructure. The Workshop bench supports Mechanical Working, commissioning and Rotary Drives. Later discoveries and the general research graph are proposed. [Science system](systems/science.md) · [Confirmed decisions](DECISIONS.md)
 
 ## From question to upgrade
 

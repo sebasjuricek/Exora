@@ -13,9 +13,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class ResearchBenchMenu extends AbstractContainerMenu {
-    public static final int RESEARCH = 0, COMMISSION = 1;
-    private static final int STAGE = 0, HAND_TOOLING = 1, COPPER = 2, IRON = 3, ASSEMBLY = 4;
-    private final SimpleContainerData view = new SimpleContainerData(5);
+    public static final int RESEARCH = 0, COMMISSION = 1, ROTARY_DRIVES = 2;
+    private static final int STAGE = 0, HAND_TOOLING = 1, COPPER = 2, IRON = 3, ASSEMBLY = 4, ROTARY = 5;
+    private final SimpleContainerData view = new SimpleContainerData(6);
     private final Player owner;
     private final ContainerLevelAccess access;
 
@@ -33,7 +33,9 @@ public final class ResearchBenchMenu extends AbstractContainerMenu {
 
     private void refresh() {
         if (!(owner instanceof ServerPlayer player)) return;
-        view.set(STAGE, WorkshopProgress.get(player.serverLevel()).stage(player.getUUID()).ordinal());
+        var progress = WorkshopProgress.get(player.serverLevel());
+        view.set(STAGE, progress.stage(player.getUUID()).ordinal());
+        view.set(ROTARY, progress.knowsRotaryDrives(player.getUUID()) ? 1 : 0);
         view.set(HAND_TOOLING, WorkshopResearch.shapedBlank(player) ? 1 : 0);
         view.set(COPPER, WorkshopResearch.carried(player, Items.COPPER_INGOT).isEmpty() ? 0 : 1);
         view.set(IRON, WorkshopResearch.carried(player, Items.IRON_INGOT).isEmpty() ? 0 : 1);
@@ -51,6 +53,7 @@ public final class ResearchBenchMenu extends AbstractContainerMenu {
     public boolean hasCopper() { return view.get(COPPER) != 0; }
     public boolean hasIron() { return view.get(IRON) != 0; }
     public boolean hasAssembly() { return view.get(ASSEMBLY) != 0; }
+    public boolean knowsRotaryDrives() { return view.get(ROTARY) != 0; }
 
     public boolean canResearch() {
         return stage() == Stage.NEW && shapedBlank() && hasCopper() && hasIron();
@@ -58,6 +61,10 @@ public final class ResearchBenchMenu extends AbstractContainerMenu {
 
     public boolean canCommission() {
         return stage() == Stage.POWERED_PRESSING && hasAssembly();
+    }
+
+    public boolean canLearnRotaryDrives() {
+        return stage().includes(Stage.POWERED_PRESSING) && hasAssembly() && !knowsRotaryDrives();
     }
 
     @Override
@@ -77,6 +84,10 @@ public final class ResearchBenchMenu extends AbstractContainerMenu {
             }
             case COMMISSION -> {
                 if (!canCommission() || !progress.advance(player.getUUID(), Stage.COMMISSIONED)) return false;
+            }
+            case ROTARY_DRIVES -> {
+                if (!canLearnRotaryDrives() || !progress.learnRotaryDrives(player.getUUID())) return false;
+                WorkshopResearch.grantRotaryRecipes(player);
             }
             default -> { return false; }
         }
