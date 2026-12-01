@@ -4,7 +4,7 @@ Exora is a planned industrial technology expansion for Minecraft Java Edition 1.
 
 You can commission the Workshop in survival. Shape a Metal Blank with the Workshop Hammer, then bring a copper ingot and an iron ingot to the Research Bench to learn Mechanical Working. Start a hand-cranked press job, craft a Workshop Shaft Assembly from an iron plate, and present it at the bench to open Age II. You keep the assembly for future machinery. [Survival walkthrough](docs/ages/01-workshop.md#p3-survival-walkthrough) · [Workshop recipes](docs/catalog/01-workshop.md#manual-crafting-p1)
 
-The standard mod design includes all documented age technologies and projects, with survival research and engineering unlocks.
+The proposed campaign grows from a rechargeable field kit to programmable factories, reusable spacecraft and the Exora Nexus. Each age requires a selected engineering project. Vehicles, equipment families, industrial branches and most megaprojects are elective survival unlocks. [Campaign path](docs/PROGRESSION.md) · [Development roadmap](docs/ROADMAP.md)
 
 ## Development
 

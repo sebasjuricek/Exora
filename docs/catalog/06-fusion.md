@@ -1,42 +1,18 @@
 # Age VI content · Fusion
 
-See the [Fusion progression](../ages/06-fusion.md), [master catalog](../CONTENT_CATALOG.md), and system specifications. New entries are **proposed**. **Reused** identifies a planned earlier capability used here. Exact quantities, machine footprints, and energy costs are provisional.
+All new entries are proposed. See [Ferrite Precision equipment](tool-and-armor-sets.md), [worksite products](industrial-products.md#robotics-extraction-and-construction) and [high-load power service](industrial-products.md#power-and-thermal-service). [Fusion progression](../ages/06-fusion.md) · [Master catalog](../CONTENT_CATALOG.md)
 
-## Materials, research, and manufacturing
-
-| Content | Status | Access | Inputs, output, and later use |
-| --- | --- | --- | --- |
-| Field Ceramic, Process Binder | Reused · V | Research Complex Certified | V material and fluid → Field Coil, tiles, seals, and high-load machine components. |
-| Field Coil | Proposed | Field Engineering and Assembly Bench | Field Ceramic, Copper Wire, and a steel mount → tested field component for the rack, Nanofabricator, Fusion Cell, and Launch Assembly. |
-| Field Test Fixture | Proposed | Field Engineering | Sensor Module, iron or steel, copper wiring, and Spectrum Analyzer → qualification of Field Coil and later field devices. |
-| Qualified coil record | Proposed | VI-1 | Powered successful fixture run → persistent capability evidence for construction and research. |
-| Quantum Compute Rack | Proposed | Coherent Computation after VI-1 | Field Coils, Field Ceramic, wires, Control Modules, and electrical power → capacity allocations for manufacturing, trajectory planning, and large infrastructure. |
-| Nanofabricator | Proposed | Precision Fabrication after VI-1 | Industrial Controller, Field Ceramic, Field Coils, earlier structural parts, buffered electrical input, and a compute reservation → selected precision patterns. |
-| Heat-Shield Tile | Proposed | VI-2 precision production | Field Ceramic and Composite Panel stock at powered Nanofabricator → thermal protection in launch assemblies, spacecraft, and Fusion Cell surfaces. |
-| Seal Kit | Proposed | VI-2 precision production | Composite Panel feedstock and Process Binder at Nanofabricator → seals for suits, maintenance, and later habitat structures. |
-| Launch Assembly | Proposed | Launch Integration after VI-2 | Heat-Shield Tile, steel, Composite Panel, Control Module, and Field Coil at Assembly Bench → a reusable design for spacecraft construction. Commissioning leaves the first assembly available for VII. |
-| Precision tool head | Proposed | Precision Tools | Precision pattern, Field Ceramic, and steel substrate → compatible tools with longer service cycles. |
-| Precision gripper and sensor mount | Proposed | Adaptive Robotics | Precision patterns, ceramic and composite stock, prior drone → improved handling and maintenance. |
-| Launch Readiness Certified | Proposed | VI-4 | Attributed launch assembly production, verified life-support trial, and Research Bench review → Age VII construction. |
-
-## Suit, service, and preparation
-
-| Content | Status | Access | Inputs, output, and later use |
-| --- | --- | --- | --- |
-| Exploration Suit | Reused · IV | Flight program or VI Pressure Systems catch-up | Earlier suit platform, then fitted modules → sealed suit loadout for launch readiness and hazardous environment use. |
-| Suit Fitting Station and Charge Bay | Reused · IV | Aerospace equipment or VI catch-up | Fit and repair suit modules and charge the battery. Used again to prepare for each flight and to service returned gear. |
-| Life Support Module | Proposed | Pressure Systems after VI-2 | Seal Kit, Sensor Module, and Control Module at Assembly Bench → suit module that monitors and supplies cartridge air and manages power use. |
-| Air Cartridge | Proposed | Pressure Systems after VI-2 | Steel shell, Seal Kit, and an iron fitting → reusable pressurized game container for the Life Support Module and mission resupply. |
-| Air Service Rack | Proposed | Pressure Systems after VI-2 | Powered controls, seals, and cartridge tray in a breathable area or supported habitat → fills or exchanges Air Cartridges. |
-| Life Support Test Chamber | Proposed | Pressure Systems after VI-2 | Controller, Seal Kits, Sensor Modules, and Composite Panels plus safe exit → simulated exposure and suit validation. |
-| Life Support Qualified | Proposed | VI-3 | Complete the chamber trial using a valid sealed suit, battery, module, and cartridge → attributed life-support evidence. |
-
-## Energy and control
-
-| Content | Status | Access | Inputs, output, and later use |
-| --- | --- | --- | --- |
-| Earlier generators and storage | Reused · II–V | Established grid | Supply and buffer required fabrication, compute, charging, and chamber loads. Also provide a startup charge for the Fusion Cell. |
-| Pulse buffer | Proposed · built into Nanofabricator | Precision Fabrication | Charges from the grid before jobs → local burst energy for validation and fabrication. |
-| Fusion Cell | Proposed | Fusion Engineering after VI-2 | Field Coils, Field Ceramic, Heat-Shield Tiles, Control Modules, ordinary startup charge, thermal buffer, and fictional Fusion Capsule → sustained electrical power. |
-| Fusion Capsule and depleted shell | Proposed | Fusion Engineering | Assembly Bench, conventional power, standard casing parts, and glowstone dust → game-only consumable. The process spends glowstone, and the returned shell can be reused in the next capsule. |
-| Industrial Controller | Reused · III | Mechanized controls | Assign fabrication patterns and compute demand, meter buffers, and route upkeep. Retains earlier factory uses. |
+| Content | Research or checkpoint | Manufacturing route and use |
+| --- | --- | --- |
+| Refined Cinder Ferrite | Research Complex Certified | Hand-mine the verified Cinder deposit with a steel tool. Industrial Furnace refines it with copper stock. Supports field components. |
+| Field Coil and Field Test Fixture | Field Engineering | Field Ceramic, Refined Cinder Ferrite, Copper Wire and steel mount form the coil at the Assembly Bench. Sensor Module, steel and wiring make a Spectrum Analyzer fixture. A powered validation creates reusable qualification evidence. |
+| Quantum Compute Rack | Coherent Computation after VI-1 | Qualified Field Coil, Field Ceramic, Control Modules and independent electricity provide scheduled compute for precision jobs. |
+| Nanofabricator | Precision Fabrication after VI-1 | Industrial Controller, Field Ceramic, Field Coil and Steel Frames form the machine. Buffered electricity and rack compute execute precision patterns. |
+| Heat-Shield Tile, Seal Kit and precision heads | VI-2 | Nanofabricate ceramic and Composite Panels into tiles and heads, or use Composite Panels and Process Binder for durable seals. Used in reactors, deep-range craft, advanced gear and maintenance. |
+| Fusion Capsule and reusable shell | Fusion Engineering | Assembly Bench packages glowstone dust from the Nether into a ceramic-lined shell with ordinary electrical work. A running reactor consumes the game-only charge and returns the shell. |
+| Fusion Reactor | Fusion Engineering after VI-2 | Controller, qualified Field Coils, Field Ceramic, Heat-Shield Tiles and a thermal buffer with independent startup charge. Rated electrical ports feed precision fabrication and optional high-load machines. |
+| Launch Assembly | Precision Fabrication after VI-2 | Heat-Shield Tiles, steel, Composite Panels, Control Modules and a Field Coil at the Assembly Bench. Service Port mounts it on the existing rocket for deep-range routes. |
+| Fusion Miner and precision extraction head | Bulk Excavation after VI-3 | Nanofabricated head, Field Coil, actuator gantry and surveyed claim. Consumes power to recover actual blocks to a finite stock buffer. |
+| Fusion Constructor and blueprint station | Blueprint Construction after VI-2 | Field Coils, precision gripper, Control Modules and steel gantry. Allocate compute, electricity and staged physical stock for bounded placement. |
+| Adaptive gripper and sensor mount | Adaptive Robotics after VI-2 | Nanofabricate ceramic and composite stock, then fit parts to a compatible robot or drone at the dock. Improves handling on existing routes. |
+| Fusion Works Certified | VI-4 | Meter a real precision job supplied by the reactor. Opens Age VII and Expedition Powersuit qualification. |

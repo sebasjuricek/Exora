@@ -47,3 +47,27 @@ Every new entry is proposed. **Path** identifies the certification route. **Tech
 | Cargo Cart and Loading Bay | Vehicles | Proposed · Technology unlock | Local Freight | Steel Frame, Workshop Shaft Assembly, inventory, and a valid loading area. Shunt bulk goods by hand or hitch the cart to an existing Powered Cart. Load through reserved, authorized bay slots. |
 
 [Catalog index](../CONTENT_CATALOG.md) · [Mechanized progression](../ages/03-mechanized.md)
+
+## Applied vehicles and worksites
+
+See [individual vehicle builds](vehicle-families.md#mechanized-fleets), [Foundry Steel tools and armor](tool-and-armor-sets.md) and [industrial products](industrial-products.md) for the full applied inventory.
+
+**Vehicle Engineering** follows Motion Components and a powered drive test. Build a Vehicle Works from Steel Frames, an Industrial Controller, Linear Actuators and a Loading Bay. Feed it fabricated frames, drivetrains, wheels or tracks and a control board. The common fuel engine consumes fictional Motor Cartridges filled at a powered Fuel Service Port using charcoal and reusable casings. The electrical drive uses Wound Coils and removable cells. All variants have predefined chassis and compatible payload, power and wheel slots.
+
+| Family and variants | Additional manufacture | Jobs and trade-offs |
+| --- | --- | --- |
+| Automobiles · runabout, utility wagon, electric pickup | Light steel chassis, drive, wheels and battery tray for the pickup | Runabout is economical, wagon carries a crew and the Tesla Cybertruck design target emphasizes electric towing and cargo. Use an original angular electric pickup as the fallback if brand and design rights are unavailable. |
+| Trucks · flatbed, tanker, recovery truck | Reinforced shaft assembly plus bed, fluid tank with approved ports or a winch kit | Carry crates, move authorized liquids or tow a disabled vehicle. Heavy loads reduce route range. |
+| Heavy machinery · excavator, wheel loader, crawler crane | Heavy chassis, actuator packs and interchangeable bucket, blade or lift | Excavate a marked cut, move filled pallets or lift construction modules. Set a legal worksite and keep stock or dump capacity available. |
+| Rail · battery shunter, cartridge freight engine, maintenance railcar | Reuse wheels, steel bogies, power units and loading ports. Rail Yard uses a controller and surveyed blocks. | Switch wagons at a factory, haul sealed consignments, or deliver repair stock to trackside works. Use signals, turnout priorities and reserved berths. |
+| Marine · survey skiff, workboat, cargo barge | Mooring Port and Vehicle Works assemble buoyant hull panels, drive and sealed cargo fixtures. | Map waterways, serve a dredge or pump station, or move bulk stock at low speed. Warn on shallow approaches and full berths. |
+| Optional fictional range vehicles · scout tank, shield tank, recovery tank | Tracked chassis, armor plates, actuator drive and a Range Console interface | Drive practice courses and support virtual team objectives under the range preset. See the [range catalog](vehicle-families.md#fictional-range-vehicles-and-payloads). |
+
+**Practical Automation** follows Line Under Control. The Programming Terminal uses a Basic Circuit, redstone and a Fired Ceramic Tile to make a processor and memory board at the Circuit Bench. Fit the boards into an Industrial Controller housing. Build a Server Rack from the same boards and a Steel Frame to host persistent programs and job queues. Cable links serve local tasks. Pair radio masts made from Wound Coils and circuits for bounded wireless links. A dashboard can signal a tank refill, send a truck to a berth or request a robot job through the same permissions and quotas.
+
+| Worksite | Assembly and unlock | Useful output |
+| --- | --- | --- |
+| Autonomous mining and haulage | After Practical Automation, fit a tool head or cargo tray to an actuator-driven robot chassis with charged cells, controller and Dock. Mark authorized extraction and receiving areas. | Mining robot clears actual marked ore or stone. Hauler moves stock to a yard, truck or machine. Both return to charge and stop when storage, terrain or access blocks work. |
+| Controlled agriculture | After Wet Processing and Line Under Control, use pumps, pipes, probes and actuators to build an Irrigation Manifold, Greenhouse Controller and harvest cart. | Meter water to planted plots and move harvested material into buffers. Farms supply wool, kelp and plant fiber for binder, filters and lining. Crop growth follows the game's normal timing. |
+| Roadworks and water treatment | After Motion Components, use Settled Grit, slag and steel to make road aggregate, culverts and treatment housings at the Assembly Bench. | Build routes that improve traction and manage water in quarry and farm districts. Treated washwater supplies selected production and irrigation loops. |
+| Foundry steel tool and armor sets | After Foundry Ready, use the Power Lathe and Assembly Bench to shape heads, fittings and layered armor from steel and Workshop plates. | Pickaxe, axe, shovel, hoe and sword take longer to wear. Helmet, chestplate, leggings and boots resist industrial bumps and improve stability at the cost of movement and charge-powered conveniences. |

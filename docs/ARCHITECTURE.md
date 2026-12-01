@@ -82,6 +82,14 @@ A multiblock must identify one controller and unique port positions. Report miss
 
 World-facing services can use separate checkpoints for departure, transit, arrival and reconciliation. Site records reference stable dimension, facility and route IDs. Resolving a route must respect permissions, snapshot freshness and destination safety. A persistent mission record can represent an abstract time in transit. Simulation of active entities, inventories and facility state remains bounded to loaded or explicitly budgeted sites. Off-world travel needs a clearly defined recovery location and transfer rules before adding scheduled freight. [Aerospace](systems/aerospace.md) · [Worlds](systems/worlds.md) · [Frontiers](systems/frontiers.md)
 
+## Applied systems and shared state
+
+Vehicles own hull identity, loadout, motion and the parked-to-active transition. Aerospace owns launch, destination and recovery transitions. Worlds owns site and environment profiles. Equipment evaluates fitted protection. Science records the qualified profile, mission receipt and sample provenance. A changed route or unsafe loadout can hold departure while preserving earned research.
+
+A local Server Rack or Nexus Coordinator submits a versioned job request with an authorized owner, destination, action ID and request ID. The receiving service admits work under its own policy and returns an acceptance or completion receipt. The Nexus reads energy, transit, work and freight results from the owning modules. It coordinates them using one registered corridor ID without duplicating buffers, manifests or inventory state. A later policy change can suspend a service while the historical commissioning record persists.
+
+Use validated configuration for chassis slots, route hazard requirements, site services and fictional effect presets. Staged work orders reserve items, volume, destination capacity or energy before commitment. Keep one authoritative cursor and a recoverable receipt through disconnect, chunk unload and restart. Bound route search, work, messages and chunk loading per owner and per server. A proposed Valkron collection can use campaign entitlement and equipment interfaces after license and migration review. Keep its Exora registry IDs distinct from standalone. A staged converter needs versioned item and component mappings, receipts for stack and round settlement, and coverage of player and offline storage before standalone is removed. [Collection and migration](catalog/valkron-collection.md)
+
 ## Data owners and editable scope
 
 | Definition | Likely source | Validation or policy |

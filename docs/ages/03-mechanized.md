@@ -57,6 +57,12 @@ All listed technologies are available through normal Mechanized research. A play
 - Filter and reserve before moving items. If power, access, route, or output capacity disappears after a transfer is selected, delivery completes only against a valid reservation or leaves the stack in its current buffer. Machines distinguish an invalid input, a lost data connection, and a full output.
 - Allow a bounded batch to finish or suspend at a restartable boundary on unload. Keep the machine, cargo, and progress attached to persistent authority. When a route or permission changes, clear obsolete reservations and recheck endpoints before resuming.
 
+## Applied industry
+
+Vehicle Engineering adds the Vehicle Works after a powered drivetrain test. A runabout or electric pickup can service scattered factories. Trucks support higher payload and specialized hauling. Excavators, loaders and cranes make quarry and construction jobs worth staging. A rail yard makes repeated loads predictable, while a mooring port gives waterways a bulk freight role.
+
+Practical Automation turns the Industrial Controller's production data into bounded programs and schedules. A player can build a Server Rack and pair wireless masts to dispatch a mining robot or call a haulage job when a buffer runs low. Controlled agriculture, treated process water and paved routes give those jobs regular destinations. All are elective after the relevant discoveries. [Applied manufacturing catalog](../catalog/03-mechanized.md#applied-vehicles-and-worksites)
+
 ## Factory example
 
 A player puts an Industrial Furnace beside a charcoal farm and keeps a chest of steel ingots near the factory floor. A Water Wheel and Mechanical Dynamo energize the bench and lathe. The original press sits on its own spur and fills the sheet-metal barrel. A short conveyor joins the lathe to the bench, and the controller shows when the actuator chest fills. The player drains the chest to build a Workcell Arm. In a second room, the same control network starts a frame order only when the rod buffer has stock.

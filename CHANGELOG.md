@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added two proposed Orbital projects. The Orbital Strike Gun uses a supplied station's exhibition service, and the premium Vector Lift Meridian adds road, hover and flight modes with an optional Aurora Lens Pod. [Orbital projects](docs/ages/07-orbital-and-planetary.md#signature-orbital-projects)
+
+- Expanded the proposed applied product catalogs with individual vehicle builds, age-specific equipment sets, optional destinations and resources, industrial products, fictional range vehicles and Valkron save migration. [Applied catalogs](docs/CONTENT_CATALOG.md#applied-product-catalogs)
+
+- Revised the proposed eight-age campaign around applied industry. Aerospace now plans the first Moon sortie, later expedition suits qualify the Cinder, Nacre and Prism routes, and the Exora Nexus combines power, travel, computing and freight in the finale. [Progression](docs/PROGRESSION.md) · [Applied content](docs/CONTENT_CATALOG.md)
+
 - Implemented Workshop P3. The Research Bench teaches Mechanical Working, the Mechanical Press credits a delivered plate to its starting operator, and presenting a reusable Workshop Shaft Assembly opens Age II for that player. P2 saves retain their stock and unfinished jobs. Next up are shaft routing and a sustained drive. [Survival path and save compatibility](docs/ages/01-workshop.md#p3-survival-walkthrough)
 
 - Implemented Workshop P2. Mount a Hand Crank on the press socket and stamp copper or iron blanks into matching plates. The press retains interrupted and output-blocked jobs, supports hoppers, and returns recoverable stock on dismantling. Added survival recipes, recipe-book discoveries, original models and textures, and creative tab entries. The press and both plate processes now load from the base mod instead of an opt-in development pack. [Recipes and costs](docs/catalog/01-workshop.md#hand-pressing-p2) · [Survival test](docs/ages/01-workshop.md#p2-survival-test)

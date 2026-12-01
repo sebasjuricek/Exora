@@ -17,7 +17,7 @@ Worlds reports state and surface profiles to other modules. Each consumer decide
 
 ## The first off-world destination
 
-The Moon is accessible by the Survey Rocket and Pressurized Lander built from Overworld parts. The first expedition carries portable power, Air Cartridges, Pressure Hull, an Airlock, an Atmosphere Controller and return supplies. Players can return to the Overworld before building a habitat. In a sustained settlement, a Solar Mast and earlier electrical storage supply life support and basic fabrication. The local ore or deposit is visible from surface surveying and can be sampled with an earlier tool. The starter landing site has an accessible deposit so the first survival expedition can finish without searching multiple regions. [Orbital and Planetary Age](../ages/07-orbital-and-planetary.md)
+The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a qualified suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-5--flight-system-certified) · [Lunar industry](../ages/07-orbital-and-planetary.md)
 
 | Resource or block | Acquisition or prerequisite | Gameplay uses |
 | --- | --- | --- |
@@ -42,3 +42,13 @@ Use capped, queued boundary validation. Cache enclosure and habitat membership a
 A protected settlement is the smallest example of planetary engineering. Planetary Engineering adds artificial habitat modules, temperature-rated industrial plots, containment and recovery around small enclosed biomes, a limited local environmental conditioner, and support for routing energy or air to distant work zones. Environmental changes apply to measured volumes or registered districts with visible resource needs. Several independent districts can be restored or expanded in parallel. Terraforming is a standard Planetary Engineering project requiring established power, ongoing maintenance and manufactured environmental infrastructure, with boundaries and measurable effects. It can support future settlement play after the campaign.
 
 Test the first landing and safe habitat from prior-age items, losing and restoring service, relog at airlock transition, chunk unload and shape changes, protected players outside a deactivated enclosure, and receiving supplies when the local manufacturing chain is full. Check that waiting, protected return, and bounded recovery work under failure. [Aerospace](aerospace.md) · [Frontiers](frontiers.md)
+
+## Resource routes and settlement services
+
+Cinder's heat and exposure, Nacre's cold endurance and Prism's field interference each require a qualified fitted suit, a rated vehicle and a viable return leg. Each starter beacon has an accessible deposit and can be visited repeatedly. Later branches add the Talus Belt and Tessera. A surveyed arrival marker exposes local hazards and nearby expected materials before dispatch. [Expedition order](../PROGRESSION.md#expedition-order)
+
+Environmental services operate within surveyed, bounded districts. An irrigation or treatment plant meters available water. A Terraforming Array consumes supplied water and electrical service to condition a zone. Its Environment Station reports which blocks receive coverage and whether the refuge still has reserves. Settlement orders request useful power, shelter stock, food and parts through registered receivers. They reward continued service with capacity and access to larger staged projects.
+
+## Optional deposits and site surveying
+
+The [destination catalog](../catalog/destinations.md) identifies optional surface and underground deposits, processing options and useful reasons to revisit each body. Keep guaranteed first specimens independent of optional survey outcomes. Environmental snapshots are advisory until a receiver, suit or site confirms its real operating conditions. A survey returns a locator and service forecast from observations, with distinct records for the landing route and each elective exploration result.

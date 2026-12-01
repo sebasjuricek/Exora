@@ -35,3 +35,13 @@ On a route interruption, low operating reserve, lost ownership, or invalid instr
 ## Validation targets
 
 Test assignment, normal completion, insufficient charge, missing/replaced module, unreachable dock, workcell saturation, repeated completion, cancellation before and after pickup, and player logout. Reload a carrying drone and confirm it has exactly the committed cargo. Use two players in a shared station and verify placement, movement, and inventory access for their roles. Verify that paused or unloaded units neither transfer items nor complete their work by replay. [Logistics](logistics.md) · [Computing](computing.md) · [Aerospace](aerospace.md)
+
+## Autonomous worksites
+
+The first Mechanized mining robot requires a legal marked claim, a replaceable head, a dock and an output buffer. The haulage robot reserves stock and a receiving slot before dispatch. A dock charges a returning robot and services a low-wear threshold with stocked parts. A blocked path holds position or uses a reachable depot. Normal operation needs a configured route and reserves, with wear serviced in batches. An empty claim, capped stock or an unloaded path pauses jobs.
+
+A work order lists area, permitted actions and an owner. A committed harvest must match an actual removal and checked output. A placement requires the exact reserved block. Disallow inventories, valuable player structures and unsupported block entities by default. Fusion scales these shared operations through capped chunk layers and blueprint phases. Jobs retain one cursor and repeat safely after interruption. [Fusion worksites](../ages/06-fusion.md#applied-fabrication)
+
+## Service and specialist jobs
+
+A common dock and charge interface serves miners, haulers and service rovers. Their tool slots govern the allowed work order. Fit air frames for survey and inspection, or tethered space frames for station work. Distinguish a charged spare, tool wear and missing repair stock in the fleet display. A stocked dock services routine wear at a threshold. Include a manual reschedule and a recovery location when the originating berth is full. [Worksite equipment](../catalog/industrial-products.md#robotics-extraction-and-construction)
