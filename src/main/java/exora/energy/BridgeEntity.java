@@ -2,6 +2,8 @@ package exora.energy;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -56,7 +58,9 @@ public final class BridgeEntity extends BlockEntity implements EnergyPort {
         Direction facing = getBlockState().getValue(BridgeBlock.FACING);
         CableSegment upstream = network.segmentAt(worldPosition.relative(facing.getOpposite()));
         CableSegment downstream = network.segmentAt(worldPosition.relative(facing));
-        if (tripped || upstream == null || downstream == null) {
+        if (tripped || (kind() == BridgeKind.SWITCH && !getBlockState().getValue(BridgeBlock.OPEN))
+                || upstream == null || downstream == null || upstream == downstream
+                || upstream.isTruncated() || downstream.isTruncated()) {
             record(0);
             return;
         }
@@ -94,6 +98,20 @@ public final class BridgeEntity extends BlockEntity implements EnergyPort {
         tripped = false;
         overloadTicks = 0;
         setChanged();
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putBoolean("Tripped", tripped);
+        tag.putInt("OverloadTicks", overloadTicks);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        tripped = tag.getBoolean("Tripped");
+        overloadTicks = Math.max(0, Math.min(FUSE_TRIP_TICKS, tag.getInt("OverloadTicks")));
     }
 
     public Component describe() {

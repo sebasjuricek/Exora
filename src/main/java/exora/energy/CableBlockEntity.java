@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public final class CableBlockEntity extends BlockEntity {
     public CableBlockEntity(BlockPos pos, BlockState state) {
-        super(ElectricalMaterials.CABLE_ENTITY.get(), pos, state);
+        super(EnergyContent.CABLE_ENTITY.get(), pos, state);
     }
 
     @Override

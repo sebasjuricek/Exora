@@ -80,7 +80,7 @@ public final class EnergyContent {
                     POWER_METER.get(), DISCONNECT_SWITCH.get(), FUSE_BOX.get()).build(null));
 
     public static final DeferredBlock<BoilerBlock> BOILER = BLOCKS.register("steam_boiler",
-            () -> new BoilerBlock(BoilerBlock.properties()));
+            () -> new BoilerBlock(BoilerBlock.boilerProperties()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerEntity>> BOILER_ENTITY =
             ENTITIES.register("steam_boiler", () -> BlockEntityType.Builder
                     .of(BoilerEntity::new, BOILER.get()).build(null));

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Corrected Electrical registration and compilation against NeoForge 21.1.268, repaired the Charging Dock recipe, and improved blocked-job recovery, cable limits, switch operation and fuse persistence. Electrical equipment, energy interoperability and multi-client behavior require further review.
+
 - Implemented Age II · Electrical, phases A–F. A connected cable run moves energy between the devices that offer it and the devices that ask for it, bounded by the narrowest cable in the run; the Dynamo, Coal Generator, Steam Boiler and Steam Engine supply charge, and the Battery Bank, Battery Cell, Portable Battery and Charging Dock store and move it. Diagnostics are an inline Power Meter, a Disconnect Switch and a Fuse Box with replaceable cartridges. [Electrical specification](docs/ages/02-electrical.md)
 - Added the powered production line: Electric Press, Electric Furnace, Ore Crusher, Wire Mill and Electronics Workbench, all data-driven and all sharing one panel, sided inventory and job cycle. Ore doubling runs through the Crusher and either furnace path. [Electrical catalog](docs/catalog/02-electrical.md)
 - Added the Engineer's rechargeable tools and armour with per-piece charge, wear, service at the Electronics Workbench, iron fallback when depleted, netherite-equivalent attributes while charged, and tooltips that report charge and condition.

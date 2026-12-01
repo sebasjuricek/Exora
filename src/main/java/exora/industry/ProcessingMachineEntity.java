@@ -56,7 +56,12 @@ public abstract class ProcessingMachineEntity extends AbstractMachineEntity {
             startJob();
             if (job == null) return;
         }
+        if (!hasOutputRoom()) return;
         int remaining = job.total() - progress;
+        if (remaining <= 0) {
+            commit();
+            return;
+        }
         int spend = Math.min(rate, Math.min(remaining, energy().getEnergyStored()));
         if (spend <= 0) return;
         energy().drainInternal(spend);
@@ -143,6 +148,16 @@ public abstract class ProcessingMachineEntity extends AbstractMachineEntity {
         job = null;
         progress = 0;
         setChanged();
+    }
+
+    @Override
+    protected void dropContents() {
+        if (job != null) {
+            for (ItemStack stack : job.reserved()) dropItem(stack);
+            job = null;
+            progress = 0;
+        }
+        super.dropContents();
     }
 
     @Override

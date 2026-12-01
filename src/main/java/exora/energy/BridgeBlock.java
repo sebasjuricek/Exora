@@ -54,7 +54,7 @@ public final class BridgeBlock extends HorizontalDirectionalBlock implements Ent
     }
 
     @Override
-    protected MapCodec<? extends Block> codec() {
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return codec;
     }
 

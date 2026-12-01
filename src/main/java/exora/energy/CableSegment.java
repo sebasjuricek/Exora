@@ -60,6 +60,7 @@ public final class CableSegment {
 
     /** @return the energy actually delivered to a receiver during this pass. */
     public int transfer(ServerLevel level, long tick) {
+        if (truncated) return 0;
         resolveEndpoints(level);
         if (endpoints.isEmpty()) return 0;
         return EnergyFlow.transfer(level, endpoints, endpoints, capacity, tick);

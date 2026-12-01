@@ -117,9 +117,9 @@ public final class BoilerBlock extends Block implements EntityBlock {
         super.onRemove(state, level, pos, replacement, moved);
     }
 
-    static Properties properties() {
+    static Properties boilerProperties() {
         return Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(3.0F)
-                .sound(net.minecraft.sounds.SoundType.METAL).noOcclusion()
+                .sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion()
                 .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK);
     }
 }

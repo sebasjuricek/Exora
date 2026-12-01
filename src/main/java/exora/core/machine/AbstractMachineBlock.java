@@ -45,7 +45,7 @@ public abstract class AbstractMachineBlock extends HorizontalDirectionalBlock im
     protected abstract AbstractMachineBlock createMachineBlock(Properties properties);
 
     @Override
-    protected MapCodec<? extends Block> codec() {
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return simpleCodec(this::createMachineBlock);
     }
 

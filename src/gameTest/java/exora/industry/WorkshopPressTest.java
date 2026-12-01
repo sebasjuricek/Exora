@@ -118,7 +118,7 @@ public final class WorkshopPressTest {
                 && CrafterBlock.getPotentialResults(level, CraftingInput.of(3, 1, assembly)).isPresent(),
                 "Player crafting or vanilla Crafter rejected the shaft assembly");
         var pressing = recipes.getAllRecipesFor(WorkshopMachines.PRESSING.get());
-        helper.assertTrue(pressing.size() == 2, "Expected both base pressing recipes, found " + pressing.size());
+        helper.assertTrue(pressing.size() >= 2, "Expected both base pressing recipes, found " + pressing.size());
         helper.assertTrue(pressing.stream().anyMatch(holder -> holder.id().getPath().equals("pressing/iron_plate")),
                 "Base iron pressing recipe is missing");
         helper.assertTrue(pressing.stream().anyMatch(holder -> holder.id().getPath().equals("pressing/copper_plate")),

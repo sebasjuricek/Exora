@@ -30,7 +30,7 @@ public final class ExoraClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
-        for (MachineKind kind : MachineMenus.kinds()) {
+        for (MachineKind kind : exora.core.machine.MachineKinds.ALL) {
             event.register(kind.menuType(), MachineScreen::new);
         }
     }

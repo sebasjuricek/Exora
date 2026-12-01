@@ -21,6 +21,8 @@ public final class EnergyFlow {
     public static int transfer(ServerLevel level, List<CableSegment.Endpoint> sources,
             List<CableSegment.Endpoint> sinks, int budget, long tick) {
         if (budget <= 0 || sources.isEmpty() || sinks.isEmpty()) return 0;
+        budget = Math.min(budget, simulatePush(level, sinks, budget));
+        if (budget <= 0) return 0;
         int buffer = 0;
         List<Pulled> pulled = new ArrayList<>();
         int count = sources.size();
@@ -42,8 +44,9 @@ public final class EnergyFlow {
             Pulled source = pulled.get(index);
             int returned = Math.min(leftover, source.amount());
             if (returned <= 0) continue;
-            source.storage().receiveEnergy(returned, false);
-            leftover -= returned;
+            int restored = source.storage() instanceof EnergyStore store
+                    ? store.insertInternal(returned) : source.storage().receiveEnergy(returned, false);
+            leftover -= restored;
         }
         return delivered;
     }

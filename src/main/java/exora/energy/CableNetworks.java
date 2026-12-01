@@ -104,12 +104,9 @@ public final class CableNetworks {
         int capacity = Integer.MAX_VALUE;
         boolean truncated = false;
         while (!queue.isEmpty()) {
-            if (members.size() >= MAX_CONDUCTORS) {
-                truncated = true;
-                break;
-            }
             BlockPos pos = queue.poll();
             members.add(pos);
+            if (members.size() > MAX_CONDUCTORS) truncated = true;
             if (level.getBlockState(pos).getBlock() instanceof CableBlock cable) {
                 capacity = Math.min(capacity, cable.tier().transfer());
             }
