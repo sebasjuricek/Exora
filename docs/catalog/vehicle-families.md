@@ -47,6 +47,7 @@ The Flight Hangar uses composites, airframes and shared sensors. Curing Autoclav
 | Lift cars · Orbital Mobility | Vector Lift Commuter | Nacre frame, composite body, Field Coil, wheels and battery | Electrically powered road or short hover travel for passengers. Hover reduces range. |
 | Lift cars · Orbital Mobility | Vector Lift Courier | Short frame, lighter reserve and lockable cargo tray | Delivers urgent goods across gaps and road breaks. Low payload ceiling. |
 | Lift cars · Orbital Mobility | Vector Lift Surveyor | Reinforced frame, Lens Stack and probe rack | Inspect registered structures from the air. Sensor and hover draw share the pack. |
+| Lift cars · Orbital Mobility and supplied Shipyard trial | Vector Lift Meridian | Light Nacre frame, composite shell, precision controller, matched Field Coils, retracting wheels and two removable Flight Batteries | Premium road, hover and powered flight. Fit a survey rack, courier locker or rescue cradle. Customize paint, trim, wheels and light colors. The optional Aurora Lens Pod adds a high-impact visual range effect. |
 
 Use an original wedge body and original art for the Vector Lift. Assemble at the Flight Hangar using Nacre Alloy, composites, Field Coils and Flight Batteries. The Orbital Shipyard adds larger hulls and payload docks. The atmospheric Fighter Jet and the optional range equipment below use the same vehicle interface.
 

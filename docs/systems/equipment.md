@@ -52,3 +52,7 @@ Electrical tools and armor use replaceable cells and shared low-voltage charging
 ## Equipment profiles and retrofit
 
 The [set catalog](../catalog/tool-and-armor-sets.md) specifies the full slot coverage, manufacturing order and trade-offs. The station previews passive protection, motion effect, active draw and socket eligibility for the assembled piece. A repair returns the same named item, installed modules and reserve within the new capacity. A swap returns removed modules. A changed certified loadout rechecks its pressure and hazard requirements before booking travel.
+
+## Orbital Strike Gun
+
+The device holds a station pairing, an operator permission and a visible availability readout. The station owns pass status and the separate effect charge. One approved arena request reserves an allocation and resolves to a bounded visual and scoring event. The server rechecks the station, beacon and scenario before confirming. Cancel an expired or revoked reservation and restore unspent charge once. Respect the server availability and effects presets. [Orbital project](../ages/07-orbital-and-planetary.md#orbital-strike-gun)

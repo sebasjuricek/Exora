@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added two proposed Orbital projects. The Orbital Strike Gun uses a supplied station's exhibition service, and the premium Vector Lift Meridian adds road, hover and flight modes with an optional Aurora Lens Pod. [Orbital projects](docs/ages/07-orbital-and-planetary.md#signature-orbital-projects)
+
 - Expanded the proposed applied product catalogs with individual vehicle builds, age-specific equipment sets, optional destinations and resources, industrial products, fictional range vehicles and Valkron save migration. [Applied catalogs](docs/CONTENT_CATALOG.md#applied-product-catalogs)
 
 - Revised the proposed eight-age campaign around applied industry. Aerospace now plans the first Moon sortie, later expedition suits qualify the Cinder, Nacre and Prism routes, and the Exora Nexus combines power, travel, computing and freight in the finale. [Progression](docs/PROGRESSION.md) · [Applied content](docs/CONTENT_CATALOG.md)
