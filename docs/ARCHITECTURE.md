@@ -2,7 +2,7 @@
 
 ## Repository scaffold
 
-Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects Equipment, Materials, Workshop machine and Research Bench registrations to the mod event bus. The remaining package directories reserve ownership for planned modules.
+Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects Equipment, Materials, Workshop machine registrations to the mod event bus. The remaining package directories reserve ownership for planned modules.
 
 ## Package ownership
 
@@ -12,7 +12,7 @@ Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile e
 | `exora.materials` | Material identities, common tags, standardized components | Core |
 | `exora.energy` | Mechanical, electrical, thermal, and exotic transfer contracts and implementations | Core |
 | `exora.industry` | Machine recipes, inventories, work execution, multiblock orchestration | Core, Materials, Energy |
-| `exora.science` | Research graph, capability evidence, team progression and milestones | Core, Materials, Energy, Industry |
+| `exora.science` | Calibration, measurements and instrument readings | Core, Materials, Energy, Industry |
 | `exora.logistics` | Item and fluid routes, filters, physical and digital storage services | Core, Energy, Industry |
 | `exora.computing` | Compute resources, network control, security devices and policy administration | Core, Energy, Logistics, Science |
 | `exora.robotics` | Robot jobs, docking, capabilities and fleet controls | Core, Energy, Industry, Logistics, Computing |
@@ -22,7 +22,7 @@ Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile e
 | `exora.aerospace` | Rockets, spacecraft, trajectory abstractions and orbital facilities | Core, Energy, Science, Equipment, Vehicles, Worlds |
 | `exora.frontiers` | Exotic applications and campaign-scale engineering | Capability APIs of earlier modules |
 
-Dependencies in this table are proposed upper bounds. Producers of gameplay events stay independent of the consumers. For example, Industry reports successful work to an event owned by Industry. Science subscribes and derives progression evidence from it.
+Dependencies in this table are proposed upper bounds. Producers of gameplay events stay independent of the consumers. For example, Industry owns machine work and emits results only when a consumer needs a committed result.n event owned by Industry. Science subscribes and derives progression evidence from it.
 
 ## Foundation contracts
 
@@ -33,34 +33,24 @@ These are proposed boundaries for the first implementation. Use concrete types u
 | Material and component identity | Stable resource IDs and Minecraft tags resolve interchangeable ingredients. Definitions describe properties used by recipes. |
 | Energy endpoint and transfer | Explicit energy type, access direction, maximum throughput, and simulation before committed transfer. Use bounded integer quantities and account for losses. Expose the electrical adapter through NeoForge energy capabilities. |
 | Machine and recipe | A recipe describes ingredients, result, duration, and required capability. Persist progress and in-flight work, and commit output once per successful job. Distinguish stalled states so UI and automation can act on causes. |
-| Research and capability evidence | Research definitions reference prerequisites and costs. Server-generated evidence identifies demonstrated capabilities and the owning progression scope. |
-| Progression query | Read current age, completed milestones, unlocked knowledge, and unmet requirements for a campaign scope. Progression services perform updates following verified evidence and research completion. |
 | Network and maintenance | Loaded endpoints expose transfer or status. A network owns topology. Machine status describes measurable wear and servicing needs when the feature exists. |
 | Environment and ownership | Query local atmosphere, gravity, temperature, and exposure. Resolve ownership and action permissions on the logical server at the point of use. |
 
 ## Lifecycle and data
 
-Use NeoForge deferred registries for stable game objects, recipe types, menus, and serializers. Use server config for per-world settings and client config for visual preferences. Define recipe and progression inputs with codecs or serializers appropriate to their reload path. Validate graph edges and cycles before replacing the active research graph. Keep IDs stable across reloads.
+Use NeoForge deferred registries for stable game objects, recipe types, menus, and serializers. Use server config for per-world settings and client config for visual preferences. Define recipe and measurement inputs with codecs or serializers appropriate to their reload path. Keep IDs stable across reloads.
 
-Use block-entity data for machine state and world-level SavedData for shared campaign progress. Persist stable IDs with a schema version for records that need migration. Define load defaults and migration tests before changing existing schemas. Membership rules and migration policy for removed data-pack nodes will be specified alongside their first gameplay consumers.
+Use block-entity data for machine state and world-level SavedData for shared networks and sites. Persist stable IDs with a schema version for records that need migration. Define load defaults and migration tests before changing existing schemas.
 
-The logical server owns inventory, energy, ownership, machine progress, and research. Proposed design uses NeoForge payload registration for bounded, versioned messages and dedicated client packages for screens and rendering. Validate action, permission, coordinates, and current menu ownership before applying a request. Send client views on open and changes afterwards, and send a fresh snapshot on reconnect. Work from verified server state when the client is stale.
+The logical server owns inventory, energy, ownership, and machine progress. Proposed design uses NeoForge payload registration for bounded, versioned messages and dedicated client packages for screens and rendering. Validate action, permission, coordinates, and current menu ownership before applying a request. Send client views on open and changes afterwards, and send a fresh snapshot on reconnect. Work from verified server state when the client is stale.
 
 Use event-driven graph invalidation on block, chunk, or topology changes. Keep tick work bounded and schedule by loaded network or active job where possible. Avoid loading chunks just to move items, process work, or deliver a client update. Handle split and merge transitions without duplicating stored resources.
 
 ### Workshop press
 
-The adjacent crank calls the press on the logical server. The press checks its socket and a machine-wide stroke cooldown. A first stroke snapshots the recipe ID, operator UUID, reserved input, result and required work in the block entity. Further turns advance that job. A single commit deposits the full result and clears the reservation. The top item port accepts recipe inputs and the bottom port exposes committed output. Output removal schedules a retry after inventory transfers settle. Idle presses have no ticker. Breaking the press settles its queued and reserved blanks and committed output. A new job requires Mechanical Working. Its saved eligibility flag marks researched blank-to-plate work. P2 jobs load with that flag clear. On commitment, Science receives a `PlatePressedEvent` and advances the original operator's record, including when the operator is offline. [Workshop test route](ages/01-workshop.md#p3-survival-walkthrough)
+The server accepts discrete crank strokes on the copper socket. The first stroke snapshots the recipe, operator, input, result and work. The top item port feeds queued input and the bottom exposes committed output. A full result commits or waits for space. The menu edits the same container as hoppers. Output removal schedules a retry after inventory transfers settle. Idle presses have no ticker.
 
-The Research Bench is stateless. Its menu syncs the viewer's checkpoint, crafting history and carried materials using vanilla menu data. A button action rechecks the active menu, owner, block, reach, samples and checkpoint on the server. The version-one overworld SavedData file `exora_workshop.dat` stores the highest earned checkpoint by UUID. A single forward transition makes repeat requests and repeated delivery events idempotent.
-
-Mechanical Working gates the two crafting recipe IDs at the vanilla grid's server-side result check, which has access to the crafting player. A second mixin filters the same IDs from the ownerless Crafter's preview and dispense. The recipe data stays available to JEI, and normal recipe-book discovery and limited crafting still apply.
-
-The crank uses a small `CrankReceiver` contract, so the press and later machines can accept strokes without the crank block depending on their classes. Its static mount and axle remain in the block model; a client block entity renderer turns the separate arm and handle model through a quarter revolution per accepted stroke, driven by a server-sent block event. The angle is cosmetic and starts at rest after a reload.
-
-### Electrical starter grid
-
-The Dynamo is a second crank receiver and owns a persistent FE reserve with a sided NeoForge extraction capability. A running Circuit Bench requests a bounded transfer on a four-tick cadence. The loaded cable search carries no power balances. Each actual transfer and its meter observations refer to the same path. The Circuit Bench owns its reserved inputs and progress. On verified completion it posts a production event that Science credits to the original player's record. The existing version-one progression record keeps its string IDs and adds three later Electrical stages.
+The menu validates distance, the exact block entity, viewer and cancellation ownership. Vanilla menu data syncs progress and status. The renderer receives one representative stock item and a block event per stroke. Press save IDs and job fields are stable. [Machine standard](systems/machine-interaction.md) · [Existing saves](SAVE_COMPATIBILITY.md)
 
 ## Proposed simulation boundaries
 
@@ -68,13 +58,12 @@ The Dynamo is a second crank receiver and owns a persistent FE reserve with a si
 | --- | --- | --- |
 | Allocate power, work or heat | Energy | Endpoint identity, accepted units and available capacity, and bounded transfer or storage results. Industry owns the job consuming the units. |
 | Manufacture a part | Industry | Recipe and machine IDs, committed inputs and outputs, current job owner, durable event for completed work. Logistics sees transfer ports and Computing sees an inspectable snapshot. |
-| Record progress | Science | Accepted evidence from validated game events, per-player discovery and milestones, and the unlock query. An owned part is a recipe input, whereas a verified operation can grant capability. |
 | Move resources or index stock | Logistics | Reservations and actual committed stock changes at permitted inventories. Computing issues controls and observes status. Robots perform physical routes with their own job state. |
 | Dispatch movement or a robot | Vehicles, Aerospace, or Robotics, according to operation | An operation ID, permissions, payload or cargo, route and reserve. Positions and claims follow the authoritative owner. |
 | Query exposure and protection | Worlds for environment, Equipment for suit | A local atmosphere/temperature/gravity snapshot, suit fitting and consumable state, and an exposure decision for the acting entity. |
-| Commission a phase or stellar connection | Frontiers | Paired endpoint IDs, reachability and safe landing status, transfer receipts, reserved power, and verified completion. Energy still governs local dispatch. |
+| Operate a phase or stellar connection | Frontiers | Paired endpoint IDs, reachability and safe landing status, transfer receipts, reserved power, and verified completion. Energy still governs local dispatch. |
 
-The API boundaries should follow a proved consumer. Start with concrete implementations for the first adjacent crank and press. Extract the endpoint contract when the Dynamo or another producer can use it. The same rule applies to advanced multiblocks, fictional fields and off-world jobs. Where the research module and a producing module would otherwise depend on each other, use an event or capability query at the existing boundary and bind the subscriber during registration.
+The API boundaries should follow a proved consumer. Start with concrete implementations for the first adjacent crank and press. Extract the endpoint contract when the Dynamo or another producer can use it. The same rule applies to advanced multiblocks, fictional fields and off-world jobs.
 
 ## State and lifecycle
 
@@ -88,9 +77,9 @@ World-facing services can use separate checkpoints for departure, transit, arriv
 
 ## Applied systems and shared state
 
-Vehicles own hull identity, loadout, motion and the parked-to-active transition. Aerospace owns launch, destination and recovery transitions. Worlds owns site and environment profiles. Equipment evaluates fitted protection. Science records the qualified profile, mission receipt and sample provenance. A changed route or unsafe loadout can hold departure while preserving earned research.
+Vehicles own hull identity, loadout, motion and the parked-to-active transition. Aerospace owns launch, destination and recovery transitions. Worlds owns site and environment profiles. Equipment evaluates fitted protection. Instrumentation records current readings. A changed route or unsafe loadout can hold departure.
 
-A local Server Rack or Nexus Coordinator submits a versioned job request with an authorized owner, destination, action ID and request ID. The receiving service admits work under its own policy and returns an acceptance or completion receipt. The Nexus reads energy, transit, work and freight results from the owning modules. It coordinates them using one registered corridor ID without duplicating buffers, manifests or inventory state. A later policy change can suspend a service while the historical commissioning record persists.
+A local Server Rack or Nexus Coordinator submits a versioned job request with an authorized owner, destination, action ID and request ID. The receiving service admits work under its own policy and returns an acceptance or completion receipt. The Nexus reads energy, transit, work and freight results from the owning modules. It coordinates them using one registered corridor ID without duplicating buffers, manifests or inventory state. A later policy change can suspend a service while completed transfers stay settled.
 
 Use validated configuration for chassis slots, route hazard requirements, site services and fictional effect presets. Staged work orders reserve items, volume, destination capacity or energy before commitment. Keep one authoritative cursor and a recoverable receipt through disconnect, chunk unload and restart. Bound route search, work, messages and chunk loading per owner and per server. A proposed Valkron collection can use campaign entitlement and equipment interfaces after license and migration review. Keep its Exora registry IDs distinct from standalone. A staged converter needs versioned item and component mappings, receipts for stack and round settlement, and coverage of player and offline storage before standalone is removed. [Collection and migration](catalog/valkron-collection.md)
 
@@ -100,7 +89,6 @@ Use validated configuration for chassis slots, route hazard requirements, site s
 | --- | --- | --- |
 | Materials and part equivalence | Item and fluid tags, recipe data | Preserve semantic differences between interchangeable ingredient families, materials with different quality and evidence. |
 | Recipes and support requirements | Recipe manager or a scoped data reload | Validate a positive duration, available outputs, typed transfer operations and reproducible conditions. Persist a recoverable definition or settlement for jobs active during a change. |
-| Research, milestone predicates, and report types | Namespaced campaign data | Verify all references and cycles, attainable campaign milestones and reachable standard technology grants, and stable references for existing saves. |
 | Bodies, biomes and site rules | Minecraft world data and Exora environment definitions | Default unknown local conditions predictably. Provision a travel and recovery path for each required destination. |
 | Limits and authority | Server config and durable world ownership | Bound route search, sync size, participant limits, tickets and active jobs. Keep access changes auditable where they affect another player. |
 

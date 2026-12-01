@@ -13,11 +13,11 @@ An environmental profile describes ambient breathability, pressure class, local 
 | Gravity and movement | Vehicles, Equipment, Frontier devices | A local movement profile affects jumps, drops, and traction. The HUD and machine readouts display controlled field boundaries. |
 | Deposit and recovery site | Players, survey tools, missions | Survey a site before deployment. Establish a marked landing or servicing area and connect local extraction and storage. |
 
-Worlds reports state and surface profiles to other modules. Each consumer decides how it handles them within its own contract. Habitat certification is a local readiness record, separate from enduring progression evidence. Losing habitat operation updates current safety even when the colony earned its milestone.
+Worlds reports state and surface profiles to other modules. Each consumer decides how it handles them within its own contract. Habitat readiness is a local operating state. Losing habitat operation updates the current safety reading.
 
 ## The first off-world destination
 
-The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a qualified suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-5--flight-system-certified) · [Lunar industry](../ages/07-orbital-and-planetary.md)
+The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a qualified suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-5--first-lunar-round-trip) · [Lunar industry](../ages/07-orbital-and-planetary.md)
 
 | Resource or block | Acquisition or prerequisite | Gameplay uses |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander
 | Selenite Glass | Processed from local regolith | Make a Pressure Window for the local Air Service Rack refill upgrade and a Lens Stack for instruments and beacons. A supplied Overworld workshop can use it in later Field Lattice production. |
 | Pressure Hull | Earlier structural materials, available at launch | Build a bounded enclosed volume around an Atmosphere Controller. Connect to an Airlock and service routes. |
 | Airlock | Pressure Hull-compatible casing and controls | Place a controlled entry. Cycle one side at a time while checking its interior and suit status. |
-| Atmosphere Controller | Prior components, power, an enclosed volume and initial Air Cartridge | Commission a bounded habitation volume. Report pressure, leaks, power and supply to local controls. |
+| Atmosphere Controller | Prior components, power, an enclosed volume and initial Air Cartridge | Maintain a bounded habitation volume. Report pressure, leaks, power and supply to local controls. |
 | Solar Mast | Electrical parts and compatible mounting, first Moon surface site | Supply exposed sites where the profile supports generation. Batteries buffer site interruptions and reserve power for critical habitat loads. |
 
 ## Habitation and pressure recovery

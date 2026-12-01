@@ -6,7 +6,7 @@ All entries are proposed elective products, except the Survey Plane and Survey R
 
 **Common builds.** The Power Lathe cuts Steel Rods into axles and hubs. The Mechanical Press forms wheel rims, tank panels and track plates. The Assembly Bench uses shafts, Linear Actuators, Wound Coils and controls for drives, suspension and payload fittings. A Vehicle Works combines the result on a cleared Loading Bay. Fit batteries at the Charge Bay or refill fictional Motor Cartridges at the Fuel Service Port. Check height, terrain and towing limits with the payload attached.
 
-| Family and unlock | Model | Additional build | Configuration and work |
+| Vehicle family | Model | Additional build | Configuration and work |
 | --- | --- | --- | --- |
 | Automobiles · Vehicle Engineering | Runabout | Light steel frame, two axle sets, compact electric drive | One passenger or a small service rack. Low draw suits trips between depots. |
 | Automobiles · Vehicle Engineering | Utility Wagon | Extended frame, suspension kit, cartridge drive | Bench seat or enclosed parts rack. Rough-road tires trade range for traction. |
@@ -30,7 +30,7 @@ Build track at the Press and Assembly Bench from steel strips, sleepers and coup
 
 The Flight Hangar uses composites, airframes and shared sensors. Curing Autoclaves make lightweight or heat-rated panels from the same preforms. The Power Lathe machines rotor hubs and mount fittings. The Assembly Bench makes payload couplers, reserve trays and service kits. Module weight and power draw are visible before fitting.
 
-| Family and unlock | Model | Additional build | Configuration and work |
+| Vehicle family | Model | Additional build | Configuration and work |
 | --- | --- | --- | --- |
 | Fixed wing · Flight Systems | Survey Plane | Aircraft Frame, Flight Drive, Sensor Module and Flight Battery | Survey pod and spare pack compete for carry room. Service the original airframe after the trial. |
 | Fixed wing · Air Freight | Cargo Plane | Reinforced floor, loading ramp and Cargo Pod rails | Select crate rack or temperature-controlled locker. Payload reduces range and raises runway needs. |
@@ -63,4 +63,4 @@ Use an original wedge body and original art for the Vector Lift. Assemble at the
 | Controllable fictional missiles | IV Range Operations after a successful range flight. Assembly Bench makes a reusable game shell from a Ceramic Tile, Control Module and Pressed Plate. Load a marked game effect card. | Select a permitted range target and steer a temporary camera marker inside the practice boundary. Trigger the tagged game effect or cancel to return to the vehicle. |
 | Controllable fictional bombs | IV Range Operations after a successful range flight. Assembly Bench combines a reusable training case, ceramic effect tile and Control Module. | Release from a piloted craft and nudge the practice marker toward a marked zone. A separate confirm action applies the selected light, score or shield effect within the scenario. |
 
-The server validates owner, seat, payload, access and active scenario on every action. Outside the range or after cancellation, the camera returns control and the marker expires. Markers and game effects have a short lifetime and capped active count. Disabled content leaves all civilian chassis and required milestones available. [Vehicle system](../systems/vehicles.md) · [Aerospace](../systems/aerospace.md)
+The server validates owner, seat, payload, access and active scenario on every action. Outside the range or after cancellation, the camera returns control and the marker expires. Markers and game effects have a short lifetime and capped active count. Disabled content leaves all civilian chassis and ordinary production paths available. [Vehicle system](../systems/vehicles.md) · [Aerospace](../systems/aerospace.md)

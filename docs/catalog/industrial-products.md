@@ -4,21 +4,21 @@ These elective products extend the existing machine chains. A small shop may han
 
 ## Power and thermal service
 
-| Age and unlock | Build or manufacture | What players can operate |
+| Age | Build or manufacture | What players can operate |
 | --- | --- | --- |
-| II · Portable Power | Circuit Bench assembles light boards, redstone relays and Lead-Free Cells. Electrical Test Stand fits a plate housing, coil and approved connector. | Make spool lamps, pump cases, charge adapters and a worksite battery. Choose a lamp schedule or a transfer cutoff. A flat cell leaves the mechanical fallback available where fitted. |
+| II · Portable Power | Electronics Workbench assembles light boards, redstone relays and Battery Cells. Electrical Test Stand fits a plate housing, coil and approved connector. | Make spool lamps, pump cases, charge adapters and a worksite battery. Choose a lamp schedule or a transfer cutoff. A flat cell leaves the mechanical fallback available where fitted. |
 | V · Core Engineering | Assembly Bench builds compact, heat-service and high-output reactor controllers from control boards, ceramic and sensors. The Press and Kiln make interchangeable lining panels, port plates and shielding banks. | The compact configuration supplies a remote lab. The heat-service configuration supplies a kiln or cold habitat through an isolated loop. High output needs more cooled casing and connected load. All three use the same Token Core lifecycle. |
 | V · Core Engineering and Water Reclamation | Kiln forms ceramic heat plates and residue chambers. Assembly Bench adapts the heat exchanger, Cleanup Station and service monitor with an earlier pump, filter, probe and steel case. | Connect a heat buffer or closed service loop. Protect a dedicated cooling reserve before exporting useful heat. A spent Token Core and collected residue move to separate service trays. |
 | V · an interrupted and restored reactor trial | Fit a Basic Circuit, insulated relay and shielded casing into a local isolation switch and sensor pole. | Start, regulate output, pause refuelling or safe stop at the panel. Prominent status reports useful output, load, cooling and service time. If service drops, preserve the safe-stop reserve and wait for checks before restarting. |
-| VI · Fusion Engineering | Use the Nanofabricator and Assembly Bench for Field Coils, ceramic shielding, surge dampers and high-load connectors. | Keep precision fabrication ready during a large draw. A powered buffer serves a constructor or spaceport without reducing a protected load. A metered commissioning job still draws from the reactor. |
+| VI · Fusion Engineering | Use the Nanofabricator and Assembly Bench for Field Coils, ceramic shielding, surge dampers and high-load connectors. | Keep precision fabrication ready during a large draw. A powered buffer serves a constructor or spaceport without reducing a protected load. A metered diagnostic job still draws from the reactor. |
 
-Atomic service has four player-facing readouts for core charge, room in the heat buffer, available output and local exposure. Casing changes alter service capacity through named presets. Keep fictional residue near a failed service point and collection recoverable. Store the history of a forced stop as a diagnostic. Earlier power and the required research route work with the optional Atomic Reactor disabled. [Atomic specification](../ages/05-atomic.md#configurable-atomic-reactor) · [Energy](../systems/energy.md)
+Atomic service has four player-facing readouts for core charge, room in the heat buffer, available output and local exposure. Casing changes alter service capacity through named presets. Keep fictional residue near a failed service point and collection recoverable. Store the history of a forced stop as a diagnostic. Earlier generators power metallurgy and ceramic production independently of the Atomic Reactor. [Atomic specification](../ages/05-atomic.md#configurable-atomic-reactor) · [Energy](../systems/energy.md)
 
 ## Industrial computing and telecommunications
 
-| Age and unlock | Build or manufacture | What players can operate |
+| Age | Build or manufacture | What players can operate |
 | --- | --- | --- |
-| III · Practical Automation | Circuit Bench builds processor and memory boards from a Basic Circuit, Fired Ceramic Tile and redstone. Assembly Bench fits a terminal and a Server Rack with a backplane, wiring and Steel Frame. | Build a program from event, comparison, delay and registered action steps. Use templates for restock, batch queue, tank warning and route calls. More fitted boards increase the published job or instruction budget. |
+| III · Practical Automation | Electronics Workbench builds processor and memory boards from a Basic Circuit, Fired Ceramic Tile and redstone. Assembly Bench fits a terminal and a Server Rack with a backplane, wiring and Steel Frame. | Build a program from event, comparison, delay and registered action steps. Use templates for restock, batch queue, tank warning and route calls. More fitted boards increase the published job or instruction budget. |
 | III · Stock Control and Programmable Lines | Make a local display, alarm relay and port adapter from a Basic Circuit, probe head, Data Cable and Pressed Plate housing. | Show stock, reported faults and schedule state on the workshop floor. Set a notification threshold or capped maintenance request. A simple line can retain hardwired controls. |
 | III · Practical Automation | Winding Station makes matched antenna coils. Assembly Bench puts them with a circuit, mounting bracket and ceramic insulator in a Pairing Mast or rugged receiver. | Link an authorized rail yard, field dock or tank monitor. Height and obstructions affect range. Queued or stale messages show their age. |
 | IV · Remote Survey or Flight Instrumentation | Add a Sensor Bench lens and Control Module to a local beacon repeater at the Hangar. A VII Lens Stack is a later service upgrade. | Stage survey waypoints or rescue beacons from a regional mast. Priority flags reserve short status messages during high traffic. |
@@ -29,9 +29,9 @@ A program reads **buffer below target**, requests a restock job, waits on its re
 
 ## Robotics, extraction and construction
 
-| Age and unlock | Build or manufacture | What players can operate |
+| Age | Build or manufacture | What players can operate |
 | --- | --- | --- |
-| III · Practical Automation | A shared robot base uses Steel Frame, two Linear Actuators, Basic Circuit and Lead-Free Cells. Fit a tool head, crate carrier or service tray at the Dock. | A miner works a filtered claim, a hauler serves a specific buffer pair, and a service rover refills supplies or replaces authorized wear parts. They park and charge automatically. A blocked path or unavailable tool sends the job back to the dock queue. |
+| III · Practical Automation | A shared robot base uses Steel Frame, two Linear Actuators, Basic Circuit and Battery Cells. Fit a tool head, crate carrier or service tray at the Dock. | A miner works a filtered claim, a hauler serves a specific buffer pair, and a service rover refills supplies or replaces authorized wear parts. They park and charge automatically. A blocked path or unavailable tool sends the job back to the dock queue. |
 | III · Vehicle Engineering and Batch Routing | Press screen trays and cut steel teeth at the Power Lathe. Assemble a hopper-fed grading screen, site dump bay and truck weigh pad with actuators and a circuit. | Set a quarry's retained stone, concentrate and aggregate streams. Feed clean fragments to the mill or Ore Washer, and use coarse output as road base or construction fill. |
 | III · successful pad lift | Make lift anchors and prefab pallets at the Press and Assembly Bench with steel, shafts and actuator fittings. Press interchangeable road plates, stairs, gutters or bridge panels from Foundry stock and graded aggregate. | Stage physical modules for a crawler crane and manual crews. Inspect the target footprint, then lock the module into its approved position. Repair road surfaces using reclaimed aggregate. |
 | IV · Remote Survey | Flight Hangar fits the same drone base with a survey rack, sample carrier or inspection head, using composite panels and a Flight Battery. | Survey loaded terrain, pick up supported specimens from marked points or report a broken cable on an authorized route. Cargo sampling and survey scanning compete for range. |
@@ -43,7 +43,7 @@ Setup defines an owner, zone, service berth, tool and output. Autonomous work us
 
 ## Agriculture, water and environmental engineering
 
-| Age and unlock | Build or manufacture | What players can operate |
+| Age | Build or manufacture | What players can operate |
 | --- | --- | --- |
 | II · Wet Processing and Portable Power | Fit copper pipe, valves and a Basic Circuit to a portable pump. Press cup-shaped ceramic trays and add a simple filter housing. | Water crops and fill field buffers. Reuse compatible clean fractions through a gravity drain. Each pump has a visible source, receiver and flow limit. |
 | III · Controlled Agriculture | Make drip fittings, plot probes, seed trays and actuator harvest heads. A Greenhouse Controller accepts power, clean water, seed and a marked plot. | Set zones for fiber, kelp, grain or wool supply. A cart stocks trays and collects mature output before leaving seeds for another cycle. Growth respects the normal game clock. |
@@ -55,7 +55,7 @@ Setup defines an owner, zone, service berth, tool and output. Autonomous work us
 
 ## Rail and marine products
 
-| Age and unlock | Build or manufacture | What players can operate |
+| Age | Build or manufacture | What players can operate |
 | --- | --- | --- |
 | III · Yard Logistics | Press rail strips, shape axle sets and assemble sleepers, switches and cargo drawbars. Steel, Basic Circuit and probes make a block signal and hands-off interlock. | Run a shuttle or freight circuit with dedicated blocks and passing loops. A yard marks the occupied segment and reserved berth. |
 | III · Yard Logistics after a loaded test | Make a covered crate wagon, tank wagon or dump wagon at the Vehicle Works. A pallet exchanger uses stock buffers, actuators and a filter. | Exchange an authorized cargo tally at a berth, haul approved liquid, or unload aggregate to a controlled chute. Train length and unloading area differ by load. |
@@ -65,7 +65,7 @@ Setup defines an owner, zone, service berth, tool and output. Autonomous work us
 
 ## Small-batch goods
 
-| Age and unlock | Station and inputs | Product and reason to make it |
+| Age | Station and inputs | Product and reason to make it |
 | --- | --- | --- |
 | II · Electrical Instrumentation | Wire Jig and Test Stand, Copper Wire, ceramic tiles, Basic Circuit | Cable reels, wall lamps and clamp meters for cleaner installation and repair. |
 | III · Foundry Ready | Mechanical Press and Assembly Bench, steel or iron stock, reusable die and fasteners | Stackable steel crates, work stairs, safety rails, ventilation grilles and bridge fittings. Shared patterns reduce repeated crafting. |

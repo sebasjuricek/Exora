@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — The Hand Crank supplies bounded mechanical work to an adjacent press. The Electrical starter grid routes power from a crank-charged Dynamo to a Circuit Bench. Other energy forms are planned. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
+**Status** — The Hand Crank supplies bounded mechanical work to an adjacent press. The proposed Electrical design covers future FE generation, transfer and storage. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 
@@ -17,9 +17,9 @@ Power starts with visible motion and develops into systems that can serve differ
 ## Workshop and Electrical
 
 - Aim a Hand Crank at a Mechanical Press. Each valid action transfers bounded work to the selected output face. The press displays recipe progress and stalls when motion stops. Cranking a blocked machine leaves its inventory unchanged. The crank's arm and handle turn a quarter revolution on each accepted stroke while its mount and axle stay fixed; the angle is visual and starts at rest after a reload.
-- Mount a Hand Crank on the Mechanical Dynamo to charge its FE reserve, then feed the Circuit Bench through Low-Voltage Cable with an inline Power Meter.
-- Fit the Power Meter to the segment between the generator and the load. An empty-hand inspection shows recent delivered FE. A usable circuit must deliver measured work to the active bench and produce an actual Basic Circuit. The demonstration requires an active job under measured load.
-- Once a Battery Bank is available, fit it with Lead-Free Cells and place it beside intermittent loads. A player can instead keep a second mechanical drive as a backup. Buffers report stored energy and current transfer separately.
+- The proposed Dynamo converts adjacent hand or engine work into FE for independent machines. [Electrical specification](../ages/02-electrical.md)
+- An inline meter measures actual electrical transfer. The diagnostic is useful on a generator or machine line at any time.
+- Once a Battery Bank is available, fit it with Battery Cells and place it beside intermittent loads. A player can instead keep a second mechanical drive as a backup. Buffers report stored energy and current transfer separately.
 
 ## Industrial grids and local conversion
 
@@ -29,7 +29,7 @@ Power starts with visible motion and develops into systems that can serve differ
 
 **Heat and fuel.** A furnace can start with self-contained fuel/heat and a thermal recipe. A later plant can move reusable heat through simple connectors, share a thermal reservoir between batch jobs, and return coolant through a separate route. Keep state coarse and explicit. A player routes fuel or coolant with ordinary inventories and pipes, and the energy machine owns the conversion. A waste heat or coolant return can have an downstream use with a safe, declared handling route.
 
-**Atomic and fusion.** The Atomic Reactor uses game-only Token Cores and a visible cooling/status loop. The bay reduces output or idles when cooling is unavailable. The Fusion Reactor uses fictional Fusion Capsules. A startup buffer supplies its first cycle, and it can sustain a larger facility once stable. Conventional generation and buffers cover the first precision batches and startup. Fusion commissioning meters a useful job supplied by the reactor. Both power branches supply standard electrical power to the existing grid. [Atomic](../ages/05-atomic.md) · [Fusion](../ages/06-fusion.md)
+**Atomic and fusion.** The Atomic Reactor uses game-only Token Cores and a visible cooling/status loop. The bay reduces output or idles when cooling is unavailable. The Fusion Reactor uses fictional Fusion Capsules. A startup buffer supplies its first cycle, and it can sustain a larger facility once stable. Conventional generation and buffers cover the first precision batches and startup. A meter can measure a useful job supplied by the reactor. Both power branches supply standard electrical power to the existing grid. [Atomic](../ages/05-atomic.md) · [Fusion](../ages/06-fusion.md)
 
 **Off-world and exotic.** Carry a charged buffer or a validated source on the first trip. Reserve shore power for a shelter, air refill, and the return route before enabling ore processing. An off-world base can operate ordinary LV subnetworks. Later, a Stellar Collector feeds electricity into a dedicated Reserve Buffer. A Stellar Relay exports reserved electrical batches to a paired Grid Coupler. A Phase Gate route separately uses local electrical power and a Field Cell pulse. Keep independent fallback reserves at both endpoints so an interruption pauses dispatch and can be diagnosed from either side. [Orbital and Planetary](../ages/07-orbital-and-planetary.md) · [Cosmic Engineering](../ages/08-cosmic-engineering.md)
 

@@ -16,7 +16,7 @@
 
 Start with a reusable Linear Actuator and a registered job mount. A workcell uses a stationary mechanism and predictable reach. The Dock Pedestal supplies the fixed unit with power and a service point, and a controller can submit orders. A Survey Drone uses lightweight structure, a flight control assembly, power storage, and sensor or cargo equipment from Aerospace fabrication. Fit it to a dedicated dock with a visible charge connection. A player can access its physical inventory or service interface in the normal authorized area.
 
-A station setup exposes an area, valid pickup or target, return point, per-job maximum, and a short test mode that displays the planned action. Select a job and a completion or stop condition. A power indicator distinguishes full charge, available work allowance, recharge reserve, and disabled docking. A maintenance menu shows serviceable modules and expected inputs when wear is part of an unlocked design. Service extends availability or recovers degraded performance through accessible parts. Deferred maintenance should trigger an understandable controlled stop.
+A station setup exposes an area, valid pickup or target, return point, per-job maximum, and a short test mode that displays the planned action. Select a job and a completion or stop condition. A power indicator distinguishes full charge, available work allowance, recharge reserve, and disabled docking. A maintenance menu shows serviceable modules and expected inputs when wear is part of the built equipment. Service extends availability or recovers degraded performance through accessible parts. Deferred maintenance should trigger an understandable controlled stop.
 
 ### Life of a job
 
@@ -24,7 +24,7 @@ A station setup exposes an area, valid pickup or target, return point, per-job m
 2. The source or target service creates a reservation with a unique ID. Mining or placing additionally checks the allowed area, available tools, input manifest, and ownership. An authorized request can wait in a queue before the payload is taken.
 3. A workcell runs a bounded reach action. A drone flies a known route between valid waypoints. A unit's local behavior shows waiting, navigating, working, returning, charging, or service needed. Limit retries and give the player a reason on congestion or lost connectivity.
 4. Perform one commit with the owning inventory or world service, using a persistent job identity. If a destination becomes unavailable after pickup, keep the committed cargo on the unit and use the configured return point or ask for recovery. Unload safely and release reservations on completion or confirmed cancellation.
-5. Record a job result and the service state. Autonomy level, number of simultaneous jobs, and range can grow with the infrastructure. Any certified result must come from its underlying action, using the advancement rules for that job.
+5. Record a job result and the service state. Autonomy level, number of simultaneous jobs, and range can grow with the infrastructure. Record actual jobs and delivered stock once per completed operation.
 
 ## Reusing infrastructure and coping with failure
 

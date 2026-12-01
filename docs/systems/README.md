@@ -8,7 +8,7 @@ These documents specify gameplay rules shared across ages. The age specification
 | [Energy](energy.md) | Production, storage, and transfer |
 | [Materials](materials.md) | Material identities, interchange, and reusable components |
 | [Industry](industry.md) | Processing machines and production |
-| [Science](science.md) | Research, capability evidence, and progression |
+| [Instrumentation](science.md) | Instrument calibration, telemetry and local diagnostics |
 | [Logistics](logistics.md) | Items, fluids, storage, and transport networks |
 | [Computing](computing.md) | Compute, controls, and security |
 | [Robotics](robotics.md) | Serviceable automation and mobile robots |

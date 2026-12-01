@@ -12,7 +12,7 @@ The first storage is the chest, hopper, and machine inventory. Mechanized factor
 | Belt Conveyor and Filter Gate | Mechanized | Show direction on the belt. Route a matching item to a chosen output and give unmatched material a declared direction or waiting buffer. Set filters by item, tag, or a recipe slot that accepts a documented group. |
 | Fluid Pump, Fluid Pipe, Feed Tank, and valves | Mechanized expansion | Configure a valid fluid path from a bounded source to a valid machine port. A valve controls direction or closes a leg. Separate process inputs and returns where machine definitions require it. |
 | Buffer Crate and configured stock thresholds | Mechanized expansion | Set a lower reorder threshold and a higher stop threshold. Keep a small reserve before feeding discretionary jobs or shipping material to a different factory. |
-| Storage Drive and Stock Terminal | Mechanized specialization and beyond | Store supported stacks in a drive inventory and request withdrawal or sorting from a terminal. Set read/withdraw/deposit rights and per-route quotas. Foundational commissioning uses physical output. |
+| Storage Drive and Stock Terminal | Mechanized specialization and beyond | Store supported stacks in a drive inventory and request withdrawal or sorting from a terminal. Set read/withdraw/deposit rights and per-route quotas. Starter lines use physical output. |
 | Robotics, vehicle cargo, and service ports | Mechanized through Orbital | Reserve a pickup, destination capacity, and, where relevant, a berth or dock. Haul jobs and stocked stops bridge gaps where a fixed route would be inconvenient. |
 | Orbital and later phase freight | Orbital and Cosmic | Configure manifests, itinerary, departure budget, and receiving capacity. A cargo service acknowledges a receipt and keeps ownership and return policy visible. Destination energy and handling requirements remain local. |
 
@@ -36,7 +36,7 @@ When topology changes, invalidate only affected loaded routes. Rebuild or rescan
 
 - In the Mechanized factory, a Filter Gate sends Steel Rod from the Power Lathe to an Assembly Bench. A full actuator buffer signals the Industrial Controller and pauses replenishment until space returns. A separate port keeps imported Workshop Shaft Assemblies available.
 - In an Atomic process, the Wet Chemistry Vat sends Washwater into a labeled tank. The Clarifier returns recoverable water to appropriate feeders and leaves mineral fines in a separate outlet. The player can isolate either leg to service it.
-- Off-world, set minimum reserves at a shelter and provision it before partial shipments for a furnace. Use a manual capsule manifest initially, then adopt automated hauling or relays where the age unlocks them. The shelter keeps a local reserve for the time between deliveries.
+- Off-world, set minimum reserves at a shelter and provision it before partial shipments for a furnace. Use a manual capsule manifest initially, then adopt automated hauling or relays when the equipment is available. The shelter keeps a local reserve for the time between deliveries.
 
 ## Validation targets
 
@@ -46,7 +46,7 @@ Test valid and mismatched filters, saturated outputs, partial accepts, multiple 
 
 Loading bays, rail yards and mooring ports share berth locks and cargo receipts. Road trucks serve flexible local routes, rail carries dense predictable loads, and barges move bulk material along rivers. Payload and loading space determine trip margins. A routine route can hold an approved program or manual schedule to fill a production quota.
 
-Orbital freight adds departure and receiving reserves across worlds. A Nexus service groups the site, route and authorization for a freight request, then calls the same manifest flow. A delivery is complete when actual stock is credited to the registered receiver. A computing request or a reservation alone never creates cargo. [Nexus](../ages/08-cosmic-engineering.md#viii-4--exora-nexus-commissioned)
+Orbital freight adds departure and receiving reserves across worlds. A Nexus service groups the site, route and authorization for a freight request, then calls the same manifest flow. A delivery is complete when actual stock is credited to the registered receiver. A computing request or a reservation alone never creates cargo. [Nexus](../ages/08-cosmic-engineering.md#viii-4--operate-the-exora-nexus)
 
 ## Rail and water traffic
 

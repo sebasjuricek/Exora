@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — The Workshop Mechanical Press runs data-driven recipes, keeps a locked blank across interruptions, and releases a finished batch when space opens. Mechanical Working authorizes new press jobs. A completed blank-to-plate job can certify its starting operator. Other machines are proposed. [Workshop catalog](../catalog/01-workshop.md#hand-pressing-p2)
+**Status** — The Workshop press provides persistent work and physical controls for data-driven recipes. Larger machines are proposed. [Machine interaction standard](machine-interaction.md)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 
@@ -9,17 +9,17 @@ Factories grow from making one part by hand to running connected lines and const
 | Age | Player builds | Factory outcome |
 | --- | --- | --- |
 | I. Workshop | Workshop Hammer, Hand Crank, and Mechanical Press | Make a Metal Blank, drive the press to stamp a Pressed Plate, and build a Workshop Shaft Assembly. |
-| II. Electrical | Wire Jig, power feed, and Circuit Bench | Draw Copper Wire using a manual route. Perform the first continuously powered recipe on a measured grid to make a Basic Circuit. |
+| II. Electrical | Wire Jig, power feed, and Electronics Workbench | Draw Copper Wire using a manual route. Perform the first continuously powered recipe on a measured grid to make a Basic Circuit. |
 | III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
-| IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and commission a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
-| V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside research on a known power budget. |
+| IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and assemble a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
+| V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside material measurements on a shared power budget. |
 | VI. Fusion | Quantum Compute Rack, Nanofabricator, Fusion Reactor and optional worksites | Qualify Field Coils and fabricate precision stock. Meter a real reactor-powered fabrication job. Launch Assembly refits an existing rocket for deep range. |
 | VII. Orbital and Planetary | Transportable machines, Field Furnace, safe shelter, and supply links | Use transported infrastructure to produce Selenite Glass from local Selenite Regolith and qualify the site's industrial capability. |
 | VIII. Cosmic Engineering | Exotic Resonator and site assembly infrastructure | Produce Field Lattice, assemble gate and relay components, and prove coordinated operation across established sites. |
 
 ## Work, machine ports, and interface
 
-A process specifies product quantities, item and fluid inputs, tools retained or worn down, catalysts where a recipe uses them, energy form, work or temperature requirements, and technology authorization. The same machine can accept multiple process definitions with distinct use cases. The recipe preview shows all outputs and secondary streams. Show known consumers and storage where the first batch creates a new product.
+A process specifies product quantities, item and fluid inputs, tools retained or worn down, catalysts where a recipe uses them, energy form, work or temperature requirements. The same machine can accept multiple process definitions with distinct use cases. The recipe preview shows all outputs and secondary streams. Show known consumers and storage where the first batch creates a new product.
 
 The player configures machine faces for material/fuel input, product output, fluid return, or power. Give machines usable defaults when placed, and advanced filters only once there is an actual line to manage. Display status with a headline and the affected port or job. A powered machine should make its actual state visible to players nearby via modest status lighting or a progress display.
 
@@ -34,7 +34,7 @@ The player configures machine faces for material/fuel input, product output, flu
 
 ### A job from start to finish
 
-1. Resolve the requested recipe and validate inputs, machine ports, technology access, and job ownership on the server. Record the active recipe, job identity, starting scope, and retained/escrowed materials once.
+1. Resolve the requested recipe and validate inputs, machine ports, and job ownership on the server. Record the active recipe, job identity, starting scope, and retained/escrowed materials once.
 2. Advance using accepted mechanical work, electricity, or a valid thermal condition. Save input allocation, produced work, and intermediate progress with that job. In the Workshop, store progress in work units so an interruption has a visible result.
 3. Before finishing, check space for the full product and any mandatory byproduct. A pending completed batch stays available to finish when the buffer clears. Its progress is preserved, and repeated outputs or repeated prerequisite spending cannot be attributed to the same job.
 4. Commit outputs and job completion together at the owning machine, then publish the completed work. Downstream Logistic and Science consumers process results from that commitment. Reload, network delays, or a repeated event cannot multiply the product or evidence.

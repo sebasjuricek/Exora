@@ -1,6 +1,6 @@
 # Materials
 
-**Status** — Copper and iron Metal Blanks and Pressed Plates and their family tags are implemented. Later processing chains are proposed. Recipe amounts and substitute lists are provisional. [Workshop catalog](../catalog/01-workshop.md#hand-pressing-p2)
+**Status** — Copper and iron Metal Blanks and Pressed Plates and their family tags are implemented. Later processing chains are proposed. Recipe amounts and substitute lists are provisional. [Workshop catalog](../catalog/01-workshop.md)
 
 Exora introduces a form when it gives the player a different process or a useful way to divide production. A refinement step should affect output, flexibility, or automation. Reusable forms let a player keep the same component line while building a new type of machine.
 
@@ -9,7 +9,7 @@ Exora introduces a form when it gives the player a different process or a useful
 | Age | Sources and processing | Products and demand |
 | --- | --- | --- |
 | I. Workshop | Gather wood and stone, mine copper and iron, and use vanilla smelting. Shape ingots into Metal Blanks using the starter process. Feed a blank into a Mechanical Press. | Pressed Plate supports housings and the Workshop Shaft Assembly. Shaft assemblies carry motion and later help build reusable actuators. |
-| II. Electrical | Draw a copper Pressed Plate into Copper Wire in a Wire Jig. Wrap wire with paper and string to make Insulated Cable. | Copper Wire serves circuit and actuator recipes. Insulated Cable builds Low-Voltage Cable and protects wiring in devices. The Circuit Bench consumes circuit inputs to produce Basic Circuit for control and measurement. |
+| II. Electrical | Draw a copper Pressed Plate into Copper Wire in a Wire Jig. Wrap wire with paper and string to make Insulated Cable. | Copper Wire serves circuit and actuator recipes. Insulated Cable builds Low-Voltage Cable and protects wiring in devices. The Electronics Workbench consumes circuit inputs to produce Basic Circuit for control and measurement. |
 | III. Mechanized | An Industrial Furnace processes common iron and a supported carbon input into Steel Ingot. A Power Lathe turns Steel Ingot into Steel Rod. | Steel provides machine structures and later airframes. Steel Rod feeds the Assembly Bench for Linear Actuators and supports robotics, filters, vehicle mechanisms, and precision parts. |
 | IV. Aerospace | A Composite Layup Table makes Resin Binder from water and a compatible starter source such as a slimeball, then combines it with fiber into a Composite Preform for the Curing Autoclave. A Sensor Bench assembles a suitable sensing element with conductor and circuit inputs. | Composite Panel lightens aircraft and gives suit and space equipment a reusable shell form. Sensor Modules go into flight instruments, drones, and laboratory equipment. Control Modules build on basic electronic and motion parts. |
 | V. Atomic | A Wet Chemistry Vat turns accessible clay, water, and charcoal into Process Binder and Washwater. A Clarifier recovers water and mineral fines. A Ceramic Kiln uses Process Binder, clay, and quartz for Field Ceramic. | Process Binder serves ceramic fabrication. Recoverable process water returns to compatible feeders. Mineral Fines partially replace clay in the Vat or become bulk filler. Field Ceramic is a durable insulating material for advanced field systems and fabricators. |

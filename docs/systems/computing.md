@@ -13,7 +13,7 @@ A player can always inspect a machine locally. Networking lets the player see th
 | Access Panel and Status Display | Mechanized stock control and access branch | Show alarms, a safe control mode, and visible permissions. Products and machine state remain owned by actual devices. |
 | Flight Console | Aerospace Remote Survey or Starter Spaceflight | Show survey work and drone status in Aerospace. At a Launch Pad, show crew, route margins, reserves, landing checks, and the manifest. Starter Spaceflight grants it to crews who skipped drones. |
 | Lab instrumentation | Atomic powered instrument line | Collect bounded production and observation results from a specific site. Consumers distinguish in-progress runs from completed results. |
-| Quantum Compute Rack | Fusion, supplied by prior industrial capacity and assigned validated jobs | Process scheduling work and mandatory advanced design jobs where the age calls for them. Reserve bounded compute capacity and power. Publish validated design data or a job record on completion. |
+| Quantum Compute Rack | Fusion, supplied by prior industrial capacity and assigned validated jobs | Process scheduling work and larger manufacturing and simulation jobs. Reserve bounded compute capacity and power. Publish validated design data or a job record on completion. |
 | Site gateway and managed long-distance status | Orbital and Cosmic proposals | Show endpoint pressure, energy reserve, cargo, and availability. Queue behind a declared loaded link. Authorize remote controls separately from read-only subscriptions. |
 
 ## Plant control
@@ -46,7 +46,7 @@ Test local status, start and pause, stale or denied requests, topology changes, 
 
 Mechanized computers run event and action programs built from a starter template or a bounded in-game instruction list. Examples include **when the tank is low, request a delivery** and **when the output fills, pause the line**. A powered terminal edits and simulates a program against authorized endpoints. A Server Rack owns its enabled schedules and persistent state, with quotas for instructions, queued requests and concurrent jobs. Programs select registered actions. They cannot execute host code, open internet connections or grant permissions. Faults halt the affected job and report the failed step.
 
-Wired links connect local endpoints. Paired radio masts trade energy and line range for mobility. Orbital relay satellites extend authorized telemetry and service requests between registered sites. The Nexus Coordinator later routes approved work orders over a commissioned link using the same action contracts. Stop dispatch on revoked access or an unavailable target. Deliveries, energy and actual job commits remain accounted for by their own systems. [Mechanized catalog](../catalog/03-mechanized.md#applied-vehicles-and-worksites)
+Wired links connect local endpoints. Paired radio masts trade energy and line range for mobility. Orbital relay satellites extend authorized telemetry and service requests between registered sites. The Nexus Coordinator later routes approved work orders over a working link using the same action contracts. Stop dispatch on revoked access or an unavailable target. Deliveries, energy and actual job commits remain accounted for by their own systems. [Mechanized catalog](../catalog/03-mechanized.md#applied-vehicles-and-worksites)
 
 ## Program templates and link budgets
 

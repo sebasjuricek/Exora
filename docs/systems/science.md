@@ -1,41 +1,13 @@
-# Science
+# Instrumentation and field measurements
 
-**Status** — The Workshop Research Bench, Mechanical Working, Powered Pressing and Workshop Commissioned are implemented. Later research is proposed. The [research graph](../RESEARCH.md) tracks technology dependencies. [Progression](../PROGRESSION.md) defines what the player demonstrates to complete an age.
+**Status** — Proposed outside Workshop. A measurement helps players diagnose equipment, select a recipe input or plan a route. Keep the reading on the instrument, vehicle, item or site that produced it.
 
-Science turns machine results and observations into the ability to build or operate a new process. A player should be able to open a Research Bench or instrument view, see which facts they have established, and know exactly what to make or measure next. A sample cost is reasonable when a research task has a clear factory use.
-
-## Knowledge and engineering evidence
-
-| Record | Earn or consume | Player uses it to |
+| Instrument | It measures | Practical use |
 | --- | --- | --- |
-| Material samples | Deliver recipe-defined metal, food, block, or fluid inputs where an experiment specifies them. | Unlock an applicable recipe, process, device, or calibration routine. The interface shows which inputs return from an aborted run. |
-| Instrument result | Submit a processing or instrumentation run with a valid job origin and the required data, energy, and sample. | Use a specific observed property in a later design. View the source, date/order, facility, and accepted prerequisite in the bench. |
-| Engineering evidence | Complete a measured activity such as pressing a plate, holding power under load, flying a survey route, or servicing a pressure system. | Demonstrate a capability and commission a facility. See the scope and evidence criteria that the server credited. |
-| Learned knowledge | Resolve a research node once its age, prior knowledge, evidence, costs, and facility requirements are met. | Access the cited recipes, author selected automation jobs, or use research-dependent tools where that node grants them. |
-| Milestone | Commission at the available site after the requirements display shows valid knowledge, evidence, and relevant hardware. | Open the next age's entry path. Keep historical certification even when rebuilding the machine elsewhere. |
+| Power Meter | Actual FE transfer and line capacity | Locate an undersized cable, empty source or idle load. |
+| Sensor Module and Flight Console | Range, route data and equipment health | Plan an expedition with enough charge and safe landing conditions. |
+| Spectrum Analyzer | Material properties with installed calibration references | Characterize samples, compare recipe candidates and inspect field-coil stability. |
+| Life Support Test Chamber | Air, charge, seal and environmental protection of the fitted loadout | See whether a suit can handle a specific destination. |
+| Survey Instrument and Environment Station | Pressure, thermal exposure, sky access and local atmosphere | Site equipment and verify that shelters or conditioned work zones remain safe. |
 
-A material and the proof of its manufacture are separate records. Trade and shared storage keep parts useful. Commissioning checks the authorized process and campaign scope. The client displays an authoritatively supplied view and sends a request to research or commission against current state. A client display or imported item label alone cannot establish a milestone.
-
-## First learning and instrumentation path
-
-1. **Workshop.** Craft a Research Bench from starter resources. Use accessible copper and iron samples to learn Mechanical Working. Get the Mechanical Press and use a Hand Crank on an authorized job. Workshop commissioning combines the scope's own recorded powered work, learned knowledge, and a Workshop Shaft Assembly. The reusable assembly can then serve other factories.
-2. **Electrical and Mechanized.** Develop Electrical Fundamentals after Workshop commissioning. Record actual delivery from a measured grid to a productive Circuit Bench. In Mechanized production, an Industrial Controller observes a linked line and reports successful repeated production and its handling of backpressure. A single machine's screen still works independently of the controller.
-3. **Aerospace.** Recover the Survey Plane to earn Flight Telemetry, then qualify vacuum fittings and return a Moon specimen.
-4. **Atomic.** Verify instrument data and Field Ceramic, then qualify the Shield Powersuit and bring back a Cinder sample.
-5. **Fusion.** Qualify a coil, reserve compute for precision work and meter a productive Fusion Reactor load.
-6. **Orbital and Cosmic.** Qualify the Nacre and Prism routes. Verify shelter, glass and resupply at the Moon factory. The Nexus verifies all four services on a shared corridor. [Campaign gates](../PROGRESSION.md)
-
-### A productive laboratory
-
-A factory with an existing power buffer and a return pipe builds a lab wing beside the Ceramic Kiln. The player uses their archived Flight Telemetry at the Research Bench, calibrates the Spectrum Analyzer, and starts a quartz study. It reports when the data or the grid is missing, and a controller with stock monitoring can request replacement material once that automation is available. A completed run gives Verified Instrument Data. The same ceramics line that supports complex certification later supplies protective parts to a Nanofabricator.
-
-## Scope, spending, and modpack rules
-
-- The first Workshop proposal keeps progress and new engineering evidence per player. A machine can be shared without making its output count as a different player's successful production. When an authorized player starts a job, the server records that scope. Proposed automated evidence binds to the player or supported scope that explicitly configures the qualifying trial. Team storage, operators, membership changes, and credit policy remain open.
-- Define each research node with age, stable ID, prerequisite IDs, compatible station, cost, evidence predicate, and grant. Keep sample spending and first award idempotent. If a research attempt is already known, invalid, or otherwise missing prerequisites, show the barrier and preserve available resources. A progress event has a stable identity for deduplication.
-- Show why a node is available or blocked. Distinguish a missing thing to bring, an observation to perform, a disconnected station, and permissions. Players should be able to re-open a bench to see past earned evidence even with a machine removed.
-- Datapacks can offer alternatives via approved tags, sources, or data-defined conditions. Graph validation checks duplicate IDs, missing dependencies, prerequisite cycles, and impossible reference combinations before activation. Use conservative save and migration rules for formerly earned milestones. Keep the previous valid configuration available on a bad reload where the runtime supports it.
-
-## Validation targets
-
-Test browse, award, duplicate request, sample return, machine interruption, output or evidence substitution, forged client requests, recipe reload, and restart. On a dedicated server, have two players operate different jobs in shared machinery and verify that the owner of the authorized work gains credit. Run each proposed mandatory path from survival inputs and ability unlocked earlier in the same age. [Core](core.md) · [Industry](industry.md) · [Computing](computing.md)
+Samples that become recipe ingredients are inventory items. Use item transfer and the normal production path when a process needs them. Distinguish a historical reading from valid current equipment state. A measured temperature or failed seal can block a hazardous operation while the physical condition persists. Facilities can be shared, repaired or recalibrated without replacing a player profile. [Machine interactions](machine-interaction.md) · [Progression](../PROGRESSION.md)

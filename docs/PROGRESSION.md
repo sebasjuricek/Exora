@@ -1,36 +1,25 @@
-# Technological progression
+# Survival progression
 
-Exora has eight linear ages. Each opens a set of technologies and asks the player to prove a specific capability in survival. The table lists the required route. The age catalogs include the other technologies available through research. [Confirmed decisions](DECISIONS.md) · [Age specifications](ages/README.md) · [Content catalog](CONTENT_CATALOG.md)
+The eight ages describe an intended manufacturing path. Players may share equipment and trade any ordinary component. A recipe becomes practical when the ingredients and station are within reach. Equipment may need its own fuel, power, service state, permissions or environmental protection.
 
-| Age | Entry | Required project and server evidence | Handoff |
-| --- | --- | --- | --- |
-| [I · Workshop](ages/01-workshop.md) | Vanilla survival | Learn Mechanical Working, start a pressing job that delivers a plate, then present a Workshop Shaft Assembly at the Research Bench. | **Workshop Commissioned**. Manual fabrication, plates and mechanical drives. |
-| [II · Electrical](ages/02-electrical.md) | Workshop Commissioned | Complete a Basic Circuit job on a metered Dynamo, cable and Circuit Bench path. Review the recorded run. | **Grid Commissioned**. Low-voltage power, wiring and circuits. |
-| [III · Mechanized](ages/03-mechanized.md) | Grid Commissioned | Produce steel and motion parts. Run a controlled line unattended, block the output, then restore verified operation. | **Automated Line Certified**. Steel, actuators and machine control. |
-| [IV · Aerospace](ages/04-aerospace.md) | Automated Line Certified | Cure a Composite Panel, build instruments, recover a Survey Plane trial and its Flight Telemetry. Qualify the Exploration Suit, launch, collect a selenite specimen on the Moon and return with it. | **Flight System Certified**. Reusable launch, flight and life support services. |
-| [V · Atomic](ages/05-atomic.md) | Flight System Certified | Calibrate the Spectrum Analyzer, record Verified Instrument Data and make Field Ceramic. Qualify the Shield Powersuit, then bring a verified Cinder Ferrite specimen home. | **Research Complex Certified**. Insulating ceramics and the first Fusion feedstock. |
-| [VI · Fusion](ages/06-fusion.md) | Research Complex Certified | Qualify a Field Coil, commission the Fusion Reactor and run a compute-backed Nanofabricator job on metered reactor power. | **Fusion Works Certified**. Precision fabrication and permission to qualify the Expedition Powersuit for Nacre. |
-| [VII · Orbital and Planetary](ages/07-orbital-and-planetary.md) | Fusion Works Certified | Return from Nacre with an attributed mineral specimen, process it into Nacre Alloy and qualify the Phase Powersuit for Prism. At the registered Moon site prove occupied shelter, local Selenite Glass production and a distinct subsequent delivery. Return a verified Prism specimen. | **Off-World Industry Certified**. A supplied production site, two qualified deep routes and the first Cosmic feedstock. |
-| [VIII · Cosmic Engineering](ages/08-cosmic-engineering.md) | Off-World Industry Certified | Make Field Lattice, pair Phase Gates, stage a stellar export and prove the Exora Nexus through real transit, imported work, remote scheduling and automated cargo delivery over the same commissioned corridor. | **Exora Nexus Commissioned**. Expand the working network with additional sites and projects. |
+| Age | Suggested project | What it supplies |
+| --- | --- | --- |
+| I · Workshop · playable | Produce a plate on a hand-cranked press and make a shaft assembly. | Copper and iron plates and reusable mechanical parts. |
+| II · Electrical · proposed | Build a local FE grid and produce components on an Electronics Workbench. | Wire, formed cases, coils, circuits, relays, and motors. |
+| III · Mechanized · proposed | Make steel and connect a foundry, lathe and assembly line. | Steel frames, actuators, configurable handling and industrial controls. |
+| IV · Aerospace · proposed | Build and recover a survey aircraft, then equip a round trip to the Moon. | Composites, instruments, vacuum equipment, launch facilities and selenite. |
+| V · Atomic · proposed | Calibrate a materials lab, make Field Ceramic and equip an expedition to Cinder. | Ceramic, sealed suit components and Cinder Ferrite. |
+| VI · Fusion · proposed | Fabricate a Field Coil, run precision work on Fusion power and refit a craft for deep range. | Precision parts, high-output power and deeper reach. |
+| VII · Orbital and Planetary · proposed | Supply a lunar habitat and factory, then source Nacre Alloy and Prism Crystal. | Local glass, alloy, optical resources, serviceable freight and stations. |
+| VIII · Cosmic Engineering · proposed | Operate a two-site Nexus corridor, then grow the network independently. | Field Lattice, interworld services, settlements and large utility projects. |
+
+Earlier infrastructure remains useful for field repairs, backups, small production and separate sites. Physical suit, vehicle and reserve checks apply to the intended trip. A successfully tested reactor, habitat or transport route describes current infrastructure. Players can inspect, repair and retest it in place. [Age specifications](ages/README.md) · [Content catalog](CONTENT_CATALOG.md)
 
 ## Expedition order
 
-| Destination | First access | Required preparation available before departure | First useful resource |
-| --- | --- | --- | --- |
-| Moon | IV after Flight Telemetry | Exploration Suit with qualified vacuum fittings, Survey Rocket, Pressurized Lander and return charge | Selenite Regolith for the IV specimen and VII glass production |
-| Cinder | V after Field Ceramic | Shield Powersuit with qualified heat and exposure protection, and a rated reusable route kit | Cinder Ferrite for the first Fusion field component |
-| Nacre | VII after Fusion Works Certified | Expedition Powersuit with qualified cold endurance, and the VI Launch Assembly for deep range | Nacre Mineral for Nacre Alloy used in Phase frames and orbital structures |
-| Prism | VII after the returned Nacre sample and alloy job | Phase Powersuit qualified for field interference and the existing deep-range craft with a Prism route kit | Prism Crystal for the first VIII Field Lattice |
-
-Every required first landing offers a marked deposit within the initial safe operating radius and a separate return reserve. A conventional craft opens each route before the Exora Nexus exists. Route authorization, environmental protection, reserve and landing conditions remain separate checks.
-
-## Manufacturing across ages
-
-Workshop plates, shafts and Electrical circuits remain standard inputs for later benches, docks and service parts. Mechanized steel and actuators support heavy equipment, while Aerospace composites reduce vehicle mass. The lab's Field Ceramic and Cinder Ferrite support VI field hardware. Nacre Alloy strengthens orbital frames, and Prism Crystal and lunar glass support VIII field optics. Overworld materials supply the starter chain, Nether quartz feeds ceramics and glowstone charges Fusion Capsules. End Stone and Chorus Fruit support an elective Orbital liner. [Materials](systems/materials.md) · [Content catalog](CONTENT_CATALOG.md)
-
-## Checkpoints and specialization
-
-- A milestone checks completed operations, available infrastructure and the player's role. Recipe knowledge and material trades have their own uses. A purchased vehicle, suit or specimen can supply hardware while the player still performs the required test.
-- Evidence begins per player, including in shared facilities. Credit uses the authorized operator at start and the committed result at completion. Shared research ownership and migration need a separate design decision.
-- Earlier equipment remains useful. Workshop cranks drive isolated Dynamos. Basic Circuits run low-level controls on later vehicles and machines. Steel carries heavy loads while composites reduce mass. Flight and freight routes continue to supply sites during a phase outage.
-- Build the selected projects in the table to advance. Full tool sets, fleet variants, programmable factories, Atomic power, mass excavation and most megaprojects are elective survival unlocks. [Research](RESEARCH.md) · [Design review](DESIGN_REVIEW.md)
+| Destination | Practical access | First useful material |
+| --- | --- | --- |
+| Moon | A Survey Rocket, Pressurized Lander, fitted vacuum protection and a return reserve. | Selenite Regolith for local glass. |
+| Cinder | A rated craft and a Shield loadout for heat and exposure. | Cinder Ferrite for field components. |
+| Nacre | A deep-range Launch Assembly and an Expedition loadout with cold protection. | Nacre Mineral for alloy and optical equipment. |
+| Prism | Deep-range transport and a Phase loadout using Nacre Alloy. | Prism Crystal for proposed Field Lattice. |

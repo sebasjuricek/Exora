@@ -35,7 +35,7 @@ Charge, life-support supply, and seal condition are distinct readouts. Certifiab
 
 ## Service and failure
 
-A player leaves a safe room through an airlock after checking the local rating, protection, supply, and return reserve. Stations reuse compatible inventory and energy ports so a factory can stock seals and cartridges. Equipped alterations require the player to be in a safe fitting context. The server checks compatibility, bench access and available output before replacing anything. Ordinary servicing restores usable equipment rather than removing progress or research. Intentionally venting a proposed pressurized room follows the protective rules in Worlds.
+A player leaves a safe room through an airlock after checking the local rating, protection, supply, and return reserve. Stations reuse compatible inventory and energy ports so a factory can stock seals and cartridges. Equipped alterations require the player to be in a safe fitting context. The server checks compatibility, bench access and available output before replacing anything. Ordinary servicing restores usable equipment while preserving installed components and supported reserves. Intentionally venting a proposed pressurized room follows the protective rules in Worlds.
 
 Qualification credits the player for a successful test. Each actual suit still needs a valid fit and resource reserve at departure. Damage, lost charge, low supply and unsuitable protection report separate causes. Low-resource and boundary alerts precede exposure penalties wherever possible. After loading or dimension transfer, inspect protection and local conditions before applying an effect. Required protective gear must be equipped in dangerous areas, including unprotected space. A safe airlock interior or protected vehicle cabin lets the player recover supplies and check faults. [Worlds](worlds.md) · [Aerospace](aerospace.md)
 
@@ -47,11 +47,11 @@ Tests should exercise safe and hazardous zones, loss of power during fitting, in
 
 ## Material-specific sets
 
-Electrical tools and armor use replaceable cells and shared low-voltage charging. Powered work modes extend how many blocks a tool can service. Foundry steel offers passive durability and utility in remote places. Nacre equipment provides cold-rated work and field shielding through compatible liners, with a higher mass and charge budget. Matching sets share components but individual pieces stay useful. Show passive rating, active modes and energy draw on each part. [Electrical set](../catalog/02-electrical.md#rechargeable-tools-armor-and-field-equipment) · [Mechanized sets](../catalog/03-mechanized.md#applied-vehicles-and-worksites) · [Orbital gear](../catalog/07-orbital-and-planetary.md#deep-routes-and-local-mobility)
+Electrical tools and armor use replaceable cells and shared low-voltage charging. Powered work modes extend how many blocks a tool can service. Foundry steel offers passive durability and utility in remote places. Nacre equipment provides cold-rated work and field shielding through compatible liners, with a higher mass and charge budget. Matching sets share components but individual pieces stay useful. Show passive rating, active modes and energy draw on each part. [Electrical set](../catalog/02-electrical.md#handheld-and-service-parts) · [Mechanized sets](../catalog/03-mechanized.md#applied-vehicles-and-worksites) · [Orbital gear](../catalog/07-orbital-and-planetary.md#deep-routes-and-local-mobility)
 
 ## Equipment profiles and retrofit
 
-The [set catalog](../catalog/tool-and-armor-sets.md) specifies the full slot coverage, manufacturing order and trade-offs. The station previews passive protection, motion effect, active draw and socket eligibility for the assembled piece. A repair returns the same named item, installed modules and reserve within the new capacity. A swap returns removed modules. A changed certified loadout rechecks its pressure and hazard requirements before booking travel.
+The [set catalog](../catalog/tool-and-armor-sets.md) specifies the full slot coverage, manufacturing order and trade-offs. The station previews passive protection, motion effect, active draw and socket eligibility for the assembled piece. A repair returns the same named item, installed modules and reserve within the new capacity. A swap returns removed modules. A changed loadout rechecks its pressure and hazard requirements before booking travel.
 
 ## Orbital Strike Gun
 
