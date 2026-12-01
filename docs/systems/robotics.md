@@ -28,7 +28,7 @@ A station setup exposes an area, valid pickup or target, return point, per-job m
 
 ## Reusing infrastructure and coping with failure
 
-A player can run the Workcell Arm across a line of differently oriented machine faces where a belt cannot fit. A belt remains useful on a long predictable run. Fit a Survey Drone for resource scouting, then move its charge and parts supply to a cargo dock. Later service machines use the same materials line for spares. Dispatch remains explicit and bounded. An early drone report is reusable for mapping and localization. Required flight certification uses the age's dedicated flight process.
+A player can run the Workcell Arm across a line of differently oriented machine faces where a belt cannot fit. A belt remains useful on a long predictable run. Fit a Survey Drone for resource scouting, then move its charge and parts supply to a cargo dock. Later service machines use the same materials line for spares. Dispatch remains explicit and bounded. An early drone report is reusable for mapping and localization. Flight tests are optional diagnostics, not an operating prerequisite.
 
 On a route interruption, low operating reserve, lost ownership, or invalid instructions, return if possible or park in a recoverable state. Save cargo, charge state, operator, and job phase. If a batch cannot resume until the destination loads, stop further dispatch and keep the appropriate reservation or fall back to a safe depot. Route planning uses bounded loaded areas, station graphs, and physical waypoints. Limit pathfinding/jobs per site and prioritize units already in motion. Server configuration can cap active units to match a world's performance needs.
 

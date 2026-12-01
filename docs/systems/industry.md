@@ -13,8 +13,8 @@ Factories grow from making one part by hand to running connected lines and const
 | III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
 | IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and assemble a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
 | V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside material measurements on a shared power budget. |
-| VI. Fusion | Quantum Compute Rack, Nanofabricator, Fusion Reactor and optional worksites | Qualify Field Coils and fabricate precision stock. Meter a real reactor-powered fabrication job. Launch Assembly refits an existing rocket for deep range. |
-| VII. Orbital and Planetary | Transportable machines, Field Furnace, safe shelter, and supply links | Use transported infrastructure to produce Selenite Glass from local Selenite Regolith and qualify the site's industrial capability. |
+| VI. Fusion | Quantum Compute Rack, Nanofabricator, Fusion Reactor and optional worksites | Build Field Coils and fabricate precision stock. Meter a real reactor-powered fabrication job. Launch Assembly refits an existing rocket for deep range. |
+| VII. Orbital and Planetary | Transportable machines, Field Furnace, safe shelter, and supply links | Use transported infrastructure to produce Selenite Glass from local Selenite Regolith and supply local construction. |
 | VIII. Cosmic Engineering | Exotic Resonator and site assembly infrastructure | Produce Field Lattice, assemble gate and relay components, and prove coordinated operation across established sites. |
 
 ## Work, machine ports, and interface

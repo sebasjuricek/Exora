@@ -17,7 +17,7 @@ Worlds reports state and surface profiles to other modules. Each consumer decide
 
 ## The first off-world destination
 
-The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a qualified suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-5--first-lunar-round-trip) · [Lunar industry](../ages/07-orbital-and-planetary.md)
+The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a physically rated suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-5--first-lunar-round-trip) · [Lunar industry](../ages/07-orbital-and-planetary.md)
 
 | Resource or block | Acquisition or prerequisite | Gameplay uses |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Test the first landing and safe habitat from prior-age items, losing and restori
 
 ## Resource routes and settlement services
 
-Cinder's heat and exposure, Nacre's cold endurance and Prism's field interference each require a qualified fitted suit, a rated vehicle and a viable return leg. Each starter beacon has an accessible deposit and can be visited repeatedly. Later branches add the Talus Belt and Tessera. A surveyed arrival marker exposes local hazards and nearby expected materials before dispatch. [Expedition order](../PROGRESSION.md#expedition-order)
+Cinder's heat and exposure, Nacre's cold endurance and Prism's field interference each require a physically rated fitted suit, a rated vehicle and a viable return leg. Each starter beacon has an accessible deposit and can be visited repeatedly. Later branches add the Talus Belt and Tessera. A surveyed arrival marker exposes local hazards and nearby expected materials before dispatch. [Expedition order](../PROGRESSION.md#expedition-order)
 
 Environmental services operate within surveyed, bounded districts. An irrigation or treatment plant meters available water. A Terraforming Array consumes supplied water and electrical service to condition a zone. Its Environment Station reports which blocks receive coverage and whether the refuge still has reserves. Settlement orders request useful power, shelter stock, food and parts through registered receivers. They reward continued service with capacity and access to larger staged projects.
 
