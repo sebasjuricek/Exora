@@ -1,0 +1,53 @@
+{
+  "name": "Coal and distribution",
+  "category": "exora:electrical",
+  "icon": "exora:coal_generator",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Build a Coal Generator with Workshop plates, a shaft, wire, insulators and a Furnace. Give the generator a coal or charcoal stack, then wire its rear terminal to a stocked machine. The Dynamo still works for quick, fuel-free jobs."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:coal_generator",
+      "recipe2": "exora:power_meter"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Metered shop circuit",
+      "enable_visualize": false,
+      "text": "The dial faces you. Its side terminals sit in the line between the generator and the press.",
+      "multiblock": {
+        "pattern": [
+          [
+            "GCMW0"
+          ]
+        ],
+        "mapping": {
+          "G": "exora:coal_generator[facing=west,lit=false]",
+          "C": "exora:local_cable[west=true,east=true]",
+          "M": "exora:power_meter[facing=north,lit=false]",
+          "W": "exora:local_cable[west=true,east=true]",
+          "0": "exora:electric_press[facing=east,lit=false]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Coal and charcoal supply 400 working ticks at 24 FE/t. One full burn leaves one Ash. Insert fuel from above and remove ash below. A full reserve preserves the remaining burn, and redstone pauses both heat and export."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The meter reports actual FE/t, flow direction, a one-second average and peak. With full outputs or no stock, transfer falls to zero and the last reading stays visible. A generator can share its 24 FE/t among several jobs."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:reinforced_cable"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Reinforced Cable and the meter are rated for 128 FE/t. Any Local Cable on the same route still limits that stretch to 32. Branches share each segment's capacity. Keep connected runs at or below 256 loaded conductors."
+    }
+  ]
+}

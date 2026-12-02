@@ -8,6 +8,8 @@ The old Research Bench and Electrical starter grid have been removed from the re
 
 Electrical Phase A adds new device IDs, `exora:dynamo` and `exora:electric_press`, and a new `exora:local_cable` implementation. Dynamo FE and Electric Press inventory, reserved stock, energy and progress are saved with the block entities. The earlier Workshop block IDs and stored fields are unchanged. The pre-Workshop-refactor Electrical world format is unsupported.
 
+Phase B extends the Electric Press inventory with a fitting slot. Phase A input and output slot IDs and in-flight blank, output, energy and progress fields retain their meaning. The new slot loads empty for older presses. Coal burn time and reserve, manufacturing orders and workbench selection, and the meter’s last reading and peak are saved on their respective blocks. Cable transfer and recent meter averages reset on reload.
+
 Patchouli is optional. A guidebook uses a Patchouli-owned item and needs Patchouli on both sides of a multiplayer game.
 
 A disposable world from the old Electrical build opened with the new Workshop. The loader logged removed registry IDs and skipped the old Electrical blocks, block entities and circuit item. Keep a backup if your world uses that build. A saved legacy press job is also exercised by the server tests.

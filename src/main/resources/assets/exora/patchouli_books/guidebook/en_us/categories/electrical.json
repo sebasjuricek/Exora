@@ -1,6 +1,6 @@
 {
   "name": "II · Electrical",
-  "description": "Build a hand-powered circuit and press plates with electricity.",
+  "description": "Build a hand-powered circuit, then run metered coal power and repeat production.",
   "icon": "exora:dynamo",
   "sortnum": 1
 }

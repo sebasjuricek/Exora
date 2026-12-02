@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exora:insulated_cable"
+    },
+    {
+      "item": "exora:insulated_cable"
+    },
+    {
+      "item": "exora:copper_pressed_plate"
+    },
+    {
+      "item": "exora:ceramic_insulator"
+    },
+    {
+      "item": "exora:formed_case"
+    }
+  ],
+  "result": {
+    "id": "exora:reinforced_cable",
+    "count": 4
+  }
+}

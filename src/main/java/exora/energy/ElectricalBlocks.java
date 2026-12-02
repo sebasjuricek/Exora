@@ -1,6 +1,7 @@
 package exora.energy;
 
 import exora.core.Exora;
+import exora.core.MachineMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.flag.FeatureFlags;
@@ -34,11 +35,39 @@ public final class ElectricalBlocks {
     public static final DeferredHolder<MenuType<?>, MenuType<DynamoMenu>> DYNAMO_MENU =
             MENUS.register("dynamo", () -> new MenuType<>(DynamoMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredBlock<LocalCableBlock> REINFORCED_CABLE =
+            BLOCKS.register("reinforced_cable", () -> new LocalCableBlock(BlockBehaviour.Properties.of()
+                    .strength(1.2F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY), true));
+    public static final DeferredBlock<SupplyBlock> COAL_GENERATOR = BLOCKS.register("coal_generator", () ->
+            new SupplyBlock(false, BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.METAL).noOcclusion()
+                    .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(SupplyBlock.LIT) ? 5 : 0)));
+    public static final DeferredBlock<SupplyBlock> POWER_METER = BLOCKS.register("power_meter", () ->
+            new SupplyBlock(true, BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.METAL).noOcclusion()
+                    .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorEntity>> GENERATOR_ENTITY =
+            ENTITIES.register("coal_generator", () -> BlockEntityType.Builder.of(CoalGeneratorEntity::new, COAL_GENERATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerMeterEntity>> METER_ENTITY =
+            ENTITIES.register("power_meter", () -> BlockEntityType.Builder.of(PowerMeterEntity::new, POWER_METER.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> GENERATOR_MENU =
+            machineMenu("coal_generator", MachineMenu.Layout.GENERATOR);
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> METER_MENU =
+            machineMenu("power_meter", MachineMenu.Layout.METER);
+
+    private static DeferredHolder<MenuType<?>, MenuType<MachineMenu>> machineMenu(String name, MachineMenu.Layout layout) {
+        return MENUS.register(name, () -> new MenuType<>((id, inventory) -> new MachineMenu(
+                layout == MachineMenu.Layout.METER ? METER_MENU.get() : GENERATOR_MENU.get(),
+                id, inventory, layout), FeatureFlags.DEFAULT_FLAGS));
+    }
+
     private ElectricalBlocks() {}
 
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(LOCAL_CABLE);
         ITEMS.registerSimpleBlockItem(DYNAMO);
+        ITEMS.registerSimpleBlockItem(REINFORCED_CABLE);
+        ITEMS.registerSimpleBlockItem(COAL_GENERATOR);
+        ITEMS.registerSimpleBlockItem(POWER_METER);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -47,7 +76,12 @@ public final class ElectricalBlocks {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, DYNAMO_ENTITY.get(), DynamoEntity::port);
             event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, entity, side) ->
                     side != null && level instanceof ServerLevel server ? LocalPowerGrid.port(server, pos, side) : null,
-                    LOCAL_CABLE.get());
+                    LOCAL_CABLE.get(), REINFORCED_CABLE.get());
+            event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, entity, side) ->
+                    level instanceof ServerLevel server && SupplyBlock.onMeterAxis(state, side)
+                            ? LocalPowerGrid.port(server, pos, side) : null, POWER_METER.get());
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, GENERATOR_ENTITY.get(), CoalGeneratorEntity::port);
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GENERATOR_ENTITY.get(), CoalGeneratorEntity::items);
         });
     }
 }

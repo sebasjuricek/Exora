@@ -4,6 +4,7 @@ import exora.energy.ElectricalBlocks;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
+import exora.industry.ProductionMachines;
 import exora.materials.ElectricalMaterials;
 import exora.materials.WorkshopMaterials;
 import net.minecraft.core.registries.Registries;
@@ -37,6 +38,22 @@ public final class ExoraCreativeTab {
                         output.accept(ElectricalBlocks.LOCAL_CABLE.get());
                         output.accept(ElectricalBlocks.DYNAMO.get());
                         output.accept(ElectricalMachines.ELECTRIC_PRESS.get());
+                        output.accept(ElectricalBlocks.COAL_GENERATOR.get());
+                        output.accept(ElectricalBlocks.POWER_METER.get());
+                        output.accept(ElectricalBlocks.REINFORCED_CABLE.get());
+                        output.accept(ProductionMachines.ELECTRIC_FURNACE.get());
+                        output.accept(ProductionMachines.WIRE_MILL.get());
+                        output.accept(ProductionMachines.ELECTRONICS_WORKBENCH.get());
+                        output.accept(ElectricalMaterials.FORMED_CASE.get());
+                        output.accept(ElectricalMaterials.CONTACT_STRIP.get());
+                        output.accept(ElectricalMaterials.ELECTRICAL_CONTACT.get());
+                        output.accept(ElectricalMaterials.WOUND_COIL.get());
+                        output.accept(ElectricalMaterials.CAPACITOR.get());
+                        output.accept(ElectricalMaterials.BASIC_CIRCUIT.get());
+                        output.accept(ElectricalMaterials.CONTROL_RELAY.get());
+                        output.accept(ElectricalMaterials.ELECTRIC_MOTOR.get());
+                        output.accept(ElectricalMaterials.FUSE_CARTRIDGE.get());
+                        output.accept(ElectricalMaterials.ASH.get());
                     })
                     .build());
 

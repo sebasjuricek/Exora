@@ -36,8 +36,13 @@ public final class LocalCableBlock extends Block {
         ARMS.put(Direction.EAST, box(11, 6, 6, 16, 10, 10));
     }
 
-    public LocalCableBlock(Properties properties) {
+    private final boolean reinforced;
+
+    public LocalCableBlock(Properties properties) { this(properties, false); }
+
+    public LocalCableBlock(Properties properties, boolean reinforced) {
         super(properties);
+        this.reinforced = reinforced;
         BlockState state = stateDefinition.any();
         for (var property : CONNECTIONS.values()) state = state.setValue(property, false);
         registerDefaultState(state);
@@ -58,8 +63,7 @@ public final class LocalCableBlock extends Block {
         for (var entry : CONNECTIONS.entrySet()) {
             Direction side = entry.getKey();
             BlockPos neighbor = pos.relative(side);
-            state = state.setValue(entry.getValue(), LocalPowerGrid.isCable(level, neighbor)
-                    || LocalPowerGrid.endpoint(level, neighbor, side.getOpposite()) != null);
+            state = state.setValue(entry.getValue(), LocalPowerGrid.endpoint(level, neighbor, side.getOpposite()) != null);
         }
         return state;
     }
@@ -107,10 +111,21 @@ public final class LocalCableBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        VoxelShape shape = HUB;
+        VoxelShape shape = reinforced ? box(4, 4, 4, 12, 12, 12) : HUB;
         for (var entry : CONNECTIONS.entrySet()) {
-            if (state.getValue(entry.getValue())) shape = Shapes.or(shape, ARMS.get(entry.getKey()));
+            if (state.getValue(entry.getValue())) shape = Shapes.or(shape, reinforced ? armoredArm(entry.getKey()) : ARMS.get(entry.getKey()));
         }
         return shape;
+    }
+
+    private static VoxelShape armoredArm(Direction side) {
+        return switch (side) {
+            case DOWN -> box(5, 0, 5, 11, 4, 11);
+            case UP -> box(5, 12, 5, 11, 16, 11);
+            case NORTH -> box(5, 5, 0, 11, 11, 4);
+            case SOUTH -> box(5, 5, 12, 11, 11, 16);
+            case WEST -> box(0, 5, 5, 4, 11, 11);
+            case EAST -> box(12, 5, 5, 16, 11, 11);
+        };
     }
 }

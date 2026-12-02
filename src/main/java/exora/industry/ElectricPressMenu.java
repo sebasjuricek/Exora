@@ -27,8 +27,8 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
         super(ElectricalMachines.PRESS_MENU.get(), id);
         this.press = press;
         this.access = access;
-        var handler = press == null ? new ItemStackHandler(2) : press.slots();
-        addSlot(new SlotItemHandler(handler, ElectricPressEntity.INPUT, 30, 55) {
+        var handler = press == null ? new ItemStackHandler(3) : press.slots();
+        addSlot(new SlotItemHandler(handler, ElectricPressEntity.INPUT, 19, 55) {
             @Override public void setChanged() { if (press != null) press.inventoryChanged(ElectricPressEntity.INPUT); }
         });
         addSlot(new SlotItemHandler(handler, ElectricPressEntity.OUTPUT, 146, 55) {
@@ -38,6 +38,9 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 16 + col * 18, 122 + row * 18));
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 16 + col * 18, 180));
+        addSlot(new SlotItemHandler(handler, ElectricPressEntity.FITTING, 45, 55) {
+            @Override public void setChanged() { if (press != null) press.inventoryChanged(ElectricPressEntity.FITTING); }
+        });
         addDataSlots(view);
         refresh();
     }
@@ -69,9 +72,9 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        if (index < PLAYER_START) {
+        if (index < PLAYER_START || index == PLAYER_END) {
             if (!moveItemStackTo(stack, PLAYER_START, PLAYER_END, index == ElectricPressEntity.OUTPUT)) return ItemStack.EMPTY;
-        } else if (!moveItemStackTo(stack, 0, 1, false)) {
+        } else if (!moveItemStackTo(stack, 0, 1, false) && !moveItemStackTo(stack, PLAYER_END, PLAYER_END + 1, false)) {
             int start = index < HOTBAR_START ? HOTBAR_START : PLAYER_START;
             int end = index < HOTBAR_START ? PLAYER_END : HOTBAR_START;
             if (!moveItemStackTo(stack, start, end, false)) return ItemStack.EMPTY;

@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-public final class DynamoEntity extends BlockEntity implements CrankReceiver {
+public final class DynamoEntity extends BlockEntity implements CrankReceiver, LocalPowerGrid.Source {
     public static final int CAPACITY = 1600;
     public static final int RATE = 16;
     public static final int STROKE = 80;
@@ -43,22 +43,12 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver {
         return true;
     }
 
-    void distribute(ServerLevel server) {
+    @Override public void distribute(ServerLevel server) {
         Direction rear = front().getOpposite();
         BlockPos neighbor = worldPosition.relative(rear);
         var receiver = LocalPowerGrid.endpoint(server, neighbor, front());
         connected = receiver != null && receiver.canReceive();
-        int budget = reserve.extractEnergy(RATE, true);
-        int delivered = 0;
-        // Route any remainder to another load after a partial acceptance.
-        while (connected && budget > 0) {
-            int offered = receiver.receiveEnergy(budget, true);
-            if (offered == 0) break;
-            int accepted = receiver.receiveEnergy(offered, false);
-            if (accepted == 0) break;
-            delivered += reserve.extractEnergy(accepted, false);
-            budget -= accepted;
-        }
+        int delivered = LocalPowerGrid.deliver(reserve, receiver, RATE);
         oversized = delivered == 0 && LocalPowerGrid.exceedsLimit(server, neighbor);
     }
 

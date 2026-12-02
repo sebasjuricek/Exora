@@ -1,0 +1,37 @@
+{
+  "name": "Repeat batches",
+  "category": "exora:electrical",
+  "icon": "exora:wire_mill",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:formed_case",
+      "text": "In the Electric Press, place an Iron Pressed Plate in the stock slot and an iron nugget in the fitting slot. This forms one case for 960 FE. Cases reinforce cables and house motors."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:contact_strip",
+      "text": "Feed a Copper Pressed Plate into the stock slot. The Electric Press forms two Contact Strips for 960 FE without a fitting. Ordinary plates still use Metal Blanks and cost 640 FE."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:wire_mill",
+      "recipe2": "exora:electric_furnace"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:wire_mill",
+      "text": "The mill draws six Copper Wire from a Copper Pressed Plate for 480 FE. It accepts 16 FE/t through the rear. Keep the Workshop Hammer handy for early wire and ceramic insulators."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:electric_furnace",
+      "text": "Put any ordinary smelting input in the feed slot. The furnace uses 800 FE at up to 20 FE/t per smelt. Fire clay for bricks, smelt raw metal or make glass. Use a regular furnace if you need smelting experience."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Insert stock above and pull finished output below. The status and arrow show stalled or active work. Redstone prevents new jobs. A half-finished job resumes when wired again. Dismantling returns the reserved ingredients and any finished stock."
+    }
+  ]
+}

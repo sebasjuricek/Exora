@@ -1,0 +1,50 @@
+{
+  "name": "Component assembly",
+  "category": "exora:electrical",
+  "icon": "exora:electronics_workbench",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electronics_workbench"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Power the workbench from the rear. Use the arrows to choose a recipe, then load the trays in the displayed order. Hover over an empty tray to check amounts. A job locks the selector until it finishes. Above and below are hopper input and output."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:electrical_contact",
+      "text": "One Contact Strip and one Copper Wire yield two Electrical Contacts for 320 FE. Contacts feed the capacitor, Basic Circuit, Control Relay and Fuse Cartridge recipes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:wound_coil",
+      "text": "Two Copper Wire and one iron nugget wind one coil for 480 FE. Coils drive motors and relays."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:capacitor",
+      "text": "One Ceramic Insulator, one Electrical Contact and one Copper Wire make a Capacitor for 640 FE. Keep it for future storage equipment."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:basic_circuit",
+      "text": "One Ceramic Insulator, one Copper Wire, one Electrical Contact and one redstone make a Basic Circuit for 800 FE. Use it to assemble a relay."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:control_relay",
+      "text": "One Basic Circuit, one Wound Coil and one Electrical Contact make a Control Relay for 1,280 FE. Stock it for future electrical controls."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:fuse_cartridge",
+      "text": "One Ceramic Insulator, one Electrical Contact, one redstone and one iron nugget make a Fuse Cartridge for 480 FE. It is replacement stock for a future Fuse Box."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electric_motor"
+    }
+  ]
+}
