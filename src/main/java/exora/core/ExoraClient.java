@@ -5,6 +5,9 @@ import exora.energy.ElectricalBlocks;
 import exora.energy.client.DynamoRenderer;
 import exora.energy.client.DynamoScreen;
 import exora.industry.ElectricalMachines;
+import exora.industry.ProductionMachines;
+import exora.industry.client.MachineScreen;
+import exora.industry.client.MachineMotionRenderer;
 import exora.industry.WorkshopMachines;
 import exora.industry.client.MechanicalPressRenderer;
 import exora.industry.client.MechanicalPressScreen;
@@ -27,6 +30,9 @@ public final class ExoraClient {
         event.register(MechanicalPressRenderer.RAM_MODEL);
         event.register(DynamoRenderer.ROTOR);
         event.register(ElectricPressRenderer.RAM);
+        event.register(MachineMotionRenderer.FAN);
+        event.register(MachineMotionRenderer.DRUM);
+        event.register(MachineMotionRenderer.ACTUATOR);
     }
 
     @SubscribeEvent
@@ -34,6 +40,11 @@ public final class ExoraClient {
         event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
         event.register(ElectricalBlocks.DYNAMO_MENU.get(), DynamoScreen::new);
         event.register(ElectricalMachines.PRESS_MENU.get(), ElectricPressScreen::new);
+        event.register(ElectricalBlocks.GENERATOR_MENU.get(), MachineScreen::new);
+        event.register(ElectricalBlocks.METER_MENU.get(), MachineScreen::new);
+        event.register(ProductionMachines.FURNACE_MENU.get(), MachineScreen::new);
+        event.register(ProductionMachines.MILL_MENU.get(), MachineScreen::new);
+        event.register(ProductionMachines.BENCH_MENU.get(), MachineScreen::new);
     }
 
     @SubscribeEvent
@@ -42,5 +53,7 @@ public final class ExoraClient {
         event.registerBlockEntityRenderer(WorkshopMachines.PRESS_ENTITY.get(), MechanicalPressRenderer::new);
         event.registerBlockEntityRenderer(ElectricalBlocks.DYNAMO_ENTITY.get(), DynamoRenderer::new);
         event.registerBlockEntityRenderer(ElectricalMachines.PRESS_ENTITY.get(), ElectricPressRenderer::new);
+        event.registerBlockEntityRenderer(ElectricalBlocks.GENERATOR_ENTITY.get(), context -> new MachineMotionRenderer<>(true));
+        event.registerBlockEntityRenderer(ProductionMachines.ENTITY.get(), context -> new MachineMotionRenderer<>(false));
     }
 }

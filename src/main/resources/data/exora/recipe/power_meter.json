@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "WRC",
+    " I "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:power_meter",
+    "count": 1
+  }
+}

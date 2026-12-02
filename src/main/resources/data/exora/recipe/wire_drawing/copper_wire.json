@@ -1,0 +1,16 @@
+{
+  "type": "exora:wire_drawing",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:copper_pressed_plate"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:copper_wire",
+    "count": 6
+  },
+  "energy": 480
+}

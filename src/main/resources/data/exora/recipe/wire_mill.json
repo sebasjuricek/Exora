@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "ISI",
+    " W "
+  ],
+  "key": {
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "T": {
+      "item": "exora:contact_strip"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "W": {
+      "item": "exora:insulated_cable"
+    }
+  },
+  "result": {
+    "id": "exora:wire_mill",
+    "count": 1
+  }
+}

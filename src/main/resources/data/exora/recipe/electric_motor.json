@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exora:wound_coil"
+    },
+    {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    {
+      "item": "exora:formed_case"
+    }
+  ],
+  "result": {
+    "id": "exora:electric_motor",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "exora:electronics_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:basic_circuit"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:wound_coil"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:electrical_contact"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:control_relay",
+    "count": 1
+  },
+  "energy": 1280
+}

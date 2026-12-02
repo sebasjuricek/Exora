@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "WTW",
+    " I "
+  ],
+  "key": {
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "T": {
+      "item": "exora:contact_strip"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:electronics_workbench",
+    "count": 1
+  }
+}

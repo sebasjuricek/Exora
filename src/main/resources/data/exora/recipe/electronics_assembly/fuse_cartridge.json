@@ -1,0 +1,34 @@
+{
+  "type": "exora:electronics_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:ceramic_insulator"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:electrical_contact"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:iron_nugget"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:fuse_cartridge",
+    "count": 1
+  },
+  "energy": 480
+}

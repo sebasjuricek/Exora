@@ -58,6 +58,12 @@ The Dynamo’s existing crank receiver converts accepted strokes to a persisted 
 
 The Electric Press snapshots its blank, output, FE cost and progress after receiving its first FE. The server commits an output once. Menu slots and sided item capabilities share the same inventory. Saved energy and active recipe state remain with their respective block entities. Client menus and renderers read synchronized state.
 
+### Repeat production
+
+The Coal Generator and Dynamo share post-tick dispatch. Native consumers pull only from external FE sources before dispatch. The grid discovers bounded loaded routes and accounts for Local Cable, Reinforced Cable and two-sided Power Meter throughput in one per-block budget. Only committed transfers update the meter. Grid counts reset each tick. Device reserves and work survive local topology changes.
+
+The Electric Furnace, Wire Mill and Electronics Workbench share a saved-order implementation and menu layout. The furnace reads vanilla smelting results at a fixed FE cost. The other two use data-driven recipes with explicit counts, with a shared recipe selector at the Workbench. Work orders snapshot exact inputs, output, recipe ID, FE cost and progress. The Electric Press extends its original format with a fitting and a recipe ID. Rendering and optional JEI stay in their client-side adapters.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

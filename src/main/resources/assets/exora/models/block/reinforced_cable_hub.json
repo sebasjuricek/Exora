@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rubber": "exora:block/cable_jacket",
+    "band": "exora:block/reinforced_band",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [4, 4, 4], "to": [12, 12, 12], "faces": {"north": {"texture": "#band"}, "east": {"texture": "#band"}, "south": {"texture": "#band"}, "west": {"texture": "#band"}, "up": {"texture": "#band"}, "down": {"texture": "#band"}}},
+    {"from": [4.2, 4.2, 4.2], "to": [11.8, 11.8, 11.8], "faces": {"north": {"texture": "#rubber"}, "east": {"texture": "#rubber"}, "south": {"texture": "#rubber"}, "west": {"texture": "#rubber"}, "up": {"texture": "#rubber"}, "down": {"texture": "#rubber"}}}
+  ]
+}

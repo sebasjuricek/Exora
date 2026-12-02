@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CWC",
+    "ISI",
+    "IFI"
+  ],
+  "key": {
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "id": "exora:coal_generator",
+    "count": 1
+  }
+}

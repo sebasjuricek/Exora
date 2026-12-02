@@ -26,13 +26,15 @@ final class ElectricPressRecipeCategory extends AbstractRecipeCategory<RecipeHol
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<ElectricPressRecipe> holder, IFocusGroup focuses) {
         builder.addInputSlot(9, 4).setStandardSlotBackground().addIngredients(holder.value().ingredient());
+        if (!holder.value().fitting().isEmpty())
+            builder.addInputSlot(28, 4).setStandardSlotBackground().addIngredients(holder.value().fitting());
         builder.addOutputSlot(91, 4).setOutputSlotBackground().addItemStack(holder.value().result());
     }
 
     @Override
     public void draw(RecipeHolder<ElectricPressRecipe> recipe, IRecipeSlotsView slots, GuiGraphics graphics,
             double mouseX, double mouseY) {
-        arrow.draw(graphics, 47, 5);
+        arrow.draw(graphics, 53, 5);
         var font = Minecraft.getInstance().font;
         Component cost = Component.translatable("jei.exora.electric_pressing.cost", recipe.value().energy());
         graphics.drawString(font, cost, (WIDTH - font.width(cost)) / 2, 27, 0xff404040, false);

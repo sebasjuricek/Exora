@@ -71,7 +71,7 @@ public final class FirstLocalCircuitTest {
         craft(helper, 3, List.of(insulator, wire, insulator, plate, shaft, plate, wire, new ItemStack(Items.COBBLESTONE), ItemStack.EMPTY),
                 ElectricalMachines.ELECTRIC_PRESS.asItem(), 1);
         var pressing = level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get());
-        helper.assertTrue(pressing.size() == 2 && pressing.stream().allMatch(holder -> holder.value().energy() == PLATE_ENERGY),
+        helper.assertTrue(pressing.stream().filter(holder -> holder.id().getPath().endsWith("_plate") && holder.value().energy() == PLATE_ENERGY).count() == 2,
                 "Both press recipes must cost exactly 640 FE");
         helper.succeed();
     }

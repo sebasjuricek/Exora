@@ -1,0 +1,28 @@
+{
+  "type": "exora:electronics_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:ceramic_insulator"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:electrical_contact"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:copper_wire"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:capacitor",
+    "count": 1
+  },
+  "energy": 640
+}
