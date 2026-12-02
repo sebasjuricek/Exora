@@ -1,8 +1,9 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "exora:block/rear_terminal_machine",
   "textures": {
     "top": "exora:block/machine_top",
     "front": "exora:block/furnace_front_lit",
-    "side": "exora:block/machine_side"
+    "side": "exora:block/machine_side",
+    "rear": "exora:block/machine_rear"
   }
 }

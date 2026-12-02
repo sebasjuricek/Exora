@@ -26,7 +26,9 @@ Workshop manufacturing and the first two Electrical phases are playable on Minec
 
 ## Evidence for a release
 
-Phase A and B validation passed on Java 21 and NeoForge 21.1.268. The Gradle build passed, and 27 GameTests passed in each dedicated-server run, with and without optional Patchouli integration; ten tests in the Phase B suite cover the new loop. They exercise survival crafting, FE accounting and limits, cable tiers and metering, generator fuel, reserve and ash stalls, full processing batches, workbench tray matching, hopper face rules, backpressure, disconnect and block-entity reload, dismantling recovery, live menu data, and Phase A compatibility. The optional Patchouli run loaded the mod and its resource reload without errors. A client-side check of the JEI categories and guidebook pages has not yet been performed in this environment and remains pending.
+The Gradle build and all 32 GameTests pass on Java 21 and NeoForge 21.1.268, both with and without the optional integrations. The Phase B suite covers exact coal and charcoal accounting, sided NeoForge FE access, branch limits, simulated transfers, metering and idle readings, hopper backpressure, saved jobs and dismantling recovery. An end-to-end test splits and reconnects a shared line, forms parts in the press, mills wire and completes the workbench and motor recipes from their outputs. The Phase A fixtures include the original two-slot Electric Press inventory and an in-flight plate job.
+
+In a singleplayer client, the Phase B JEI categories displayed their recipe inputs, yields and FE costs. The Patchouli Electrical chapter displayed the Phase B crafting pages, component costs and circuit diagrams.
 
 Two networked clients, opening a legacy Workshop world, and sustained profiling of many simultaneous large circuits remain manual checks. Phase C can build on the sided FE, saved-job and exact-input contracts after Phase B playtest review.
 

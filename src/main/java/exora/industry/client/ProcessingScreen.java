@@ -28,7 +28,7 @@ public class ProcessingScreen extends AbstractContainerScreen<ProcessingMenu> {
         graphics.pose().translate(leftPos, topPos, 0);
         graphics.fill(0, 0, imageWidth, imageHeight, 0xff342d27);
         graphics.fill(2, 2, imageWidth - 2, imageHeight - 2, 0xffe2d6bf);
-        graphics.fill(12, 34, 180, kind.energyY() - 7, 0xffc3b399);
+        graphics.fill(12, 34, 180, kind.energyY() - (kind.selector() ? 0 : 7), 0xffc3b399);
         for (int input = 0; input < kind.inputCount(); input++) {
             int[] position = kind.inputPosition(input);
             receptacle(graphics, position[0], position[1]);
@@ -44,11 +44,15 @@ public class ProcessingScreen extends AbstractContainerScreen<ProcessingMenu> {
 
         graphics.fill(12, kind.energyY(), 180, kind.energyY() + 23, 0xff3b3731);
         graphics.fill(13, kind.energyY() + 1, 179, kind.energyY() + 22, 0xffc3b399);
-        graphics.fill(13, kind.energyY() + 10, 179, kind.energyY() + 14, 0xff3b3731);
+        graphics.fill(13, kind.energyY() + 15, 179, kind.energyY() + 19, 0xff3b3731);
         int energyWidth = 164 * Math.min(menu.stored(), kind.capacity()) / kind.capacity();
-        graphics.fill(14, kind.energyY() + 11, 14 + energyWidth, kind.energyY() + 13, 0xffb07d2b);
+        graphics.fill(14, kind.energyY() + 16, 14 + energyWidth, kind.energyY() + 18, 0xffb07d2b);
 
+        for (int row = 0; row < 3; row++)
+            for (int col = 0; col < 9; col++) receptacle(graphics, 16 + col * 18, kind.playerY() + row * 18);
+        for (int col = 0; col < 9; col++) receptacle(graphics, 16 + col * 18, kind.playerY() + 58);
         if (kind.selector()) {
+            receptacle(graphics, ProcessingMenu.PREVIEW_X, ProcessingMenu.PREVIEW_Y);
             button(graphics, 70, 76);
             button(graphics, 122, 76);
         }
@@ -72,6 +76,7 @@ public class ProcessingScreen extends AbstractContainerScreen<ProcessingMenu> {
         graphics.drawString(font, Component.translatable(menu.condition().translationKey()), 12, 22,
                 statusColor(menu.condition()), false);
         if (kind.selector()) {
+            center(graphics, Component.translatable("press.exora.output"), 154, 41, INK);
             if (menu.needed() > 0) {
                 graphics.drawString(font, Component.translatable("processing.exora.progress",
                         menu.spent(), menu.needed()), 12, 32, MUTED, false);
@@ -108,7 +113,7 @@ public class ProcessingScreen extends AbstractContainerScreen<ProcessingMenu> {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (menu.kind().selector() && button == 0 && minecraft != null && minecraft.gameMode != null) {
+        if (menu.kind().selector() && menu.matches() > 1 && menu.needed() == 0 && button == 0 && minecraft != null && minecraft.gameMode != null) {
             if (inside(mouseX, mouseY, 70, 76, 12)) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0);
                 return true;
@@ -119,6 +124,12 @@ public class ProcessingScreen extends AbstractContainerScreen<ProcessingMenu> {
             }
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
     }
 
     private boolean inside(double mouseX, double mouseY, int x, int y, int size) {

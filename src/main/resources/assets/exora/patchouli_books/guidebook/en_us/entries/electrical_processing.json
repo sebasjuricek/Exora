@@ -17,7 +17,7 @@
       "type": "patchouli:multiblock",
       "name": "Powering a machine",
       "enable_visualize": false,
-      "text": "Generator, cable, and mill. The mill faces east so its rear terminal meets the cable on the west.",
+      "text": "Connect the rear ceramic terminals to the cable. An upper hopper feeds the mill and a lower hopper collects wire.",
       "multiblock": {
         "pattern": [
           [
@@ -26,7 +26,7 @@
         ],
         "mapping": {
           "0": "exora:local_cable[west=true,east=true]",
-          "G": "exora:coal_generator[facing=east,lit=false]",
+          "G": "exora:coal_generator[facing=west,lit=false]",
           "M": "exora:wire_mill[facing=east,lit=false]"
         }
       }
@@ -42,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Workbench recipes: Electrical Contact (1 Contact Strip + 1 Copper Wire, 320 FE, yields 2), Wound Coil (2 Copper Wire + 1 Iron Nugget, 480 FE), Capacitor (1 Ceramic Insulator + 1 Electrical Contact + 1 Copper Wire, 640 FE), Basic Circuit (1 Ceramic Insulator + 1 Copper Wire + 1 Electrical Contact + 1 Redstone, 640 FE), Control Relay (1 Basic Circuit + 1 Wound Coil + 1 Electrical Contact, 960 FE), and Fuse Cartridge (1 Ceramic Insulator + 1 Electrical Contact + 1 Redstone + 1 Iron Nugget, 480 FE)."
+      "text": "Start with a Contact Strip from the Electric Press to craft the Wire Mill and Electronics Workbench. The mill supplies wire for repeat assemblies. Open a machine's recipe list from its progress bar if JEI is installed. See $(l:exora:electrical_components)Electrical components$(/l) for costs and ingredients."
     }
   ]
 }

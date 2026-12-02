@@ -1,9 +1,10 @@
 {
-  "parent": "minecraft:block/orientable_with_bottom",
+  "parent": "exora:block/rear_terminal_machine",
   "textures": {
     "top": "exora:block/workbench_top",
     "front": "exora:block/workbench_front_lit",
     "side": "exora:block/press_timber",
-    "bottom": "exora:block/press_timber"
+    "bottom": "exora:block/press_timber",
+    "rear": "exora:block/machine_rear"
   }
 }

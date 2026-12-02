@@ -92,6 +92,7 @@ public final class LocalPowerGrid {
     }
 
     static IEnergyStorage port(ServerLevel level, BlockPos pos, Direction side) {
+        if (!connects(loadedState(level, pos), side)) return null;
         return new IEnergyStorage() {
             @Override public int receiveEnergy(int amount, boolean simulate) {
                 return grid(level).route(level, pos, side, amount, simulate, true, false);
@@ -106,6 +107,10 @@ public final class LocalPowerGrid {
             @Override public boolean canExtract() { return true; }
             @Override public boolean canReceive() { return true; }
         };
+    }
+
+    private static boolean connects(BlockState state, Direction side) {
+        return state != null && state.getBlock() instanceof ConductorBlock conductor && conductor.connects(state, side);
     }
 
     public static boolean exceedsLimit(ServerLevel level, BlockPos cable) {
@@ -134,7 +139,9 @@ public final class LocalPowerGrid {
         upstream.put(root, null);
         while (!pending.isEmpty()) {
             BlockPos pos = pending.removeFirst();
+            BlockState state = loadedState(level, pos);
             for (Direction direction : Direction.values()) {
+                if (!connects(state, direction)) continue;
                 BlockPos neighbor = pos.relative(direction);
                 BlockState neighborState = loadedState(level, neighbor);
                 if (neighborState == null || neighborState.isAir()) continue;
@@ -142,7 +149,8 @@ public final class LocalPowerGrid {
                     boundaries.add(new Boundary(pos, neighbor, direction.getOpposite()));
                     continue;
                 }
-                if (upstream.containsKey(neighbor) || (skipSaturated
+                if (!connects(neighborState, direction.getOpposite())
+                        || upstream.containsKey(neighbor) || (skipSaturated
                         && throughput.getOrDefault(neighbor, 0) >= capacity(level, neighbor))) continue;
                 upstream.put(neighbor, pos);
                 if (upstream.size() > LIMIT) return null;
@@ -155,7 +163,8 @@ public final class LocalPowerGrid {
     private int route(ServerLevel level, BlockPos root, Direction side, int amount, boolean simulate, boolean push,
             boolean externalOnly) {
         int rootCapacity = capacity(level, root);
-        if (amount <= 0 || routing || rootCapacity == 0 || used.getOrDefault(root, 0) >= rootCapacity) return 0;
+        if (amount <= 0 || routing || used.getOrDefault(root, 0) >= rootCapacity
+                || !connects(loadedState(level, root), side)) return 0;
         // Check the full topology even when a bottleneck would hide an oversized component.
         Segment segment = discover(level, root, false, used);
         if (segment == null) return 0;
@@ -173,7 +182,7 @@ public final class LocalPowerGrid {
                         || (externalOnly && level.getBlockEntity(boundary.device) instanceof PowerProducer)) continue;
                 IEnergyStorage device = endpoint(level, boundary.device, boundary.face);
                 if (device != null && (push ? device.canReceive() : device.canExtract()))
-                    connections.add(new Connection(boundary.cable, device));
+                    connections.add(new Connection(boundary.cable, boundary.face.getOpposite(), device));
             }
             int count = connections.size();
             if (count == 0) return 0;
@@ -193,9 +202,16 @@ public final class LocalPowerGrid {
                 if (simulate) return offered;
                 int accepted = push ? device.receiveEnergy(offered, false) : device.extractEnergy(offered, false);
                 if (accepted <= 0) continue;
-                for (BlockPos p = connection.cable; p != null; p = segment.upstream.get(p)) {
+                Direction fromBoundary = connection.side;
+                for (BlockPos p = connection.cable; p != null; ) {
+                    BlockPos parent = segment.upstream.get(p);
                     used.merge(p, accepted, Integer::sum);
-                    if (level.getBlockEntity(p) instanceof PowerMeterEntity meter) meter.record(accepted, push);
+                    if (level.getBlockEntity(p) instanceof PowerMeterEntity meter) {
+                        Direction fromRoot = parent == null ? side : faceToward(p, parent);
+                        meter.record(accepted, push ? fromRoot : fromBoundary);
+                    }
+                    if (parent != null) fromBoundary = faceToward(parent, p);
+                    p = parent;
                 }
                 return accepted;
             }
@@ -205,5 +221,9 @@ public final class LocalPowerGrid {
         }
     }
 
-    private record Connection(BlockPos cable, IEnergyStorage device) {}
+    private static Direction faceToward(BlockPos from, BlockPos to) {
+        return Direction.getNearest(to.getX() - from.getX(), to.getY() - from.getY(), to.getZ() - from.getZ());
+    }
+
+    private record Connection(BlockPos cable, Direction side, IEnergyStorage device) {}
 }

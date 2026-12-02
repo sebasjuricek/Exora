@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
 public final class PowerMeterMenu extends AbstractContainerMenu {
-    private final SimpleContainerData view = new SimpleContainerData(4);
+    private final SimpleContainerData view = new SimpleContainerData(6);
     private final PowerMeterEntity meter;
     private final ContainerLevelAccess access;
 
@@ -28,6 +28,8 @@ public final class PowerMeterMenu extends AbstractContainerMenu {
         view.set(1, meter.average());
         view.set(2, meter.direction());
         view.set(3, meter.limit());
+        view.set(4, meter.currentTransfer());
+        view.set(5, meter.peak());
     }
 
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
@@ -35,6 +37,8 @@ public final class PowerMeterMenu extends AbstractContainerMenu {
     public int average() { return view.get(1); }
     public int direction() { return view.get(2); }
     public int limit() { return view.get(3); }
+    public int currentTransfer() { return view.get(4); }
+    public int peak() { return view.get(5); }
 
     @Override
     public boolean stillValid(Player player) {

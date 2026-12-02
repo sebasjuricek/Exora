@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +34,8 @@ public final class ElectricPressEntity extends BlockEntity {
     private boolean loading;
     private ItemStack display = ItemStack.EMPTY;
 
+    private final RecipeManager.CachedCheck<ElectricPressRecipe.Input, ElectricPressRecipe> recipes =
+            RecipeManager.createCheck(ElectricalMachines.PRESSING.get());
     private final PowerBuffer energy = new PowerBuffer(CAPACITY, RATE, 0,
             () -> level == null ? 0L : level.getGameTime(), this::markProgressChanged);
     private final IEnergyStorage rearPort = new IEnergyStorage() {
@@ -75,13 +77,10 @@ public final class ElectricPressEntity extends BlockEntity {
 
     private ElectricPressRecipe recipe(ItemStack input, ItemStack addition) {
         if (input.isEmpty() || level == null) return null;
-        for (var holder : level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get())) {
-            ElectricPressRecipe recipe = holder.value();
-            if (recipe.ingredient().test(input)
-                    && (recipe.addition().isEmpty() ? addition.isEmpty() : recipe.addition().test(addition)))
-                return recipe;
-        }
-        return null;
+        var match = recipes.getRecipeFor(new ElectricPressRecipe.Input(input, addition), level);
+        if (match.isEmpty() && !addition.isEmpty())
+            match = recipes.getRecipeFor(new ElectricPressRecipe.Input(input, ItemStack.EMPTY), level);
+        return match.map(holder -> holder.value()).orElse(null);
     }
 
     private boolean inputMatchesAny(ItemStack stack) {
@@ -173,7 +172,7 @@ public final class ElectricPressEntity extends BlockEntity {
             if (energy.getEnergyStored() == 0) return;
             job = new Job(input.copyWithCount(1),
                     recipe.addition().isEmpty() ? ItemStack.EMPTY : addition.copyWithCount(1),
-                    recipe.assemble(new SingleRecipeInput(input), server.registryAccess()), recipe.energy());
+                    recipe.assemble(new ElectricPressRecipe.Input(input, addition), server.registryAccess()), recipe.energy());
             slots.extractItem(INPUT, 1, false);
             if (!recipe.addition().isEmpty()) slots.extractItem(ADDITION, 1, false);
             publishStock();
@@ -258,7 +257,10 @@ public final class ElectricPressEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         loading = true;
-        try { slots.deserializeNBT(registries, tag.getCompound("Inventory")); }
+        CompoundTag inventory = tag.getCompound("Inventory").copy();
+        // Phase A saved two slots. Keep their indices and append the fitting slot on load.
+        inventory.putInt("Size", ADDITION + 1);
+        try { slots.deserializeNBT(registries, inventory); }
         finally { loading = false; }
         energy.restore(tag.getInt("Energy"));
         CompoundTag active = tag.getCompound("Job");

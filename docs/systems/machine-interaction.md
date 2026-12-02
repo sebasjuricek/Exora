@@ -14,7 +14,7 @@ Give each machine a clear operating face, visible port roles and a recovery path
 
 ## Electrical repeat production
 
-The Coal Generator separates fuel and ash. Its top item face accepts fuel, its bottom face extracts ash, and every side can receive its read-only energy port. Redstone or a full reserve pauses the burn; the remaining burn and pending ash survive a reload. A full ash slot holds the next burn until the ash is removed. A comparator reports reserve fill, not burn time.
+The Coal Generator separates fuel and ash. Its top item face accepts fuel, its bottom face extracts ash, and the rear ceramic terminal exports FE. Redstone pauses the burn, as does a reserve with room for fewer than 24 FE. The remaining burn and pending ash survive a reload. A full ash slot holds the next burn until the ash is removed. A comparator reports reserve fill.
 
 Electric Furnace, Wire Mill and Electronics Workbench use the same face contract: FE only at the rear, item insertion only from the top, and extraction only from the bottom. Their menus expose the same inventory slots as those ports, and the output slot stays extraction-only for players. Output is committed once. A full output blocks job start and stops accepting work energy; clearing it resumes without consuming another input. Breaking the machine returns committed output and the inputs reserved by an active job.
 

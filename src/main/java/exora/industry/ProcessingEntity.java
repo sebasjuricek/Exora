@@ -92,6 +92,14 @@ public abstract class ProcessingEntity extends BlockEntity {
         return match == null ? 0 : match.energy;
     }
 
+    ItemStack preview() {
+        if (job != null) return job.result.copy();
+        Match match = findMatch();
+        return match == null ? ItemStack.EMPTY : match.result.copy();
+    }
+
+    void inventoryChanged() { if (!loading) setChanged(); }
+
     public int spent() { return spent; }
     public int needed() { return job == null ? 0 : job.needed; }
     public int stored() { return energy.getEnergyStored(); }
@@ -184,15 +192,6 @@ public abstract class ProcessingEntity extends BlockEntity {
         if (stored() >= kind.rate()) return;
         int room = rearPort.receiveEnergy(kind.rate() - stored(), true);
         if (room > 0) energy.receiveEnergy(LocalPowerGrid.pullExternal(server, worldPosition, rear(), room), false);
-    }
-
-    private void inventoryChanged() {
-        if (loading) return;
-        setChanged();
-        if (job == null) {
-            int count = matches().size();
-            selected = count == 0 ? 0 : Math.floorMod(selected, count);
-        }
     }
 
     private void markProgressChanged() {

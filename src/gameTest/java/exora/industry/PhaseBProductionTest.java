@@ -2,6 +2,7 @@ package exora.industry;
 
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
+import exora.energy.CoalGeneratorBlock;
 import exora.energy.CoalGeneratorEntity;
 import exora.energy.ElectricalBlocks;
 import exora.energy.GeneratorCondition;
@@ -20,6 +21,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -39,7 +41,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(Exora.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class PhaseBProductionTest {
-    @GameTest(template = "empty")
+    @GameTest(template = "phase_b_rig")
     public static void recipeGraphAndCatalogValues(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         var pressing = level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get());
@@ -97,48 +99,49 @@ public final class PhaseBProductionTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "phase_b_rig", timeoutTicks = 580)
     public static void generatorBurnsFuelIntoAshAndFeedsFurnace(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos generatorPos = pos(helper, 1, 1, 1);
         BlockPos cablePos = pos(helper, 2, 1, 1);
         BlockPos furnacePos = pos(helper, 3, 1, 1);
-        place(level, generatorPos, ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, generatorPos, eastwardGenerator());
         place(level, cablePos, ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
         place(level, furnacePos, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
                 .setValue(ProcessingBlock.FACING, Direction.EAST));
         CoalGeneratorEntity generator = (CoalGeneratorEntity) level.getBlockEntity(generatorPos);
         ElectricFurnaceEntity furnace = (ElectricFurnaceEntity) level.getBlockEntity(furnacePos);
-        generator.slots().setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.BAMBOO_BLOCK));
-        furnace.slots().setStackInSlot(0, new ItemStack(Items.RAW_IRON, 8));
+        generator.slots().setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.CHARCOAL));
+        furnace.slots().setStackInSlot(0, new ItemStack(Items.RAW_IRON, 14));
 
-        helper.startSequence().thenExecuteAfter(280, () -> {
-            helper.assertTrue(generator.totalBurn() == 200 && generator.burnTime() == 0,
-                    "Bamboo must burn for exactly 200 ticks");
+        helper.startSequence().thenExecuteAfter(520, () -> {
+            helper.assertTrue(generator.totalBurn() == 400 && generator.burnTime() == 0,
+                    "Charcoal must burn for exactly 400 production ticks");
             helper.assertTrue(generator.slots().getStackInSlot(CoalGeneratorEntity.FUEL).isEmpty(),
                     "Fuel must be consumed once");
             helper.assertTrue(generator.slots().getStackInSlot(CoalGeneratorEntity.ASH).is(ElectricalMaterials.ASH.get())
                             && generator.slots().getStackInSlot(CoalGeneratorEntity.ASH).getCount() == 1,
                     "A completed burn must leave exactly one ash");
             helper.assertTrue(furnace.slots().getStackInSlot(1).is(Items.IRON_INGOT)
-                            && furnace.slots().getStackInSlot(1).getCount() == 6,
-                    "Six 800 FE smelts must complete from generator power");
+                            && furnace.slots().getStackInSlot(1).getCount() == 12
+                            && generator.stored() == 0 && furnace.stored() == 0 && furnace.spent() == 0,
+                    "A burn must deliver all 9,600 FE and complete exactly twelve 800 FE smelts");
         }).thenSucceed();
     }
 
 
-    @GameTest(template = "empty")
+    @GameTest(template = "phase_b_rig")
     public static void generatorPausesAtFullReserveAndRedstone(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos generatorPos = pos(helper, 1, 1, 1);
-        place(level, generatorPos, ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, generatorPos, eastwardGenerator());
         CoalGeneratorEntity generator = (CoalGeneratorEntity) level.getBlockEntity(generatorPos);
         generator.slots().setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.COAL));
         for (int tick = 0; tick < 110; tick++) generator.tick(level);
         helper.assertTrue(generator.stored() == CoalGeneratorEntity.CAPACITY,
                 "Generator must fill its 2,400 FE reserve");
-        helper.assertTrue(generator.condition() == GeneratorCondition.RESERVE_FULL,
-                "A full reserve must pause the burn");
+        helper.assertTrue(generator.condition() == GeneratorCondition.NO_DESTINATION,
+                "A generator with a full reserve and no receiver must report its disconnected output");
         int beforeRedstone = generator.burnTime();
         place(level, generatorPos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         for (int tick = 0; tick < 5; tick++) generator.tick(level);
@@ -148,12 +151,12 @@ public final class PhaseBProductionTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 480)
+    @GameTest(template = "phase_b_rig", timeoutTicks = 480)
     public static void generatorAshBackpressureAndCompletion(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos generatorPos = pos(helper, 1, 1, 1);
         BlockPos furnacePos = pos(helper, 2, 1, 1);
-        place(level, generatorPos, ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, generatorPos, eastwardGenerator());
         place(level, furnacePos, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
                 .setValue(ProcessingBlock.FACING, Direction.EAST));
         CoalGeneratorEntity generator = (CoalGeneratorEntity) level.getBlockEntity(generatorPos);
@@ -177,26 +180,26 @@ public final class PhaseBProductionTest {
                 });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 110)
+    @GameTest(template = "phase_b_rig", timeoutTicks = 110)
     public static void wireMillAndWorkbenchConsumeExactPower(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos millPos = pos(helper, 3, 1, 1);
-        place(level, pos(helper, 1, 1, 1), ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, pos(helper, 1, 1, 1), eastwardGenerator());
         place(level, pos(helper, 2, 1, 1), ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
         place(level, millPos, ElectricalMachines.WIRE_MILL.get().defaultBlockState()
                 .setValue(ProcessingBlock.FACING, Direction.EAST));
         ((CoalGeneratorEntity) level.getBlockEntity(pos(helper, 1, 1, 1))).slots()
-                .setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.BAMBOO_BLOCK));
+                .setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.CHARCOAL));
         WireMillEntity mill = (WireMillEntity) level.getBlockEntity(millPos);
         mill.slots().setStackInSlot(0, new ItemStack(WorkshopMaterials.COPPER_PRESSED_PLATE.get()));
 
         BlockPos benchPos = pos(helper, 3, 1, 4);
-        place(level, pos(helper, 1, 1, 4), ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, pos(helper, 1, 1, 4), eastwardGenerator());
         place(level, pos(helper, 2, 1, 4), ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
         place(level, benchPos, ElectricalMachines.ELECTRONICS_WORKBENCH.get().defaultBlockState()
                 .setValue(ProcessingBlock.FACING, Direction.EAST));
         ((CoalGeneratorEntity) level.getBlockEntity(pos(helper, 1, 1, 4))).slots()
-                .setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.BAMBOO_BLOCK));
+                .setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.CHARCOAL));
         ElectronicsWorkbenchEntity bench = (ElectronicsWorkbenchEntity) level.getBlockEntity(benchPos);
         bench.slots().setStackInSlot(0, new ItemStack(ElectricalMaterials.CONTACT_STRIP.get()));
         bench.slots().setStackInSlot(1, new ItemStack(ElectricalMaterials.COPPER_WIRE.get()));
@@ -217,11 +220,11 @@ public final class PhaseBProductionTest {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 110)
+    @GameTest(template = "phase_b_rig", timeoutTicks = 110)
     public static void hopperRulesBackpressureAndOutputExtraction(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos furnacePos = pos(helper, 3, 2, 1);
-        place(level, pos(helper, 1, 2, 1), ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, pos(helper, 1, 2, 1), eastwardGenerator());
         place(level, pos(helper, 2, 2, 1), ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
         place(level, furnacePos, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
                 .setValue(ProcessingBlock.FACING, Direction.EAST));
@@ -257,7 +260,7 @@ public final class PhaseBProductionTest {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 80)
+    @GameTest(template = "phase_b_rig", timeoutTicks = 80)
     public static void powerMeterAndCableTiers(GameTestHelper helper) {
         helper.assertTrue(LocalPowerGrid.RATE == 32 && LocalPowerGrid.LIMIT == 256,
                 "Phase A cable baseline must not change");
@@ -273,28 +276,28 @@ public final class PhaseBProductionTest {
         BlockPos generatorPos = pos(helper, 1, 1, 1);
         BlockPos meterPos = pos(helper, 2, 1, 1);
         BlockPos furnacePos = pos(helper, 3, 1, 1);
-        place(level, generatorPos, ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, generatorPos, eastwardGenerator());
         place(level, meterPos, ElectricalBlocks.POWER_METER.get().defaultBlockState());
         place(level, furnacePos, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
                 .setValue(ProcessingBlock.FACING, Direction.EAST));
         CoalGeneratorEntity generator = (CoalGeneratorEntity) level.getBlockEntity(generatorPos);
         PowerMeterEntity meter = (PowerMeterEntity) level.getBlockEntity(meterPos);
         ElectricFurnaceEntity furnace = (ElectricFurnaceEntity) level.getBlockEntity(furnacePos);
-        generator.slots().setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.BAMBOO_BLOCK));
+        generator.slots().setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.CHARCOAL));
         furnace.slots().setStackInSlot(0, new ItemStack(Items.RAW_IRON, 4));
         helper.startSequence().thenExecuteAfter(12, () -> {
-            helper.assertTrue(meter.lastTransfer() == 20 && meter.average() > 0 && meter.direction() == 1,
+            helper.assertTrue(meter.lastTransfer() == 20 && meter.average() > 0 && meter.direction() == Direction.WEST.get3DDataValue() + 1,
                     "Inline meter must record the exact accepted transfer and supplying direction");
             helper.assertTrue(meter.limit() == 128 && meter.signal() >= 0 && meter.signal() <= 15,
                     "Meter limit and comparator range must stay bounded");
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "phase_b_rig")
     public static void persistenceAndBreakRecovery(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos generatorPos = pos(helper, 1, 1, 1);
-        place(level, generatorPos, ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+        place(level, generatorPos, eastwardGenerator());
         CoalGeneratorEntity generator = (CoalGeneratorEntity) level.getBlockEntity(generatorPos);
         generator.slots().setStackInSlot(CoalGeneratorEntity.FUEL, new ItemStack(Items.COAL));
         for (int tick = 0; tick < 10; tick++) generator.tick(level);
@@ -337,7 +340,7 @@ public final class PhaseBProductionTest {
     }
 
 
-    @GameTest(template = "empty")
+    @GameTest(template = "phase_b_rig")
     public static void processingMenuReflectsLiveMachine(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos benchPos = pos(helper, 1, 1, 1);
@@ -363,7 +366,7 @@ public final class PhaseBProductionTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "phase_b_rig")
     public static void phaseACompatibilityIsPreserved(GameTestHelper helper) {
         helper.assertTrue(exora.energy.DynamoEntity.STROKE == 80 && exora.energy.DynamoEntity.RATE == 16,
                 "Phase A dynamo values must not change");
@@ -381,6 +384,232 @@ public final class PhaseBProductionTest {
         helper.assertTrue(pressing.stream().filter(holder -> holder.value().energy() == 640).count() == 2,
                 "Phase A plate recipes remain available");
         helper.succeed();
+    }
+
+    @GameTest(template = "phase_b_rig")
+    public static void phaseAInventoryAndInFlightJobLoad(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = pos(helper, 1, 1, 1);
+        place(level, pos, ElectricalMachines.ELECTRIC_PRESS.get().defaultBlockState());
+        ElectricPressEntity press = (ElectricPressEntity) level.getBlockEntity(pos);
+        press.slots().setStackInSlot(0, new ItemStack(WorkshopMaterials.IRON_METAL_BLANK.get(), 2));
+        helper.assertTrue(press.energyPort(Direction.SOUTH).receiveEnergy(16, false) == 16, "Seed a Phase A plate job");
+        press.run(level, press.getBlockState());
+        var tag = press.saveWithFullMetadata(level.registryAccess());
+        tag.getCompound("Inventory").putInt("Size", 2);
+        tag.getCompound("Job").remove("Addition");
+        level.removeBlockEntity(pos);
+        level.setBlockEntity(BlockEntity.loadStatic(pos, level.getBlockState(pos), tag, level.registryAccess()));
+        var restored = (ElectricPressEntity) level.getBlockEntity(pos);
+        helper.assertTrue(restored.slots().getSlots() == 3 && restored.slots().getStackInSlot(2).isEmpty(),
+                "A Phase A inventory must load with an empty, usable fitting slot");
+        helper.assertTrue(restored.slots().getStackInSlot(0).getCount() == 1
+                        && restored.needed() == 640 && restored.spent() == 16,
+                "The old queued blank and in-flight plate must both survive load");
+        helper.assertTrue(restored.feedPort().insertItem(1, new ItemStack(Items.IRON_NUGGET), false).isEmpty(),
+                "Automation must be able to use the appended slot after loading an old press");
+        helper.succeed();
+    }
+
+    @GameTest(template = "phase_b_rig")
+    public static void generatorSidedCapabilityAndPartialReserve(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = pos(helper, 1, 1, 1);
+        place(level, pos, eastwardGenerator());
+        var generator = (CoalGeneratorEntity) level.getBlockEntity(pos);
+        var extractor = LocalPowerGrid.endpoint(level, pos, Direction.EAST);
+        helper.assertTrue(extractor != null && extractor.canExtract() && !extractor.canReceive()
+                        && LocalPowerGrid.endpoint(level, pos, Direction.WEST) == null,
+                "Expose only a rear, extraction-only FE capability");
+        helper.assertTrue(!generator.feedPort().insertItem(0, new ItemStack(Items.COAL_BLOCK), true).isEmpty()
+                        && generator.feedPort().insertItem(0, new ItemStack(Items.COAL), false).isEmpty(),
+                "Only coal and charcoal are input fuel");
+        for (int i = 0; i < 100; i++) generator.tick(level);
+        helper.assertTrue(extractor.extractEnergy(20, true) == 20 && generator.stored() == 2400,
+                "Simulation does not debit the source");
+        helper.assertTrue(extractor.extractEnergy(20, false) == 20, "An external FE consumer may pull from the rear port");
+        generator.tick(level);
+        helper.assertTrue(generator.burnTime() == 300 && generator.stored() == 2380,
+                "A partial reserve must pause fuel without truncating generated FE");
+        helper.assertTrue(extractor.extractEnergy(128, false) == 4 && extractor.extractEnergy(1, false) == 0,
+                "All extractions share a 24 FE/t source budget");
+        generator.tick(level);
+        helper.assertTrue(generator.burnTime() == 299 && generator.stored() == 2400,
+                "Exactly 24 FE must be credited when a full production tick fits");
+        helper.succeed();
+    }
+
+    @GameTest(template = "phase_b_rig", timeoutTicks = 85)
+    public static void meterMeasuresOnlyCommittedFlowAndIdles(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos meterPos = pos(helper, 2, 1, 1);
+        BlockPos furnacePos = meterPos.east();
+        BlockPos branch = meterPos.south();
+        place(level, meterPos, ElectricalBlocks.POWER_METER.get().defaultBlockState());
+        place(level, furnacePos, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
+                .setValue(ProcessingBlock.FACING, Direction.EAST));
+        place(level, branch, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
+                .setValue(ProcessingBlock.FACING, Direction.SOUTH));
+        var furnace = (ElectricFurnaceEntity) level.getBlockEntity(furnacePos);
+        var sideFurnace = (ElectricFurnaceEntity) level.getBlockEntity(branch);
+        furnace.slots().setStackInSlot(0, new ItemStack(Items.CLAY_BALL));
+        sideFurnace.slots().setStackInSlot(0, new ItemStack(Items.CLAY_BALL));
+        var meter = (PowerMeterEntity) level.getBlockEntity(meterPos);
+        var port = LocalPowerGrid.endpoint(level, meterPos, Direction.WEST);
+        helper.assertTrue(LocalPowerGrid.endpoint(level, meterPos, Direction.SOUTH) == null,
+                "An inline meter must only expose the two faces along its axis");
+        helper.assertTrue(port.receiveEnergy(100, true) == 20 && meter.lastTransfer() == 0 && furnace.stored() == 0,
+                "A simulated transfer must not update readings, demand, or the path budget");
+        helper.assertTrue(port.receiveEnergy(12, false) == 12 && port.receiveEnergy(100, false) == 8
+                        && sideFurnace.stored() == 0 && meter.lastTransfer() == 20,
+                "Real transfers must sum for the tick and stay on the inline pair");
+        helper.startSequence().thenExecuteAfter(1, () -> {
+            helper.assertTrue(meter.currentTransfer() == 20 && meter.average() == 1
+                            && meter.direction() == Direction.WEST.get3DDataValue() + 1,
+                    "The last completed tick shows the measured rate, 20-tick average, and ingress face");
+        }).thenExecuteAfter(21, () -> {
+            helper.assertTrue(meter.currentTransfer() == 0 && meter.average() == 0
+                            && meter.direction() == PowerMeterEntity.IDLE && meter.lastTransfer() == 20 && meter.peak() == 20,
+                    "An idle meter shows zero recent flow and preserves diagnostic readings");
+            reload(level, meterPos);
+            helper.assertTrue(((PowerMeterEntity) level.getBlockEntity(meterPos)).lastTransfer() == 20,
+                    "The last successful reading must be saved");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "phase_b_rig", timeoutTicks = 830)
+    public static void repeatLineBuildsTheCompleteComponentSet(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos source = pos(helper, 1, 2, 4);
+        BlockPos meter = source.east();
+        BlockPos junction = meter.east();
+        BlockPos pressPos = junction.east();
+        BlockPos millPos = junction.south();
+        BlockPos benchPos = junction.north();
+        place(level, source, eastwardGenerator());
+        place(level, meter, ElectricalBlocks.POWER_METER.get().defaultBlockState());
+        place(level, junction, ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
+        place(level, pressPos, ElectricalMachines.ELECTRIC_PRESS.get().defaultBlockState()
+                .setValue(ElectricPressBlock.FACING, Direction.EAST));
+        place(level, millPos, ElectricalMachines.WIRE_MILL.get().defaultBlockState()
+                .setValue(ProcessingBlock.FACING, Direction.SOUTH));
+        place(level, benchPos, ElectricalMachines.ELECTRONICS_WORKBENCH.get().defaultBlockState()
+                .setValue(ProcessingBlock.FACING, Direction.NORTH));
+
+        var generator = (CoalGeneratorEntity) level.getBlockEntity(source);
+        var press = (ElectricPressEntity) level.getBlockEntity(pressPos);
+        var mill = (WireMillEntity) level.getBlockEntity(millPos);
+        var bench = (ElectronicsWorkbenchEntity) level.getBlockEntity(benchPos);
+        generator.feedPort().insertItem(0, new ItemStack(Items.COAL), false);
+        press.feedPort().insertItem(0, new ItemStack(WorkshopMaterials.COPPER_PRESSED_PLATE.get()), false);
+        mill.feedPort().insertItem(0, new ItemStack(WorkshopMaterials.COPPER_PRESSED_PLATE.get(), 2), false);
+        ItemStack[] parts = new ItemStack[6];
+
+        helper.startSequence().thenExecuteAfter(12, () -> {
+            helper.assertTrue(press.spent() > 0 && mill.spent() > 0, "Both branches must share the generator");
+            place(level, junction, Blocks.AIR.defaultBlockState());
+        }).thenExecuteAfter(3, () -> {
+            helper.assertTrue(press.condition() == ElectricPressEntity.Condition.NO_POWER
+                            && mill.condition() == ProcessingCondition.NO_POWER,
+                    "A split must stop charging both reserved jobs");
+            place(level, junction, ElectricalBlocks.REINFORCED_CABLE.get().defaultBlockState());
+        }).thenExecuteAfter(105, () -> {
+            parts[0] = press.outputPort().extractItem(0, 2, false);
+            parts[1] = mill.outputPort().extractItem(0, 12, false);
+            helper.assertTrue(parts[0].is(ElectricalMaterials.CONTACT_STRIP.get()) && parts[0].getCount() == 2
+                            && parts[1].is(ElectricalMaterials.COPPER_WIRE.get()) && parts[1].getCount() == 12,
+                    "Rejoining must finish both branches, with no duplicated goods");
+            press.feedPort().insertItem(0, plate(), false);
+            press.feedPort().insertItem(1, new ItemStack(Items.IRON_NUGGET), false);
+            feedBench(helper, bench, parts[0], takeOne(parts[1]));
+        }).thenExecuteAfter(95, () -> {
+            parts[2] = press.outputPort().extractItem(0, 1, false);
+            parts[3] = bench.outputPort().extractItem(0, 4, false);
+            helper.assertTrue(parts[2].is(ElectricalMaterials.FORMED_CASE.get())
+                            && parts[3].is(ElectricalMaterials.ELECTRICAL_CONTACT.get()) && parts[3].getCount() == 2,
+                    "Press the case and make the first two contacts concurrently");
+            helper.assertTrue(bench.feedPort().insertItem(1, takeOne(parts[1]), false).isEmpty(),
+                    "The second contact batch must accept one copper wire");
+        }).thenExecuteAfter(25, () -> {
+            ItemStack moreContacts = bench.outputPort().extractItem(0, 2, false);
+            helper.assertTrue(moreContacts.is(ElectricalMaterials.ELECTRICAL_CONTACT.get()) && moreContacts.getCount() == 2,
+                    "The queued strip must produce two more contacts");
+            parts[3].grow(moreContacts.getCount());
+            feedBench(helper, bench, takeOne(parts[1]), takeOne(parts[1]), new ItemStack(Items.IRON_NUGGET));
+        }).thenExecuteAfter(32, () -> {
+            parts[4] = bench.outputPort().extractItem(0, 1, false);
+            helper.assertTrue(parts[4].is(ElectricalMaterials.WOUND_COIL.get()), "Coil must consume two separate wires");
+            assertCraft(helper, "electric_motor", shapeless(parts[4], shaft(), parts[2]));
+            feedBench(helper, bench, takeOne(parts[1]), takeOne(parts[1]), new ItemStack(Items.IRON_NUGGET));
+        }).thenExecuteAfter(32, () -> {
+            parts[5] = bench.outputPort().extractItem(0, 1, false);
+            feedBench(helper, bench, ceramic(), takeOne(parts[1]), takeOne(parts[3]));
+        }).thenExecuteAfter(42, () -> {
+            assertAssembly(helper, bench, ElectricalMaterials.CAPACITOR.get());
+            feedBench(helper, bench, ceramic(), takeOne(parts[1]), takeOne(parts[3]), new ItemStack(Items.REDSTONE));
+        }).thenExecuteAfter(42, () -> {
+            ItemStack circuit = assertAssembly(helper, bench, ElectricalMaterials.BASIC_CIRCUIT.get());
+            feedBench(helper, bench, circuit, parts[5], takeOne(parts[3]));
+        }).thenExecuteAfter(62, () -> {
+            assertAssembly(helper, bench, ElectricalMaterials.CONTROL_RELAY.get());
+            feedBench(helper, bench, ceramic(), takeOne(parts[3]), new ItemStack(Items.REDSTONE), new ItemStack(Items.IRON_NUGGET));
+        }).thenExecuteAfter(32, () -> {
+            assertAssembly(helper, bench, ElectricalMaterials.FUSE_CARTRIDGE.get());
+            helper.assertTrue(parts[1].getCount() == 4 && parts[3].isEmpty(), "Component batches must consume eight wire and four contacts");
+        }).thenSucceed();
+    }
+
+    private static void feedBench(GameTestHelper helper, ElectronicsWorkbenchEntity bench, ItemStack... input) {
+        for (int slot = 0; slot < input.length; slot++) {
+            ItemStack ingredient = input[slot];
+            helper.assertTrue(bench.feedPort().insertItem(slot, ingredient, false).isEmpty(), "Tray rejected " + ingredient);
+        }
+    }
+
+    private static ItemStack takeOne(ItemStack stack) { return stack.split(1); }
+
+    private static ItemStack assertAssembly(GameTestHelper helper, ElectronicsWorkbenchEntity bench, Item item) {
+        ItemStack result = bench.outputPort().extractItem(0, 1, false);
+        helper.assertTrue(result.is(item), "Missing assembled component " + item);
+        return result;
+    }
+
+    @GameTest(template = "phase_b_rig")
+    public static void mixedCableBottleneckSharesTheSameTickBudget(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos input = pos(helper, 2, 1, 4);
+        BlockPos bottleneck = input.east();
+        BlockPos junction = bottleneck.east();
+        place(level, input, ElectricalBlocks.REINFORCED_CABLE.get().defaultBlockState());
+        place(level, bottleneck, ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
+        place(level, junction, ElectricalBlocks.REINFORCED_CABLE.get().defaultBlockState());
+
+        for (Direction arm : Direction.Plane.HORIZONTAL) {
+            if (arm == Direction.WEST) continue;
+            BlockPos load = junction.relative(arm);
+            place(level, load, ElectricalMachines.ELECTRIC_FURNACE.get().defaultBlockState()
+                    .setValue(ProcessingBlock.FACING, arm));
+            ((ElectricFurnaceEntity) level.getBlockEntity(load)).slots().setStackInSlot(0, new ItemStack(Items.RAW_COPPER, 2));
+        }
+
+        var port = LocalPowerGrid.endpoint(level, input, Direction.WEST);
+        helper.assertTrue(pushBatch(port) == 32 && port.receiveEnergy(128, true) == 0,
+                "Mixed runs must enforce the shared local cable limit across all three branches");
+        helper.startSequence().thenExecuteAfter(2, () -> {
+            place(level, bottleneck, ElectricalBlocks.REINFORCED_CABLE.get().defaultBlockState());
+            helper.assertTrue(pushBatch(port) == 60 && port.receiveEnergy(128, true) == 0,
+                    "Replacing the only local cable must let all three 20 FE/t loads run at full rate");
+        }).thenSucceed();
+    }
+
+    private static int pushBatch(IEnergyStorage port) {
+        int accepted = 0;
+        for (int attempt = 0; attempt < 4; attempt++) accepted += port.receiveEnergy(128, false);
+        return accepted;
+    }
+
+    private static BlockState eastwardGenerator() {
+        return ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState().setValue(CoalGeneratorBlock.FACING, Direction.WEST);
     }
 
     private static ItemStack plate() { return new ItemStack(WorkshopMaterials.IRON_PRESSED_PLATE.get()); }

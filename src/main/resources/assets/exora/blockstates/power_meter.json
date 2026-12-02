@@ -7,7 +7,8 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "axis": "z"
       },
       "apply": {
         "model": "exora:block/reinforced_cable_arm"
@@ -15,7 +16,8 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "axis": "x"
       },
       "apply": {
         "model": "exora:block/reinforced_cable_arm",
@@ -24,7 +26,8 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "axis": "z"
       },
       "apply": {
         "model": "exora:block/reinforced_cable_arm",
@@ -33,29 +36,12 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "axis": "x"
       },
       "apply": {
         "model": "exora:block/reinforced_cable_arm",
         "y": 270
-      }
-    },
-    {
-      "when": {
-        "up": "true"
-      },
-      "apply": {
-        "model": "exora:block/reinforced_cable_arm",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "down": "true"
-      },
-      "apply": {
-        "model": "exora:block/reinforced_cable_arm",
-        "x": 90
       }
     }
   ]

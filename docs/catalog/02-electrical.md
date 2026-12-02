@@ -6,9 +6,9 @@
 
 | Item | Proposed supply and baseline yield | First uses |
 | --- | --- | --- |
-| Copper Wire · Phase A | Workshop Hammer and Copper Pressed Plate make 2. Wire Mill and a copper plate make 6. | Local Cable, contacts, coils, circuit traces. |
+| Copper Wire · Phases A and B | Workshop Hammer and Copper Pressed Plate make 2. Wire Mill and a copper plate make 6. | Local Cable, contacts, coils, circuit traces. |
 | Insulated Cable · Phase A | One Copper Wire, one paper and one string make 2. | Cable blocks, battery and machine wiring. |
-| Ceramic Insulator · Phase A | Fire vanilla clay into a brick and shape it with the Workshop Hammer. Electric Furnace later batch-fires the same clay. | Terminals, maker trays, capacitor cores and fuse housings. |
+| Ceramic Insulator · Phase A | Fire vanilla clay into a brick and shape it with the Workshop Hammer. Electric Furnace can fire the same clay into bricks. | Terminals, maker trays, capacitor cores and fuse housings. |
 | Formed Case · Phase B | Electric Press shapes an Iron Pressed Plate with a vanilla iron nugget as an assembly fitting for 960 FE. | Battery, pump and machine housings. |
 | Contact Strip · Phase B | Electric Press stamps one Copper Pressed Plate into two strips for 960 FE. | Relays, portable tool sockets, contacts and fuse stock. |
 | Electrical Contact · Phase B | Electronics Workbench uses a Contact Strip and copper wire to make two contacts. | Fuse Box, switches, battery and Basic Circuit. |
@@ -28,7 +28,7 @@ Phase B implementation uses 24 FE/t for the Coal Generator, 20 FE/t for the Elec
 | Block | Suggested recipe resources | Inventory and interfaces |
 | --- | --- | --- |
 | Dynamo · Phase A | One Shaft Assembly, two Iron Pressed Plates, two Copper Wire, two Ceramic Insulators, one iron nugget. | Front Hand Crank port, rear FE output, reserve and transfer panel. Steam Engine coupling remains proposed. |
-| Coal Generator · Phase B | Iron plates, Workshop Shaft Assembly, Copper Wire, ceramic and vanilla Furnace. | 24 FE/t, 2,400 FE reserve, fuel and ash slots, saved burn, sided FE export. |
+| Coal Generator · Phase B | Iron plates, Workshop Shaft Assembly, Copper Wire, ceramic and vanilla Furnace. | 24 FE/t, 2,400 FE reserve, coal or charcoal input, ash output, saved burn and rear FE export. |
 | Local Cable · Phase A | Insulated Cable, one Ceramic Insulator and an iron nugget make 4. | Connected faces and 32 FE/t shared transfer per block. |
 | Reinforced Cable · Phase B | Two Insulated Cable, one Copper Pressed Plate, one Ceramic Insulator and a Formed Case make 4. | 128 FE/t shared transfer per block, compatible with Local Cable. |
 | Electric Press · Phase A | One Shaft Assembly, two Iron Pressed Plates, two Copper Wire, two Ceramic Insulators, one cobblestone. | Blank input, plate output, fitting slot, rear FE port, powered ram and status panel. Phase B adds Formed Case and Contact Strip jobs. |
@@ -36,7 +36,7 @@ Phase B implementation uses 24 FE/t for the Coal Generator, 20 FE/t for the Elec
 | Ore Crusher | Iron plates, Formed Case, Workshop Shaft Assembly, Electric Motor and stone jaw fixture. | Raw ore input, concentrate and tailings outputs, FE connection. |
 | Wire Mill · Phase B | Iron plates, Workshop Shaft Assembly, Contact Strip, insulated cable and ceramic fixture. | One copper plate to six Copper Wire for 480 FE at 16 FE/t; rear FE, top input, bottom output. |
 | Electronics Workbench · Phase B | Copper Wire, Contact Strip, a Ceramic Insulator, paper and iron plates. | Four exact-match trays, output, recipe selector, 16 FE/t and 320–960 FE by assembly. |
-| Power Meter · Phase B | Copper Wire, vanilla redstone, Ceramic Insulator, iron plate and glass make one. | Inline 128 FE/t conductor, last transfer, short average and supplying direction. |
+| Power Meter · Phase B | Copper Wire, vanilla redstone, Ceramic Insulator, iron plate and glass make one. | Horizontal inline pair, 128 FE/t, current flow, 20-tick average, supplying face, last successful reading and peak. |
 | Battery Bank | Formed Cases, Capacitors, Basic Circuit and Ceramic Insulators. | Sided FE I/O, optional cell slots, adjustable reserve. |
 | Charging Dock | Basic Circuit, Electrical Contact, Formed Case and Copper Wire. | One chargeable item slot with extract rule, FE input. |
 | Disconnect Switch | Electrical Contacts, Insulated Cable and vanilla lever. | Face pair and explicit open/closed position. |

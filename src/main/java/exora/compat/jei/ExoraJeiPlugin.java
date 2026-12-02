@@ -14,7 +14,6 @@ import exora.industry.client.ElectricFurnaceScreen;
 import exora.industry.client.WireMillScreen;
 import exora.industry.client.ElectronicsWorkbenchScreen;
 import mezz.jei.api.IModPlugin;
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -90,7 +89,6 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ElectricalMachines.WIRE_MILL.get()), WIRE_MILLING);
         registration.addRecipeCatalyst(new ItemStack(ElectricalMachines.ELECTRONICS_WORKBENCH.get()), ASSEMBLING);
         registration.addRecipeCatalyst(new ItemStack(ElectricalMachines.ELECTRIC_FURNACE.get()), ELECTRIC_SMELTING);
-        registration.addRecipeCatalyst(new ItemStack(ElectricalMachines.ELECTRIC_FURNACE.get()), RecipeTypes.SMELTING);
     }
 
     @Override

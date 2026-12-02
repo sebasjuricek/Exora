@@ -64,8 +64,8 @@ public abstract class CableBlock extends Block implements ConductorBlock {
         for (var entry : CONNECTIONS.entrySet()) {
             Direction side = entry.getKey();
             BlockPos neighbor = pos.relative(side);
-            state = state.setValue(entry.getValue(), LocalPowerGrid.isConductor(level, neighbor)
-                    || LocalPowerGrid.endpoint(level, neighbor, side.getOpposite()) != null);
+            state = state.setValue(entry.getValue(), connects(state, side)
+                    && LocalPowerGrid.endpoint(level, neighbor, side.getOpposite()) != null);
         }
         return state;
     }

@@ -1,5 +1,6 @@
 package exora.industry;
 
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -13,6 +14,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public final class ProcessingMenu extends AbstractContainerMenu {
+    public static final int PREVIEW_X = 146;
+    public static final int PREVIEW_Y = 76;
+    private final SimpleContainer preview = new SimpleContainer(1);
     private final ProcessingKind kind;
     private final ProcessingEntity machine;
     private final ContainerLevelAccess access;
@@ -31,20 +35,23 @@ public final class ProcessingMenu extends AbstractContainerMenu {
         IItemHandler handler = machine == null ? new ItemStackHandler(kind.inputCount() + 1) : machine.slots();
         for (int input = 0; input < kind.inputCount(); input++) {
             int[] position = kind.inputPosition(input);
-            int slotIndex = input;
             addSlot(new SlotItemHandler(handler, input, position[0], position[1]) {
-                @Override public void setChanged() { if (machine != null) machine.slots().setStackInSlot(slotIndex, getItem()); }
+                @Override public void setChanged() { if (machine != null) machine.inventoryChanged(); }
             });
         }
         addSlot(new SlotItemHandler(handler, kind.inputCount(), kind.outputX(), kind.outputY()) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
-            @Override public void setChanged() { if (machine != null) machine.slots().setStackInSlot(kind.inputCount(), getItem()); }
+            @Override public void setChanged() { if (machine != null) machine.inventoryChanged(); }
         });
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
                 addSlot(new Slot(inventory, col + row * 9 + 9, 16 + col * 18, kind.playerY() + row * 18));
         for (int col = 0; col < 9; col++)
             addSlot(new Slot(inventory, col, 16 + col * 18, kind.playerY() + 58));
+        if (kind.selector()) addSlot(new Slot(preview, 0, PREVIEW_X, PREVIEW_Y) {
+            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPickup(Player player) { return false; }
+        });
         addDataSlots(view);
         refresh();
     }
@@ -71,6 +78,7 @@ public final class ProcessingMenu extends AbstractContainerMenu {
         view.set(4, machine.selected());
         view.set(5, machine.matchCount());
         view.set(6, machine.cost());
+        if (kind.selector()) preview.setItem(0, machine.preview());
     }
 
     @Override
@@ -86,7 +94,7 @@ public final class ProcessingMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        if (index < 0 || index >= kind.inputCount() + 1 + 36) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
@@ -112,7 +120,10 @@ public final class ProcessingMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) { return stillValid(access, player, kind.block()); }
+    public boolean stillValid(Player player) {
+        return !player.isSpectator() && stillValid(access, player, kind.block())
+                && (machine == null || access.evaluate((level, pos) -> level.getBlockEntity(pos) == machine, false));
+    }
 
     /** Kept for tests that inspect the machine's live handler. */
     ContainerData view() { return view; }

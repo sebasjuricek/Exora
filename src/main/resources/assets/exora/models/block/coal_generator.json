@@ -1,8 +1,9 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "exora:block/rear_terminal_machine",
   "textures": {
     "top": "exora:block/generator_top",
     "front": "exora:block/generator_front",
-    "side": "exora:block/generator_side"
+    "side": "exora:block/generator_side",
+    "rear": "exora:block/machine_rear"
   }
 }

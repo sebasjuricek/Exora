@@ -13,16 +13,32 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.Level;
 
 /** A press job. The optional addition is an assembly fitting, such as an iron nugget. */
 public record ElectricPressRecipe(Ingredient ingredient, Ingredient addition, ItemStack result, int energy)
-        implements Recipe<SingleRecipeInput> {
+        implements Recipe<ElectricPressRecipe.Input> {
     static final int MAX_ENERGY = 32767; // Vanilla menu properties are synchronized as shorts.
 
-    @Override public boolean matches(SingleRecipeInput input, Level level) { return ingredient.test(input.item()); }
-    @Override public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) { return result.copy(); }
+    public record Input(ItemStack stock, ItemStack fitting) implements RecipeInput {
+        @Override
+        public ItemStack getItem(int slot) {
+            return switch (slot) {
+                case 0 -> stock;
+                case 1 -> fitting;
+                default -> throw new IndexOutOfBoundsException(slot);
+            };
+        }
+        @Override public int size() { return 2; }
+    }
+
+    @Override
+    public boolean matches(Input input, Level level) {
+        return ingredient.test(input.stock()) && (addition.isEmpty() ? input.fitting().isEmpty() : addition.test(input.fitting()));
+    }
+
+    @Override public ItemStack assemble(Input input, HolderLookup.Provider registries) { return result.copy(); }
     @Override public ItemStack getResultItem(HolderLookup.Provider registries) { return result.copy(); }
     @Override public NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> ingredients = NonNullList.create();

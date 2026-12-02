@@ -15,7 +15,7 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
     private static final int HOTBAR_START = PLAYER_START + 27;
     private static final int PLAYER_END = HOTBAR_START + 9;
 
-    private final SimpleContainerData view = new SimpleContainerData(5);
+    private final SimpleContainerData view = new SimpleContainerData(4);
     private final CoalGeneratorEntity generator;
     private final ContainerLevelAccess access;
 
@@ -46,7 +46,6 @@ public final class CoalGeneratorMenu extends AbstractContainerMenu {
         view.set(1, generator.burnTime());
         view.set(2, generator.totalBurn());
         view.set(3, generator.stored());
-        view.set(4, 0);
     }
 
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
