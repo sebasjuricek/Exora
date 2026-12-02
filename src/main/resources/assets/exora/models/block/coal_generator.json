@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "exora:block/generator_top",
+    "front": "exora:block/generator_front",
+    "side": "exora:block/generator_side"
+  }
+}

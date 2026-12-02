@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phase A includes sided FE ports and bufferless Local Cable. Additional sources and storage remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
+**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phases A and B include sided FE ports, bufferless Local and Reinforced Cable, a coal generator, processing loads and an inline meter. Storage, steam and ore-processing sources remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 
@@ -18,7 +18,9 @@ Power starts with visible motion and develops into systems that can serve differ
 
 - Aim a Hand Crank at a Mechanical Press. Each valid action transfers bounded work to the selected output face. The press displays recipe progress and stalls when motion stops. Cranking a blocked machine leaves its inventory unchanged. The crank's arm and handle turn a quarter revolution on each accepted stroke while its mount and axle stay fixed; the angle is visual and starts at rest after a reload.
 - The Dynamo converts 80 FE per accepted Hand Crank stroke, with an eight-tick cooldown, 1,600 FE reserve and up to 16 FE/t from the rear port. The Electric Press receives up to 16 FE/t at its rear. Local Cable transports up to 32 FE/t per block across all branches and refuses routes in loaded components larger than 256 cables. [Electrical specification](../ages/02-electrical.md)
-- An inline meter measures actual electrical transfer. The diagnostic is useful on a generator or machine line at any time.
+- The Coal Generator produces 24 FE/t while burning and holds a 2,400 FE reserve. Coal and charcoal burn for 400 ticks, a coal block for 4,000, a blaze rod for 480, a dried kelp block for 480, and a bamboo block for 200. It exports from every side and leaves one Ash per completed burn. A full reserve or redstone pauses burn progress without deleting stored energy.
+- Reinforced Cable and the inline Power Meter carry up to 128 FE/t per block. A mixed Local and Reinforced segment keeps the available per-block budget; a meter adds no storage. The Electric Furnace accepts 20 FE/t and spends 800 FE per vanilla smelt. The Wire Mill and Electronics Workbench accept 16 FE/t; their jobs cost 480 FE and 320–960 FE respectively. Every processing machine takes FE only at its rear and stops accepting work energy while output is full.
+- A Power Meter measures actual accepted transfer, a short rolling average and the supplying direction. Its readings survive a block-entity reload, but they are diagnostics rather than saved energy and do not move across a split cable segment. The diagnostic is useful on a generator or machine line at any time.
 - Once a Battery Bank is available, fit it with Battery Cells and place it beside intermittent loads. A player can instead keep a second mechanical drive as a backup. Buffers report stored energy and current transfer separately.
 
 ## Industrial grids and local conversion
@@ -37,7 +39,7 @@ Power starts with visible motion and develops into systems that can serve differ
 
 The logical server owns energy balances. A connection declares form, direction, compatible tier, and throughput. Query or simulate transfer first, then commit the accepted amount once. Clamp NeoForge Energy exchanges to the endpoint API range and expose them only on configured compatible electrical faces. External Energy can contribute supply wherever expressly allowed. Campaign evidence records Exora facilities and their successful work separately from generic energy insertion.
 
-On topology changes, rebuild the affected loaded segment and carry balances with their actual storage owners. Avoid transferring through unloaded boundary nodes. Unloaded stores keep their own persisted balances. No catch-up tick manufactures input energy while machines are unloaded. Show disconnected, paused, empty, overloaded, and nonfunctional states with the affected port or segment.
+On topology changes, rebuild the affected loaded segment and carry balances with their actual storage owners. Avoid transferring through unloaded boundary nodes. Unloaded stores keep their own persisted balances. No catch-up tick manufactures input energy while machines are unloaded. Generator reserve, burn progress and ash settlement load with the generator block entity; processing stored FE, reserved inputs, selected recipe and spent work load with the machine. Show disconnected, paused, empty, overloaded, and nonfunctional states with the affected port or segment.
 
 Verify direct work and simulated requests, loss accounting, input/output caps, equivalent meter totals through save and reload, battery priority on brownout, incompatible wiring recovery, segment split and merge, and interruption of a high-tier reservation. Keep the first two ages playable with local connections and simple visual diagnostics. [Architecture](../ARCHITECTURE.md) · [Industry](industry.md)
 

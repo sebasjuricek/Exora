@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "IFI",
+    "CWC"
+  ],
+  "key": {
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    }
+  },
+  "result": {
+    "id": "exora:electric_furnace",
+    "count": 1
+  },
+  "category": "misc"
+}

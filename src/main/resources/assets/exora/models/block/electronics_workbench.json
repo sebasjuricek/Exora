@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "exora:block/workbench_top",
+    "front": "exora:block/workbench_front",
+    "side": "exora:block/press_timber",
+    "bottom": "exora:block/press_timber"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IPI",
+    "ISI",
+    "CWC"
+  ],
+  "key": {
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "P": {
+      "item": "exora:contact_strip"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "W": {
+      "item": "exora:insulated_cable"
+    }
+  },
+  "result": {
+    "id": "exora:wire_mill",
+    "count": 1
+  },
+  "category": "misc"
+}

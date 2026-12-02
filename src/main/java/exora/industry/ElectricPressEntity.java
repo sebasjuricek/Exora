@@ -10,12 +10,12 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
@@ -24,17 +24,16 @@ public final class ElectricPressEntity extends BlockEntity {
     public static final int CAPACITY = 640;
     static final int INPUT = 0;
     static final int OUTPUT = 1;
-    public enum Condition { EMPTY, READY, WORKING, NO_POWER, LIMITED, BLOCKED, PAUSED, OUTPUT, INVALID, CIRCUIT_LIMIT }
+    static final int ADDITION = 2;
+    public enum Condition { EMPTY, READY, WORKING, NO_POWER, LIMITED, BLOCKED, PAUSED, OUTPUT, INVALID, CIRCUIT_LIMIT, FITTING }
 
-    private record Job(ItemStack blank, ItemStack result, int needed) {}
+    private record Job(ItemStack blank, ItemStack addition, ItemStack result, int needed) {}
     private Job job;
     private int spent;
     private int runningRate;
     private boolean loading;
     private ItemStack display = ItemStack.EMPTY;
 
-    private final RecipeManager.CachedCheck<SingleRecipeInput, ElectricPressRecipe> recipes =
-            RecipeManager.createCheck(ElectricalMachines.PRESSING.get());
     private final PowerBuffer energy = new PowerBuffer(CAPACITY, RATE, 0,
             () -> level == null ? 0L : level.getGameTime(), this::markProgressChanged);
     private final IEnergyStorage rearPort = new IEnergyStorage() {
@@ -47,12 +46,24 @@ public final class ElectricPressEntity extends BlockEntity {
         @Override public boolean canExtract() { return false; }
         @Override public boolean canReceive() { return true; }
     };
-    private final ItemStackHandler slots = new ItemStackHandler(2) {
-        @Override public boolean isItemValid(int slot, ItemStack stack) { return slot == INPUT && recipe(stack) != null; }
+    private final ItemStackHandler slots = new ItemStackHandler(3) {
+        @Override public boolean isItemValid(int slot, ItemStack stack) {
+            if (stack.isEmpty() || level == null) return false;
+            if (slot == INPUT) return inputMatchesAny(stack);
+            if (slot == ADDITION) return additionMatchesAny(stack);
+            return false;
+        }
         @Override protected void onContentsChanged(int slot) { inventoryChanged(slot); }
     };
-    private final RangedWrapper feed = new RangedWrapper(slots, INPUT, INPUT + 1) {
+    private final IItemHandler feed = new IItemHandler() {
+        @Override public int getSlots() { return 2; }
+        @Override public ItemStack getStackInSlot(int slot) { return slots.getStackInSlot(handlerSlot(slot)); }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return slots.insertItem(handlerSlot(slot), stack, simulate);
+        }
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
+        @Override public int getSlotLimit(int slot) { return slots.getSlotLimit(handlerSlot(slot)); }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return slots.isItemValid(handlerSlot(slot), stack); }
     };
     private final RangedWrapper output = new RangedWrapper(slots, OUTPUT, OUTPUT + 1) {
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
@@ -60,24 +71,46 @@ public final class ElectricPressEntity extends BlockEntity {
 
     public ElectricPressEntity(BlockPos pos, BlockState state) { super(ElectricalMachines.PRESS_ENTITY.get(), pos, state); }
 
-    private ElectricPressRecipe recipe(ItemStack stack) {
-        if (stack.isEmpty() || level == null) return null;
-        return recipes.getRecipeFor(new SingleRecipeInput(stack), level).map(holder -> holder.value()).orElse(null);
+    private static int handlerSlot(int wrapperSlot) { return wrapperSlot == 0 ? INPUT : ADDITION; }
+
+    private ElectricPressRecipe recipe(ItemStack input, ItemStack addition) {
+        if (input.isEmpty() || level == null) return null;
+        for (var holder : level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get())) {
+            ElectricPressRecipe recipe = holder.value();
+            if (recipe.ingredient().test(input)
+                    && (recipe.addition().isEmpty() ? addition.isEmpty() : recipe.addition().test(addition)))
+                return recipe;
+        }
+        return null;
+    }
+
+    private boolean inputMatchesAny(ItemStack stack) {
+        if (level == null) return false;
+        for (var holder : level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get()))
+            if (holder.value().ingredient().test(stack)) return true;
+        return false;
+    }
+
+    private boolean additionMatchesAny(ItemStack stack) {
+        if (level == null) return false;
+        for (var holder : level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get())) {
+            var addition = holder.value().addition();
+            if (!addition.isEmpty() && addition.test(stack)) return true;
+        }
+        return false;
     }
 
     ItemStackHandler slots() { return slots; }
-    RangedWrapper feedPort() { return feed; }
+    IItemHandler feedPort() { return feed; }
     RangedWrapper outputPort() { return output; }
     private Direction rear() { return getBlockState().getValue(ElectricPressBlock.FACING).getOpposite(); }
 
-    IEnergyStorage energyPort(Direction side) {
-        return side == rear() ? rearPort : null;
-    }
+    IEnergyStorage energyPort(Direction side) { return side == rear() ? rearPort : null; }
 
     void inventoryChanged(int slot) {
         if (loading) return;
         setChanged();
-        if (slot == INPUT && job == null) publishStock();
+        if ((slot == INPUT || slot == ADDITION) && job == null) publishStock();
     }
 
     private void markProgressChanged() {
@@ -86,7 +119,7 @@ public final class ElectricPressEntity extends BlockEntity {
 
     private int demand() {
         if (job != null) return hasRoom(job.result) ? Math.max(0, job.needed - spent - stored()) : 0;
-        var recipe = recipe(slots.getStackInSlot(INPUT));
+        var recipe = recipe(slots.getStackInSlot(INPUT), slots.getStackInSlot(ADDITION));
         return recipe != null && !paused() && hasRoom(recipe.result()) ? Math.max(0, recipe.energy() - stored()) : 0;
     }
 
@@ -96,11 +129,12 @@ public final class ElectricPressEntity extends BlockEntity {
     }
 
     public Condition condition() {
+        ItemStack input = slots.getStackInSlot(INPUT);
+        ItemStack addition = slots.getStackInSlot(ADDITION);
         if (job == null) {
-            ItemStack input = slots.getStackInSlot(INPUT);
             if (input.isEmpty()) return signal() > 0 ? Condition.OUTPUT : Condition.EMPTY;
-            var recipe = recipe(input);
-            if (recipe == null) return Condition.INVALID;
+            var recipe = recipe(input, addition);
+            if (recipe == null) return inputMatchesAny(input) ? Condition.FITTING : Condition.INVALID;
             if (paused()) return Condition.PAUSED;
             if (!hasRoom(recipe.result())) return Condition.BLOCKED;
         } else if (!hasRoom(job.result)) return Condition.BLOCKED;
@@ -131,13 +165,17 @@ public final class ElectricPressEntity extends BlockEntity {
     private void process(ServerLevel server) {
         if (job == null) {
             ItemStack input = slots.getStackInSlot(INPUT);
+            ItemStack addition = slots.getStackInSlot(ADDITION);
             if (input.isEmpty() || paused()) return;
-            ElectricPressRecipe recipe = recipe(input);
+            ElectricPressRecipe recipe = recipe(input, addition);
             if (recipe == null || !hasRoom(recipe.result())) return;
             pullIfNeeded(server);
             if (energy.getEnergyStored() == 0) return;
-            job = new Job(input.copyWithCount(1), recipe.assemble(new SingleRecipeInput(input), server.registryAccess()), recipe.energy());
+            job = new Job(input.copyWithCount(1),
+                    recipe.addition().isEmpty() ? ItemStack.EMPTY : addition.copyWithCount(1),
+                    recipe.assemble(new SingleRecipeInput(input), server.registryAccess()), recipe.energy());
             slots.extractItem(INPUT, 1, false);
+            if (!recipe.addition().isEmpty()) slots.extractItem(ADDITION, 1, false);
             publishStock();
         } else {
             if (!hasRoom(job.result)) return;
@@ -169,7 +207,10 @@ public final class ElectricPressEntity extends BlockEntity {
     void dropContents() {
         for (int slot = 0; slot < slots.getSlots(); slot++)
             drop(slots.getStackInSlot(slot));
-        if (job != null) drop(job.blank);
+        if (job != null) {
+            drop(job.blank);
+            drop(job.addition);
+        }
     }
 
     private void drop(ItemStack stack) {
@@ -206,6 +247,7 @@ public final class ElectricPressEntity extends BlockEntity {
         if (job == null) return;
         CompoundTag active = new CompoundTag();
         active.put("Blank", job.blank.saveOptional(registries));
+        active.put("Addition", job.addition.saveOptional(registries));
         active.put("Result", job.result.saveOptional(registries));
         active.putInt("Needed", job.needed);
         active.putInt("Spent", spent);
@@ -221,10 +263,11 @@ public final class ElectricPressEntity extends BlockEntity {
         energy.restore(tag.getInt("Energy"));
         CompoundTag active = tag.getCompound("Job");
         ItemStack blank = ItemStack.parseOptional(registries, active.getCompound("Blank"));
+        ItemStack addition = ItemStack.parseOptional(registries, active.getCompound("Addition"));
         ItemStack result = ItemStack.parseOptional(registries, active.getCompound("Result"));
         int needed = active.getInt("Needed");
         job = blank.isEmpty() || result.isEmpty() || needed < 1 || needed > ElectricPressRecipe.MAX_ENERGY
-                ? null : new Job(blank.copyWithCount(1), result, needed);
+                ? null : new Job(blank.copyWithCount(1), addition.copyWithCount(1), result, needed);
         spent = job == null ? 0 : Math.clamp(active.getInt("Spent"), 0, needed);
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "id": "exora:wound_coil",
+    "count": 1
+  },
+  "energy": 480
+}

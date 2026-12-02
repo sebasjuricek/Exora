@@ -1,0 +1,22 @@
+{
+  "type": "exora:assembling",
+  "ingredients": [
+    {
+      "item": "exora:ceramic_insulator"
+    },
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "exora:electrical_contact"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "id": "exora:basic_circuit",
+    "count": 1
+  },
+  "energy": 640
+}

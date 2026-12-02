@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "exora:block/machine_top",
+    "front": "exora:block/furnace_front_lit",
+    "side": "exora:block/machine_side"
+  }
+}

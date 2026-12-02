@@ -22,7 +22,7 @@ Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile e
 | `exora.aerospace` | Rockets, spacecraft, trajectory abstractions and orbital facilities | Core, Energy, Science, Equipment, Vehicles, Worlds |
 | `exora.frontiers` | Exotic applications and campaign-scale engineering | Capability APIs of earlier modules |
 
-Dependencies in this table are proposed upper bounds. Producers of gameplay events stay independent of the consumers. For example, Industry owns machine work and emits results only when a consumer needs a committed result.n event owned by Industry. Science subscribes and derives progression evidence from it.
+Dependencies in this table are proposed upper bounds. Producers of gameplay events stay independent of the consumers. For example, Industry owns machine work and emits results only when a consumer needs a committed result event owned by Industry. Science subscribes and derives progression evidence from it.
 
 ## Foundation contracts
 
@@ -57,6 +57,14 @@ The menu validates distance, the exact block entity, viewer and cancellation own
 The Dynamo’s existing crank receiver converts accepted strokes to a persisted FE reserve. Native dynamos push through sided FE capabilities after machine ticks. The Electric Press can also receive an external push or pull from an external FE source. Cables discover bounded loaded routes on demand. Transfer counters apply to each cable block for the server tick and never become saved energy. Device ports and the grid both enforce their rate limits on simulated and committed calls.
 
 The Electric Press snapshots its blank, output, FE cost and progress after receiving its first FE. The server commits an output once. Menu slots and sided item capabilities share the same inventory. Saved energy and active recipe state remain with their respective block entities. Client menus and renderers read synchronized state.
+
+### Repeat production
+
+The Coal Generator persists its reserve, fuel and ash slots, total burn length, remaining burn and pending ash settlement. Its tick schedules a bounded producer push only while it has stored energy; the push simulates, accepts, then extracts the delivered amount. A full reserve or redstone pauses the burn instead of deleting fuel progress. The top fuel and bottom ash item rules are ordinary sided capabilities, so hoppers and menus share the same slots.
+
+Electric Furnace, Wire Mill and Electronics Workbench share one authoritative processing job in the Industry package. A job records one reserved input stack per matched slot, the result, required FE and spent FE. The machine accepts FE only from its rear, exposes top input and bottom extraction-only item ports, and consumes its stored buffer at its published rate. Full output blocks both job start and further work energy. The workbench compares the occupied tray count with the recipe ingredient count, so extra occupied trays cannot be silently consumed, and selects among matching recipes by stable recipe order.
+
+Reinforced Cable and the Power Meter reuse the Local Cable conductor implementation rather than introducing a second grid. The meter records accepted transfer and a rolling recent average in its block entity; these readings are diagnostics, not saved energy. Cable budgets remain per loaded block and per server tick. Existing Dynamo and Electric Press IDs, values and menu indices stay stable, with the press fitting slot appended so prior saves and tests keep their meaning. [Machine standard](systems/machine-interaction.md) · [Energy](systems/energy.md)
 
 ## Proposed simulation boundaries
 

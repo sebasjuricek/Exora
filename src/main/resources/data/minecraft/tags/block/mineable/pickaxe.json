@@ -2,6 +2,12 @@
   "values": [
     "exora:mechanical_press",
     "exora:dynamo",
-    "exora:electric_press"
+    "exora:electric_press",
+    "exora:coal_generator",
+    "exora:electric_furnace",
+    "exora:wire_mill",
+    "exora:electronics_workbench",
+    "exora:reinforced_cable",
+    "exora:power_meter"
   ]
 }

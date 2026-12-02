@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "exora:ceramic_insulator"
+    },
+    {
+      "item": "exora:iron_pressed_plate"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "result": {
+    "id": "exora:power_meter",
+    "count": 1
+  },
+  "category": "misc"
+}

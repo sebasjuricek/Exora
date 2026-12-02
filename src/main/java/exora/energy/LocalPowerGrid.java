@@ -18,15 +18,19 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-/** Stateless cables route between loaded endpoints. Only devices own stored FE. */
+/**
+ * Stateless conductors route between loaded endpoints. Only devices own stored FE.
+ * Every conductor has its own per-block budget, so a mixed run is limited by its narrowest segment.
+ */
 @EventBusSubscriber(modid = Exora.MOD_ID)
 public final class LocalPowerGrid {
+    /** Baseline local-cable rate. Block-specific capacities are exposed through {@link ConductorBlock}. */
     public static final int RATE = 32;
     public static final int LIMIT = 256;
     private static final Map<ServerLevel, LocalPowerGrid> LEVELS = new WeakHashMap<>();
 
     private final Map<BlockPos, Integer> used = new HashMap<>();
-    private final List<BlockPos> dynamos = new ArrayList<>();
+    private final List<BlockPos> producers = new ArrayList<>();
     private long tick = Long.MIN_VALUE;
     private boolean routing;
 
@@ -41,25 +45,26 @@ public final class LocalPowerGrid {
         return grid;
     }
 
-    static void scheduleDynamo(ServerLevel level, BlockPos pos) {
-        grid(level).dynamos.add(pos);
+    static void scheduleProducer(ServerLevel level, BlockPos pos) {
+        var grid = grid(level);
+        if (!grid.producers.contains(pos)) grid.producers.add(pos);
     }
 
     @SubscribeEvent
     public static void afterMachines(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         var grid = LEVELS.get(level);
-        if (grid == null || grid.dynamos.isEmpty()) return;
+        if (grid == null || grid.producers.isEmpty()) return;
         // Stable order, with a different first producer every tick.
-        grid.dynamos.sort(BlockPos::compareTo);
-        int count = grid.dynamos.size();
+        grid.producers.sort(BlockPos::compareTo);
+        int count = grid.producers.size();
         int start = Math.floorMod(level.getGameTime(), count);
         for (int i = 0; i < count; i++) {
-            BlockPos pos = grid.dynamos.get((start + i) % count);
-            if (loadedState(level, pos) != null && level.getBlockEntity(pos) instanceof DynamoEntity dynamo)
-                dynamo.distribute(level);
+            BlockPos pos = grid.producers.get((start + i) % count);
+            if (loadedState(level, pos) != null && level.getBlockEntity(pos) instanceof PowerProducer producer)
+                producer.pushPower(level);
         }
-        grid.dynamos.clear();
+        grid.producers.clear();
     }
 
     public static IEnergyStorage endpoint(ServerLevel level, BlockPos pos, Direction face) {
@@ -67,9 +72,17 @@ public final class LocalPowerGrid {
         return state == null || state.isAir() ? null : level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, face);
     }
 
-    public static boolean isCable(ServerLevel level, BlockPos pos) {
+    public static boolean isConductor(ServerLevel level, BlockPos pos) {
         BlockState state = loadedState(level, pos);
-        return state != null && state.is(ElectricalBlocks.LOCAL_CABLE.get());
+        return state != null && state.getBlock() instanceof ConductorBlock;
+    }
+
+    /** Retained for callers that specifically mean "a conductor block"; tiers share the same routing. */
+    public static boolean isCable(ServerLevel level, BlockPos pos) { return isConductor(level, pos); }
+
+    private static int capacity(ServerLevel level, BlockPos pos) {
+        BlockState state = loadedState(level, pos);
+        return state != null && state.getBlock() instanceof ConductorBlock conductor ? conductor.transferRate() : 0;
     }
 
     private static BlockState loadedState(ServerLevel level, BlockPos pos) {
@@ -96,15 +109,15 @@ public final class LocalPowerGrid {
     }
 
     public static boolean exceedsLimit(ServerLevel level, BlockPos cable) {
-        return isCable(level, cable) && discover(level, cable, false, Map.of()) == null;
+        return isConductor(level, cable) && discover(level, cable, false, Map.of()) == null;
     }
 
-    /** Native dynamos push after machine ticks. The press pulls only from third-party supplies. */
+    /** Native producers push after machine ticks. Machines pull only from third-party supplies. */
     public static int pullExternal(ServerLevel level, BlockPos machine, Direction side, int amount) {
         BlockPos neighbor = machine.relative(side);
         Direction face = side.getOpposite();
-        if (isCable(level, neighbor)) return grid(level).route(level, neighbor, face, amount, false, false, true);
-        if (loadedState(level, neighbor) == null || level.getBlockEntity(neighbor) instanceof DynamoEntity) return 0;
+        if (isConductor(level, neighbor)) return grid(level).route(level, neighbor, face, amount, false, false, true);
+        if (loadedState(level, neighbor) == null || level.getBlockEntity(neighbor) instanceof PowerProducer) return 0;
         IEnergyStorage source = endpoint(level, neighbor, face);
         return source == null || !source.canExtract() ? 0 : source.extractEnergy(source.extractEnergy(amount, true), false);
     }
@@ -125,11 +138,12 @@ public final class LocalPowerGrid {
                 BlockPos neighbor = pos.relative(direction);
                 BlockState neighborState = loadedState(level, neighbor);
                 if (neighborState == null || neighborState.isAir()) continue;
-                if (!neighborState.is(ElectricalBlocks.LOCAL_CABLE.get())) {
+                if (!(neighborState.getBlock() instanceof ConductorBlock)) {
                     boundaries.add(new Boundary(pos, neighbor, direction.getOpposite()));
                     continue;
                 }
-                if (upstream.containsKey(neighbor) || (skipSaturated && throughput.getOrDefault(neighbor, 0) >= RATE)) continue;
+                if (upstream.containsKey(neighbor) || (skipSaturated
+                        && throughput.getOrDefault(neighbor, 0) >= capacity(level, neighbor))) continue;
                 upstream.put(neighbor, pos);
                 if (upstream.size() > LIMIT) return null;
                 pending.addLast(neighbor);
@@ -140,11 +154,13 @@ public final class LocalPowerGrid {
 
     private int route(ServerLevel level, BlockPos root, Direction side, int amount, boolean simulate, boolean push,
             boolean externalOnly) {
-        if (amount <= 0 || routing || used.getOrDefault(root, 0) >= RATE || !isCable(level, root)) return 0;
+        int rootCapacity = capacity(level, root);
+        if (amount <= 0 || routing || rootCapacity == 0 || used.getOrDefault(root, 0) >= rootCapacity) return 0;
         // Check the full topology even when a bottleneck would hide an oversized component.
         Segment segment = discover(level, root, false, used);
         if (segment == null) return 0;
-        if (!used.isEmpty() && segment.upstream.keySet().stream().anyMatch(pos -> used.getOrDefault(pos, 0) >= RATE))
+        if (!used.isEmpty() && segment.upstream.keySet().stream()
+                .anyMatch(pos -> used.getOrDefault(pos, 0) >= capacity(level, pos)))
             segment = discover(level, root, true, used);
         if (segment == null || segment.boundaries.isEmpty()) return 0;
 
@@ -154,7 +170,7 @@ public final class LocalPowerGrid {
             List<Connection> connections = new ArrayList<>();
             for (Boundary boundary : segment.boundaries) {
                 if (boundary.device.equals(caller)
-                        || (externalOnly && level.getBlockEntity(boundary.device) instanceof DynamoEntity)) continue;
+                        || (externalOnly && level.getBlockEntity(boundary.device) instanceof PowerProducer)) continue;
                 IEnergyStorage device = endpoint(level, boundary.device, boundary.face);
                 if (device != null && (push ? device.canReceive() : device.canExtract()))
                     connections.add(new Connection(boundary.cable, device));
@@ -166,7 +182,7 @@ public final class LocalPowerGrid {
                 Connection connection = connections.get((start + i) % count);
                 int available = amount;
                 for (BlockPos p = connection.cable; p != null; p = segment.upstream.get(p)) {
-                    available = Math.min(available, RATE - used.getOrDefault(p, 0));
+                    available = Math.min(available, capacity(level, p) - used.getOrDefault(p, 0));
                 }
                 if (available <= 0) continue;
                 IEnergyStorage device = connection.device;
@@ -177,8 +193,10 @@ public final class LocalPowerGrid {
                 if (simulate) return offered;
                 int accepted = push ? device.receiveEnergy(offered, false) : device.extractEnergy(offered, false);
                 if (accepted <= 0) continue;
-                for (BlockPos p = connection.cable; p != null; p = segment.upstream.get(p))
+                for (BlockPos p = connection.cable; p != null; p = segment.upstream.get(p)) {
                     used.merge(p, accepted, Integer::sum);
+                    if (level.getBlockEntity(p) instanceof PowerMeterEntity meter) meter.record(accepted, push);
+                }
                 return accepted;
             }
             return 0;

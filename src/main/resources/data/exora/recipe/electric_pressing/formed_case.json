@@ -1,0 +1,13 @@
+{
+  "type": "exora:electric_pressing",
+  "ingredient": {
+    "item": "exora:iron_pressed_plate"
+  },
+  "addition": {
+    "item": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "exora:formed_case"
+  },
+  "energy": 960
+}

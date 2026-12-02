@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — The Mechanical and Electric Presses provide persistent work and physical controls for data-driven plate recipes. Later machines remain proposed. [Machine interaction standard](machine-interaction.md)
+**Status** — The Mechanical and Electric Presses provide persistent work and physical controls for data-driven plate recipes. Phase B adds the Coal Generator, Electric Furnace, Wire Mill, Electronics Workbench and the first component assemblies. Storage, steam and ore-processing machines remain proposed. [Machine interaction standard](machine-interaction.md)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 
@@ -9,7 +9,7 @@ Factories grow from making one part by hand to running connected lines and const
 | Age | Player builds | Factory outcome |
 | --- | --- | --- |
 | I. Workshop | Workshop Hammer, Hand Crank, and Mechanical Press | Make a Metal Blank, drive the press to stamp a Pressed Plate, and build a Workshop Shaft Assembly. |
-| II. Electrical | Workshop Hammer, Dynamo, Local Cable and Electric Press | Make wire with Workshop tools and press copper or iron plates with FE. Later proposals add metered production and a Basic Circuit line. |
+| II. Electrical | Workshop Hammer, Dynamo, Local Cable, Electric Press, Coal Generator, Electric Furnace, Wire Mill and Electronics Workbench | Make wire with Workshop tools, press plates, then run coal-powered batches of smelting, wire drawing and component assembly. Reinforced Cable and a Power Meter measure and extend the line. |
 | III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
 | IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and assemble a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
 | V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside material measurements on a shared power budget. |
@@ -42,6 +42,16 @@ The player configures machine faces for material/fuel input, product output, flu
 
 For initial code, favor a single machine inventory for input escrow, progress, and output commitment. Across block or dimension boundaries use a persistent reservation or handoff with a unique identity, one source of truth, and recovery for intermediate states. Verify the invariant against the actual save and maintenance behavior before expanding to larger networks.
 
+## Electrical repeat processing
+
+Phase B uses one shared processing contract for the Electric Furnace, Wire Mill and Electronics Workbench. A machine holds one input set, one result and one FE budget. On an accepted match it reserves exactly one item from each matched slot, records the result and required FE, then spends stored FE at its published rate. It commits the complete result once, clears the reservation and returns to ready. The job, spent FE and selected result survive a reload. A full output blocks the job before another input or work unit is accepted, and breaking the machine returns both committed output and reserved inputs.
+
+The face contract is fixed: FE enters only at the rear, item input enters only from the top, and only the bottom may extract. Menus, hoppers and external item capabilities share one inventory. The output slot rejects insertion. Redstone pauses new jobs but does not wipe an active reservation or stored FE. A comparator reports output fill, while the menu status separates empty input, invalid match, missing power, redstone pause, full output and a conductor-limit fault.
+
+The Electronics Workbench matches occupied trays exactly: one occupied tray per recipe ingredient, with extra occupied trays causing no match. This prevents a full tray from being silently consumed as a different component. When several recipes match, a stable selector cycles them. The initial six assemblies cover contacts, coils, capacitors, Basic Circuits, Control Relays and Fuse Cartridges; the Electric Press adds Formed Cases and Contact Strips through its fitting slot. A shapeless crafting recipe assembles an Electric Motor from a Wound Coil, Workshop Shaft Assembly and Formed Case.
+
+The Coal Generator is a fuel process rather than a recipe machine: it consumes one fuel item to start a burn, adds its rate to a bounded reserve each tick, and settles one Ash at completion. Full reserve, redstone and a full ash slot are explicit stalls. Saved state includes the reserve, both inventories, total and remaining burn and pending ash. The generator exports through the same sided FE endpoint as the Dynamo, without a special network object.
+
 ## Multiblock fabrication
 
 Players place a controller and a documented footprint of casing, power, material, coolant, or service elements where the recipe family uses them. A preview lists the missing requirements and identifies usable port locations. Forming the structure registers its constituent parts with a single controller. Power, items, fluids, and status can enter through configured ports. The controller owns the job and exposes a read-only view to displays and disconnected ports.
@@ -56,7 +66,7 @@ Build a Steel Ingot buffer with a manual supply port beside the Industrial Furna
 
 - Complete the first Workshop process by hand, interrupt drive input during a job, reload, fill the output slot, and resume to exactly one product.
 - Keep the same job owner if a second permitted player interacts with a press or collects a product. Give recognition to the appropriate job, separately from physical pickup.
-- Verify incorrect ingredients, recipe switching, too little power, blocked secondary output, cancellation, removal, recipe reload, and legacy recipe definitions.
+- Verify incorrect ingredients, recipe switching, too little power, blocked secondary output, cancellation, removal, recipe reload, and legacy recipe definitions. For Phase B, also cover exact workbench tray counts, generator ash blockage, full-output energy refusal, saved active jobs, hopper faces, meter direction and mixed cable tiers.
 - On the Mechanized line, test replenishment, capped multi-port throughput, backpressure, empty inputs, restoration, and chunk unload across the transfer boundary.
 - For later multiblocks, test partial structure unload, replacement, fluid return saturation, and diagnostics. Measure active idle and saturated workloads on a dedicated server. [Architecture](../ARCHITECTURE.md) · [Energy](energy.md) · [Logistics](logistics.md)
 

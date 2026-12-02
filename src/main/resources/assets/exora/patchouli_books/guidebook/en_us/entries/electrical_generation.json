@@ -1,0 +1,43 @@
+{
+  "category": "exora:electrical",
+  "name": "Coal power and meters",
+  "icon": "exora:coal_generator",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Coal Generator turns furnace fuel into a steady 24 FE/t and stores up to 2,400 FE. It pauses when redstone is applied or its reserve is full. A finished burn leaves one Ash in the ash slot; empty the ash before starting the next fuel."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:coal_generator",
+      "recipe2": "exora:reinforced_cable"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Generator to meter to furnace",
+      "enable_visualize": false,
+      "text": "The generator pushes from every side. The meter sits inline, and the furnace receives at its rear terminal.",
+      "multiblock": {
+        "pattern": [
+          [
+            "G0F"
+          ]
+        ],
+        "mapping": {
+          "0": "exora:power_meter[west=true,east=true]",
+          "G": "exora:coal_generator[facing=east,lit=false]",
+          "F": "exora:electric_furnace[facing=east,lit=false]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Local Cable carries 32 FE/t and Reinforced Cable carries 128 FE/t. Branches share the cable's budget, so a mixed circuit is limited by its weakest cable. The Power Meter is also a 128 FE/t conductor: it records accepted flow, shows a rolling average, and points toward the supplying side. Use it with an empty hand to read the panel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A generator needs no crank. Place it beside a cable or a machine rear terminal, add coal, charcoal, a coal block, a blaze rod, dried kelp block, or bamboo block, and wait for the front lamp. Use an upper hopper for fuel and a lower hopper for ash. Redstone pauses the burn but does not delete stored energy."
+    }
+  ]
+}

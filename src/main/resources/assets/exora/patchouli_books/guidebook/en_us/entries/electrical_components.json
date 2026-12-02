@@ -1,0 +1,29 @@
+{
+  "category": "exora:electrical",
+  "name": "Electrical components",
+  "icon": "exora:basic_circuit",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Electric Press forms the mechanical parts of the electrical age. A Formed Case costs 960 FE and needs an Iron Nugget in the fitting slot. A Contact Strip costs 960 FE and yields two strips. Both fit the same press used for plates."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the Electronics Workbench for fine assemblies. Electrical Contacts become relay and circuit parts. Wound Coils and Formed Cases make an Electric Motor, the first powered component for later machines. Every component is also listed in JEI with its machine recipe and cost."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electric_motor",
+      "recipe2": "exora:power_meter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Workbench recipes: Electrical Contact (1 Contact Strip + 1 Copper Wire, 320 FE, yields 2), Wound Coil (2 Copper Wire + 1 Iron Nugget, 480 FE), Capacitor (1 Ceramic Insulator + 1 Electrical Contact + 1 Copper Wire, 640 FE), Basic Circuit (1 Ceramic Insulator + 1 Copper Wire + 1 Electrical Contact + 1 Redstone, 640 FE), Control Relay (1 Basic Circuit + 1 Wound Coil + 1 Electrical Contact, 960 FE), and Fuse Cartridge (1 Ceramic Insulator + 1 Electrical Contact + 1 Redstone + 1 Iron Nugget, 480 FE)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Keep a stock of Contact Strips, Copper Wire, Iron Plates, Ceramic Insulators, and Iron Nuggets near the workbench. The machine reserves the exact tray contents when a job starts, so breaking it mid-job returns the reserved ingredients. Finish or clear the output before feeding the next batch."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "exora:wire_milling",
+  "ingredient": {
+    "item": "exora:copper_pressed_plate"
+  },
+  "result": {
+    "id": "exora:copper_wire",
+    "count": 6
+  },
+  "energy": 480
+}

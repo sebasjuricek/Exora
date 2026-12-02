@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IKI",
+    "WTW",
+    "PSC"
+  ],
+  "key": {
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "K": {
+      "item": "exora:contact_strip"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "C": {
+      "item": "exora:ceramic_insulator"
+    }
+  },
+  "result": {
+    "id": "exora:electronics_workbench",
+    "count": 1
+  },
+  "category": "misc"
+}

@@ -1,0 +1,48 @@
+{
+  "category": "exora:electrical",
+  "name": "Repeat production",
+  "icon": "exora:electric_furnace",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Electric machines remove the crank from repeat work. Each machine receives FE at its rear terminal, accepts inputs from the top, and gives output only at the bottom. A hopper on top can feed a line; a hopper below can pull finished goods. Redstone pauses new jobs but keeps an active job, its reserved input, and its stored energy."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electric_furnace",
+      "recipe2": "exora:wire_mill"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Powering a machine",
+      "enable_visualize": false,
+      "text": "Generator, cable, and mill. The mill faces east so its rear terminal meets the cable on the west.",
+      "multiblock": {
+        "pattern": [
+          [
+            "G0M"
+          ]
+        ],
+        "mapping": {
+          "0": "exora:local_cable[west=true,east=true]",
+          "G": "exora:coal_generator[facing=east,lit=false]",
+          "M": "exora:wire_mill[facing=east,lit=false]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Electric Furnace smelts any vanilla furnace recipe for 800 FE at 20 FE/t. The Wire Mill turns one copper plate into six Copper Wire for 480 FE at 16 FE/t. The machine panel shows stored FE, progress, and a status line when work is waiting for power or output space."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electronics_workbench",
+      "recipe2": "exora:electric_motor"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Workbench recipes: Electrical Contact (1 Contact Strip + 1 Copper Wire, 320 FE, yields 2), Wound Coil (2 Copper Wire + 1 Iron Nugget, 480 FE), Capacitor (1 Ceramic Insulator + 1 Electrical Contact + 1 Copper Wire, 640 FE), Basic Circuit (1 Ceramic Insulator + 1 Copper Wire + 1 Electrical Contact + 1 Redstone, 640 FE), Control Relay (1 Basic Circuit + 1 Wound Coil + 1 Electrical Contact, 960 FE), and Fuse Cartridge (1 Ceramic Insulator + 1 Electrical Contact + 1 Redstone + 1 Iron Nugget, 480 FE)."
+    }
+  ]
+}

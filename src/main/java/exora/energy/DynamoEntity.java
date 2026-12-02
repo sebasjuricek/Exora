@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-public final class DynamoEntity extends BlockEntity implements CrankReceiver {
+public final class DynamoEntity extends BlockEntity implements CrankReceiver, PowerProducer {
     public static final int CAPACITY = 1600;
     public static final int RATE = 16;
     public static final int STROKE = 80;
@@ -43,7 +43,9 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver {
         return true;
     }
 
-    void distribute(ServerLevel server) {
+    @Override public void pushPower(ServerLevel server) { distribute(server); }
+
+    private void distribute(ServerLevel server) {
         Direction rear = front().getOpposite();
         BlockPos neighbor = worldPosition.relative(rear);
         var receiver = LocalPowerGrid.endpoint(server, neighbor, front());

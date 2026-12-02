@@ -23,6 +23,7 @@ public final class ElectricPressScreen extends AbstractContainerScreen<ElectricP
         graphics.fill(2, 2, imageWidth - 2, imageHeight - 2, 0xffe2d6bf);
         graphics.fill(12, 34, 180, 77, 0xffc3b399);
         receptacle(graphics, 30, 55);
+        receptacle(graphics, 50, 55);
         receptacle(graphics, 146, 55);
         int progress = menu.needed() == 0 ? 0 : 56 * menu.spent() / menu.needed();
         graphics.fill(67, 57, 125, 68, 0xff3b3731);
@@ -50,7 +51,8 @@ public final class ElectricPressScreen extends AbstractContainerScreen<ElectricP
         graphics.drawString(font, title, 12, 9, ink, false);
         graphics.drawString(font, Component.translatable("electric_press.exora."
                 + menu.condition().name().toLowerCase(Locale.ROOT)), 12, 22, ink, false);
-        center(graphics, Component.translatable("press.exora.input"), 38, 41, ink);
+        center(graphics, Component.translatable("press.exora.input"), 32, 41, ink);
+        center(graphics, Component.translatable("press.exora.addition"), 58, 41, ink);
         center(graphics, Component.translatable("press.exora.output"), 154, 41, ink);
         if (menu.needed() > 0)
             center(graphics, Component.translatable("electric_press.exora.progress", menu.spent(), menu.needed()), 96, 41, ink);
