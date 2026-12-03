@@ -1,6 +1,6 @@
 # Content catalog · Age II · Electrical
 
-**Phases A and B are implemented.** Unmarked entries and future uses remain proposed. These are the initial entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
+**Phases A–C are implemented.** Unmarked entries and future uses remain proposed. These are the initial entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
 
 ## Materials and components
 
@@ -9,11 +9,11 @@
 | Copper Wire · Phase A | Workshop Hammer and Copper Pressed Plate make 2. The Phase B Wire Mill draws 6 from one copper plate for 480 FE. | Local Cable, contacts, coils, circuit traces. |
 | Insulated Cable · Phase A | One Copper Wire, one paper and one string make 2. | Cable blocks, battery and machine wiring. |
 | Ceramic Insulator · Phase A | Fire vanilla clay into a brick and shape it with the Workshop Hammer. Electric Furnace fires the same clay for 800 FE. | Terminals, maker trays, capacitor cores and fuse housings. |
-| Formed Case · Phase B | One Iron Pressed Plate and one iron nugget in the Electric Press produce one case for 960 FE. | Reinforced Cable and Electric Motor. Future battery and pump housings. |
+| Formed Case · Phase B | One Iron Pressed Plate and one iron nugget in the Electric Press produce one case for 960 FE. | Reinforced Cable, Electric Motor, Battery Bank, Battery Cell and Portable Battery. Future pump housings. |
 | Contact Strip · Phase B | Electric Press stamps one Copper Pressed Plate into two strips for 960 FE. | Wire Mill, Electronics Workbench and Electrical Contacts. |
-| Electrical Contact · Phase B | One Contact Strip and one Copper Wire make two contacts for 320 FE. | Basic Circuit, Capacitor, Control Relay and Fuse Cartridge. Future switches and storage. |
+| Electrical Contact · Phase B | One Contact Strip and one Copper Wire make two contacts for 320 FE. | Basic Circuit, Capacitor, Control Relay, Fuse Cartridge, Disconnect Switch, Charging Dock, Battery Cell and Field Meter. |
 | Wound Coil · Phase B | Two Copper Wire and one iron nugget make one coil for 480 FE. | Electric Motor, capacitors and high-rate power hardware. |
-| Capacitor · Phase B | One Ceramic Insulator, one Electrical Contact and one Copper Wire make one capacitor for 640 FE. | Battery Bank, Control Relay, power smoothing on later machines. |
+| Capacitor · Phase B | One Ceramic Insulator, one Electrical Contact and one Copper Wire make one capacitor for 640 FE. | Battery Bank, Battery Cell and power smoothing on later machines. |
 | Basic Circuit · Phase B | One Ceramic Insulator, one Copper Wire, one Electrical Contact and one redstone make one circuit for 800 FE. | Controls, docks, sensors and later machines. |
 | Control Relay · Phase B | One Basic Circuit, one Wound Coil and one Electrical Contact make one relay for 1,280 FE. | Fuse Box and Mechanized controllers. |
 | Electric Motor · Phase B | Wound Coil, Workshop Shaft Assembly and Formed Case at a crafting table. | Electric Pump and later actuators, motors and machine drives. |
@@ -35,10 +35,10 @@
 | Wire Mill · Phase B | Two Iron Pressed Plates, Workshop Shaft Assembly, Contact Strip, Insulated Cable and two Ceramic Insulators. | Copper plate input and wire output, visible roller and FE port. |
 | Electronics Workbench · Phase B | Two Copper Wire, Contact Strip, two Ceramic Insulators, paper and an Iron Pressed Plate. | Component inputs, output and simple recipe selector, FE port. |
 | Power Meter · Phase B | Copper Wire, vanilla redstone, Ceramic Insulator, iron plate and glass. | Inline side terminals, actual FE flow, one-second average, limit, peak and direction. |
-| Battery Bank | Formed Cases, Capacitors, Basic Circuit and Ceramic Insulators. | Sided FE I/O, optional cell slots, adjustable reserve. |
-| Charging Dock | Basic Circuit, Electrical Contact, Formed Case and Copper Wire. | One chargeable item slot with extract rule, FE input. |
-| Disconnect Switch | Electrical Contacts, Insulated Cable and vanilla lever. | Face pair and explicit open/closed position. |
-| Fuse Box | Formed Case, Control Relay, reinforced terminal components and Fuse Cartridge. | Branch protection, selected limit, trip/reset panel and fuse slot. |
+| Battery Bank · Phase C | Two Formed Cases, two Capacitors, Basic Circuit and two Ceramic Insulators. | Two reversible side terminals, two cell or pack trays, adjustable reserve. 32,000 FE and 64 FE/t shared. |
+| Charging Dock · Phase C | Basic Circuit, Electrical Contact, Formed Case and Copper Wire. | One chargeable item slot, rear FE input or supply, 32 FE/t charging with configurable hopper retrieval. |
+| Disconnect Switch · Phase C | Two Electrical Contacts, one Insulated Cable and a vanilla lever. | Face pair and explicit open/closed position. |
+| Fuse Box · Phase C | Formed Case, Control Relay, two Reinforced Cables and one Ceramic Insulator. Fit a separate Fuse Cartridge to arm the box. | Side terminals, adjustable demand threshold and delay, persistent trip, fuse slot and reset. |
 | Steam Boiler | Copper and iron plates, Ceramic Insulators, vanilla Furnace and copper fittings. | Fuel slot, water and steam tanks, manual filling and dedicated fluid ports. |
 | Steam Engine | Workshop Shaft Assembly, iron plates, Formed Case and copper fittings. | Steam buffer, mechanical coupling at one face. |
 | Steam Pipe | Copper plates, Ceramic Insulators and fasteners; fluid-only and pressure-rated in gameplay. | Visible fluid connection with directional fittings. |
@@ -50,10 +50,10 @@
 
 | Entry | Suggested recipe | Use |
 | --- | --- | --- |
-| Fuse Cartridge · Phase B | One Ceramic Insulator, Electrical Contact, redstone and iron nugget make one cartridge for 480 FE. | Replacement stock for the proposed Fuse Box. |
-| Battery Cell | Formed Case, Capacitor, Ceramic Insulator and Electrical Contact in the Electronics Workbench. | Rechargeable 4,000 FE supply, manufactured empty. |
-| Portable Battery | Two empty Battery Cells, Formed Case and Insulated Cable. | 8,000 FE carried power and low-rate local backup through a Charging Dock or compatible port. |
-| Rechargeable Work Light | Battery Cell, Basic Circuit, glass and copper parts. | Short-range work light for installation, repairs and outposts. |
-| Field Meter | Basic Circuit, Electrical Contact, Ceramic Insulator and Battery Cell. | Local FE test and fault diagnosis. |
+| Fuse Cartridge · Phase B | One Ceramic Insulator, Electrical Contact, redstone and iron nugget make one cartridge for 480 FE. | Replacement stock for the Fuse Box. |
+| Battery Cell · Phase C | Formed Case, Capacitor, Ceramic Insulator and Electrical Contact in the Electronics Workbench for 960 FE. | Rechargeable 4,000 FE supply, manufactured empty. |
+| Portable Battery · Phase C | Two empty Battery Cells, Formed Case and Insulated Cable. | 8,000 FE carried power and low-rate local backup through a Charging Dock or compatible port. |
+| Rechargeable Work Light · Phase C | One empty Battery Cell, Basic Circuit, glass and a Copper Pressed Plate. | 20-second level-12 light beacon for 200 FE per placement. |
+| Field Meter · Phase C | Basic Circuit, Electrical Contact, Ceramic Insulator, glass and one empty Battery Cell. | Local FE test and fault diagnosis at 20 FE per successful reading. |
 
-The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment--proposed-balance) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The current line uses components to make reinforced wiring and higher-order parts. Stockpile motors, capacitors, relays, ash and fuse cartridges for later equipment.
+The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment--proposed-balance) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The current line uses components to make reinforced wiring and higher-order parts. Motors and ash carry forward into later production. Capacitors, relays and fuse cartridges support the first storage and branch protection line.

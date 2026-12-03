@@ -4,13 +4,17 @@ import exora.core.Exora;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -26,22 +30,30 @@ public final class LocalPowerGrid {
     public static final int LIMIT = 256;
     private static final Map<ServerLevel, LocalPowerGrid> LEVELS = new WeakHashMap<>();
 
-    private final Map<BlockPos, Integer> used = new HashMap<>();
+    private Map<BlockPos, Integer> used = new HashMap<>();
+    private Map<BlockPos, Integer> previous = new HashMap<>();
     private final List<BlockPos> sources = new ArrayList<>();
+    private final List<BlockPos> fuses = new ArrayList<>();
     private long tick = Long.MIN_VALUE;
     private boolean routing;
 
     interface Source {
         void distribute(ServerLevel level);
+        default boolean backup() { return false; }
     }
 
     private LocalPowerGrid() {}
 
     private static LocalPowerGrid grid(ServerLevel level) {
         var grid = LEVELS.computeIfAbsent(level, ignored -> new LocalPowerGrid());
-        if (grid.tick != level.getGameTime()) {
-            grid.tick = level.getGameTime();
+        long now = level.getGameTime();
+        if (grid.tick != now) {
+            var recycle = grid.previous;
+            grid.previous = grid.used;
+            grid.used = recycle;
             grid.used.clear();
+            if (grid.tick != now - 1) grid.previous.clear();
+            grid.tick = now;
         }
         return grid;
     }
@@ -50,20 +62,34 @@ public final class LocalPowerGrid {
         grid(level).sources.add(pos);
     }
 
+    static void scheduleFuse(ServerLevel level, BlockPos pos) {
+        grid(level).fuses.add(pos);
+    }
+
     @SubscribeEvent
     public static void afterMachines(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         var grid = LEVELS.get(level);
-        if (grid == null || grid.sources.isEmpty()) return;
+        if (grid == null) return;
+        grid.fuses.sort(BlockPos::compareTo);
+        for (BlockPos pos : grid.fuses)
+            if (loadedState(level, pos) != null && level.getBlockEntity(pos) instanceof FuseBoxEntity fuse)
+                fuse.inspectDemand(level);
+        grid.fuses.clear();
+        if (grid.sources.isEmpty()) return;
         // Stable order, with a different first producer every tick.
         grid.sources.sort(BlockPos::compareTo);
         int count = grid.sources.size();
         int start = Math.floorMod(level.getGameTime(), count);
+        List<Source> backup = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             BlockPos pos = grid.sources.get((start + i) % count);
-            if (loadedState(level, pos) != null && level.getBlockEntity(pos) instanceof Source source)
-                source.distribute(level);
+            if (loadedState(level, pos) != null && level.getBlockEntity(pos) instanceof Source source) {
+                if (source.backup()) backup.add(source);
+                else source.distribute(level);
+            }
         }
+        for (Source source : backup) source.distribute(level);
         grid.sources.clear();
     }
 
@@ -87,16 +113,33 @@ public final class LocalPowerGrid {
         return state == null || state.isAir() ? null : level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, face);
     }
 
+    static boolean physicalTerminal(ServerLevel level, BlockPos pos, Direction face) {
+        BlockState state = loadedState(level, pos);
+        if (state != null && (state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get())))
+            return UtilityBlock.onAxis(state, face);
+        return endpoint(level, pos, face) != null;
+    }
+
     private static int conductorRate(BlockState state) {
         if (state == null) return 0;
         if (state.is(ElectricalBlocks.LOCAL_CABLE.get())) return RATE;
+        if (state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
+            return state.getValue(UtilityBlock.OPEN) ? 0 : REINFORCED_RATE;
         if (state.is(ElectricalBlocks.REINFORCED_CABLE.get()) || state.is(ElectricalBlocks.POWER_METER.get()))
             return REINFORCED_RATE;
         return 0;
     }
 
+    private static int conductorRate(ServerLevel level, BlockPos pos, BlockState state) {
+        int rate = conductorRate(state);
+        return rate > 0 && state.is(UtilityBlocks.FUSE_BOX.get()) && level.getBlockEntity(pos) instanceof FuseBoxEntity fuse
+                ? fuse.limit() : rate;
+    }
+
     private static boolean allowsFace(BlockState state, Direction face) {
-        return !state.is(ElectricalBlocks.POWER_METER.get()) || SupplyBlock.onMeterAxis(state, face);
+        if (state.is(ElectricalBlocks.POWER_METER.get())) return SupplyBlock.onMeterAxis(state, face);
+        return !(state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
+                || UtilityBlock.onAxis(state, face);
     }
 
     private static BlockState loadedState(ServerLevel level, BlockPos pos) {
@@ -144,7 +187,7 @@ public final class LocalPowerGrid {
         Direction face = dial.getClockWise();
         for (Direction side : List.of(face, face.getOpposite())) {
             BlockState neighbor = loadedState(level, pos.relative(side));
-            int adjacentRate = conductorRate(neighbor);
+            int adjacentRate = conductorRate(level, pos.relative(side), neighbor);
             if (adjacentRate > 0 && allowsFace(neighbor, side.getOpposite())) rate = Math.min(rate, adjacentRate);
         }
         return rate;
@@ -163,25 +206,88 @@ public final class LocalPowerGrid {
         });
     }
 
+    public static Component inspect(ServerLevel level, BlockPos pos, Direction side) {
+        BlockState state = loadedState(level, pos);
+        if (state == null) return null;
+        if (state.is(UtilityBlocks.SWITCH.get()))
+            return Component.translatable(state.getValue(UtilityBlock.OPEN) ? "utility.exora.switch.open" : "utility.exora.switch.closed");
+        if (level.getBlockEntity(pos) instanceof FuseBoxEntity fuse)
+            return Component.translatable(fuse.tripped() ? "utility.exora.probe.tripped" : fuse.open()
+                    ? "utility.exora.probe.no_fuse" : "utility.exora.probe.fuse", fuse.limit());
+        if (level.getBlockEntity(pos) instanceof PowerMeterEntity meter)
+            return Component.translatable("utility.exora.probe.meter", meter.measured(), meter.lastReading());
+        int rate = conductorRate(level, pos, state);
+        if (rate > 0) {
+            if (exceedsLimit(level, pos)) return Component.translatable("meter.exora.limit_fault");
+            return Component.translatable("utility.exora.probe.line", grid(level).previous.getOrDefault(pos, 0), rate);
+        }
+        IEnergyStorage port = endpoint(level, pos, side);
+        if (port == null) return null;
+        return Component.translatable("utility.exora.probe.device", port.getEnergyStored(), port.getMaxEnergyStored(),
+                port.canReceive() ? port.receiveEnergy(REINFORCED_RATE, true) : 0,
+                port.canExtract() ? port.extractEnergy(REINFORCED_RATE, true) : 0);
+    }
+
+    static int branchDemand(ServerLevel level, BlockPos fuse, Direction side, int stopAt) {
+        var boundary = probeSide(level, fuse, side);
+        int demand = 0;
+        Set<BlockPos> seen = new HashSet<>();
+        for (Boundary endpoint : boundary) {
+            if (seen.contains(endpoint.device)) continue;
+            IEnergyStorage device = endpoint(level, endpoint.device, endpoint.face);
+            if (device == null || !device.canReceive()) continue;
+            int request = device.receiveEnergy(stopAt - demand, true);
+            if (request <= 0) continue;
+            seen.add(endpoint.device);
+            demand += request;
+            if (demand >= stopAt) break;
+        }
+        return demand;
+    }
+
+    static boolean hasSupply(ServerLevel level, BlockPos fuse, Direction side) {
+        for (Boundary connection : probeSide(level, fuse, side)) {
+            IEnergyStorage device = endpoint(level, connection.device, connection.face);
+            if (device != null && device.canExtract() && device.extractEnergy(1, true) > 0) return true;
+        }
+        return false;
+    }
+
+    private static List<Boundary> probeSide(ServerLevel level, BlockPos fuse, Direction side) {
+        BlockPos neighbor = fuse.relative(side);
+        BlockState state = loadedState(level, neighbor);
+        if (state == null || state.isAir()) return List.of();
+        Direction face = side.getOpposite();
+        if (conductorRate(state) <= 0) return List.of(new Boundary(fuse, neighbor, face));
+        if (!allowsFace(state, face)) return List.of();
+        Segment segment = discover(level, neighbor, Map.of(), fuse);
+        return segment == null ? List.of() : segment.boundaries;
+    }
+
     private record Boundary(BlockPos cable, BlockPos device, Direction face) {}
     private record Node(BlockPos parent, int rate) {}
     private record Segment(Map<BlockPos, Node> nodes, List<Boundary> boundaries) {}
 
     private static Segment discover(ServerLevel level, BlockPos root, Map<BlockPos, Integer> throughput) {
+        return discover(level, root, throughput, null);
+    }
+
+    private static Segment discover(ServerLevel level, BlockPos root, Map<BlockPos, Integer> throughput, BlockPos excluded) {
         Map<BlockPos, Node> nodes = new HashMap<>();
         ArrayDeque<BlockPos> pending = new ArrayDeque<>();
         List<Boundary> boundaries = new ArrayList<>();
         pending.add(root);
-        nodes.put(root, new Node(null, conductorRate(loadedState(level, root))));
+        nodes.put(root, new Node(null, conductorRate(level, root, loadedState(level, root))));
         while (!pending.isEmpty()) {
             BlockPos pos = pending.removeFirst();
             BlockState state = loadedState(level, pos);
             for (Direction direction : Direction.values()) {
                 if (!allowsFace(state, direction)) continue;
                 BlockPos neighbor = pos.relative(direction);
+                if (neighbor.equals(excluded)) continue;
                 BlockState neighborState = loadedState(level, neighbor);
                 if (neighborState == null || neighborState.isAir()) continue;
-                int rate = conductorRate(neighborState);
+                int rate = conductorRate(level, neighbor, neighborState);
                 Direction face = direction.getOpposite();
                 if (rate == 0) {
                     boundaries.add(new Boundary(pos, neighbor, face));
@@ -201,7 +307,7 @@ public final class LocalPowerGrid {
             boolean externalOnly) {
         if (amount <= 0 || routing) return 0;
         BlockState state = loadedState(level, root);
-        if (conductorRate(state) <= used.getOrDefault(root, 0) || !allowsFace(state, side)) return 0;
+        if (conductorRate(level, root, state) <= used.getOrDefault(root, 0) || !allowsFace(state, side)) return 0;
         // Check the full loaded topology even when a bottleneck would hide an oversized component.
         Segment segment = discover(level, root, Map.of());
         if (segment == null) return 0;
@@ -251,10 +357,11 @@ public final class LocalPowerGrid {
         BlockPos downstream = boundary.device;
         for (BlockPos p = boundary.cable; p != null; p = segment.nodes.get(p).parent) {
             used.merge(p, accepted, Integer::sum);
-            if (level.getBlockEntity(p) instanceof PowerMeterEntity meter) {
-                BlockPos parent = segment.nodes.get(p).parent;
-                meter.record(accepted, push ? downstream : parent == null ? caller : parent);
-            }
+            BlockPos parent = segment.nodes.get(p).parent;
+            BlockPos towards = push ? downstream : parent == null ? caller : parent;
+            BlockEntity instrument = level.getBlockEntity(p);
+            if (instrument instanceof PowerMeterEntity meter) meter.record(accepted, towards);
+            if (instrument instanceof FuseBoxEntity fuse) fuse.recordFlow(towards);
             downstream = p;
         }
     }

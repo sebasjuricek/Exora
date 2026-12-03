@@ -12,6 +12,8 @@ import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import exora.energy.ElectricalBlocks;
+import exora.energy.UtilityBlocks;
+import exora.equipment.ElectricalEquipment;
 import exora.industry.ElectricPressRecipe;
 import exora.industry.ElectricalMachines;
 import exora.industry.PressingRecipe;
@@ -78,6 +80,14 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.POWER_METER.get()), Component.translatable("jei.exora.power_meter.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.REINFORCED_CABLE.get()), Component.translatable("jei.exora.reinforced_cable.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalMaterials.ASH.get()), Component.translatable("jei.exora.ash.info"));
+        utilityInfo(registration, UtilityBlocks.BANK.get(), "battery_bank");
+        utilityInfo(registration, UtilityBlocks.DOCK.get(), "charging_dock");
+        utilityInfo(registration, UtilityBlocks.SWITCH.get(), "disconnect_switch");
+        utilityInfo(registration, UtilityBlocks.FUSE_BOX.get(), "fuse_box");
+        utilityInfo(registration, ElectricalEquipment.BATTERY_CELL.get(), "battery_cell");
+        utilityInfo(registration, ElectricalEquipment.PORTABLE_BATTERY.get(), "portable_battery");
+        utilityInfo(registration, ElectricalEquipment.WORK_LIGHT.get(), "rechargeable_work_light");
+        utilityInfo(registration, ElectricalEquipment.FIELD_METER.get(), "field_meter");
         registration.addRecipes(PRESSING, level.getRecipeManager().getAllRecipesFor(WorkshopMachines.PRESSING.get()));
         registration.addRecipes(ELECTRIC_PRESSING, level.getRecipeManager().getAllRecipesFor(ElectricalMachines.PRESSING.get()));
         registration.addItemStackInfo(new ItemStack(ElectricalMachines.ELECTRIC_PRESS.get()),
@@ -88,6 +98,10 @@ public final class ExoraJeiPlugin implements IModPlugin {
                 Component.translatable("jei.exora.pressing.info"));
         registration.addItemStackInfo(new ItemStack(WorkshopMachines.HAND_CRANK.get()),
                 Component.translatable("jei.exora.crank.info"));
+    }
+
+    private static void utilityInfo(IRecipeRegistration registration, net.minecraft.world.level.ItemLike item, String id) {
+        registration.addItemStackInfo(new ItemStack(item), Component.translatable("jei.exora." + id + ".info"));
     }
 
     @Override

@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "exora:block/work_light_marker"
+    },
+    "facing=down": {
+      "model": "exora:block/work_light_marker",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "exora:block/work_light_marker",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "exora:block/work_light_marker",
+      "x": 90,
+      "y": 270
+    },
+    "facing=south": {
+      "model": "exora:block/work_light_marker",
+      "x": 90,
+      "y": 0
+    },
+    "facing=west": {
+      "model": "exora:block/work_light_marker",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "EB ",
+    " K "
+  ],
+  "key": {
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "B": {
+      "item": "exora:basic_circuit"
+    },
+    "K": {
+      "item": "exora:formed_case"
+    }
+  },
+  "result": {
+    "id": "exora:charging_dock"
+  }
+}

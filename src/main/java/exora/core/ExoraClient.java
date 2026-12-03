@@ -2,6 +2,13 @@ package exora.core;
 
 import exora.energy.client.HandCrankRenderer;
 import exora.energy.ElectricalBlocks;
+import exora.energy.UtilityBlocks;
+import exora.energy.client.UtilityScreen;
+import exora.energy.client.DockStockRenderer;
+import exora.equipment.ElectricalEquipment;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import exora.energy.client.DynamoRenderer;
 import exora.energy.client.DynamoScreen;
 import exora.industry.ElectricalMachines;
@@ -25,6 +32,16 @@ public final class ExoraClient {
     private ExoraClient() {}
 
     @SubscribeEvent
+    public static void itemProperties(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            var id = ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "charge");
+            for (var item : java.util.List.of(ElectricalEquipment.BATTERY_CELL.get(), ElectricalEquipment.PORTABLE_BATTERY.get(),
+                    ElectricalEquipment.WORK_LIGHT.get(), ElectricalEquipment.FIELD_METER.get()))
+                ItemProperties.register(item, id, (stack, level, entity, seed) -> item.charge(stack) / (float) item.capacity());
+        });
+    }
+
+    @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
         event.register(MechanicalPressRenderer.RAM_MODEL);
@@ -45,6 +62,9 @@ public final class ExoraClient {
         event.register(ProductionMachines.FURNACE_MENU.get(), MachineScreen::new);
         event.register(ProductionMachines.MILL_MENU.get(), MachineScreen::new);
         event.register(ProductionMachines.BENCH_MENU.get(), MachineScreen::new);
+        event.register(UtilityBlocks.BANK_MENU.get(), UtilityScreen::new);
+        event.register(UtilityBlocks.DOCK_MENU.get(), UtilityScreen::new);
+        event.register(UtilityBlocks.FUSE_MENU.get(), UtilityScreen::new);
     }
 
     @SubscribeEvent
@@ -55,5 +75,6 @@ public final class ExoraClient {
         event.registerBlockEntityRenderer(ElectricalMachines.PRESS_ENTITY.get(), ElectricPressRenderer::new);
         event.registerBlockEntityRenderer(ElectricalBlocks.GENERATOR_ENTITY.get(), context -> new MachineMotionRenderer<>(true));
         event.registerBlockEntityRenderer(ProductionMachines.ENTITY.get(), context -> new MachineMotionRenderer<>(false));
+        event.registerBlockEntityRenderer(UtilityBlocks.DOCK_ENTITY.get(), DockStockRenderer::new);
     }
 }

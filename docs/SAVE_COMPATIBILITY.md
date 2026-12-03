@@ -10,6 +10,8 @@ Electrical Phase A adds new device IDs, `exora:dynamo` and `exora:electric_press
 
 Phase B extends the Electric Press inventory with a fitting slot. Phase A input and output slot IDs and in-flight blank, output, energy and progress fields retain their meaning. The new slot loads empty for older presses. Coal burn time and reserve, manufacturing orders and workbench selection, and the meter’s last reading and peak are saved on their respective blocks. Cable transfer and recent meter averages reset on reload.
 
+Phase C adds FE to rechargeable item components and saves the Battery Bank's stationary reserve, tray contents and settings on the block entity. Charging Docks save their inserted item and mode. Fuse Boxes save the cartridge, timer, settings and latched trip. Terminal orientation lives in block state. Removing a charged bank returns the tray items with their charge. The fixed reserve belongs to the placed bank. Disconnects and cables store no FE. Phase A and B saves need no migration for these additions.
+
 Patchouli is optional. A guidebook uses a Patchouli-owned item and needs Patchouli on both sides of a multiplayer game.
 
 A disposable world from the old Electrical build opened with the new Workshop. The loader logged removed registry IDs and skipped the old Electrical blocks, block entities and circuit item. Keep a backup if your world uses that build. A saved legacy press job is also exercised by the server tests.

@@ -64,6 +64,12 @@ The Coal Generator and Dynamo share post-tick dispatch. Native consumers pull on
 
 The Electric Furnace, Wire Mill and Electronics Workbench share a saved-order implementation and menu layout. The furnace reads vanilla smelting results at a fixed FE cost. The other two use data-driven recipes with explicit counts, with a shared recipe selector at the Workbench. Work orders snapshot exact inputs, output, recipe ID, FE cost and progress. The Electric Press extends its original format with a fitting and a recipe ID. Rendering and optional JEI stay in their client-side adapters.
 
+### Local utility and storage
+
+The Battery Bank extends the existing FE buffer with one shared input and output allowance. It treats local pack exchange as a real transfer and reserves stationary energy for its trays. The Charging Dock is a sided adapter to the inserted item's NeoForge energy capability and owns no second FE pool. Item charge persists and syncs as a data component. Both devices publish as backup sources after the primary generators.
+
+The existing grid treats closed switches and armed fuses as two-sided conductors. Physical cable arms still show the connected terminals on open controls. A fuse probes the two loaded sides before native dispatch. It checks upstream supply separately from downstream requested load, so ordinary cable throughput saturation does not masquerade as demand. The fuse snapshots configuration, overload count, cartridge and trip state. Phase B production menus share their slot and control-validation code with the Phase C devices. This preserves existing processor layouts and makes the new service trays accessible through the same click and inventory rules.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BKB",
+    " I "
+  ],
+  "key": {
+    "B": {
+      "type": "neoforge:components",
+      "items": "exora:battery_cell",
+      "components": {
+        "exora:charge": 0
+      }
+    },
+    "K": {
+      "item": "exora:formed_case"
+    },
+    "I": {
+      "item": "exora:insulated_cable"
+    }
+  },
+  "result": {
+    "id": "exora:portable_battery"
+  }
+}

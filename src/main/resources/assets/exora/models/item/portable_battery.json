@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exora:item/portable_battery"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exora:charge": 0.001
+      },
+      "model": "exora:item/portable_battery_1"
+    },
+    {
+      "predicate": {
+        "exora:charge": 0.5
+      },
+      "model": "exora:item/portable_battery_2"
+    },
+    {
+      "predicate": {
+        "exora:charge": 0.95
+      },
+      "model": "exora:item/portable_battery_3"
+    }
+  ]
+}

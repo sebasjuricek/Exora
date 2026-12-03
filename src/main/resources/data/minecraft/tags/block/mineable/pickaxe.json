@@ -8,6 +8,10 @@
     "exora:wire_mill",
     "exora:electronics_workbench",
     "exora:power_meter",
-    "exora:reinforced_cable"
+    "exora:reinforced_cable",
+    "exora:battery_bank",
+    "exora:charging_dock",
+    "exora:disconnect_switch",
+    "exora:fuse_box"
   ]
 }

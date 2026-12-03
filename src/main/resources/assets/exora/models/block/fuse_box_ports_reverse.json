@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/electrical_iron",
+    "out": "exora:block/utility_flow_out"
+  },
+  "elements": [
+    {"from": [2.9, 10.38, 3.12], "to": [4.5, 11.48, 3.12], "faces": {"north": {"texture": "#out", "uv": [0, 0, 16, 16]}}},
+    {"from": [11.5, 10.38, 3.12], "to": [13.1, 11.48, 3.12], "faces": {"north": {"texture": "#out", "uv": [0, 0, 16, 16]}}}
+  ]
+}

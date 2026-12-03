@@ -1,0 +1,44 @@
+package exora.equipment;
+
+import com.mojang.serialization.Codec;
+import exora.core.Exora;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ElectricalEquipment {
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
+            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, Exora.MOD_ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Exora.MOD_ID);
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGE =
+            COMPONENTS.register("charge", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    public static final DeferredItem<RechargeableItem> BATTERY_CELL =
+            ITEMS.register("battery_cell", () -> new RechargeableItem(RechargeableItem.Kind.CELL, properties()));
+    public static final DeferredItem<RechargeableItem> PORTABLE_BATTERY =
+            ITEMS.register("portable_battery", () -> new RechargeableItem(RechargeableItem.Kind.PACK, properties()));
+    public static final DeferredItem<RechargeableItem> WORK_LIGHT =
+            ITEMS.register("rechargeable_work_light", () -> new RechargeableItem(RechargeableItem.Kind.LIGHT, properties()));
+    public static final DeferredItem<RechargeableItem> FIELD_METER =
+            ITEMS.register("field_meter", () -> new RechargeableItem(RechargeableItem.Kind.METER, properties()));
+
+    private ElectricalEquipment() {}
+    private static Item.Properties properties() { return new Item.Properties().stacksTo(1).component(CHARGE.get(), 0); }
+
+    public static void register(IEventBus bus) {
+        COMPONENTS.register(bus);
+        ITEMS.register(bus);
+        bus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ignored) -> ((RechargeableItem) stack.getItem()).energy(stack),
+                BATTERY_CELL.get(), PORTABLE_BATTERY.get(), WORK_LIGHT.get(), FIELD_METER.get()));
+    }
+}

@@ -7,12 +7,18 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 public final class PowerBuffer extends EnergyStorage {
     private final LongSupplier clock;
     private final Runnable onChange;
+    private final boolean sharedRate;
     private long tick = Long.MIN_VALUE;
     private int received;
     private int extracted;
 
     public PowerBuffer(int capacity, int receive, int extract, LongSupplier clock, Runnable onChange) {
+        this(capacity, receive, extract, false, clock, onChange);
+    }
+
+    public PowerBuffer(int capacity, int receive, int extract, boolean sharedRate, LongSupplier clock, Runnable onChange) {
         super(capacity, receive, extract);
+        this.sharedRate = sharedRate;
         this.clock = clock;
         this.onChange = onChange;
     }
@@ -29,7 +35,7 @@ public final class PowerBuffer extends EnergyStorage {
     @Override
     public int receiveEnergy(int amount, boolean simulate) {
         refreshRate();
-        int moved = super.receiveEnergy(Math.max(0, Math.min(amount, maxReceive - received)), simulate);
+        int moved = super.receiveEnergy(Math.max(0, Math.min(amount, maxReceive - received - (sharedRate ? extracted : 0))), simulate);
         if (!simulate && moved > 0) {
             received += moved;
             onChange.run();
@@ -40,7 +46,7 @@ public final class PowerBuffer extends EnergyStorage {
     @Override
     public int extractEnergy(int amount, boolean simulate) {
         refreshRate();
-        int moved = super.extractEnergy(Math.max(0, Math.min(amount, maxExtract - extracted)), simulate);
+        int moved = super.extractEnergy(Math.max(0, Math.min(amount, maxExtract - extracted - (sharedRate ? received : 0))), simulate);
         if (!simulate && moved > 0) {
             extracted += moved;
             onChange.run();

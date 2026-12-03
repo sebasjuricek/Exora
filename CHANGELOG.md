@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Implemented Electrical Phase C. Store power in a configurable Battery Bank, charge cells and portable packs, isolate and protect branches, and use rechargeable work lights and field meters. Includes original utility models, live panels, JEI recipes and Patchouli guides. [Electrical Phase C](docs/ages/02-electrical.md#phase-c-local-utility-and-storage)
+
 - Implemented Electrical Phase B repeat production. Run a Coal Generator, Electric Furnace, Wire Mill and Electronics Workbench, form cases and contacts at the Electric Press, and meter flow through mixed Local and Reinforced Cable. Added component recipes, stocked trays, original models with working machinery, optional JEI recipes and Patchouli walkthroughs. [Electrical Phase B](docs/ages/02-electrical.md#phase-b-repeat-production)
 
 - Implemented Electrical Phase A. Shape wire and ceramic insulators with the Workshop Hammer, then build a hand-cranked Dynamo, Local Cable and Electric Press. The press makes iron and copper plates with Forge Energy and keeps its in-flight work across interruptions. Includes optional JEI recipes and a Patchouli circuit guide. [Electrical Phase A](docs/ages/02-electrical.md#phase-a-first-local-circuit)

@@ -1,6 +1,8 @@
 package exora.core;
 
 import exora.energy.ElectricalBlocks;
+import exora.energy.UtilityBlocks;
+import exora.equipment.ElectricalEquipment;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
@@ -54,6 +56,14 @@ public final class ExoraCreativeTab {
                         output.accept(ElectricalMaterials.ELECTRIC_MOTOR.get());
                         output.accept(ElectricalMaterials.FUSE_CARTRIDGE.get());
                         output.accept(ElectricalMaterials.ASH.get());
+                        output.accept(UtilityBlocks.BANK.get());
+                        output.accept(ElectricalEquipment.BATTERY_CELL.get());
+                        output.accept(ElectricalEquipment.PORTABLE_BATTERY.get());
+                        output.accept(UtilityBlocks.DOCK.get());
+                        output.accept(UtilityBlocks.SWITCH.get());
+                        output.accept(UtilityBlocks.FUSE_BOX.get());
+                        output.accept(ElectricalEquipment.WORK_LIGHT.get());
+                        output.accept(ElectricalEquipment.FIELD_METER.get());
                     })
                     .build());
 

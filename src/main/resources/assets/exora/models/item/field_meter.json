@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exora:item/field_meter"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exora:charge": 0.001
+      },
+      "model": "exora:item/field_meter_1"
+    },
+    {
+      "predicate": {
+        "exora:charge": 0.5
+      },
+      "model": "exora:item/field_meter_2"
+    },
+    {
+      "predicate": {
+        "exora:charge": 0.95
+      },
+      "model": "exora:item/field_meter_3"
+    }
+  ]
+}

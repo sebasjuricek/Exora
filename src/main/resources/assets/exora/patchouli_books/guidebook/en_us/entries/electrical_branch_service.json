@@ -1,0 +1,30 @@
+{
+  "category": "exora:electrical",
+  "name": "Branch protection",
+  "icon": "exora:fuse_box",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:disconnect_switch",
+      "recipe2": "exora:fuse_box"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Disconnect Switch opens or closes one horizontal line with an empty hand. Put the two side terminals inline. The raised lever leaves the branch isolated and the flat lever reconnects it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:fuse_cartridge",
+      "text": "The Electronics Workbench makes a Fuse Cartridge from a Ceramic Insulator, Electrical Contact, redstone and iron nugget for 480 FE. Install one in the Fuse Box to arm it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Set the supply side, threshold and delay. The panel shows the connected loads' requested FE/t before line limits. If an energized branch stays above the threshold for the full delay, the fuse is consumed and the line opens. Keep generator and loads on their indicated sides."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Correct the branch by reducing demand or selecting a suitable limit. Fit a fresh cartridge and use Reset. An ordinary cable bottleneck still limits transfer. A comparator reads 15 while the fuse box is tripped."
+    }
+  ]
+}

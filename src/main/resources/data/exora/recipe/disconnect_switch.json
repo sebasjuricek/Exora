@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "EIE"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "I": {
+      "item": "exora:insulated_cable"
+    }
+  },
+  "result": {
+    "id": "exora:disconnect_switch"
+  }
+}
