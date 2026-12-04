@@ -1,6 +1,8 @@
 package exora.core;
 
 import exora.energy.ElectricalBlocks;
+import exora.energy.UtilityBlocks;
+import exora.equipment.ElectricalEquipment;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
@@ -22,6 +24,8 @@ public final class Exora {
         ElectricalBlocks.register(modBus);
         ElectricalMachines.register(modBus);
         ProductionMachines.register(modBus);
+        ElectricalEquipment.register(modBus);
+        UtilityBlocks.register(modBus);
         ExoraCreativeTab.register(modBus);
     }
 }

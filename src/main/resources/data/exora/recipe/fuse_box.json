@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "RBR",
+    " K "
+  ],
+  "key": {
+    "T": {
+      "item": "exora:ceramic_insulator"
+    },
+    "R": {
+      "item": "exora:reinforced_cable"
+    },
+    "B": {
+      "item": "exora:control_relay"
+    },
+    "K": {
+      "item": "exora:formed_case"
+    }
+  },
+  "result": {
+    "id": "exora:fuse_box"
+  }
+}

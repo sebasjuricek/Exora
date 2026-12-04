@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phase A includes sided FE ports and bufferless Local Cable. Additional sources and storage remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
+**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phases A–C include sided FE ports, bufferless cable, coal generation, diagnostics, batteries and branch protection. Steam and later sources remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 
@@ -19,7 +19,7 @@ Power starts with visible motion and develops into systems that can serve differ
 - Aim a Hand Crank at a Mechanical Press. Each valid action transfers bounded work to the selected output face. The press displays recipe progress and stalls when motion stops. Cranking a blocked machine leaves its inventory unchanged. The crank's arm and handle turn a quarter revolution on each accepted stroke while its mount and axle stay fixed; the angle is visual and starts at rest after a reload.
 - The Dynamo converts 80 FE per accepted Hand Crank stroke, with an eight-tick cooldown, 1,600 FE reserve and up to 16 FE/t from the rear port. The Electric Press receives up to 16 FE/t at its rear. Local Cable transports up to 32 FE/t per block across all branches and refuses routes in loaded components larger than 256 cables. [Electrical specification](../ages/02-electrical.md)
 - An inline meter measures actual electrical transfer. The diagnostic is useful on a generator or machine line at any time.
-- Once a Battery Bank is available, fit it with Battery Cells and place it beside intermittent loads. A player can instead keep a second mechanical drive as a backup. Buffers report stored energy and current transfer separately.
+- Fit a Battery Bank with Battery Cells or Portable Batteries and place it beside intermittent loads. Configure its separate input and output, then set a reserve for local charging. A fuse isolates sustained requested load above its selected threshold, and a disconnect isolates a line by hand. A player can instead keep a second mechanical drive as a backup. Buffers report stored energy and current transfer separately.
 
 ## Industrial grids and local conversion
 

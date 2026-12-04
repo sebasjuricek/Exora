@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "KBK",
+    " P "
+  ],
+  "key": {
+    "T": {
+      "item": "exora:ceramic_insulator"
+    },
+    "P": {
+      "item": "exora:capacitor"
+    },
+    "K": {
+      "item": "exora:formed_case"
+    },
+    "B": {
+      "item": "exora:basic_circuit"
+    }
+  },
+  "result": {
+    "id": "exora:battery_bank"
+  }
+}

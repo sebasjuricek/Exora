@@ -1,6 +1,6 @@
 {
   "name": "II · Electrical",
-  "description": "Build a hand-powered circuit, then run metered coal power and repeat production.",
+  "description": "Build a hand-powered circuit, a repeat-production shop, and a local storage and utility grid.",
   "icon": "exora:dynamo",
   "sortnum": 1
 }

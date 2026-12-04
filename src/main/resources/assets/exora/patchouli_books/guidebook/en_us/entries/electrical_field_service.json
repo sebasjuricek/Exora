@@ -1,0 +1,23 @@
+{
+  "category": "exora:electrical",
+  "name": "Field service",
+  "icon": "exora:field_meter",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:rechargeable_work_light",
+      "recipe2": "exora:field_meter"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:rechargeable_work_light",
+      "text": "Charge it at the dock. Use it on a block with air beside it to set a temporary beacon. It emits level 12 light for 20 seconds. A successful placement costs 200 FE. The light expires on its own."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:field_meter",
+      "text": "Use on a cable, meter, fuse box, or sided device port. Each successful reading costs 20 FE. Sneak-use to avoid opening a machine panel. Inspect an idle line to tell it apart from a charged reserve or a tripped fuse."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/electrical_iron",
+    "dark": "exora:block/bank_segment_dark"
+  },
+  "elements": [
+    {"from": [3.23, 9.43, 0.68], "to": [5.33, 10.98, 0.68], "faces": {"north": {"texture": "#dark", "uv": [0, 0, 16, 16]}}},
+    {"from": [5.779999999999999, 9.43, 0.68], "to": [7.88, 10.98, 0.68], "faces": {"north": {"texture": "#dark", "uv": [0, 0, 16, 16]}}},
+    {"from": [8.33, 9.43, 0.68], "to": [10.43, 10.98, 0.68], "faces": {"north": {"texture": "#dark", "uv": [0, 0, 16, 16]}}},
+    {"from": [10.879999999999999, 9.43, 0.68], "to": [12.98, 10.98, 0.68], "faces": {"north": {"texture": "#dark", "uv": [0, 0, 16, 16]}}}
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports_reverse"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports_reverse",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports_reverse",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_ports_reverse",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_armed"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_armed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_armed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_armed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_blown"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_blown",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_blown",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/fuse_box_blown",
+        "y": 270
+      }
+    }
+  ]
+}

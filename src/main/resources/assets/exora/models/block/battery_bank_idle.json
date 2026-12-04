@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/electrical_iron",
+    "off": "exora:block/utility_standby"
+  },
+  "elements": [
+    {"from": [7.14, 7.5, 0.83], "to": [8.86, 8.24, 0.83], "faces": {"north": {"texture": "#off", "uv": [0, 0, 16, 16]}}}
+  ]
+}

@@ -63,7 +63,7 @@ public final class LocalCableBlock extends Block {
         for (var entry : CONNECTIONS.entrySet()) {
             Direction side = entry.getKey();
             BlockPos neighbor = pos.relative(side);
-            state = state.setValue(entry.getValue(), LocalPowerGrid.endpoint(level, neighbor, side.getOpposite()) != null);
+            state = state.setValue(entry.getValue(), LocalPowerGrid.physicalTerminal(level, neighbor, side.getOpposite()));
         }
         return state;
     }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "PB ",
+    " C "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "exora:copper_pressed_plate"
+    },
+    "B": {
+      "item": "exora:basic_circuit"
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "exora:battery_cell",
+      "components": {
+        "exora:charge": 0
+      }
+    }
+  },
+  "result": {
+    "id": "exora:rechargeable_work_light"
+  }
+}

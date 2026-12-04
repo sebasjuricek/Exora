@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/electrical_iron",
+    "beam": "exora:block/press_iron",
+    "ceramic": "exora:block/electrical_ceramic",
+    "copper": "exora:block/crank_copper",
+    "stone": "exora:block/press_stone",
+    "switch": "exora:block/switch_wood",
+    "wood": "exora:block/press_timber"
+  },
+  "elements": [
+    {"from": [0, 0, 3], "to": [16, 1.35, 13], "faces": {"north": {"texture": "#stone"}, "east": {"texture": "#stone"}, "south": {"texture": "#stone"}, "west": {"texture": "#stone"}, "up": {"texture": "#stone"}, "down": {"texture": "#stone"}}},
+    {"from": [0.25, 1.35, 3.25], "to": [15.75, 2.55, 12.75], "faces": {"north": {"texture": "#wood"}, "east": {"texture": "#wood"}, "south": {"texture": "#wood"}, "west": {"texture": "#wood"}, "up": {"texture": "#wood"}, "down": {"texture": "#wood"}}},
+    {"from": [0.45, 2.55, 3.45], "to": [15.55, 3.55, 12.55], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [1.8, 3.55, 4.2], "to": [14.2, 6.3, 11.8], "faces": {"north": {"texture": "#switch"}, "east": {"texture": "#switch"}, "south": {"texture": "#switch"}, "west": {"texture": "#switch"}, "up": {"texture": "#switch"}, "down": {"texture": "#switch"}}},
+    {"from": [2.5, 6.3, 5.1], "to": [5.65, 8.3, 10.9], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [10.35, 6.3, 5.1], "to": [13.5, 8.3, 10.9], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [3.2, 8.3, 6.0], "to": [5.35, 9.3, 10.0], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"from": [10.65, 8.3, 6.0], "to": [12.8, 9.3, 10.0], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"from": [2.4, 4.1, 3.98], "to": [13.6, 5.95, 4.53], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [0, 4.95, 6.2], "to": [1.15, 8.35, 9.8], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"from": [0.9, 4.1000000000000005, 5.45], "to": [3.15, 9.2, 10.55], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [2.7, 4.5, 5.85], "to": [3.5, 8.8, 10.15], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [12.5, 4.5, 5.85], "to": [13.3, 8.8, 10.15], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [12.85, 4.1000000000000005, 5.45], "to": [15.1, 9.2, 10.55], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [14.85, 4.95, 6.2], "to": [16.0, 8.35, 9.8], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}}
+  ]
+}

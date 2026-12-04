@@ -1,0 +1,57 @@
+{
+  "category": "exora:electrical",
+  "name": "Stored power",
+  "icon": "exora:battery_bank",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Make a Battery Bank and Charging Dock from the parts produced by your Electrical workshop. The bank stores 32,000 FE. Face its front panel when placing it so the side terminals sit in line."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:battery_bank",
+      "recipe2": "exora:charging_dock"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "A charged outpost",
+      "enable_visualize": false,
+      "text": "The bank takes power from the left and exports it on the right. Wire the dock's rear terminal to the output run.",
+      "multiblock": {
+        "pattern": [
+          [
+            "GL0LC"
+          ]
+        ],
+        "mapping": {
+          "G": "exora:coal_generator[facing=west]",
+          "L": "exora:local_cable[west=true,east=true]",
+          "0": "exora:battery_bank[facing=south,reversed=false]",
+          "C": "exora:charging_dock[facing=east]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Swap the bank terminals in its panel if the shop faces the other way. Set a reserve of 0, 1,600, 4,000, or 8,000 FE to keep charge for the local trays. Both line ports and both battery trays share 64 FE/t. Redstone pauses all transfer."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:battery_cell",
+      "text": "At the Electronics Workbench select Battery Cell. Load a Formed Case, Capacitor, Ceramic Insulator, and Electrical Contact in order. For 960 FE the bench makes one empty 4,000 FE cell."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:portable_battery"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Two empty cells make a sealed 8,000 FE Portable Battery. The dock charges one item at up to 32 FE/t. Use Grid supply to send up to 16 FE/t back through the rear port. A bank can charge or drain packs in its two trays."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A hopper above a dock inserts chargeable items. The bottom hopper waits for a full charge by default. Select any charge for partial export. You can always retrieve the item by hand. The charge goes with the item."
+    }
+  ]
+}

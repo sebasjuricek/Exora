@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/electrical_iron",
+    "armed": "exora:block/utility_armed",
+    "ceramic": "exora:block/electrical_ceramic",
+    "copper": "exora:block/crank_copper",
+    "wood": "exora:block/press_timber"
+  },
+  "elements": [
+    {"from": [4.37, 7.14, 1.97], "to": [11.65, 8.69, 2.92], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [4.35, 7, 1.78], "to": [5.8, 8.9, 2.98], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"from": [10.2, 7, 1.78], "to": [11.65, 8.9, 2.98], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"from": [7.65, 7.14, 1.85], "to": [8.35, 8.69, 3.05], "faces": {"north": {"texture": "#wood"}, "east": {"texture": "#wood"}, "south": {"texture": "#wood"}, "west": {"texture": "#wood"}, "up": {"texture": "#wood"}, "down": {"texture": "#wood"}}},
+    {"from": [6.8, 10.65, 3.15], "to": [9.2, 11.87, 3.15], "faces": {"north": {"texture": "#armed", "uv": [0, 0, 16, 16]}}}
+  ]
+}
