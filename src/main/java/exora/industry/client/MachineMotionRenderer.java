@@ -18,6 +18,7 @@ public final class MachineMotionRenderer<T extends BlockEntity> implements Block
     public static final ModelResourceLocation FAN = model("coal_generator");
     public static final ModelResourceLocation DRUM = model("wire_mill");
     public static final ModelResourceLocation ACTUATOR = model("electronics_workbench");
+    public static final ModelResourceLocation JAW = model("ore_crusher");
     private final boolean generator;
 
     public MachineMotionRenderer(boolean generator) { this.generator = generator; }
@@ -31,6 +32,7 @@ public final class MachineMotionRenderer<T extends BlockEntity> implements Block
         var kind = generator ? null : ((ProductionBlock) state.getBlock()).kind();
         if (kind == ProductionBlock.Kind.FURNACE || entity.getLevel() == null) return;
         boolean lit = state.getValue(BlockStateProperties.LIT);
+        if (kind == ProductionBlock.Kind.CRUSHER && !lit) return;
         var layer = RenderType.solid();
         var minecraft = Minecraft.getInstance();
 
@@ -45,6 +47,10 @@ public final class MachineMotionRenderer<T extends BlockEntity> implements Block
         } else if (kind == ProductionBlock.Kind.MILL) {
             movingPart = DRUM;
             if (lit) rotate(pose, Axis.XP, -ticks(entity, partialTick, 20) * 18, 0, 8.0 / 16, 6.7 / 16);
+        } else if (kind == ProductionBlock.Kind.CRUSHER) {
+            movingPart = JAW;
+            double phase = ticks(entity, partialTick, 8) * Math.PI / 4;
+            pose.translate(0, -(1 - Math.cos(phase)) * 0.09, 0);
         } else {
             movingPart = ACTUATOR;
             if (lit) {

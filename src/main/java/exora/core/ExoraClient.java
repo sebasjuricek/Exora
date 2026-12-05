@@ -3,6 +3,11 @@ package exora.core;
 import exora.energy.client.HandCrankRenderer;
 import exora.energy.ElectricalBlocks;
 import exora.energy.UtilityBlocks;
+import exora.energy.SteamWorks;
+import exora.energy.client.SteamScreen;
+import exora.energy.client.SteamMotionRenderer;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import exora.energy.client.UtilityScreen;
 import exora.energy.client.DockStockRenderer;
 import exora.equipment.ElectricalEquipment;
@@ -42,6 +47,15 @@ public final class ExoraClient {
     }
 
     @SubscribeEvent
+    public static void fluidAppearance(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(new IClientFluidTypeExtensions() {
+            private final ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/steam_vapor");
+            @Override public ResourceLocation getStillTexture() { return sprite; }
+            @Override public ResourceLocation getFlowingTexture() { return sprite; }
+        }, SteamWorks.STEAM_TYPE.get());
+    }
+
+    @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
         event.register(MechanicalPressRenderer.RAM_MODEL);
@@ -50,6 +64,9 @@ public final class ExoraClient {
         event.register(MachineMotionRenderer.FAN);
         event.register(MachineMotionRenderer.DRUM);
         event.register(MachineMotionRenderer.ACTUATOR);
+        event.register(MachineMotionRenderer.JAW);
+        event.register(SteamMotionRenderer.FLYWHEEL);
+        event.register(SteamMotionRenderer.IMPELLER);
     }
 
     @SubscribeEvent
@@ -62,6 +79,10 @@ public final class ExoraClient {
         event.register(ProductionMachines.FURNACE_MENU.get(), MachineScreen::new);
         event.register(ProductionMachines.MILL_MENU.get(), MachineScreen::new);
         event.register(ProductionMachines.BENCH_MENU.get(), MachineScreen::new);
+        event.register(ProductionMachines.CRUSHER_MENU.get(), MachineScreen::new);
+        event.register(SteamWorks.BOILER_MENU.get(), SteamScreen::new);
+        event.register(SteamWorks.ENGINE_MENU.get(), SteamScreen::new);
+        event.register(SteamWorks.PUMP_MENU.get(), SteamScreen::new);
         event.register(UtilityBlocks.BANK_MENU.get(), UtilityScreen::new);
         event.register(UtilityBlocks.DOCK_MENU.get(), UtilityScreen::new);
         event.register(UtilityBlocks.FUSE_MENU.get(), UtilityScreen::new);
@@ -76,5 +97,9 @@ public final class ExoraClient {
         event.registerBlockEntityRenderer(ElectricalBlocks.GENERATOR_ENTITY.get(), context -> new MachineMotionRenderer<>(true));
         event.registerBlockEntityRenderer(ProductionMachines.ENTITY.get(), context -> new MachineMotionRenderer<>(false));
         event.registerBlockEntityRenderer(UtilityBlocks.DOCK_ENTITY.get(), DockStockRenderer::new);
+        event.registerBlockEntityRenderer(SteamWorks.ENGINE_ENTITY.get(),
+                context -> new SteamMotionRenderer<>(SteamMotionRenderer.FLYWHEEL, 8.25, 12));
+        event.registerBlockEntityRenderer(SteamWorks.PUMP_ENTITY.get(),
+                context -> new SteamMotionRenderer<>(SteamMotionRenderer.IMPELLER, 8, 8));
     }
 }

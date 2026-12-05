@@ -12,6 +12,8 @@ Phase B extends the Electric Press inventory with a fitting slot. Phase A input 
 
 Phase C adds FE to rechargeable item components and saves the Battery Bank's stationary reserve, tray contents and settings on the block entity. Charging Docks save their inserted item and mode. Fuse Boxes save the cartridge, timer, settings and latched trip. Terminal orientation lives in block state. Removing a charged bank returns the tray items with their charge. The fixed reserve belongs to the placed bank. Disconnects and cables store no FE. Phase A and B saves need no migration for these additions.
 
+Phase D saves Boiler fuel, heating work and both tank volumes, Engine steam and fractional credit, Pump water and FE, and both Crusher outputs with any reserved order. The relief position is a block state. Pipes have no persistent buffers. New IDs are additive. The Dynamo's existing FE reserve and crank cooldown and the Battery Bank's FE, reserve selection and charge components keep their previous names and meanings. Removing a thermal machine returns queued fuel and item stock. Fluid reserves and the currently burning coal belong to the placed appliance.
+
 Patchouli is optional. A guidebook uses a Patchouli-owned item and needs Patchouli on both sides of a multiplayer game.
 
 A disposable world from the old Electrical build opened with the new Workshop. The loader logged removed registry IDs and skipped the old Electrical blocks, block entities and circuit item. Keep a backup if your world uses that build. A saved legacy press job is also exercised by the server tests.

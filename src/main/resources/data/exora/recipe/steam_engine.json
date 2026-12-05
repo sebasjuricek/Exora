@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CI ",
+    "HSF",
+    " II"
+  ],
+  "key": {
+    "C": {
+      "item": "exora:copper_pressed_plate"
+    },
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "H": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "S": {
+      "item": "exora:formed_case"
+    },
+    "F": {
+      "item": "exora:steam_pipe"
+    }
+  },
+  "result": {
+    "id": "exora:steam_engine",
+    "count": 1
+  }
+}

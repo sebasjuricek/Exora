@@ -23,13 +23,13 @@ public final class ElectricalEquipment {
                     .persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
     public static final DeferredItem<RechargeableItem> BATTERY_CELL =
-            ITEMS.register("battery_cell", () -> new RechargeableItem(RechargeableItem.Kind.CELL, properties()));
+            ITEMS.register("battery_cell", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 4_000, 16, 0, properties()));
     public static final DeferredItem<RechargeableItem> PORTABLE_BATTERY =
-            ITEMS.register("portable_battery", () -> new RechargeableItem(RechargeableItem.Kind.PACK, properties()));
+            ITEMS.register("portable_battery", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 8_000, 16, 0, properties()));
     public static final DeferredItem<RechargeableItem> WORK_LIGHT =
-            ITEMS.register("rechargeable_work_light", () -> new RechargeableItem(RechargeableItem.Kind.LIGHT, properties()));
+            ITEMS.register("rechargeable_work_light", () -> new RechargeableItem(RechargeableItem.Use.LIGHT, 4_000, 0, 200, properties()));
     public static final DeferredItem<RechargeableItem> FIELD_METER =
-            ITEMS.register("field_meter", () -> new RechargeableItem(RechargeableItem.Kind.METER, properties()));
+            ITEMS.register("field_meter", () -> new RechargeableItem(RechargeableItem.Use.METER, 4_000, 0, 20, properties()));
 
     private ElectricalEquipment() {}
     private static Item.Properties properties() { return new Item.Properties().stacksTo(1).component(CHARGE.get(), 0); }

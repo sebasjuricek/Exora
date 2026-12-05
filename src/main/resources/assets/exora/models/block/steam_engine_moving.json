@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "exora:block/steam_brass",
+    "rib": "exora:block/steam_ribbed_copper",
+    "copper": "exora:block/crank_copper",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [5.65, 5.9, 0.38], "to": [10.35, 10.6, 0.69], "faces": {"north": {"texture": "#rib"}, "east": {"texture": "#rib"}, "south": {"texture": "#rib"}, "west": {"texture": "#rib"}, "up": {"texture": "#rib"}, "down": {"texture": "#rib"}}},
+    {"from": [4.95, 7.65, 0.27], "to": [11.05, 8.85, 0.71], "faces": {"north": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [7.4, 5.2, 0.27], "to": [8.6, 11.3, 0.71], "faces": {"north": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [7.05, 7.3, 0.15], "to": [8.95, 9.2, 0.49], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}}
+  ]
+}

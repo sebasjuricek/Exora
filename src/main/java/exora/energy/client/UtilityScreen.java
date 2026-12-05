@@ -2,7 +2,6 @@ package exora.energy.client;
 
 import exora.core.Exora;
 import exora.core.MachineMenu;
-import exora.energy.BatteryBankEntity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -92,7 +91,7 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     private void bankGauge(GuiGraphics graphics) {
-        gauge(graphics, 12, 35, 168, menu.value(0), BatteryBankEntity.CAPACITY, menu.value(1), GREEN);
+        gauge(graphics, 12, 35, 168, menu.value(0), menu.value(6), menu.value(1), GREEN);
     }
 
     private void gauge(GuiGraphics graphics, int x, int y, int width, int value, int max, int threshold, int tint) {
@@ -104,7 +103,7 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
         for (int offset = 14; offset < track; offset += 14)
             graphics.vLine(x + 3 + offset, y + 10, y + 11, WELL);
         if (threshold > 0 && max > 0) {
-            int mark = x + 3 + threshold * track / max;
+            int mark = x + 3 + (int) ((long) threshold * track / max);
             graphics.fill(mark - 1, y + 8, mark + 1, y + 12, AMBER);
         }
     }
@@ -116,9 +115,9 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
         Component gauge;
         switch (menu.layout()) {
             case BANK -> {
-                gauge = label("common.energy", menu.value(0), BatteryBankEntity.CAPACITY);
+                gauge = label("common.energy", menu.value(0), menu.value(6));
                 centered(graphics, label("bank.cell_trays"), 45, 48, INK);
-                centered(graphics, label("common.rate", BatteryBankEntity.RATE), 128, 49, INK);
+                centered(graphics, label("common.rate", menu.value(7)), 128, 49, INK);
             }
             case DOCK -> {
                 var storage = menu.getSlot(0).getItem().getCapability(Capabilities.EnergyStorage.ITEM);

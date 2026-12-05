@@ -45,8 +45,13 @@ public final class PowerBuffer extends EnergyStorage {
 
     @Override
     public int extractEnergy(int amount, boolean simulate) {
+        return extractEnergy(amount, simulate, maxExtract);
+    }
+
+    int extractEnergy(int amount, boolean simulate, int limit) {
         refreshRate();
-        int moved = super.extractEnergy(Math.max(0, Math.min(amount, maxExtract - extracted - (sharedRate ? received : 0))), simulate);
+        int allowance = Math.min(limit, maxExtract) - extracted - (sharedRate ? received : 0);
+        int moved = super.extractEnergy(Math.max(0, Math.min(amount, allowance)), simulate);
         if (!simulate && moved > 0) {
             extracted += moved;
             onChange.run();
@@ -59,7 +64,7 @@ public final class PowerBuffer extends EnergyStorage {
     }
 
     public void addGenerated(int amount) {
-        restore(energy + amount);
+        energy += Math.clamp(amount, 0, capacity - energy);
         onChange.run();
     }
 

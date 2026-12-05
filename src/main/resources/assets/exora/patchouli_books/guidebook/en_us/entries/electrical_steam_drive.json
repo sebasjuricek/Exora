@@ -1,0 +1,57 @@
+{
+  "category": "exora:electrical",
+  "name": "Steam drive",
+  "icon": "exora:steam_engine",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Keep the Coal Generator for compact jobs. For a larger shop, drive a Dynamo with steam. Make a Boiler and Steam Engine from Workshop plates and the Formed Case you can press in your Electrical workshop."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:steam_boiler",
+      "recipe2": "exora:steam_engine"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "A boiler-driven shop",
+      "enable_visualize": false,
+      "text": "Put Steam Pipes above both machines. The engine shaft faces the Dynamo front. Run Reinforced Cable from the Dynamo rear to the crusher rear.",
+      "multiblock": {
+        "pattern": [
+          [
+            "ABC   "
+          ],
+          [
+            "H 0DEF"
+          ]
+        ],
+        "mapping": {
+          "A": "exora:steam_pipe[down=true,east=true]",
+          "B": "exora:steam_pipe[west=true,east=true]",
+          "C": "exora:steam_pipe[west=true,down=true]",
+          "0": "exora:steam_engine[facing=east]",
+          "D": "exora:dynamo[facing=west]",
+          "E": "exora:reinforced_cable[west=true,east=true]",
+          "F": "exora:ore_crusher[facing=east]",
+          "H": "exora:steam_boiler[facing=south]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:steam_boiler",
+      "text": "Use a water bucket on the Boiler and load coal or charcoal into its front tray. The rear blue inlet accepts water from a pipe. One coal or charcoal provides 400 heating ticks. Each heating tick converts 5 mB of water into 20 mB of steam."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:steam_engine",
+      "text": "The engine takes steam through the top. A correctly aligned shaft runs the Dynamo up to 64 FE/t for 10 mB of steam each tick at full output. A Local Cable bottlenecks at 32 FE/t. Use Reinforced Cable for a bigger shop."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A full Dynamo pauses the engine. A full steam tank or empty water tank pauses the burn. Take away the redstone signal or restore the supply to restart. Use the Boiler panel to check both tanks. Vent empties the Boiler steam tank."
+    }
+  ]
+}

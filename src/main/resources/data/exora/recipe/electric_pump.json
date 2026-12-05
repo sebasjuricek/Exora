@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "CMC",
+    " G "
+  ],
+  "key": {
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "C": {
+      "item": "exora:formed_case"
+    },
+    "M": {
+      "item": "exora:electric_motor"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "exora:electric_pump",
+    "count": 1
+  }
+}

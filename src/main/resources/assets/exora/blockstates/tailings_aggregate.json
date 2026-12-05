@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exora:block/tailings_aggregate"
+    }
+  }
+}

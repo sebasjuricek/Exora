@@ -5,7 +5,7 @@ The eight ages describe an intended manufacturing path. Players may share equipm
 | Age | Suggested project | What it supplies |
 | --- | --- | --- |
 | I · Workshop · playable | Produce a plate on a hand-cranked press and make a shaft assembly. | Copper and iron plates and reusable mechanical parts. |
-| II · Electrical · Phase A playable | Build a local FE grid and press plates. Later phases propose ore doubling and rechargeable Engineer’s equipment. | Wire, ceramic terminals, local power and electric pressing. Later phases propose manufactured cases, circuits, motors and doubled ore. |
+| II · Electrical · Phases A–D playable | Build a local FE grid, automate parts, buffer charge, then run a steam-driven shop and crush raw ore. | Cases, circuits, motors, local batteries, metered power and two smeltable pieces per raw iron or copper. Engineer equipment remains proposed. |
 | III · Mechanized · proposed | Make steel and connect a foundry, lathe and assembly line. | Steel frames, actuators, configurable handling and industrial controls. |
 | IV · Aerospace · proposed | Build and recover a survey aircraft, then equip a round trip to the Moon. | Composites, instruments, vacuum equipment, launch facilities and selenite. |
 | V · Atomic · proposed | Calibrate a materials lab, make Field Ceramic and equip an expedition to Cinder. | Ceramic, sealed suit components and Cinder Ferrite. |
