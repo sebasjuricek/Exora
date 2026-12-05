@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "PFP",
+    "PWP"
+  ],
+  "key": {
+    "C": {
+      "item": "exora:copper_pressed_plate"
+    },
+    "I": {
+      "item": "exora:ceramic_insulator"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "W": {
+      "item": "exora:water_pipe"
+    }
+  },
+  "result": {
+    "id": "exora:steam_boiler",
+    "count": 1
+  }
+}

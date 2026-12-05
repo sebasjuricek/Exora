@@ -17,21 +17,31 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
     public static final int STROKE = 80;
     public static final int COOLDOWN = 8;
 
-    private final PowerBuffer reserve = new PowerBuffer(CAPACITY, 0, RATE,
+    private final PowerBuffer reserve = new PowerBuffer(CAPACITY, 0, SteamEngineEntity.POWER,
             () -> level == null ? 0L : level.getGameTime(), this::chargeChanged);
+    private final IEnergyStorage rearPort = new IEnergyStorage() {
+        @Override public int receiveEnergy(int amount, boolean simulate) { return 0; }
+        @Override public int extractEnergy(int amount, boolean simulate) {
+            return isRemoved() ? 0 : reserve.extractEnergy(amount, simulate, outputLimit());
+        }
+        @Override public int getEnergyStored() { return stored(); }
+        @Override public int getMaxEnergyStored() { return CAPACITY; }
+        @Override public boolean canExtract() { return true; }
+        @Override public boolean canReceive() { return false; }
+    };
+    private long scheduledAt = Long.MIN_VALUE;
     private long nextStroke;
     private long animationStart = Long.MIN_VALUE;
     private int lastReserve;
     private int transferred;
     private long transferTick = Long.MIN_VALUE;
-    private boolean oversized;
     private boolean connected;
     private int lastSignal;
 
     public DynamoEntity(BlockPos pos, BlockState state) { super(ElectricalBlocks.DYNAMO_ENTITY.get(), pos, state); }
     private Direction front() { return getBlockState().getValue(DynamoBlock.FACING); }
     @Override public boolean acceptsCrank(Direction face) { return face == front(); }
-    IEnergyStorage port(Direction face) { return face == front().getOpposite() ? reserve : null; }
+    IEnergyStorage port(Direction face) { return face == front().getOpposite() ? rearPort : null; }
 
     @Override
     public boolean crank(Direction face, Player operator) {
@@ -43,13 +53,40 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
         return true;
     }
 
+    int drive(int offered) {
+        if (!(level instanceof ServerLevel server) || isRemoved()) return 0;
+        int generated = Math.clamp(offered, 0, Math.min(SteamEngineEntity.POWER, CAPACITY - stored()));
+        if (generated > 0) {
+            reserve.addGenerated(generated);
+            schedule(server);
+            if (server.getGameTime() % COOLDOWN == 0)
+                server.blockEvent(worldPosition, getBlockState().getBlock(), DynamoBlock.STROKE_EVENT, 0);
+        }
+        return generated;
+    }
+
+    void schedule(ServerLevel server) {
+        if (stored() > 0 && scheduledAt != server.getGameTime()) {
+            scheduledAt = server.getGameTime();
+            LocalPowerGrid.scheduleSource(server, worldPosition);
+        }
+    }
+
+    int outputLimit() {
+        if (!(level instanceof ServerLevel server)) return RATE;
+        Direction socket = front();
+        BlockPos adjacent = worldPosition.relative(socket);
+        return FluidRoutes.loaded(server, adjacent) != null
+                && server.getBlockEntity(adjacent) instanceof SteamEngineEntity engine
+                && engine.drives(worldPosition, socket) ? SteamEngineEntity.POWER : RATE;
+    }
+
     @Override public void distribute(ServerLevel server) {
         Direction rear = front().getOpposite();
         BlockPos neighbor = worldPosition.relative(rear);
         var receiver = LocalPowerGrid.endpoint(server, neighbor, front());
         connected = receiver != null && receiver.canReceive();
-        int delivered = LocalPowerGrid.deliver(reserve, receiver, RATE);
-        oversized = delivered == 0 && LocalPowerGrid.exceedsLimit(server, neighbor);
+        LocalPowerGrid.deliver(rearPort, receiver, SteamEngineEntity.POWER);
     }
 
     private void chargeChanged() {
@@ -77,7 +114,11 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
         return level == null || transferTick == Long.MIN_VALUE || level.getGameTime() - transferTick > 1 ? 0 : transferred;
     }
     public int condition() {
-        return output() > 0 ? 1 : stored() == 0 ? 0 : oversized ? 3 : !connected ? 2 : 4;
+        if (output() > 0) return 1;
+        if (stored() == 0) return 0;
+        if (level instanceof ServerLevel server && LocalPowerGrid.exceedsLimit(server, worldPosition.relative(front().getOpposite())))
+            return 3;
+        return connected ? 4 : 2;
     }
 
     @Override
@@ -105,6 +146,7 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
         super.loadAdditional(tag, registries);
         reserve.restore(tag.getInt("Reserve"));
         nextStroke = tag.getLong("NextStroke");
+        scheduledAt = Long.MIN_VALUE;
         lastReserve = stored();
         lastSignal = signal();
     }

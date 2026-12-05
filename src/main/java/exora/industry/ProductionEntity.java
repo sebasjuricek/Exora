@@ -36,7 +36,7 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public final class ProductionEntity extends BlockEntity implements MenuProvider, MachineMenu.View {
     public static final int SMELT_ENERGY = 800;
-    private record Order(ResourceLocation id, List<ItemStack> inputs, ItemStack result, int energy) {}
+    private record Order(ResourceLocation id, List<ItemStack> inputs, ItemStack result, int energy, ItemStack secondary) {}
 
     private final ProductionBlock.Kind kind;
     private final int output;
@@ -45,7 +45,8 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     private final IItemHandler feedPort;
     private final IItemHandler outputPort;
     private final RecipeManager.CachedCheck<SingleRecipeInput, SmeltingRecipe> smelting;
-    private final RecipeManager.CachedCheck<RecipeInput, ProductionRecipe> drawing;
+    private final RecipeManager.CachedCheck<RecipeInput, ProductionRecipe> batch;
+    private final RecipeType<ProductionRecipe> batchType;
     private final RecipeInput input = new RecipeInput() {
         @Override public ItemStack getItem(int index) { return slots.getStackInSlot(index); }
         @Override public int size() { return output; }
@@ -71,16 +72,21 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     public ProductionEntity(BlockPos pos, BlockState state) {
         super(ProductionMachines.ENTITY.get(), pos, state);
         kind = ((ProductionBlock) state.getBlock()).kind();
-        output = kind.layout().slots() - 1;
+        output = kind.layout().inputs();
         energy = new PowerBuffer(kind.rate(), kind.rate(), 0, () -> level == null ? 0L : level.getGameTime(),
                 () -> { if (level != null) level.blockEntityChanged(worldPosition); });
         smelting = kind == ProductionBlock.Kind.FURNACE ? RecipeManager.createCheck(RecipeType.SMELTING) : null;
-        drawing = kind == ProductionBlock.Kind.MILL ? RecipeManager.createCheck(ProductionMachines.DRAWING.get()) : null;
-        slots = new ItemStackHandler(output + 1) {
+        batchType = switch (kind) {
+            case MILL -> ProductionMachines.DRAWING.get();
+            case CRUSHER -> ProductionMachines.CRUSHING.get();
+            default -> null;
+        };
+        batch = batchType == null ? null : RecipeManager.createCheck(batchType);
+        slots = new ItemStackHandler(kind.layout().slots()) {
             @Override public boolean isItemValid(int slot, ItemStack stack) { return accepts(slot, stack); }
             @Override protected void onContentsChanged(int slot) {
                 if (!loading) {
-                    if (slot == output) setChanged();
+                    if (slot >= output) setChanged();
                     else if (level != null) level.blockEntityChanged(worldPosition);
                 }
             }
@@ -88,7 +94,9 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         feedPort = new RangedWrapper(slots, 0, output) {
             @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
         };
-        outputPort = new RangedWrapper(slots, output, output + 1);
+        outputPort = new RangedWrapper(slots, output, slots.getSlots()) {
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
+        };
     }
 
     private Direction rear() { return getBlockState().getValue(ProductionBlock.FACING).getOpposite(); }
@@ -99,7 +107,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     private boolean accepts(int slot, ItemStack stack) {
         if (slot >= output || stack.isEmpty() || level == null) return false;
         if (smelting != null) return smelting.getRecipeFor(new SingleRecipeInput(stack), level).isPresent();
-        if (drawing != null) return level.getRecipeManager().getAllRecipesFor(ProductionMachines.DRAWING.get()).stream()
+        if (batch != null) return level.getRecipeManager().getAllRecipesFor(batchType).stream()
                 .anyMatch(holder -> holder.value().parts().getFirst().ingredient().test(stack));
         var recipe = selectedRecipe();
         return recipe != null && slot < recipe.value().parts().size()
@@ -122,25 +130,30 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             var single = new SingleRecipeInput(input.getItem(0));
             var holder = smelting.getRecipeFor(single, level).orElse(null);
             return holder == null ? null : new Order(holder.id(), List.of(single.item().copyWithCount(1)),
-                    holder.value().assemble(single, level.registryAccess()), SMELT_ENERGY);
+                    holder.value().assemble(single, level.registryAccess()), SMELT_ENERGY, ItemStack.EMPTY);
         }
-        var holder = drawing != null ? drawing.getRecipeFor(input, level).orElse(null) : selectedRecipe();
+        var holder = batch != null ? batch.getRecipeFor(input, level).orElse(null) : selectedRecipe();
         if (holder == null || !holder.value().matches(input, level)) return null;
         var recipe = holder.value();
         List<ItemStack> reserved = new ArrayList<>(recipe.parts().size());
         for (int i = 0; i < recipe.parts().size(); i++) reserved.add(input.getItem(i).copyWithCount(recipe.parts().get(i).count()));
-        return new Order(holder.id(), reserved, recipe.assemble(input, level.registryAccess()), recipe.energy());
+        return new Order(holder.id(), reserved, recipe.assemble(input, level.registryAccess()), recipe.energy(),
+                kind == ProductionBlock.Kind.CRUSHER ? recipe.secondary().copy() : ItemStack.EMPTY);
     }
 
-    private boolean room(ItemStack result) {
-        ItemStack existing = slots.getStackInSlot(output);
+    private boolean room(Order order) {
+        return room(output, order.result) && (kind != ProductionBlock.Kind.CRUSHER || room(output + 1, order.secondary));
+    }
+
+    private boolean room(int slot, ItemStack result) {
+        ItemStack existing = slots.getStackInSlot(slot);
         return !result.isEmpty() && (existing.isEmpty() || ItemStack.isSameItemSameComponents(existing, result))
-                && existing.getCount() + result.getCount() <= Math.min(slots.getSlotLimit(output), result.getMaxStackSize());
+                && existing.getCount() + result.getCount() <= Math.min(slots.getSlotLimit(slot), result.getMaxStackSize());
     }
 
     private int demand() {
         Order order = job != null ? job : paused() ? null : candidate();
-        return order == null || !room(order.result) ? 0 : Math.max(0, order.energy - spent - energy.getEnergyStored());
+        return order == null || !room(order) ? 0 : Math.max(0, order.energy - spent - energy.getEnergyStored());
     }
 
     void run(ServerLevel server, BlockState state) {
@@ -153,7 +166,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
 
     private void process(ServerLevel server) {
         Order order = job != null ? job : paused() ? null : candidate();
-        if (order == null || !room(order.result)) return;
+        if (order == null || !room(order)) return;
         int request = Math.min(order.energy - spent, kind.rate()) - energy.getEnergyStored();
         int receivable = energy.receiveEnergy(request, true);
         if (receivable > 0)
@@ -169,11 +182,16 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         limited = runningRate < requested;
         spent += runningRate;
         if (spent >= job.energy) {
-            int count = slots.getStackInSlot(output).getCount() + job.result.getCount();
-            slots.setStackInSlot(output, job.result.copyWithCount(count));
+            putResult(output, job.result);
+            if (kind == ProductionBlock.Kind.CRUSHER) putResult(output + 1, job.secondary);
             job = null;
             spent = 0;
         }
+    }
+
+    private void putResult(int slot, ItemStack result) {
+        int count = slots.getStackInSlot(slot).getCount() + result.getCount();
+        slots.setStackInSlot(slot, result.copyWithCount(count));
     }
 
     public int spent() { return spent; }
@@ -186,8 +204,8 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             if (paused()) return Condition.PAUSED;
             Order available = candidate();
             if (available == null) return Condition.INVALID;
-            if (!room(available.result)) return Condition.BLOCKED;
-        } else if (!room(job.result)) return Condition.BLOCKED;
+            if (!room(available)) return Condition.BLOCKED;
+        } else if (!room(job)) return Condition.BLOCKED;
         if (runningRate > 0) return limited ? Condition.LIMITED : Condition.WORKING;
         if (stored() > 0) return Condition.READY;
         if (level instanceof ServerLevel server && LocalPowerGrid.exceedsLimit(server, worldPosition.relative(rear())))
@@ -196,7 +214,12 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     }
 
     int signal() {
-        ItemStack stack = slots.getStackInSlot(output);
+        ItemStack primary = slots.getStackInSlot(output);
+        if (kind != ProductionBlock.Kind.CRUSHER) return fullness(primary);
+        return Math.max(fullness(primary), fullness(slots.getStackInSlot(output + 1)));
+    }
+
+    private static int fullness(ItemStack stack) {
         return stack.isEmpty() ? 0 : 1 + 14 * stack.getCount() / stack.getMaxStackSize();
     }
 
@@ -255,6 +278,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         for (ItemStack stack : job.inputs) inputs.add(stack.saveOptional(registries));
         active.put("Inputs", inputs);
         active.put("Result", job.result.saveOptional(registries));
+        if (!job.secondary.isEmpty()) active.put("Secondary", job.secondary.saveOptional(registries));
         active.putString("Recipe", job.id.toString());
         active.putInt("Needed", job.energy);
         active.putInt("Spent", spent);
@@ -272,11 +296,14 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         var inputs = active.getList("Inputs", Tag.TAG_COMPOUND).stream()
                 .map(stack -> ItemStack.parseOptional(registries, (CompoundTag) stack)).toList();
         ItemStack result = ItemStack.parseOptional(registries, active.getCompound("Result"));
+        ItemStack secondary = kind == ProductionBlock.Kind.CRUSHER
+                ? ItemStack.parseOptional(registries, active.getCompound("Secondary")) : ItemStack.EMPTY;
         ResourceLocation recipe = ResourceLocation.tryParse(active.getString("Recipe"));
         int needed = active.getInt("Needed");
         job = recipe == null || result.isEmpty() || inputs.isEmpty() || inputs.size() > output
-                || inputs.stream().anyMatch(ItemStack::isEmpty) || needed < 1 || needed > ProductionRecipe.MAX_ENERGY
-                ? null : new Order(recipe, inputs, result, needed);
+                || inputs.stream().anyMatch(ItemStack::isEmpty) || (kind == ProductionBlock.Kind.CRUSHER && secondary.isEmpty())
+                || needed < 1 || needed > ProductionRecipe.MAX_ENERGY
+                ? null : new Order(recipe, inputs, result, needed, secondary);
         spent = job == null ? 0 : Math.clamp(active.getInt("Spent"), 0, needed);
     }
 }

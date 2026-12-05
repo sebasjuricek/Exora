@@ -20,7 +20,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, ItemStack result, int energy)
+public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, ItemStack result, int energy, ItemStack secondary)
         implements Recipe<RecipeInput> {
     public static final int MAX_ENERGY = 32767;
 
@@ -58,10 +58,20 @@ public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, Item
     @Override public boolean isSpecial() { return true; }
     @Override public boolean canCraftInDimensions(int width, int height) { return false; }
     @Override public RecipeSerializer<?> getSerializer() {
-        return kind == ProductionBlock.Kind.MILL ? ProductionMachines.DRAWING_SERIALIZER.get() : ProductionMachines.ASSEMBLY_SERIALIZER.get();
+        return switch (kind) {
+            case MILL -> ProductionMachines.DRAWING_SERIALIZER.get();
+            case BENCH -> ProductionMachines.ASSEMBLY_SERIALIZER.get();
+            case CRUSHER -> ProductionMachines.CRUSHING_SERIALIZER.get();
+            case FURNACE -> throw new IllegalStateException("The furnace uses vanilla smelting recipes");
+        };
     }
     @Override public RecipeType<?> getType() {
-        return kind == ProductionBlock.Kind.MILL ? ProductionMachines.DRAWING.get() : ProductionMachines.ASSEMBLY.get();
+        return switch (kind) {
+            case MILL -> ProductionMachines.DRAWING.get();
+            case BENCH -> ProductionMachines.ASSEMBLY.get();
+            case CRUSHER -> ProductionMachines.CRUSHING.get();
+            case FURNACE -> throw new IllegalStateException("The furnace uses vanilla smelting recipes");
+        };
     }
 
     public static final class Serializer implements RecipeSerializer<ProductionRecipe> {
@@ -69,16 +79,32 @@ public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, Item
         private final StreamCodec<RegistryFriendlyByteBuf, ProductionRecipe> stream;
 
         public Serializer(ProductionBlock.Kind kind) {
-            int maxParts = kind.layout().slots() - 1;
-            codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    Part.CODEC.listOf(1, maxParts).fieldOf("parts").forGetter(ProductionRecipe::parts),
-                    ItemStack.STRICT_CODEC.fieldOf("result").forGetter(ProductionRecipe::result),
-                    Codec.intRange(1, MAX_ENERGY).fieldOf("energy").forGetter(ProductionRecipe::energy)
-            ).apply(instance, (parts, result, energy) -> new ProductionRecipe(kind, parts, result, energy)));
-            stream = StreamCodec.composite(
-                    Part.STREAM.apply(ByteBufCodecs.list(maxParts)), ProductionRecipe::parts,
-                    ItemStack.STREAM_CODEC, ProductionRecipe::result, ByteBufCodecs.VAR_INT, ProductionRecipe::energy,
-                    (parts, result, energy) -> new ProductionRecipe(kind, parts, result, energy));
+            int maxParts = kind.layout().inputs();
+            var partsField = Part.CODEC.listOf(1, maxParts).fieldOf("parts");
+            var resultField = ItemStack.STRICT_CODEC.fieldOf("result");
+            var energyField = Codec.intRange(1, MAX_ENERGY).fieldOf("energy");
+            var partsStream = Part.STREAM.apply(ByteBufCodecs.list(maxParts));
+            if (kind == ProductionBlock.Kind.CRUSHER) {
+                codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        partsField.forGetter(ProductionRecipe::parts),
+                        resultField.forGetter(ProductionRecipe::result),
+                        energyField.forGetter(ProductionRecipe::energy),
+                        ItemStack.STRICT_CODEC.fieldOf("secondary").forGetter(ProductionRecipe::secondary)
+                ).apply(instance, (parts, result, energy, secondary) -> new ProductionRecipe(kind, parts, result, energy, secondary)));
+                stream = StreamCodec.composite(partsStream, ProductionRecipe::parts,
+                        ItemStack.STREAM_CODEC, ProductionRecipe::result, ByteBufCodecs.VAR_INT, ProductionRecipe::energy,
+                        ItemStack.STREAM_CODEC, ProductionRecipe::secondary,
+                        (parts, result, energy, secondary) -> new ProductionRecipe(kind, parts, result, energy, secondary));
+            } else {
+                codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        partsField.forGetter(ProductionRecipe::parts),
+                        resultField.forGetter(ProductionRecipe::result),
+                        energyField.forGetter(ProductionRecipe::energy)
+                ).apply(instance, (parts, result, energy) -> new ProductionRecipe(kind, parts, result, energy, ItemStack.EMPTY)));
+                stream = StreamCodec.composite(partsStream, ProductionRecipe::parts,
+                        ItemStack.STREAM_CODEC, ProductionRecipe::result, ByteBufCodecs.VAR_INT, ProductionRecipe::energy,
+                        (parts, result, energy) -> new ProductionRecipe(kind, parts, result, energy, ItemStack.EMPTY));
+            }
         }
 
         @Override public MapCodec<ProductionRecipe> codec() { return codec; }

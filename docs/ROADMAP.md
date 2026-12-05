@@ -6,11 +6,12 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | --- | --- | --- |
 | Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
 | Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
-| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop and Electrical Phases A–C with recipes and illustrated setups. |
+| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop and Electrical Phases A–D with recipes and illustrated setups. |
 | Electrical A · First Local Circuit | Implemented | Drive the Dynamo by hand, route FE and finish an iron or copper plate. Verify transfer accounting and saved job recovery. |
 | Electrical B · Repeat Production | Implemented | Run a coal-powered press, furnace, wire mill and electronics bench. Meter mixed-tier branches and verify sided ports, conservation and save recovery. |
 | Electrical C · Local utility and storage | Implemented | Charge and carry packs, run a load from saved energy, isolate and reset a branch, and use rechargeable field tools. |
-| Electrical D–F | Proposed · D is next | Implement steam and ore production, then build and balance the equipment set. |
+| Electrical D · Mechanical alternative and ore line | Implemented | Use a water-fed Boiler and Engine to drive the Dynamo, then feed a Crusher and recover both outputs. Check fluid accounting, blocked-output recovery, and a full burn on the dedicated GameTest server. |
+| Electrical E–F | Proposed · E is next | Build and balance the Engineer equipment set, then playtest the full Electrical route and Mechanized handoff. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
@@ -32,7 +33,9 @@ Phase B passed 21 dedicated-server GameTests with and without JEI and Patchouli 
 
 Phase C passed 28 required dedicated-server GameTests with and without JEI and Patchouli on Java 21 and NeoForge 21.1.268. Seven new tests cover empty-cell recipes, a manufactured pack powering a remote press, simulated FE, shared budgets and reserve behavior, player handoff, dock hoppers, split and reload conservation, delayed fuse trip and reset, and temporary light expiry. The development client reopened the Phase B fixture world and displayed the live bank, dock and fuse panels, the JEI cell recipe and the Patchouli wiring diagram.
 
-A manual survival run, a live two-client multiplayer session, opening an older Workshop save, and profiling networks near the 256-conductor cap remain open. The next proposed slice is Electrical Phase D, mechanical alternatives and the ore line.
+Phase D passed 36 required dedicated-server GameTests with and without JEI and Patchouli on Java 21 and NeoForge 21.1.268. Eight new tests cover a full boiler burn with a working ore line, pump accounting and restart, fluid and FE simulation, saved fractional steam work, relief and backpressure, shared pipe limits and reconnection, both Crusher output trays and hopper extraction, and larger storage ratings. The development client opened a test world and loaded the Exora models, JEI recipe registration and Patchouli resources. Hands-on checks of the new panels, recipe displays and guidebook pages remain open.
+
+A manual survival run, a live two-client multiplayer session, opening an older Workshop save, and profiling networks near the 256-conductor cap remain open. The next proposed slice is Electrical Phase E, Engineer equipment and servicing.
 
 - Reproduce the production loop from a fresh save and an earlier supported save. Record fixtures and remaining playtests.
 - Verify interruptions, persistent reservations, authorized actions and output commitment with GameTests. Exercise the normal client interactions and a shared dedicated-server fixture when those paths change.

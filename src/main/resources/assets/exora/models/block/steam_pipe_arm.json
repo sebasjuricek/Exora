@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "beam": "exora:block/press_iron",
+    "rib": "exora:block/steam_ribbed_copper",
+    "ceramic": "exora:block/steam_banding",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [5.5, 5.5, 0], "to": [10.5, 10.5, 4.75], "faces": {"north": {"texture": "#rib"}, "east": {"texture": "#rib"}, "south": {"texture": "#rib"}, "west": {"texture": "#rib"}, "up": {"texture": "#rib"}, "down": {"texture": "#rib"}}},
+    {"from": [4.8, 4.8, 0.45], "to": [11.2, 11.2, 2.2], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [5, 5, 3.7], "to": [11, 11, 4.5], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}}
+  ]
+}

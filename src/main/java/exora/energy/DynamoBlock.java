@@ -51,8 +51,7 @@ public final class DynamoBlock extends HorizontalDirectionalBlock implements Ent
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide || type != ElectricalBlocks.DYNAMO_ENTITY.get() ? null : (world, pos, current, entity) -> {
-            if (entity instanceof DynamoEntity dynamo && dynamo.stored() > 0)
-                LocalPowerGrid.scheduleSource((ServerLevel) world, pos);
+            if (entity instanceof DynamoEntity dynamo) dynamo.schedule((ServerLevel) world);
         };
     }
 

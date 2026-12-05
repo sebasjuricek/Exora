@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — The Mechanical and Electric Presses provide persistent work and physical controls for data-driven plate recipes. Later machines remain proposed. [Machine interaction standard](machine-interaction.md)
+**Status** — Workshop pressing and the Electrical Press, Furnace, Wire Mill, Electronics Workbench and Ore Crusher are playable. Each machine owns its saved work and exposes its inventory through physical ports. [Machine interaction standard](machine-interaction.md)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 
@@ -9,7 +9,7 @@ Factories grow from making one part by hand to running connected lines and const
 | Age | Player builds | Factory outcome |
 | --- | --- | --- |
 | I. Workshop | Workshop Hammer, Hand Crank, and Mechanical Press | Make a Metal Blank, drive the press to stamp a Pressed Plate, and build a Workshop Shaft Assembly. |
-| II. Electrical | Workshop Hammer, Dynamo, Local Cable and Electric Press | Make wire with Workshop tools and press copper or iron plates with FE. Later proposals add metered production and a Basic Circuit line. |
+| II. Electrical | Local power, Workshop tooling, Electric Press, Wire Mill, Electronics Workbench, Ore Crusher and Electric Furnace | Produce plates, cases, wire and circuits. Use a steam-driven Dynamo to supply repeat manufacturing, recover two smeltable pieces per raw iron or copper, and use tailings in construction. |
 | III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
 | IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and assemble a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
 | V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside material measurements on a shared power budget. |

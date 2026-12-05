@@ -2,6 +2,8 @@ package exora.core;
 
 import exora.energy.ElectricalBlocks;
 import exora.energy.UtilityBlocks;
+import exora.energy.SteamWorks;
+import exora.materials.OreMaterials;
 import exora.equipment.ElectricalEquipment;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
@@ -64,6 +66,17 @@ public final class ExoraCreativeTab {
                         output.accept(UtilityBlocks.FUSE_BOX.get());
                         output.accept(ElectricalEquipment.WORK_LIGHT.get());
                         output.accept(ElectricalEquipment.FIELD_METER.get());
+                        output.accept(SteamWorks.BOILER.get());
+                        output.accept(SteamWorks.ENGINE.get());
+                        output.accept(SteamWorks.STEAM_PIPE.get());
+                        output.accept(SteamWorks.WATER_PIPE.get());
+                        output.accept(SteamWorks.RELIEF_VALVE.get());
+                        output.accept(SteamWorks.PUMP.get());
+                        output.accept(ProductionMachines.ORE_CRUSHER.get());
+                        output.accept(OreMaterials.CRUSHED_IRON.get());
+                        output.accept(OreMaterials.CRUSHED_COPPER.get());
+                        output.accept(OreMaterials.TAILINGS.get());
+                        output.accept(OreMaterials.AGGREGATE.get());
                     })
                     .build());
 

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "exora:block/steam_brass",
+    "ceramic": "exora:block/steam_banding",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [4.75, 4.75, 4.75], "to": [11.25, 11.25, 11.25], "faces": {"north": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [5.75, 5.75, 4.55], "to": [10.25, 10.25, 11.45], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}}
+  ]
+}

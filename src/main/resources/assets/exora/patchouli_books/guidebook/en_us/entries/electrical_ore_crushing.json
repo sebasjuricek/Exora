@@ -1,0 +1,35 @@
+{
+  "category": "exora:electrical",
+  "name": "Ore crushing",
+  "icon": "exora:ore_crusher",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:ore_crusher"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:ore_crusher",
+      "text": "Supply power at the rear and put raw iron or copper in the left tray. Each raw ore spends 960 FE, up to 24 FE/t, and makes two crushed pieces plus one Tailings. Both trays need room before the job starts."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:crushed_iron",
+      "text": "Each piece smelts to one matching ingot in a vanilla furnace or an Electric Furnace. The two ingots per raw ore cost one crushing operation and two smelts. The vanilla furnace also awards experience."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:crushed_copper",
+      "text": "A hopper can feed raw ore from above. A hopper below can extract both trays. Send both outputs to a chest or sort the tailings out before the furnace. If either tray fills, clear the tray and work resumes."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:tailings_aggregate"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the Tailings in stone Aggregate for factory floors and service corridors. A power cut keeps a reserved job and its progress. Redstone delays new jobs. Dismantling returns queued and reserved ore with finished stock. Click the progress bar in JEI to see both crushing recipes."
+    }
+  ]
+}

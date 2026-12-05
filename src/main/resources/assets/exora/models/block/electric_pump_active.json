@@ -1,0 +1,6 @@
+{
+  "parent": "exora:block/electric_pump",
+  "textures": {
+    "lamp": "exora:block/lamp_live"
+  }
+}
