@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "exora:item/engineer_pickaxe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exora:charge": 0.333
+      },
+      "model": "exora:item/engineer_pickaxe_1"
+    },
+    {
+      "predicate": {
+        "exora:charge": 0.666
+      },
+      "model": "exora:item/engineer_pickaxe_2"
+    },
+    {
+      "predicate": {
+        "exora:charge": 1.0
+      },
+      "model": "exora:item/engineer_pickaxe_3"
+    }
+  ]
+}

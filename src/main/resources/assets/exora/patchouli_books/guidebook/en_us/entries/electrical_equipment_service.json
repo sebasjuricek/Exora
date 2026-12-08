@@ -1,0 +1,28 @@
+{
+  "category": "exora:electrical",
+  "name": "Charging and overhaul",
+  "icon": "exora:engineer_drive",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:charging_dock",
+      "text": "Insert a piece and power the rear terminal. The Dock charges at up to 32 FE/t. The lower hopper releases it at its current effective maximum. The Bank can also charge it. A full new drive stores 200 assisted actions."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:engineer_chestplate",
+      "text": "Each piece uses its own cell. A successful block break, tool transformation or damaging tool hit costs 20 FE. Each worn armor piece pays once on a hit that reaches armor. A piece below 20 FE works at iron strength. Check the gauge and hover text."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:contact_strip",
+      "text": "Every 100 wear costs 100 FE of capacity, down to 2,000 FE. Select Equipment Service on the bench. Load a worn piece, a Contact Strip and an Iron Pressed Plate. Supply 640 FE. Power loss pauses the order. Dismantling returns the reserved inputs."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Keep your fittings",
+      "text": "Service preserves charge, name, trims and enchantments. The Dock fills the restored capacity. Unbreaking can prevent wear on each powered use. Mending spends leftover orb XP to remove up to two wear per point. It also repairs wear between capacity steps. Neither repair adds charge."
+    }
+  ]
+}

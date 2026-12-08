@@ -165,9 +165,9 @@ public final class ElectricPressEntity extends BlockEntity {
             pullIfNeeded(server);
             if (energy.getEnergyStored() == 0) return;
             ItemStack fitting = recipe.value().fitting().isEmpty() ? ItemStack.EMPTY : slots.getStackInSlot(FITTING).copyWithCount(1);
-            job = new Job(input.copyWithCount(1), fitting, recipe.value().result().copy(), recipe.value().energy(), recipe.id());
+            job = new Job(input.copyWithCount(recipe.value().inputCount()), fitting, recipe.value().result().copy(), recipe.value().energy(), recipe.id());
             if (!fitting.isEmpty()) slots.extractItem(FITTING, 1, false);
-            slots.extractItem(INPUT, 1, false);
+            slots.extractItem(INPUT, job.blank.getCount(), false);
             publishStock();
         } else {
             if (!hasRoom(job.result)) return;
@@ -267,7 +267,7 @@ public final class ElectricPressEntity extends BlockEntity {
         ResourceLocation id = active.contains("Recipe") ? ResourceLocation.tryParse(active.getString("Recipe")) : null;
         int needed = active.getInt("Needed");
         job = blank.isEmpty() || result.isEmpty() || needed < 1 || needed > ElectricPressRecipe.MAX_ENERGY
-                ? null : new Job(blank.copyWithCount(1), fitting, result, needed, id);
+                ? null : new Job(blank, fitting, result, needed, id);
         spent = job == null ? 0 : Math.clamp(active.getInt("Spent"), 0, needed);
     }
 }

@@ -41,24 +41,7 @@ public final class RechargeableItem extends Item {
     public int capacity() { return capacity; }
 
     IEnergyStorage energy(ItemStack stack) {
-        return new IEnergyStorage() {
-            @Override public int receiveEnergy(int amount, boolean simulate) {
-                int stored = charge(stack);
-                int moved = stack.getCount() == 1 ? Math.clamp(amount, 0, capacity - stored) : 0;
-                if (!simulate && moved > 0) stack.set(ElectricalEquipment.CHARGE.get(), stored + moved);
-                return moved;
-            }
-            @Override public int extractEnergy(int amount, boolean simulate) {
-                int stored = charge(stack);
-                int moved = stack.getCount() == 1 ? Math.clamp(amount, 0, Math.min(stored, output)) : 0;
-                if (!simulate && moved > 0) stack.set(ElectricalEquipment.CHARGE.get(), stored - moved);
-                return moved;
-            }
-            @Override public int getEnergyStored() { return charge(stack); }
-            @Override public int getMaxEnergyStored() { return capacity; }
-            @Override public boolean canExtract() { return output > 0; }
-            @Override public boolean canReceive() { return true; }
-        };
+        return new ItemCharge(stack, () -> capacity, output);
     }
 
     @Override public boolean isBarVisible(ItemStack stack) { return charge(stack) < capacity; }

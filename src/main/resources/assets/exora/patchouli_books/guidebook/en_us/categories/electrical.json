@@ -1,6 +1,6 @@
 {
   "name": "II · Electrical",
-  "description": "Build a hand-powered circuit, a repeat-production shop, and a local storage and utility grid.",
+  "description": "Build a circuit, expand into steam and ore processing, then manufacture, charge and service Engineer’s equipment.",
   "icon": "exora:dynamo",
   "sortnum": 1
 }

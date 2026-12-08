@@ -12,4 +12,6 @@ Give each machine a clear operating face, visible port roles and a recovery path
 | Networking and persistence | The server owns recipe, inventory, progress and access. Send bounded menu values, representative render state and animation events. Check that the same block and menu still exist before applying a button action. | Press uses vanilla menu sync, a displayed item snapshot and a block event per accepted stroke. |
 | Discoverability | Use the guide for setup and troubleshooting. Put exact recipe inputs, byproducts and operating cost in data and JEI. | Both standard pressing recipes appear under Mechanical Pressing. The progress indicator opens that viewer when JEI is installed. |
 
+The Electrical service bench previews one worn Engineer’s piece, a Contact Strip and an Iron Pressed Plate. Its existing progress bar links to the JEI assembly category. The Dock’s gauge follows the inserted item’s effective capacity. Its lower hopper releases fully charged stock at that capacity.
+
 For future machines, cover a normal job, wrong input, empty supply, blocked output, cancellation, extraction, reload, and two players using one machine. Test action feedback in a real client, especially when a menu changes during a shared job.

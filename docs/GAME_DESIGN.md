@@ -7,7 +7,7 @@ Exora is a survival engineering campaign. Its biggest factories grow from useful
 | Age | Player interaction | Factory or outpost the player can build |
 | --- | --- | --- |
 | [Workshop](ages/01-workshop.md) | Shape blanks, mount a crank, stamp plates and build shaft assemblies. | A hand-fed shop with a press, tool stock and optional hoppers. |
-| [Electrical](ages/02-electrical.md) | Supply a local grid and manufacture electronic components. | A compact FE shop with standalone machines, early storage and charging. |
+| [Electrical](ages/02-electrical.md) | Supply a local grid and manufacture electronic components. | A compact FE shop that supplies rechargeable tools, armor and workbench servicing. |
 | [Mechanized](ages/03-mechanized.md) | Restore a blocked production line and automate physical work. | A foundry, vehicle yard, server rack and worksites for mining, construction and farm supply. |
 | [Aerospace](ages/04-aerospace.md) | Recover a survey flight, fit a protective suit and return from the Moon. | A composites shop, flight hangar and launch service. |
 | [Atomic](ages/05-atomic.md) | Verify instrument data, make ceramic and recover a Cinder sample. | A lab, optional modular Atomic Reactor and powersuit program. |

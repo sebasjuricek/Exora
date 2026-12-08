@@ -1,0 +1,37 @@
+{
+  "type": "exora:electronics_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:electric_motor"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:basic_circuit"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:copper_wire"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "exora:battery_cell",
+        "components": {
+          "exora:charge": 0
+        }
+      },
+      "count": 1
+    }
+  ],
+  "energy": 1280,
+  "result": {
+    "id": "exora:engineer_drive"
+  }
+}

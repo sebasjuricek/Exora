@@ -7,7 +7,7 @@
 1. Use two iron ingots and two sticks to craft a Workshop Hammer. Use it in the grid with one copper or iron ingot to make the corresponding Metal Blank. The hammer remains in the grid until its 64th use.
 2. Craft a Mechanical Press and Hand Crank. Place the press with its copper socket reachable, and use the crank item on that face. The crank turns the mounted shaft and the ram follows each accepted stroke.
 3. Use an empty hand on the press to see input, output and job status. Insert a blank in the input slot, or use a stack of blanks directly on the frame. Turn the crank four times. Further strokes on an empty or stalled press do not store work.
-4. Take the finished plate from the output slot. Use an Iron Pressed Plate, stick and iron nugget in a crafting grid to make a Workshop Shaft Assembly. It is a component for proposed machinery, with no submission step.
+4. Take the finished plate from the output slot. Use an Iron Pressed Plate, stick and iron nugget in a crafting grid to make a Workshop Shaft Assembly. Use it in Electrical machinery and as the handle assembly in each Engineer’s tool.
 
 A blank changes into its matching plate and retains its saved job through interruptions. If the output fills or holds the wrong type, the finished job waits. Remove output manually or with a hopper below to let it settle. The person who started the job can cancel and recover the reserved blank. Other players can turn the crank, load the machine and collect finished plates.
 

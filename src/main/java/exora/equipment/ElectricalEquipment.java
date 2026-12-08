@@ -22,6 +22,10 @@ public final class ElectricalEquipment {
             COMPONENTS.register("charge", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WEAR =
+            COMPONENTS.register("service_wear", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.intRange(0, EngineerEquipment.MAX_WEAR)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
     public static final DeferredItem<RechargeableItem> BATTERY_CELL =
             ITEMS.register("battery_cell", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 4_000, 16, 0, properties()));
     public static final DeferredItem<RechargeableItem> PORTABLE_BATTERY =

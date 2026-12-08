@@ -8,6 +8,14 @@ import exora.energy.ElectricalBlocks;
 import exora.energy.PowerMeterEntity;
 import exora.energy.SupplyBlock;
 import exora.materials.ElectricalMaterials;
+import exora.equipment.EngineerEquipment;
+import exora.equipment.ElectricalEquipment;
+import exora.energy.UtilityBlocks;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.phys.AABB;
 import exora.materials.WorkshopMaterials;
 import java.util.List;
 import java.util.UUID;
@@ -258,6 +266,93 @@ public final class RepeatProductionTest {
                     "Interrupted assembly did not commit once or redstone allowed a second order");
             helper.assertTrue(replacement.createMenu(3, rig.player.getInventory(), rig.player).getSlot(0).getItem().getCount() == 2,
                     "The next order lost queued components");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void twoPlatePressReservationSurvivesDismantling(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.north, ElectricalMachines.ELECTRIC_PRESS.get(), Direction.NORTH);
+        var plate = WorkshopMaterials.IRON_PRESSED_PLATE.get();
+        var strip = ElectricalMaterials.CONTACT_STRIP.get();
+        rig.insert(rig.north, 0, plate, 3);
+        rig.insert(rig.north, 1, strip, 1);
+        rig.power(rig.north, Direction.SOUTH).receiveEnergy(16, false);
+        helper.startSequence().thenExecuteAfter(4, () -> {
+            var press = (ElectricPressEntity) rig.level.getBlockEntity(rig.north);
+            helper.assertTrue(press.spent() == 16 && press.slots().getStackInSlot(0).getCount() == 1, "Press reservation");
+            rig.reload(rig.north);
+            rig.level.destroyBlock(rig.north, false);
+            var drops = rig.level.getEntitiesOfClass(ItemEntity.class, new AABB(rig.north).inflate(2))
+                    .stream().map(ItemEntity::getItem).toList();
+            helper.assertTrue(drops.stream().filter(s -> s.is(plate)).mapToInt(ItemStack::getCount).sum() == 3
+                    && drops.stream().filter(s -> s.is(strip)).mapToInt(ItemStack::getCount).sum() == 1,
+                    "Press failed to return reserved and queued fittings");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 90)
+    public static void namedToolOverhaulSurvivesReloadAndBlockedOutput(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.north, ProductionMachines.ELECTRONICS_WORKBENCH.get(), Direction.NORTH);
+        rig.select("equipment_service");
+        var feed = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.UP);
+        var pick = EngineerEquipment.PIECES.getFirst().toStack();
+        helper.assertFalse(feed.insertItem(0, pick, false).isEmpty(), "Bench took a full-condition piece");
+        pick.set(ElectricalEquipment.WEAR.get(), 307);
+        pick.set(ElectricalEquipment.CHARGE.get(), 2761);
+        pick.set(DataComponents.CUSTOM_NAME, Component.literal("North tunnel"));
+        pick.enchant(rig.level.registryAccess().holderOrThrow(Enchantments.EFFICIENCY), 3);
+        var expected = pick.copy();
+        expected.set(ElectricalEquipment.WEAR.get(), 0);
+        helper.assertTrue(feed.insertItem(0, pick, false).isEmpty(), "Worn equipment rejected");
+        rig.insert(rig.north, 1, ElectricalMaterials.CONTACT_STRIP.get(), 1);
+        rig.insert(rig.north, 2, WorkshopMaterials.IRON_PRESSED_PLATE.get(), 1);
+        var bench = rig.production(rig.north);
+        var menu = bench.createMenu(1, rig.player.getInventory(), rig.player);
+        menu.getSlot(4).set(new ItemStack(Items.STICK));
+        var power = rig.power(rig.north, Direction.SOUTH);
+        helper.assertTrue(power.receiveEnergy(16, false) == 0 && menu.getSlot(0).hasItem(), "Blocked output consumed supplies");
+        rig.take(rig.north, Items.STICK, 1);
+        power.receiveEnergy(16, false);
+        helper.startSequence().thenExecuteAfter(4, () -> {
+            helper.assertTrue(bench.spent() == 16 && bench.needed() == 640 && !menu.getSlot(0).hasItem(), "Service reservation");
+            rig.reload(rig.north);
+            helper.assertFalse(menu.stillValid(rig.player), "Stale bench still valid");
+            var reopened = rig.production(rig.north).createMenu(2, rig.player.getInventory(), rig.player);
+            reopened.getSlot(4).set(new ItemStack(Items.STICK));
+            helper.assertTrue(rig.power(rig.north, Direction.SOUTH).receiveEnergy(16, false) == 0, "Blocked resumed order took power");
+            rig.take(rig.north, Items.STICK, 1);
+            for (int t = 1; t <= 39; t++)
+                helper.runAfterDelay(t, () -> rig.power(rig.north, Direction.SOUTH).receiveEnergy(16, false));
+        }).thenExecuteAfter(44, () -> {
+            var output = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.DOWN);
+            var restored = output.extractItem(0, 1, false);
+            helper.assertTrue(ItemStack.matches(restored, expected) && output.extractItem(0, 1, false).isEmpty(),
+                    "Service lost data, added charge or settled twice");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void dockExportsAtWornCapacityAfterReload(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.north, UtilityBlocks.DOCK.get(), Direction.NORTH);
+        var boots = EngineerEquipment.PIECES.getLast().toStack();
+        boots.set(ElectricalEquipment.WEAR.get(), 101);
+        boots.set(ElectricalEquipment.CHARGE.get(), 3867);
+        var feed = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.UP);
+        helper.assertTrue(feed.insertItem(0, boots, false).isEmpty(), "Dock refused armor");
+        var power = rig.power(rig.north, Direction.SOUTH);
+        helper.assertTrue(power.receiveEnergy(100, true) == 32 && power.receiveEnergy(100, false) == 32
+                && power.receiveEnergy(100, false) == 0, "Dock equipment budget");
+        var output = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.DOWN);
+        helper.assertTrue(output.extractItem(0, 1, true).isEmpty(), "Partial export at 3899 FE");
+        helper.startSequence().thenExecuteAfter(2, () -> {
+            rig.reload(rig.north);
+            helper.assertTrue(rig.power(rig.north, Direction.SOUTH).receiveEnergy(32, false) == 1, "Dock ignored worn maximum");
+            var restored = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.DOWN).extractItem(0, 1, false);
+            helper.assertTrue(EngineerEquipment.charge(restored) == 3900 && EngineerEquipment.wear(restored) == 101,
+                    "Extracted gear changed across save/reload");
         }).thenSucceed();
     }
 

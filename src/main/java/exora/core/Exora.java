@@ -5,6 +5,7 @@ import exora.energy.UtilityBlocks;
 import exora.energy.SteamWorks;
 import exora.materials.OreMaterials;
 import exora.equipment.ElectricalEquipment;
+import exora.equipment.EngineerEquipment;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
@@ -27,6 +28,7 @@ public final class Exora {
         ElectricalMachines.register(modBus);
         ProductionMachines.register(modBus);
         ElectricalEquipment.register(modBus);
+        EngineerEquipment.register(modBus);
         UtilityBlocks.register(modBus);
         SteamWorks.register(modBus);
         OreMaterials.register(modBus);

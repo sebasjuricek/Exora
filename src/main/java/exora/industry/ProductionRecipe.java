@@ -1,6 +1,7 @@
 package exora.industry;
 
 import com.mojang.serialization.Codec;
+import exora.equipment.EngineerEquipment;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Comparator;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, ItemStack result, int energy, ItemStack secondary)
+public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, ItemStack result, int energy, ItemStack secondary, boolean service)
         implements Recipe<RecipeInput> {
     public static final int MAX_ENERGY = 32767;
 
@@ -45,10 +46,12 @@ public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, Item
     @Override public boolean matches(RecipeInput input, Level level) {
         if (parts.size() > input.size()) return false;
         for (int i = 0; i < parts.size(); i++) if (!parts.get(i).matches(input.getItem(i))) return false;
-        return true;
+        return !service || (EngineerEquipment.isPiece(input.getItem(0)) && EngineerEquipment.wear(input.getItem(0)) > 0);
     }
 
-    @Override public ItemStack assemble(RecipeInput input, HolderLookup.Provider registries) { return result.copy(); }
+    @Override public ItemStack assemble(RecipeInput input, HolderLookup.Provider registries) {
+        return service ? EngineerEquipment.serviced(input.getItem(0)) : result.copy();
+    }
     @Override public ItemStack getResultItem(HolderLookup.Provider registries) { return result.copy(); }
     @Override public NonNullList<Ingredient> getIngredients() {
         var ingredients = NonNullList.<Ingredient>create();
@@ -90,20 +93,23 @@ public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, Item
                         resultField.forGetter(ProductionRecipe::result),
                         energyField.forGetter(ProductionRecipe::energy),
                         ItemStack.STRICT_CODEC.fieldOf("secondary").forGetter(ProductionRecipe::secondary)
-                ).apply(instance, (parts, result, energy, secondary) -> new ProductionRecipe(kind, parts, result, energy, secondary)));
+                ).apply(instance, (parts, result, energy, secondary) -> new ProductionRecipe(kind, parts, result, energy, secondary, false)));
                 stream = StreamCodec.composite(partsStream, ProductionRecipe::parts,
                         ItemStack.STREAM_CODEC, ProductionRecipe::result, ByteBufCodecs.VAR_INT, ProductionRecipe::energy,
                         ItemStack.STREAM_CODEC, ProductionRecipe::secondary,
-                        (parts, result, energy, secondary) -> new ProductionRecipe(kind, parts, result, energy, secondary));
+                        (parts, result, energy, secondary) -> new ProductionRecipe(kind, parts, result, energy, secondary, false));
             } else {
                 codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
                         partsField.forGetter(ProductionRecipe::parts),
                         resultField.forGetter(ProductionRecipe::result),
-                        energyField.forGetter(ProductionRecipe::energy)
-                ).apply(instance, (parts, result, energy) -> new ProductionRecipe(kind, parts, result, energy, ItemStack.EMPTY)));
+                        energyField.forGetter(ProductionRecipe::energy),
+                        (kind == ProductionBlock.Kind.BENCH ? Codec.BOOL.optionalFieldOf("service", false) : MapCodec.unit(false))
+                                .forGetter(ProductionRecipe::service)
+                ).apply(instance, (parts, result, energy, service) -> new ProductionRecipe(kind, parts, result, energy, ItemStack.EMPTY, service)));
                 stream = StreamCodec.composite(partsStream, ProductionRecipe::parts,
                         ItemStack.STREAM_CODEC, ProductionRecipe::result, ByteBufCodecs.VAR_INT, ProductionRecipe::energy,
-                        (parts, result, energy) -> new ProductionRecipe(kind, parts, result, energy, ItemStack.EMPTY));
+                        ByteBufCodecs.BOOL, ProductionRecipe::service,
+                        (parts, result, energy, service) -> new ProductionRecipe(kind, parts, result, energy, ItemStack.EMPTY, service));
             }
         }
 

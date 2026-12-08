@@ -5,7 +5,7 @@ Each check validates a practical setup or physical constraint. The eight ages ar
 | Age | Main design check |
 | --- | --- |
 | I · Workshop | A fresh player uses vanilla materials to craft and operate the press. Shared operation, power pauses, output blockage and recovery behave consistently. |
-| II · Electrical | A first powered job uses only Workshop and vanilla stock. A coal or steam branch can support repeat batches. Batteries, cables and external FE obey shared limits on a loaded segment. |
+| II · Electrical | A first powered job uses only Workshop and vanilla stock. A coal or steam branch can support repeat batches. Batteries, cables and external FE obey shared limits on a loaded segment. A charged tool survives depletion at iron performance, and a bench overhaul preserves the named equipment and stored FE. |
 | III · Mechanized | Electrical parts bootstrap the first steel and actuator line. Buffers and controllable handling prevent stuck or duplicated output. |
 | IV · Aerospace | Earlier steel, electronics and charge support a local aircraft and a Moon trip. Return stock and vehicle state survive a reload. |
 | V · Atomic | A conventional grid can run the original ceramic and suit chain. Cinder access follows actual environmental protection. Prototype the reactor independently. |

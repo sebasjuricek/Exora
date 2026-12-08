@@ -5,6 +5,7 @@ import exora.energy.UtilityBlocks;
 import exora.energy.SteamWorks;
 import exora.materials.OreMaterials;
 import exora.equipment.ElectricalEquipment;
+import exora.equipment.EngineerEquipment;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
@@ -77,6 +78,10 @@ public final class ExoraCreativeTab {
                         output.accept(OreMaterials.CRUSHED_COPPER.get());
                         output.accept(OreMaterials.TAILINGS.get());
                         output.accept(OreMaterials.AGGREGATE.get());
+                        output.accept(EngineerEquipment.HEAD.get());
+                        output.accept(EngineerEquipment.PANEL.get());
+                        output.accept(EngineerEquipment.DRIVE.get());
+                        EngineerEquipment.PIECES.forEach(piece -> output.accept(piece.get()));
                     })
                     .build());
 

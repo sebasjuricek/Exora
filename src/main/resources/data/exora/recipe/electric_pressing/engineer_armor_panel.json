@@ -1,0 +1,14 @@
+{
+  "type": "exora:electric_pressing",
+  "ingredient": {
+    "item": "exora:iron_pressed_plate"
+  },
+  "input_count": 2,
+  "fitting": {
+    "item": "exora:ceramic_insulator"
+  },
+  "energy": 960,
+  "result": {
+    "id": "exora:engineer_armor_panel"
+  }
+}

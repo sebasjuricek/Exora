@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "exora.equipment.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["EquipmentUpdates", "ExperienceOrbMixin", "ItemStackMixin", "LivingEntityMixin", "ServerPlayerGameModeMixin"],
+  "injectors": {"defaultRequire": 1}
+}

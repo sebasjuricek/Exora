@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Implemented Electrical Phase E. Five Engineer’s tools and four armor pieces draw from individual cells. The Electric Press forms their iron fittings and the Electronics Workbench assembles and services their drives. Charge powers conventional netherite performance, with iron fallback below 20 FE. Added capacity wear, Unbreaking and Mending support, original gauge sprites and worn armor textures, JEI recipes and two Patchouli entries. [Manufacturing and servicing](docs/ages/02-electrical.md#engineers-equipment)
+
 - Implemented Electrical Phase D. Build a water-fed Boiler and Steam Engine, drive an existing Dynamo, and automate a dual-output Ore Crusher. Typed water and steam pipes, a relief valve, and an electric pump support a continuous installation. Crushed raw ore yields two ingots after smelting, with Tailings for aggregate flooring. Added original models, active machine feedback, live tank panels, JEI processes and Patchouli wiring and recovery entries. [Electrical Phase D](docs/ages/02-electrical.md#phase-d-steam-drive-and-ore-production)
 
 - Rated stationary storage and per-item portable charge separately. Battery Bank menus carry full-width capacities without changing earlier saves or Phase C rates.

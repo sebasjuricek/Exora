@@ -6,7 +6,7 @@ These elective products extend the existing machine chains. A small shop may han
 
 | Age | Build or manufacture | What players can operate |
 | --- | --- | --- |
-| II · Portable Power | Electronics Workbench assembles light boards, redstone relays and Battery Cells. Electrical Test Stand fits a plate housing, coil and approved connector. | Make spool lamps, pump cases, charge adapters and a worksite battery. Choose a lamp schedule or a transfer cutoff. A flat cell leaves the mechanical fallback available where fitted. |
+| II · Portable Power | The Electronics Workbench assembles Battery Cells and Engineer Drives using formed metal and electrical components. | Carry a rechargeable work light, field meter or individually powered Engineer’s piece. Charge at the Dock and overhaul equipment at the bench. |
 | V · Core Engineering | Assembly Bench builds compact, heat-service and high-output reactor controllers from control boards, ceramic and sensors. The Press and Kiln make interchangeable lining panels, port plates and shielding banks. | The compact configuration supplies a remote lab. The heat-service configuration supplies a kiln or cold habitat through an isolated loop. High output needs more cooled casing and connected load. All three use the same Token Core lifecycle. |
 | V · Core Engineering and Water Reclamation | Kiln forms ceramic heat plates and residue chambers. Assembly Bench adapts the heat exchanger, Cleanup Station and service monitor with an earlier pump, filter, probe and steel case. | Connect a heat buffer or closed service loop. Protect a dedicated cooling reserve before exporting useful heat. A spent Token Core and collected residue move to separate service trays. |
 | V · an interrupted and restored reactor trial | Fit a Basic Circuit, insulated relay and shielded casing into a local isolation switch and sensor pole. | Start, regulate output, pause refuelling or safe stop at the panel. Prominent status reports useful output, load, cooling and service time. If service drops, preserve the safe-stop reserve and wait for checks before restarting. |
@@ -67,7 +67,7 @@ Setup defines an owner, zone, service berth, tool and output. Autonomous work us
 
 | Age | Station and inputs | Product and reason to make it |
 | --- | --- | --- |
-| II · Electrical Instrumentation | Phase A uses Workshop tooling for Copper Wire and Ceramic Insulators. Later phases add the Wire Mill and Electronics Workbench for volume and Basic Circuits. | Build a local circuit for the Electric Press. Portable work lights and field meters remain proposed. |
+| II · Electrical Instrumentation | Phase A uses Workshop tooling for Copper Wire and Ceramic Insulators. The Wire Mill draws wire in volume and the Electronics Workbench assembles Basic Circuits. | Build a local circuit for the Electric Press. Rechargeable work lights and field meters support field maintenance. |
 | III · Foundry Ready | Mechanical Press and Assembly Bench, steel or iron stock, reusable die and fasteners | Stackable steel crates, work stairs, safety rails, ventilation grilles and bridge fittings. Shared patterns reduce repeated crafting. |
 | IV · Flight Materials | Layup Table and Autoclave, resin, fiber and ceramic tiles | Lightweight shelter panels, insulated crates, launch pad markings and replaceable fairings. |
 | V · Field Materials | Ceramic Kiln and Press, Field Ceramic, seals and lens stock | Inspection ports, replaceable heat liners and workshop fume hoods. Retrofit a working machine instead of replacing its controller. |
