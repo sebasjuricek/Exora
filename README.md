@@ -10,6 +10,8 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Electrical Phase D.** Add a water-fed Steam Boiler and Steam Engine to drive the existing Dynamo. Power the Ore Crusher to double raw copper and iron into smeltable stock and collect tailings for construction. [Setup and operating rates](docs/ages/02-electrical.md#phase-d-steam-drive-and-ore-production)
 
+**Electrical Phase E.** Form tool heads and armor panels in the Electric Press. Assemble a motor, circuit, wire and empty cell into a drive at the Electronics Workbench, then fit the piece you need. Charge it at the Dock for netherite performance. When the cell wears, overhaul the original piece at the bench. [Engineer’s equipment and service](docs/ages/02-electrical.md#engineers-equipment)
+
 ## Development
 
 Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat in place of ./gradlew.

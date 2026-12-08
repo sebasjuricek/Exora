@@ -18,6 +18,7 @@ import exora.materials.OreMaterials;
 import exora.compat.jei.ThermalRecipeCategory.Process;
 import exora.energy.UtilityBlocks;
 import exora.equipment.ElectricalEquipment;
+import exora.equipment.EngineerEquipment;
 import exora.industry.ElectricPressRecipe;
 import exora.industry.ElectricalMachines;
 import exora.industry.PressingRecipe;
@@ -105,6 +106,7 @@ public final class ExoraJeiPlugin implements IModPlugin {
         utilityInfo(registration, UtilityBlocks.DOCK.get(), "charging_dock");
         utilityInfo(registration, UtilityBlocks.SWITCH.get(), "disconnect_switch");
         utilityInfo(registration, UtilityBlocks.FUSE_BOX.get(), "fuse_box");
+        for (var piece : EngineerEquipment.PIECES) utilityInfo(registration, piece.get(), "engineer_equipment");
         utilityInfo(registration, ElectricalEquipment.BATTERY_CELL.get(), "battery_cell");
         utilityInfo(registration, ElectricalEquipment.PORTABLE_BATTERY.get(), "portable_battery");
         utilityInfo(registration, ElectricalEquipment.WORK_LIGHT.get(), "rechargeable_work_light");

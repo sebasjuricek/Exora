@@ -5,7 +5,7 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 | Age | Detailed inventory by system | Examples of purpose and dependency |
 | --- | --- | --- |
 | I · Workshop | [Workshop inventory](catalog/01-workshop.md) | Workshop Hammer and Metal Blank bootstrapped with vanilla materials. Hand Crank and Mechanical Press make Pressed Plates for reusable shaft assemblies. |
-| II · Electrical | [Electrical inventory](catalog/02-electrical.md) | The first local circuit, coal-driven batches, local storage, branch protection, rechargeable service equipment, steam drive and the ore line are implemented. The Engineer set remains proposed. |
+| II · Electrical | [Electrical inventory](catalog/02-electrical.md) | The first local circuit, coal-driven batches, local storage, branch protection, rechargeable service equipment, steam drive and the ore line are implemented. Engineer’s tools and armor use the same grid for charging and the Electronics Workbench for overhaul. |
 | III · Mechanized | [Mechanized inventory](catalog/03-mechanized.md) | Steel factories, programmable control, mining and freight robots, industrial vehicles, rail and water transport. |
 | IV · Aerospace | [Aerospace inventory](catalog/04-aerospace.md) | Composites, flight instruments, aircraft families and first lunar spaceflight. |
 | V · Atomic | [Atomic inventory](catalog/05-atomic.md) | Field Ceramic, modular Atomic Reactor, three powersuit plans and Cinder access. |
@@ -36,8 +36,8 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 
 ## Availability and status
 
-The catalogs distinguish implemented Workshop and Electrical Phases A–D content from later proposals. Players use available ingredients, equipment and valid operating conditions. Valkron integration and branded content have separate ownership dependencies.
+The catalogs distinguish implemented Workshop and Electrical Phases A–E content from later proposals. Players use available ingredients, equipment and valid operating conditions. Valkron integration and branded content have separate ownership dependencies.
 
 - **Confirmed** applies to project requirements, such as eight ages, the hybrid energy architecture, suitable powersuits in hazardous environments and a campaign finale. See [confirmed decisions](DECISIONS.md).
 - **Proposed** identifies future content and provisional balance. **Route** or **Path** identifies useful projects or manufacturing branches.
-- **Implemented** identifies the Workshop tool and press line and the Electrical production and local utility lines, including the optional Guidebook and JEI integration. [Development roadmap](ROADMAP.md)
+- **Implemented** identifies the Workshop tool and press line and the Electrical production, local utility and Engineer equipment lines, including the optional Guidebook and JEI integration. [Development roadmap](ROADMAP.md)

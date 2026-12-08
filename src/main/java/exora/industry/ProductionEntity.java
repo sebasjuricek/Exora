@@ -1,6 +1,7 @@
 package exora.industry;
 
 import exora.core.MachineMenu;
+import exora.equipment.EngineerEquipment;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
 import exora.industry.ElectricPressEntity.Condition;
@@ -110,6 +111,8 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         if (batch != null) return level.getRecipeManager().getAllRecipesFor(batchType).stream()
                 .anyMatch(holder -> holder.value().parts().getFirst().ingredient().test(stack));
         var recipe = selectedRecipe();
+        if (recipe != null && recipe.value().service() && slot == 0
+                && (!EngineerEquipment.isPiece(stack) || EngineerEquipment.wear(stack) == 0)) return false;
         return recipe != null && slot < recipe.value().parts().size()
                 && recipe.value().parts().get(slot).ingredient().test(stack);
     }

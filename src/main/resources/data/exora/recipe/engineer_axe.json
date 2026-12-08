@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HD",
+    " S"
+  ],
+  "key": {
+    "H": {
+      "item": "exora:engineer_tool_head"
+    },
+    "D": {
+      "item": "exora:engineer_drive"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    }
+  },
+  "result": {
+    "id": "exora:engineer_axe"
+  }
+}

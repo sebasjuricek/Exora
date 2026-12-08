@@ -11,6 +11,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 import exora.energy.client.UtilityScreen;
 import exora.energy.client.DockStockRenderer;
 import exora.equipment.ElectricalEquipment;
+import exora.equipment.EngineerEquipment;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -40,6 +41,9 @@ public final class ExoraClient {
     public static void itemProperties(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             var id = ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "charge");
+            for (var piece : EngineerEquipment.PIECES)
+                ItemProperties.register(piece.get(), id, (stack, level, entity, seed) ->
+                        EngineerEquipment.gaugeStep(stack) / 3.0F);
             for (var item : java.util.List.of(ElectricalEquipment.BATTERY_CELL.get(), ElectricalEquipment.PORTABLE_BATTERY.get(),
                     ElectricalEquipment.WORK_LIGHT.get(), ElectricalEquipment.FIELD_METER.get()))
                 ItemProperties.register(item, id, (stack, level, entity, seed) -> item.charge(stack) / (float) item.capacity());

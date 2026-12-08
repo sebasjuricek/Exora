@@ -1,6 +1,6 @@
 # Content catalog · Age II · Electrical
 
-**Phases A–D are implemented.** Unmarked entries and future uses remain proposed. These are the initial entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
+**Phases A–E are implemented.** Unmarked entries and future uses remain proposed. These are the initial entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
 
 ## Materials and components
 
@@ -61,5 +61,9 @@ The Boiler has a rear water inlet, top steam outlet and front fuel service. The 
 | Portable Battery · Phase C | Two empty Battery Cells, Formed Case and Insulated Cable. | 8,000 FE carried power and low-rate local backup through a Charging Dock or compatible port. |
 | Rechargeable Work Light · Phase C | One empty Battery Cell, Basic Circuit, glass and a Copper Pressed Plate. | 20-second level-12 light beacon for 200 FE per placement. |
 | Field Meter · Phase C | Basic Circuit, Electrical Contact, Ceramic Insulator, glass and one empty Battery Cell. | Local FE test and fault diagnosis at 20 FE per successful reading. |
+| Engineer Tool Head / Armor Panel · Phase E | Press two Iron Pressed Plates with a Contact Strip for a head or a Ceramic Insulator for a panel, 960 FE. | Shared fittings for tools and armor. |
+| Engineer Drive · Phase E | Assemble an Electric Motor, Basic Circuit, two Copper Wire and one empty Battery Cell at the Electronics Workbench for 1,280 FE. | One drive per finished piece. |
+| Engineer’s equipment · Phase E | Assemble a drive, head and Workshop Shaft Assembly for a tool. Armor uses a drive, leather and two to four panels. | Five conventional tools and four independently powered armor pieces. |
+| Workbench service · Phase E | Select Equipment Service and load one worn piece, one Contact Strip and one Iron Pressed Plate. | 640 FE restores capacity and preserves charge and fittings. |
 
-The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment--proposed-balance) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The current line uses components to make reinforced wiring and higher-order parts. Motors and ash carry forward into later production. Capacitors, relays and fuse cartridges support the first storage and branch protection line.
+The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The current line uses components to make reinforced wiring and higher-order parts. Motors power Engineer Drives. Ash remains available for later production. Capacitors, relays and fuse cartridges support the first storage and branch protection line.

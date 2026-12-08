@@ -14,6 +14,8 @@ Phase C adds FE to rechargeable item components and saves the Battery Bank's sta
 
 Phase D saves Boiler fuel, heating work and both tank volumes, Engine steam and fractional credit, Pump water and FE, and both Crusher outputs with any reserved order. The relief position is a block state. Pipes have no persistent buffers. New IDs are additive. The Dynamo's existing FE reserve and crank cooldown and the Battery Bank's FE, reserve selection and charge components keep their previous names and meanings. Removing a thermal machine returns queued fuel and item stock. Fluid reserves and the currently burning coal belong to the placed appliance.
 
+Phase E adds equipment IDs and the synced `exora:service_wear` component. Older cells and field tools retain their original charge and capacity. An absent wear value reads as zero. The Electric Press retains the count on a reserved stack, including the single blank in an older job. A workbench reload keeps the reserved input, the exact serviced result and the FE already spent. Existing machine slots and selected recipe IDs keep their meanings. Use matching Exora builds on client and server for the updated recipe stream.
+
 Patchouli is optional. A guidebook uses a Patchouli-owned item and needs Patchouli on both sides of a multiplayer game.
 
 A disposable world from the old Electrical build opened with the new Workshop. The loader logged removed registry IDs and skipped the old Electrical blocks, block entities and circuit item. Keep a backup if your world uses that build. A saved legacy press job is also exercised by the server tests.

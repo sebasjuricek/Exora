@@ -17,7 +17,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public record ElectricPressRecipe(Ingredient ingredient, Ingredient fitting, ItemStack result, int energy)
+public record ElectricPressRecipe(Ingredient ingredient, Ingredient fitting, ItemStack result, int energy, int inputCount)
         implements Recipe<ElectricPressRecipe.Input> {
     static final int MAX_ENERGY = 32767; // Vanilla menu properties are synchronized as shorts.
 
@@ -33,7 +33,7 @@ public record ElectricPressRecipe(Ingredient ingredient, Ingredient fitting, Ite
     }
 
     @Override public boolean matches(Input input, Level level) {
-        return ingredient.test(input.blank) && (fitting.isEmpty() || fitting.test(input.fitting));
+        return input.blank.getCount() >= inputCount && ingredient.test(input.blank) && (fitting.isEmpty() || fitting.test(input.fitting));
     }
     @Override public ItemStack assemble(Input input, HolderLookup.Provider registries) { return result.copy(); }
     @Override public ItemStack getResultItem(HolderLookup.Provider registries) { return result.copy(); }
@@ -46,8 +46,8 @@ public record ElectricPressRecipe(Ingredient ingredient, Ingredient fitting, Ite
     @Override public RecipeType<?> getType() { return ElectricalMachines.PRESSING.get(); }
 
     private Optional<Ingredient> fittingOption() { return fitting.isEmpty() ? Optional.empty() : Optional.of(fitting); }
-    private static ElectricPressRecipe create(Ingredient input, Optional<Ingredient> fitting, ItemStack result, int energy) {
-        return new ElectricPressRecipe(input, fitting.orElse(Ingredient.EMPTY), result, energy);
+    private static ElectricPressRecipe create(Ingredient input, Optional<Ingredient> fitting, ItemStack result, int energy, int inputCount) {
+        return new ElectricPressRecipe(input, fitting.orElse(Ingredient.EMPTY), result, energy, inputCount);
     }
 
     public static final class Serializer implements RecipeSerializer<ElectricPressRecipe> {
@@ -55,13 +55,14 @@ public record ElectricPressRecipe(Ingredient ingredient, Ingredient fitting, Ite
                 Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(ElectricPressRecipe::ingredient),
                 Ingredient.CODEC_NONEMPTY.optionalFieldOf("fitting").forGetter(ElectricPressRecipe::fittingOption),
                 ItemStack.STRICT_CODEC.fieldOf("result").forGetter(ElectricPressRecipe::result),
-                Codec.intRange(1, MAX_ENERGY).fieldOf("energy").forGetter(ElectricPressRecipe::energy)
+                Codec.intRange(1, MAX_ENERGY).fieldOf("energy").forGetter(ElectricPressRecipe::energy),
+                Codec.intRange(1, 64).optionalFieldOf("input_count", 1).forGetter(ElectricPressRecipe::inputCount)
         ).apply(instance, ElectricPressRecipe::create));
         private static final StreamCodec<RegistryFriendlyByteBuf, ElectricPressRecipe> STREAM_CODEC = StreamCodec.composite(
                 Ingredient.CONTENTS_STREAM_CODEC, ElectricPressRecipe::ingredient,
                 ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC), ElectricPressRecipe::fittingOption,
                 ItemStack.STREAM_CODEC, ElectricPressRecipe::result,
-                ByteBufCodecs.VAR_INT, ElectricPressRecipe::energy, ElectricPressRecipe::create);
+                ByteBufCodecs.VAR_INT, ElectricPressRecipe::energy, ByteBufCodecs.VAR_INT, ElectricPressRecipe::inputCount, ElectricPressRecipe::create);
         @Override public MapCodec<ElectricPressRecipe> codec() { return CODEC; }
         @Override public StreamCodec<RegistryFriendlyByteBuf, ElectricPressRecipe> streamCodec() { return STREAM_CODEC; }
     }

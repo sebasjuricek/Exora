@@ -1,0 +1,28 @@
+{
+  "type": "exora:electronics_assembly",
+  "service": true,
+  "parts": [
+    {
+      "ingredient": {
+        "tag": "exora:engineer_equipment"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:contact_strip"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:iron_pressed_plate"
+      },
+      "count": 1
+    }
+  ],
+  "energy": 640,
+  "result": {
+    "id": "exora:engineer_pickaxe"
+  }
+}

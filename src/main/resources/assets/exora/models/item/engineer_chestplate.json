@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exora:item/engineer_chestplate"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exora:charge": 0.333
+      },
+      "model": "exora:item/engineer_chestplate_1"
+    },
+    {
+      "predicate": {
+        "exora:charge": 0.666
+      },
+      "model": "exora:item/engineer_chestplate_2"
+    },
+    {
+      "predicate": {
+        "exora:charge": 1.0
+      },
+      "model": "exora:item/engineer_chestplate_3"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phases A–D include sided FE ports, bufferless cable, coal and steam generation, diagnostics, batteries and branch protection. Later sources remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
+**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phases A–E include sided FE ports, bufferless cable, coal and steam generation, diagnostics, batteries, branch protection and individually rechargeable Engineer equipment. Later sources remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md).
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 

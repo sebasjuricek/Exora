@@ -162,7 +162,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (menu.layout() != MachineMenu.Layout.METER) {
             if (menu.layout() == MachineMenu.Layout.BENCH) {
                 var recipe = selected();
-                Component result = recipe == null ? label("machine.exora.no_recipe") : recipe.result().getHoverName();
+                Component result = recipe == null ? label("machine.exora.no_recipe")
+                        : recipe.service() ? label("equipment.exora.service") : recipe.result().getHoverName();
                 centered(graphics, result, 96, 37, INK);
             } else {
                 centered(graphics, label(switch (menu.layout()) {
@@ -232,6 +233,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int index = hoveredSlot.index;
             if (index >= recipe.parts().size()) {
                 graphics.renderTooltip(font, label("machine.exora.unused"), mouseX, mouseY);
+            } else if (recipe.service() && index == 0) {
+                graphics.renderTooltip(font, label("equipment.exora.worn_input"), mouseX, mouseY);
             } else {
                 var part = recipe.parts().get(index);
                 List<Component> possible = part.examples().stream()

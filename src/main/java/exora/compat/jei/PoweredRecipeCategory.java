@@ -1,6 +1,8 @@
 package exora.compat.jei;
 
 import exora.industry.ProductionRecipe;
+import exora.equipment.ElectricalEquipment;
+import exora.equipment.EngineerEquipment;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.ToIntFunction;
@@ -44,10 +46,19 @@ final class PoweredRecipeCategory<T extends Recipe<?>> extends AbstractRecipeCat
 
     @Override public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<T> holder, IFocusGroup focuses) {
         var inputs = parts.apply(holder.value());
-        for (int i = 0; i < inputs.size(); i++)
+        boolean service = holder.value() instanceof ProductionRecipe recipe && recipe.service();
+        if (service) {
+            var examples = inputs.getFirst().examples().stream().filter(EngineerEquipment::isPiece).toList();
+            for (var sample : examples) sample.set(ElectricalEquipment.WEAR.get(), 100);
+            var worn = builder.addInputSlot(6, 5).setStandardSlotBackground().addItemStacks(examples);
+            var restored = builder.addOutputSlot(118, 5).setOutputSlotBackground()
+                    .addItemStacks(examples.stream().map(EngineerEquipment::serviced).toList());
+            builder.createFocusLink(worn, restored);
+        }
+        for (int i = service ? 1 : 0; i < inputs.size(); i++)
             builder.addInputSlot(6 + 19 * i, 5).setStandardSlotBackground().addItemStacks(inputs.get(i).examples());
         var level = Minecraft.getInstance().level;
-        if (level == null) return;
+        if (level == null || service) return;
         var byproduct = secondary.apply(holder.value());
         builder.addOutputSlot(byproduct.isEmpty() ? 118 : 101, 5).setOutputSlotBackground()
                 .addItemStack(holder.value().getResultItem(level.registryAccess()));

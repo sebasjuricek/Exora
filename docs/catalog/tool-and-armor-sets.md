@@ -1,13 +1,13 @@
 # Material tool and armor sets
 
-Workshop uses vanilla equipment and the implemented Workshop Hammer. The proposed elective sets below each include a pickaxe, axe, shovel, hoe, sword, helmet, chestplate, leggings and boots. Each part can be made and serviced independently. Shared material profiles define work speed, wear, weight and supported sockets. Later optional modes show their scope and cost before use; the Engineer’s set has conventional single-target actions only.
+Workshop uses vanilla equipment and the implemented Workshop Hammer. The Electrical set is implemented. Later elective sets are proposed. Each set includes a pickaxe, axe, shovel, hoe, sword, helmet, chestplate, leggings and boots. Each part can be made and serviced independently. Shared material profiles define work speed, wear, weight and supported sockets. Later optional modes show their scope and cost before use; the Engineer’s set uses conventional tool actions and vanilla melee.
 
 ## Access and manufacturing
 
 | Age and set | Manufacturing and inputs | Trade-off and upkeep |
 | --- | --- | --- |
 | I · Vanilla iron and leather | Use normal survival crafting and smelting. The Workshop Hammer forms blanks for industry. | Iron is the repairable field baseline. Leather is light and accessible. |
-| II · Engineer’s equipment | Press heads and armor panels; assemble motor, Basic Circuit, wire and Battery Cell drives at the Electronics Workbench. See the [full recipes and FE rules](../ages/02-electrical.md#engineers-equipment--proposed-balance). | Charged conventional netherite performance; iron-equivalent when depleted. Charge at the Dock; service capacity at the Workbench. |
+| II · Engineer’s equipment · implemented | Press heads and armor panels; assemble motor, Basic Circuit, wire and Battery Cell drives at the Electronics Workbench. See the [full recipes and FE rules](../ages/02-electrical.md#engineers-equipment). | Charged conventional netherite performance; iron-equivalent when depleted. Charge at the Dock; service capacity at the Workbench. |
 | III · Foundry Steel | Use the Power Lathe for forged heads, the Mechanical Press for armor panels and the Assembly Bench for Workshop fittings and straps. | Passive durability and work stability. Weight costs sprint and climbing agility. Service at the Assembly Bench with steel stock. |
 | IV · Composite Weave | Lay up fiber and resin, cure Composite Panels, then fit steel edges, sensors and a removable pack at the Fitting Station. | Low mass helps flight and mobility. Thin edges wear faster in sustained hard-rock work. Replace the edge separately from the frame. |
 | V · Field Ceramic | The Ceramic Kiln makes liners and edges, the Press and Assembly Bench make steel cores, and the Fitting Station attaches seals and power sockets. | Works around heat and fictional residue. Ceramic needs repair after repeated heavy impacts. Offers hazard assistance for industry and can supply parts for the specialized Shield frame. |

@@ -1,12 +1,12 @@
 # Equipment
 
-**Status** — The Workshop Hammer is implemented for manual shaping. Suit modules, later work tools, and service recipes are proposed. Slot counts, consumption rates, and wear thresholds are provisional.
+**Status** — The Workshop Hammer, Electrical field tools and Engineer’s set are implemented. Suit modules and later work tools remain proposed. Slot counts, consumption rates, and wear thresholds are provisional.
 
 ## Tools and platforms
 
 A tool earns a place in Exora when it changes what the player can do at a worksite. The Workshop Hammer establishes manual manufacture and remains useful for repairs and remote staging. Suit diagnostics report machine conditions. The portable Survey Instrument reports deposits and local hazards. A powered service tool can inspect multiple accessible ports from one position and perform approved service recipes. Tool readouts report the block, side, and owner-visible condition so players can diagnose a problem on site.
 
-The proposed [Engineer’s equipment](../ages/02-electrical.md#engineers-equipment--proposed-balance) provides rechargeable netherite-equivalent conventional tools and armor in Age II Phase E, with iron-equivalent depleted operation and separately serviced capacity. Aerospace introduces the reusable Exploration Suit. Steel Rods, Composite Panels, wool and standard cells form its chassis. Basic seals and life support are manufactured for a lunar sortie. Atomic introduces the Shield, Expedition and Phase frames with physical protection profiles. Each uses the same fitting, air and charge services. [Suit progression](../ages/05-atomic.md#suit-engineering-and-cinder)
+The [Engineer’s equipment](../ages/02-electrical.md#engineers-equipment) provides rechargeable netherite-equivalent conventional tools and armor in Age II Phase E, with iron-equivalent depleted operation and separately serviced capacity. Aerospace introduces the reusable Exploration Suit. Steel Rods, Composite Panels, wool and standard cells form its chassis. Basic seals and life support are manufactured for a lunar sortie. Atomic introduces the Shield, Expedition and Phase frames with physical protection profiles. Each uses the same fitting, air and charge services. [Suit progression](../ages/05-atomic.md#suit-engineering-and-cinder)
 
 | Equipment or station | Inputs and role | Player interaction |
 | --- | --- | --- |
@@ -34,6 +34,8 @@ The suit has a reusable frame with environment, mobility, utility, power, and ba
 Charge, life-support supply, and seal condition are distinct readouts. Environmental equipment should display its expected duration for the selected environment and the reserve that persists after the planned excursion. Consumption responds to exposure and enabled functions. Flight or utility mode can throttle when reserve is reached. Life support keeps its priority under the proposed default power policy.
 
 ## Service and failure
+
+For Engineer’s tools and armor, charge and wear travel with each piece. Use a Dock or the Battery Bank trays for charge. At the Electronics Workbench select Equipment Service, then load the worn piece, a Contact Strip and an Iron Pressed Plate. The 640 FE order restores the original capacity and returns the named and enchanted item with its stored FE. A full-condition item stays in the player’s inventory. The bench locks the selected order while it has reserved inputs.
 
 A player leaves a safe room through an airlock after checking the local rating, protection, supply, and return reserve. Stations reuse compatible inventory and energy ports so a factory can stock seals and cartridges. Equipped alterations require the player to be in a safe fitting context. The server checks compatibility, bench access and available output before replacing anything. Ordinary servicing restores usable equipment while preserving installed components and supported reserves. Intentionally venting a proposed pressurized room follows the protective rules in Worlds.
 

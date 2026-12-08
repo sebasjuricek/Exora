@@ -1,0 +1,47 @@
+{
+  "category": "exora:electrical",
+  "name": "Engineer’s equipment",
+  "icon": "exora:engineer_pickaxe",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:engineer_tool_head",
+      "text": "Feed two Iron Pressed Plates into the Electric Press. Fit one Contact Strip for a tool head, or one Ceramic Insulator for an armor panel. Each job costs 960 FE. A Crusher and furnace can stretch your iron supply."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:engineer_drive",
+      "text": "Select Engineer Drive on the Electronics Workbench. Load an Electric Motor, a Basic Circuit, two Copper Wire and an empty Battery Cell in tray order. Supply 1,280 FE. One drive runs one piece. The Wire Mill draws six wire per copper plate."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fit your first piece",
+      "text": "A tool takes a head, drive and Workshop Shaft Assembly. Their arrangement selects the tool. Armor takes a drive, leather and pressed panels. Use the recipe pages to lay out the fittings. New pieces work at iron strength until you charge them."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:engineer_pickaxe",
+      "recipe2": "exora:engineer_axe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:engineer_shovel",
+      "recipe2": "exora:engineer_hoe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:engineer_sword",
+      "recipe2": "exora:engineer_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:engineer_chestplate",
+      "recipe2": "exora:engineer_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:engineer_boots"
+    }
+  ]
+}

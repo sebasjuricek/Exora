@@ -78,6 +78,14 @@ The Crusher extends the production order with an ordered secondary output. Its c
 
 Battery Bank capacity, line and tray rates, and reserve choices come from one rating. Menu data carries full integer amounts for larger storage tiers. Rechargeable item capacities and discharge rates are set per item; charge remains on the stack and the dock talks to the standard FE capability. A later generator can dispatch through the existing grid by providing a sided FE endpoint. Its conversion and input state stay inside the generator.
 
+### Engineer equipment and servicing
+
+Each piece stores charge and service wear as synced item components. Capacity and powered performance derive from those two values. Tool actions delegate to the corresponding vanilla item and armor uses the vanilla equipment slots. Dock and Bank transfers query the stack’s current FE capability. The dock publishes a model change at each visible needle position.
+
+The loader’s bundled Mixin hooks sample confirmed server block removal, committed item use after protection checks, the armor reduction step and the XP left after ordinary Mending. Equipment attributes refresh before damage is sampled, including consecutive actions within one tick. Equipment needs no inventory ticker, player attachment or custom network payload.
+
+Electric Press recipes can specify an input count. The default is one. The Electronics Workbench service recipe uses the existing selected order and snapshots both the original reserved piece and its restored output. Dismantling returns the original inputs. Completion publishes only the restored output. Recipe selection, blocked trays and save recovery use the existing machine contracts.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

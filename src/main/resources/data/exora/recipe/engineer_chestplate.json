@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PLP",
+    "PDP"
+  ],
+  "key": {
+    "D": {
+      "item": "exora:engineer_drive"
+    },
+    "P": {
+      "item": "exora:engineer_armor_panel"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "exora:engineer_chestplate"
+  }
+}

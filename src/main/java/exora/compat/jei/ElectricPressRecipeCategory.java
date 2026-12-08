@@ -25,7 +25,9 @@ final class ElectricPressRecipeCategory extends AbstractRecipeCategory<RecipeHol
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<ElectricPressRecipe> holder, IFocusGroup focuses) {
-        builder.addInputSlot(9, 4).setStandardSlotBackground().addIngredients(holder.value().ingredient());
+        builder.addInputSlot(9, 4).setStandardSlotBackground().addItemStacks(
+                java.util.Arrays.stream(holder.value().ingredient().getItems())
+                        .map(stack -> stack.copyWithCount(holder.value().inputCount())).toList());
         if (!holder.value().fitting().isEmpty())
             builder.addInputSlot(28, 4).setStandardSlotBackground().addIngredients(holder.value().fitting());
         builder.addOutputSlot(91, 4).setOutputSlotBackground().addItemStack(holder.value().result());

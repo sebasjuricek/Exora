@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.equipment.EngineerEquipment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -110,6 +111,7 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     }
 
     private static int modelStep(ItemStack stack) {
+        if (EngineerEquipment.isPiece(stack)) return EngineerEquipment.gaugeStep(stack);
         var energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         return energy == null || energy.getMaxEnergyStored() <= 0 ? 0
                 : (int) (4L * energy.getEnergyStored() / energy.getMaxEnergyStored());
