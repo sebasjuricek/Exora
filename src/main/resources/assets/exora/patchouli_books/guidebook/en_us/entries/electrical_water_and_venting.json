@@ -1,0 +1,36 @@
+{
+  "category": "exora:electrical",
+  "name": "Water and venting",
+  "icon": "exora:electric_pump",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:water_pipe",
+      "recipe2": "exora:steam_pipe"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Blue-banded pipes run from the Pump top outlet to the Boiler rear inlet. Pale ceramic bands mark the steam run. Each pipe can move up to 100 mB per tick. Keep each network within 128 connected pipes. The arms show which ports are attached."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electric_pump",
+      "recipe2": "exora:relief_valve"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:electric_pump",
+      "text": "Place the pump above a water source and power its rear FE port. It draws up to 100 mB for 8 FE per four ticks. Water waits in the 400 mB inspection tank if delivery stalls. When full, the pump waits before drawing more."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:relief_valve",
+      "text": "Branch a steam pipe into the rear of a Relief Valve. Right-click to open it. The line supplies connected machinery before an open valve vents surplus. A redstone signal pauses the valve, pump, engine or boiler it touches."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feed Boiler fuel from the front with a hopper facing the machine. Leave the top clear for steam. A comparator reads the Boiler steam level, Engine buffer or Pump water level. Use the Coal Generator or a charged battery dock to prime an empty installation."
+    }
+  ]
+}

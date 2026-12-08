@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "SMS",
+    "HFH"
+  ],
+  "key": {
+    "I": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "C": {
+      "item": "exora:formed_case"
+    },
+    "S": {
+      "item": "minecraft:cobblestone"
+    },
+    "M": {
+      "item": "exora:electric_motor"
+    },
+    "H": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "F": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "exora:ore_crusher",
+    "count": 1
+  }
+}

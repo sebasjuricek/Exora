@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "INI",
+    "CCC"
+  ],
+  "key": {
+    "I": {
+      "item": "exora:ceramic_insulator"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "C": {
+      "item": "exora:copper_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:steam_pipe",
+    "count": 8
+  }
+}

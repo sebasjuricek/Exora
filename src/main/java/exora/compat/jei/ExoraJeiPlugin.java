@@ -12,6 +12,10 @@ import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import exora.energy.ElectricalBlocks;
+import exora.energy.SteamWorks;
+import exora.energy.client.SteamScreen;
+import exora.materials.OreMaterials;
+import exora.compat.jei.ThermalRecipeCategory.Process;
 import exora.energy.UtilityBlocks;
 import exora.equipment.ElectricalEquipment;
 import exora.industry.ElectricPressRecipe;
@@ -46,6 +50,8 @@ public final class ExoraJeiPlugin implements IModPlugin {
             RecipeType.createRecipeHolderType(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "wire_drawing"));
     public static final RecipeType<RecipeHolder<ProductionRecipe>> ASSEMBLY =
             RecipeType.createRecipeHolderType(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "electronics_assembly"));
+    public static final RecipeType<RecipeHolder<ProductionRecipe>> CRUSHING =
+            RecipeType.createRecipeHolderType(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "ore_crushing"));
     public static final RecipeType<RecipeHolder<SmeltingRecipe>> SMELTING =
             RecipeType.createRecipeHolderType(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "electric_smelting"));
 
@@ -63,6 +69,11 @@ public final class ExoraJeiPlugin implements IModPlugin {
                         ProductionRecipe::parts, ProductionRecipe::energy),
                 new PoweredRecipeCategory<>(gui, ASSEMBLY, ProductionMachines.ELECTRONICS_WORKBENCH.get(), Kind.BENCH.rate(),
                         ProductionRecipe::parts, ProductionRecipe::energy),
+                new PoweredRecipeCategory<>(gui, CRUSHING, ProductionMachines.ORE_CRUSHER.get(), Kind.CRUSHER.rate(),
+                        ProductionRecipe::parts, ProductionRecipe::energy, ProductionRecipe::secondary),
+                new ThermalRecipeCategory(gui, Process.BOILER),
+                new ThermalRecipeCategory(gui, Process.ENGINE),
+                new ThermalRecipeCategory(gui, Process.PUMP),
                 new PoweredRecipeCategory<>(gui, SMELTING, ProductionMachines.ELECTRIC_FURNACE.get(), Kind.FURNACE.rate(),
                         recipe -> List.of(new ProductionRecipe.Part(recipe.getIngredients().getFirst(), 1)),
                         recipe -> ProductionEntity.SMELT_ENERGY));
@@ -74,6 +85,16 @@ public final class ExoraJeiPlugin implements IModPlugin {
         if (level == null) return;
         var manager = level.getRecipeManager();
         registration.addRecipes(WIRE_DRAWING, manager.getAllRecipesFor(ProductionMachines.DRAWING.get()));
+        for (Process process : Process.values()) registration.addRecipes(process.type, List.of(process));
+        registration.addRecipes(CRUSHING, manager.getAllRecipesFor(ProductionMachines.CRUSHING.get()));
+        utilityInfo(registration, SteamWorks.BOILER.get(), "steam_boiler");
+        utilityInfo(registration, SteamWorks.ENGINE.get(), "steam_engine");
+        utilityInfo(registration, SteamWorks.PUMP.get(), "electric_pump");
+        utilityInfo(registration, SteamWorks.RELIEF_VALVE.get(), "relief_valve");
+        utilityInfo(registration, SteamWorks.STEAM_PIPE.get(), "steam_pipe");
+        utilityInfo(registration, SteamWorks.WATER_PIPE.get(), "water_pipe");
+        utilityInfo(registration, ProductionMachines.ORE_CRUSHER.get(), "ore_crusher");
+        utilityInfo(registration, OreMaterials.TAILINGS.get(), "tailings");
         registration.addRecipes(ASSEMBLY, manager.getAllRecipesFor(ProductionMachines.ASSEMBLY.get()));
         registration.addRecipes(SMELTING, manager.getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.SMELTING));
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.COAL_GENERATOR.get()), Component.translatable("jei.exora.coal_generator.info"));
@@ -106,6 +127,9 @@ public final class ExoraJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        for (Process process : Process.values()) registration.addRecipeCatalyst(process.machine(), process.type);
+        registration.addRecipeCatalyst(new ItemStack(ElectricalBlocks.DYNAMO.get()), Process.ENGINE.type);
+        registration.addRecipeCatalyst(new ItemStack(ProductionMachines.ORE_CRUSHER.get()), CRUSHING);
         registration.addRecipeCatalyst(new ItemStack(WorkshopMachines.MECHANICAL_PRESS.get()), PRESSING);
         registration.addRecipeCatalyst(new ItemStack(WorkshopMachines.HAND_CRANK.get()), PRESSING);
         registration.addRecipeCatalyst(new ItemStack(ElectricalMachines.ELECTRIC_PRESS.get()), ELECTRIC_PRESSING);
@@ -118,9 +142,20 @@ public final class ExoraJeiPlugin implements IModPlugin {
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(MechanicalPressScreen.class, 66, 55, 60, 15, PRESSING);
         registration.addRecipeClickArea(ElectricPressScreen.class, 67, 57, 58, 11, ELECTRIC_PRESSING);
+        registration.addGuiContainerHandler(SteamScreen.class, new IGuiContainerHandler<>() {
+            @Override public java.util.Collection<IGuiClickableArea> getGuiClickableAreas(SteamScreen screen, double x, double y) {
+                return switch (screen.getMenu().layout()) {
+                    case BOILER -> List.of(IGuiClickableArea.createBasic(126, 49, 56, 7, Process.BOILER.type));
+                    case ENGINE -> List.of(IGuiClickableArea.createBasic(91, 44, 82, 24, Process.ENGINE.type));
+                    case PUMP -> List.of(IGuiClickableArea.createBasic(44, 68, 104, 23, Process.PUMP.type));
+                    default -> List.of();
+                };
+            }
+        });
         registration.addGuiContainerHandler(MachineScreen.class, new IGuiContainerHandler<>() {
             @Override public java.util.Collection<IGuiClickableArea> getGuiClickableAreas(MachineScreen screen, double x, double y) {
                 return switch (screen.getMenu().layout()) {
+                    case CRUSHER -> List.of(IGuiClickableArea.createBasic(61, 55, 60, 13, CRUSHING));
                     case BENCH -> List.of(IGuiClickableArea.createBasic(109, 55, 28, 13, ASSEMBLY));
                     case MILL -> List.of(IGuiClickableArea.createBasic(61, 55, 76, 13, WIRE_DRAWING));
                     case FURNACE -> List.of(IGuiClickableArea.createBasic(61, 55, 76, 13, SMELTING));

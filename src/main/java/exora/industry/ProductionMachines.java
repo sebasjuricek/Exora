@@ -35,15 +35,22 @@ public final class ProductionMachines {
     public static final DeferredBlock<ProductionBlock> WIRE_MILL = block(MILL);
     public static final DeferredBlock<ProductionBlock> ELECTRONICS_WORKBENCH = block(BENCH);
 
+    public static final DeferredBlock<ProductionBlock> ORE_CRUSHER = block(CRUSHER);
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProductionEntity>> ENTITY =
             ENTITIES.register("production_machine", () -> BlockEntityType.Builder.of(ProductionEntity::new,
-                    ELECTRIC_FURNACE.get(), WIRE_MILL.get(), ELECTRONICS_WORKBENCH.get()).build(null));
+                    ELECTRIC_FURNACE.get(), WIRE_MILL.get(), ELECTRONICS_WORKBENCH.get(), ORE_CRUSHER.get()).build(null));
     public static final DeferredHolder<RecipeType<?>, RecipeType<ProductionRecipe>> DRAWING = type("wire_drawing");
     public static final DeferredHolder<RecipeType<?>, RecipeType<ProductionRecipe>> ASSEMBLY = type("electronics_assembly");
     public static final DeferredHolder<RecipeSerializer<?>, ProductionRecipe.Serializer> DRAWING_SERIALIZER =
             SERIALIZERS.register("wire_drawing", () -> new ProductionRecipe.Serializer(MILL));
     public static final DeferredHolder<RecipeSerializer<?>, ProductionRecipe.Serializer> ASSEMBLY_SERIALIZER =
             SERIALIZERS.register("electronics_assembly", () -> new ProductionRecipe.Serializer(BENCH));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ProductionRecipe>> CRUSHING = type("ore_crushing");
+    public static final DeferredHolder<RecipeSerializer<?>, ProductionRecipe.Serializer> CRUSHING_SERIALIZER =
+            SERIALIZERS.register("ore_crushing", () -> new ProductionRecipe.Serializer(CRUSHER));
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> CRUSHER_MENU = menu(CRUSHER);
 
     public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> FURNACE_MENU = menu(FURNACE);
     public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> MILL_MENU = menu(MILL);
@@ -72,6 +79,7 @@ public final class ProductionMachines {
             case FURNACE -> FURNACE_MENU.get();
             case MILL -> MILL_MENU.get();
             case BENCH -> BENCH_MENU.get();
+            case CRUSHER -> CRUSHER_MENU.get();
         };
     }
 
@@ -79,6 +87,7 @@ public final class ProductionMachines {
         ITEMS.registerSimpleBlockItem(ELECTRIC_FURNACE);
         ITEMS.registerSimpleBlockItem(WIRE_MILL);
         ITEMS.registerSimpleBlockItem(ELECTRONICS_WORKBENCH);
+        ITEMS.registerSimpleBlockItem(ORE_CRUSHER);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

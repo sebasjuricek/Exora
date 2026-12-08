@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "exora:block/electrical_iron",
+    "beam": "exora:block/press_iron",
+    "bronze": "exora:block/steam_brass",
+    "rib": "exora:block/steam_ribbed_copper",
+    "ceramic": "exora:block/steam_banding",
+    "wood": "exora:block/press_timber",
+    "port": "exora:block/steam_socket",
+    "dial": "exora:block/boiler_gauge",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [3.2, 0, 3.2], "to": [12.8, 1.4, 12.8], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [5, 1.4, 4.8], "to": [11, 8.2, 13], "faces": {"north": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [5.8, 8.2, 5.8], "to": [10.2, 10.95, 10.2], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}},
+    {"from": [5, 10.95, 5], "to": [11, 12, 11], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"from": [6, 12, 6], "to": [10, 13.1, 10], "faces": {"up": {"texture": "#port", "uv": [0, 0, 16, 16]}, "down": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "north": {"texture": "#bronze"}}},
+    {"from": [6, 5, 11.8], "to": [10, 9, 15], "faces": {"north": {"texture": "#rib"}, "east": {"texture": "#rib"}, "south": {"texture": "#rib"}, "west": {"texture": "#rib"}, "up": {"texture": "#rib"}, "down": {"texture": "#rib"}}},
+    {"from": [5.2, 4.2, 15], "to": [10.8, 9.8, 16], "faces": {"south": {"texture": "#port", "uv": [0, 0, 16, 16]}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "north": {"texture": "#bronze"}}},
+    {"from": [5, 4.1, 4], "to": [11, 8.6, 5], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"from": [5.2, 4.35, 3.98], "to": [10.8, 8.3, 3.98], "faces": {"north": {"texture": "#dial", "uv": [0, 0, 16, 16]}}},
+    {"from": [7.25, 5.45, 0.45], "to": [8.75, 7.25, 4.1], "faces": {"north": {"texture": "#wood"}, "east": {"texture": "#wood"}, "south": {"texture": "#wood"}, "west": {"texture": "#wood"}, "up": {"texture": "#wood"}, "down": {"texture": "#wood"}}, "rotation": {"origin": [8, 6.4, 3.7], "axis": "x", "angle": 22.5}}
+  ]
+}

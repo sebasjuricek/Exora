@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "exora:block/electrical_iron",
+    "jaw": "exora:block/crusher_cast_jaw",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [4.2, 9.8, 1.85], "to": [11.8, 11.75, 8.45], "faces": {"north": {"texture": "#jaw"}, "east": {"texture": "#jaw"}, "south": {"texture": "#jaw"}, "west": {"texture": "#jaw"}, "up": {"texture": "#jaw"}, "down": {"texture": "#jaw"}}},
+    {"from": [4.3, 11.75, 2.15], "to": [11.7, 12.25, 7.85], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"from": [4.55, 8.6, 2], "to": [5.7299999999999995, 9.9, 5.65], "faces": {"north": {"texture": "#jaw"}, "east": {"texture": "#jaw"}, "south": {"texture": "#jaw"}, "west": {"texture": "#jaw"}, "up": {"texture": "#jaw"}, "down": {"texture": "#jaw"}}},
+    {"from": [6.3, 8.6, 2], "to": [7.4799999999999995, 9.9, 5.65], "faces": {"north": {"texture": "#jaw"}, "east": {"texture": "#jaw"}, "south": {"texture": "#jaw"}, "west": {"texture": "#jaw"}, "up": {"texture": "#jaw"}, "down": {"texture": "#jaw"}}},
+    {"from": [8.05, 8.6, 2], "to": [9.23, 9.9, 5.65], "faces": {"north": {"texture": "#jaw"}, "east": {"texture": "#jaw"}, "south": {"texture": "#jaw"}, "west": {"texture": "#jaw"}, "up": {"texture": "#jaw"}, "down": {"texture": "#jaw"}}},
+    {"from": [9.8, 8.6, 2], "to": [10.98, 9.9, 5.65], "faces": {"north": {"texture": "#jaw"}, "east": {"texture": "#jaw"}, "south": {"texture": "#jaw"}, "west": {"texture": "#jaw"}, "up": {"texture": "#jaw"}, "down": {"texture": "#jaw"}}}
+  ]
+}

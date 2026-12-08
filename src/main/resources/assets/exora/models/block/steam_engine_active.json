@@ -1,0 +1,6 @@
+{
+  "parent": "exora:block/steam_engine",
+  "textures": {
+    "lamp": "exora:block/lamp_live"
+  }
+}

@@ -33,7 +33,8 @@ public final class ProductionBlock extends HorizontalDirectionalBlock implements
     public enum Kind implements StringRepresentable {
         FURNACE("electric_furnace", 20, MachineMenu.Layout.FURNACE),
         MILL("wire_mill", 16, MachineMenu.Layout.MILL),
-        BENCH("electronics_workbench", 16, MachineMenu.Layout.BENCH);
+        BENCH("electronics_workbench", 16, MachineMenu.Layout.BENCH),
+        CRUSHER("ore_crusher", 24, MachineMenu.Layout.CRUSHER);
 
         static final com.mojang.serialization.Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
         private final String id;
@@ -80,7 +81,7 @@ public final class ProductionBlock extends HorizontalDirectionalBlock implements
 
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return switch (kind) {
-            case FURNACE -> Shapes.block();
+            case FURNACE, CRUSHER -> Shapes.block();
             case MILL -> MILL;
             case BENCH -> switch (state.getValue(FACING)) {
                 case NORTH -> BENCH_Z;

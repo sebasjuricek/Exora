@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Implemented Electrical Phase D. Build a water-fed Boiler and Steam Engine, drive an existing Dynamo, and automate a dual-output Ore Crusher. Typed water and steam pipes, a relief valve, and an electric pump support a continuous installation. Crushed raw ore yields two ingots after smelting, with Tailings for aggregate flooring. Added original models, active machine feedback, live tank panels, JEI processes and Patchouli wiring and recovery entries. [Electrical Phase D](docs/ages/02-electrical.md#phase-d-steam-drive-and-ore-production)
+
+- Rated stationary storage and per-item portable charge separately. Battery Bank menus carry full-width capacities without changing earlier saves or Phase C rates.
+
 - Implemented Electrical Phase C. Store power in a configurable Battery Bank, charge cells and portable packs, isolate and protect branches, and use rechargeable work lights and field meters. Includes original utility models, live panels, JEI recipes and Patchouli guides. [Electrical Phase C](docs/ages/02-electrical.md#phase-c-local-utility-and-storage)
 
 - Implemented Electrical Phase B repeat production. Run a Coal Generator, Electric Furnace, Wire Mill and Electronics Workbench, form cases and contacts at the Electric Press, and meter flow through mixed Local and Reinforced Cable. Added component recipes, stocked trays, original models with working machinery, optional JEI recipes and Patchouli walkthroughs. [Electrical Phase B](docs/ages/02-electrical.md#phase-b-repeat-production)

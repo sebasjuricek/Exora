@@ -1,0 +1,6 @@
+{
+  "parent": "exora:block/ore_crusher",
+  "textures": {
+    "lamp": "exora:block/lamp_live"
+  }
+}

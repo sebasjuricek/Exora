@@ -39,7 +39,7 @@ public final class DynamoScreen extends AbstractContainerScreen<DynamoMenu> {
                 13, 21, 0xff544439, false);
         graphics.drawString(font, Component.translatable("dynamo.exora.reserve", menu.stored(), DynamoEntity.CAPACITY),
                 20, 38, 0xfff1e4ce, false);
-        graphics.drawString(font, Component.translatable("dynamo.exora.output", menu.output(), DynamoEntity.RATE),
+        graphics.drawString(font, Component.translatable("dynamo.exora.output", menu.output(), menu.outputLimit()),
                 20, 69, 0xfff1e4ce, false);
         graphics.drawString(font, Component.translatable("dynamo.exora.hint"), 13, 88, 0xff544439, false);
     }

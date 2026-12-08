@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exora:steam_boiler",
+    "exora:steam_engine",
+    "exora:electric_pump",
+    "exora:ore_crusher"
+  ]
+}

@@ -75,7 +75,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (int i = 0; i < menu.layout().slots(); i++) {
             int x = menu.layout().x(i);
             int y = menu.layout().y(i);
-            boolean result = i == menu.layout().slots() - 1;
+            boolean result = i >= menu.layout().inputs();
             graphics.fill(x - 2, y - 2, x + 18, y + 18, result ? 0xff855237 : 0xff776a57);
             graphics.fill(x - 1, y - 1, x + 17, y + 17, 0xff3b3830);
             graphics.fill(x, y, x + 16, y + 16, 0xffc2b297);
@@ -100,7 +100,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         boolean assembly = menu.layout() == MachineMenu.Layout.BENCH;
         int start = assembly ? 109 : 61;
-        int end = 133;
+        int end = menu.layout() == MachineMenu.Layout.CRUSHER ? 121 : 133;
         int width = end - start - 6;
         int duration = menu.value(2);
         int progress = duration == 0 ? 0 : width * menu.value(1) / duration;
@@ -165,9 +165,18 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 Component result = recipe == null ? label("machine.exora.no_recipe") : recipe.result().getHoverName();
                 centered(graphics, result, 96, 37, INK);
             } else {
-                centered(graphics, label(menu.layout() == MachineMenu.Layout.GENERATOR ? "machine.exora.coal" : "machine.exora.feed"), 38, 39, INK);
+                centered(graphics, label(switch (menu.layout()) {
+                    case GENERATOR -> "machine.exora.coal";
+                    case CRUSHER -> "steam.exora.ore_input";
+                    default -> "machine.exora.feed";
+                }), 38, 39, INK);
             }
-            centered(graphics, label(menu.layout() == MachineMenu.Layout.GENERATOR ? "machine.exora.ash" : "machine.exora.output"), 154, 73, INK);
+            if (menu.layout() == MachineMenu.Layout.CRUSHER) {
+                centered(graphics, label("steam.exora.ore_output"), 140, 39, INK);
+                centered(graphics, label("steam.exora.stone_output"), 165, 73, INK);
+            } else {
+                centered(graphics, label(menu.layout() == MachineMenu.Layout.GENERATOR ? "machine.exora.ash" : "machine.exora.output"), 154, 73, INK);
+            }
             if (menu.layout() == MachineMenu.Layout.GENERATOR)
                 centered(graphics, label("machine.exora.burn", menu.value(1)), 96, 41, INK);
             else if (menu.value(2) > 0 && menu.layout() != MachineMenu.Layout.BENCH)

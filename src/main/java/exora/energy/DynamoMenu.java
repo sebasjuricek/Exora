@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
 public final class DynamoMenu extends AbstractContainerMenu {
-    private final SimpleContainerData view = new SimpleContainerData(3);
+    private final SimpleContainerData view = new SimpleContainerData(4);
     private final DynamoEntity dynamo;
     private final ContainerLevelAccess access;
 
@@ -27,12 +27,14 @@ public final class DynamoMenu extends AbstractContainerMenu {
         view.set(0, dynamo.stored());
         view.set(1, dynamo.output());
         view.set(2, dynamo.condition());
+        view.set(3, dynamo.outputLimit());
     }
 
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
     public int stored() { return view.get(0); }
     public int output() { return view.get(1); }
     public int condition() { return view.get(2); }
+    public int outputLimit() { return view.get(3); }
 
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
 

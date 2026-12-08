@@ -70,6 +70,14 @@ The Battery Bank extends the existing FE buffer with one shared input and output
 
 The existing grid treats closed switches and armed fuses as two-sided conductors. Physical cable arms still show the connected terminals on open controls. A fuse probes the two loaded sides before native dispatch. It checks upstream supply separately from downstream requested load, so ordinary cable throughput saturation does not masquerade as demand. The fuse snapshots configuration, overload count, cartridge and trip state. Phase B production menus share their slot and control-validation code with the Phase C devices. This preserves existing processor layouts and makes the new service trays accessible through the same click and inventory rules.
 
+### Steam drive and dual-output manufacturing
+
+Steam appliances own fixed-media tanks and tick on the logical server. The Boiler progresses only on a committed water-to-steam conversion. The Engine pays for the Dynamo's accepted FE with persisted fixed-point steam credit. Hand cranking and the coupled Engine use the same Dynamo reserve and sided export allowance. The Pump spaces its draws by four ticks and puts accepted water in its small local tank. Loaded fluid networks route pushes and allocate per-pipe throughput. They cache bounded topology by inlet, refresh on placement, neighbor and chunk changes, and hold no stored resources. Relief ports are served after normal sinks. Comparators update at signal thresholds and the client receives activity transitions and menu values.
+
+The Crusher extends the production order with an ordered secondary output. Its codec and stream are specific to crushing; the Phase B recipe formats retain their original structure. Both crusher output slots are checked before the reservation and before settlement, and the output port is extraction-only. Machine screens and JEI are client adapters drawing from the same recipe and machine data.
+
+Battery Bank capacity, line and tray rates, and reserve choices come from one rating. Menu data carries full integer amounts for larger storage tiers. Rechargeable item capacities and discharge rates are set per item; charge remains on the stack and the dock talks to the standard FE capability. A later generator can dispatch through the existing grid by providing a sided FE endpoint. Its conversion and input state stay inside the generator.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

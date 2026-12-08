@@ -1,0 +1,7 @@
+{
+  "parent": "exora:block/steam_boiler",
+  "textures": {
+    "lamp": "exora:block/lamp_live",
+    "fire": "exora:block/firebox_on"
+  }
+}
