@@ -45,6 +45,7 @@ public final class SteamWorks {
     public static final DeferredBlock<SteamMachineBlock> BOILER = machine(SteamMachineBlock.Kind.BOILER);
     public static final DeferredBlock<SteamMachineBlock> ENGINE = machine(SteamMachineBlock.Kind.ENGINE);
     public static final DeferredBlock<SteamMachineBlock> PUMP = machine(SteamMachineBlock.Kind.PUMP);
+    public static final DeferredBlock<SteamMachineBlock> WATER_STORAGE_TANK = machine(SteamMachineBlock.Kind.WATER_TANK);
     public static final DeferredBlock<SteamMachineBlock> RELIEF_VALVE = machine(SteamMachineBlock.Kind.VALVE);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerEntity>> BOILER_ENTITY =
@@ -53,10 +54,14 @@ public final class SteamWorks {
             ENTITIES.register("steam_engine", () -> BlockEntityType.Builder.of(SteamEngineEntity::new, ENGINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricPumpEntity>> PUMP_ENTITY =
             ENTITIES.register("electric_pump", () -> BlockEntityType.Builder.of(ElectricPumpEntity::new, PUMP.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterStorageTankEntity>> WATER_TANK_ENTITY =
+            ENTITIES.register("water_storage_tank", () -> BlockEntityType.Builder.of(
+                    WaterStorageTankEntity::new, WATER_STORAGE_TANK.get()).build(null));
 
     public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> BOILER_MENU = menu(SteamMachineBlock.Kind.BOILER);
     public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> ENGINE_MENU = menu(SteamMachineBlock.Kind.ENGINE);
     public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> PUMP_MENU = menu(SteamMachineBlock.Kind.PUMP);
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> WATER_TANK_MENU = menu(SteamMachineBlock.Kind.WATER_TANK);
 
     private SteamWorks() {}
 
@@ -87,12 +92,13 @@ public final class SteamWorks {
             case BOILER -> BOILER_MENU.get();
             case ENGINE -> ENGINE_MENU.get();
             case PUMP -> PUMP_MENU.get();
+            case WATER_TANK -> WATER_TANK_MENU.get();
             case VALVE -> throw new IllegalArgumentException("The relief valve has no menu");
         };
     }
 
     public static void register(IEventBus bus) {
-        for (var block : new DeferredBlock<?>[]{WATER_PIPE, STEAM_PIPE, BOILER, ENGINE, PUMP, RELIEF_VALVE})
+        for (var block : new DeferredBlock<?>[]{WATER_PIPE, STEAM_PIPE, BOILER, ENGINE, PUMP, WATER_STORAGE_TANK, RELIEF_VALVE})
             ITEMS.registerSimpleBlockItem(block);
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -104,6 +110,7 @@ public final class SteamWorks {
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER_ENTITY.get(), BoilerEntity::fluidPort);
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENGINE_ENTITY.get(), SteamEngineEntity::fluidPort);
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP_ENTITY.get(), ElectricPumpEntity::fluidPort);
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WATER_TANK_ENTITY.get(), WaterStorageTankEntity::fluidPort);
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PUMP_ENTITY.get(), ElectricPumpEntity::energyPort);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER_ENTITY.get(), BoilerEntity::itemPort);
             event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) ->

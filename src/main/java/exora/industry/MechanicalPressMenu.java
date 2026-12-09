@@ -72,9 +72,10 @@ public final class MechanicalPressMenu extends AbstractContainerMenu {
     public int progress() { return view.get(PROGRESS); }
     public int required() { return view.get(REQUIRED); }
     public boolean canCancel() { return view.get(CAN_CANCEL) != 0; }
+    public MechanicalPressEntity.Condition condition() { return MechanicalPressEntity.Condition.values()[view.get(CONDITION)]; }
 
     public Component status() {
-        return switch (MechanicalPressEntity.Condition.values()[view.get(CONDITION)]) {
+        return switch (condition()) {
             case EMPTY -> Component.translatable("press.exora.empty");
             case LOADED -> Component.translatable("press.exora.loaded");
             case WORKING -> Component.translatable("press.exora.turn");

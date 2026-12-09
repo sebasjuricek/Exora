@@ -143,12 +143,15 @@ public final class FluidRoutes {
     private int fill(ServerLevel level, BlockPos source, Segment segment, List<Boundary> targets, FluidStack fluid, int limit,
             IFluidHandler.FluidAction action, Map<BlockPos, Integer> budget) {
         if (limit <= 0 || targets.isEmpty()) return 0;
-        int count = targets.size();
+        // A source that touches the same segment can be discovered as a boundary.
+        // Exclude it before rotating so it does not give the next sink an extra turn.
+        var destinations = targets.stream().filter(target -> !target.device.equals(source)).toList();
+        int count = destinations.size();
+        if (count == 0) return 0;
         int first = Math.floorMod(level.getGameTime() / BATCH_TICKS, count);
         int total = 0;
         for (int index = 0; index < count && total < limit; index++) {
-            var target = targets.get((first + index) % count);
-            if (target.device.equals(source)) continue;
+            var target = destinations.get((first + index) % count);
             int offer = limit - total;
             for (BlockPos path = target.pipe; path != null; path = segment.parent.get(path)) {
                 int usedHere = used.getOrDefault(path, 0) + (action.simulate() ? budget.getOrDefault(path, 0) : 0);
@@ -184,9 +187,15 @@ public final class FluidRoutes {
                     if (parent.size() == LIMIT) return null;
                     parent.put(neighbor, pos);
                     pending.add(neighbor);
-                } else if (terminal(level, neighbor, side.getOpposite(), pipe)) {
-                    var list = state.is(SteamWorks.RELIEF_VALVE.get()) ? valves : loads;
-                    list.add(new Boundary(neighbor, side.getOpposite(), pos));
+                } else {
+                    Direction face = side.getOpposite();
+                    // An outlet joins the visible pipe without taking a turn as a destination.
+                    boolean receives = state.getBlock() instanceof SteamMachineBlock machine
+                            ? machine.receivesPipedFluid(state, face, pipe.steam()) : terminal(level, neighbor, face, pipe);
+                    if (receives) {
+                        var list = state.is(SteamWorks.RELIEF_VALVE.get()) ? valves : loads;
+                        list.add(new Boundary(neighbor, face, pos));
+                    }
                 }
             }
         }

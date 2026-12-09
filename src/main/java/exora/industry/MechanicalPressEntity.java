@@ -43,7 +43,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     private ItemStack display = ItemStack.EMPTY;
     private long animationStart = Long.MIN_VALUE;
 
-    enum Condition { EMPTY, LOADED, WORKING, BLOCKED, PAUSED, NO_CRANK, INVALID, OUTPUT }
+    public enum Condition { EMPTY, LOADED, WORKING, BLOCKED, PAUSED, NO_CRANK, INVALID, OUTPUT }
 
     public MechanicalPressEntity(BlockPos pos, BlockState state) {
         super(WorkshopMachines.PRESS_ENTITY.get(), pos, state);

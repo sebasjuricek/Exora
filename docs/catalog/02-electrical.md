@@ -1,6 +1,7 @@
 # Content catalog · Age II · Electrical
 
-**Phases A–E are implemented.** Unmarked entries and future uses remain proposed. These are the initial entries for the [Electrical specification](../ages/02-electrical.md). Quantities are starting balance targets. Physical devices, available materials and adequate supplies determine what the player can make.
+**Phases A–F are implemented.** Unmarked future uses remain proposed. Quantities are the current baseline for the [Electrical specification](../ages/02-electrical.md). Physical devices, available materials and adequate supplies determine what the player can make.
+
 
 ## Materials and components
 
@@ -17,7 +18,7 @@
 | Basic Circuit · Phase B | One Ceramic Insulator, one Copper Wire, one Electrical Contact and one redstone make one circuit for 800 FE. | Controls, docks, sensors and later machines. |
 | Control Relay · Phase B | One Basic Circuit, one Wound Coil and one Electrical Contact make one relay for 1,280 FE. | Fuse Box and Mechanized controllers. |
 | Electric Motor · Phase B | Wound Coil, Workshop Shaft Assembly and Formed Case at a crafting table. | Electric Pump and later actuators, motors and machine drives. |
-| Ash · Phase B | One Ash per full Coal Generator burn. | Stockpile for the proposed aggregate recipe alongside Tailings. |
+| Ash · Phase B | One Ash per full Coal Generator burn. | Four Ash and one cobblestone make four Ash Aggregate blocks. |
 | Crushed Copper and Crushed Iron · Phase D | Ore Crusher from matching raw ore. One raw iron or copper produces two matching crushed items and one Tailings for 960 FE. | Smelt each crushed item to one ingot in a vanilla or Electric Furnace; two ingots per raw ore. |
 | Tailings · Phase D | Ore Crusher secondary output. | Four Tailings and one cobblestone make four Tailings Aggregate blocks. |
 
@@ -45,6 +46,19 @@
 | Water Pipe · Phase D | Copper plates and iron fasteners. | Transfers water to local appliances or boiler. |
 | Relief Valve · Phase D | Copper and iron fittings, vanilla lever and Ceramic Insulator. | Vents approved game steam, visible open or closed state. |
 | Electric Pump · Phase D | Electric Motor, Formed Case, Copper Wire and glass or iron inlet fitting. | Water intake, fluid output, small inspection buffer and FE input. |
+| Water Storage Tank · Phase F | Four Iron Pressed Plates, two Copper Pressed Plates, Formed Case, glass pane and Water Pipe. | 8,000 mB, rear inlet, bottom outlet, bucket service, sight glass and comparator. |
+| Electrical Status Indicator · Phase F | Iron Pressed Plate, Ceramic Insulator, Electrical Contact, redstone dust and glass pane. | Shows FE availability, adjacent machine operation or rear redstone input. |
+
+### Industrial construction
+
+| Block | Crafting ingredients | Yield |
+| --- | --- | --- |
+| Iron Casing | Four Iron Pressed Plates and one iron nugget. | 8 |
+| Copper Panel | Four Copper Pressed Plates and one iron nugget. | 8 |
+| Metal Grating | Two Iron Pressed Plates, two iron bars and one iron nugget. | 6 |
+| Ash Aggregate | Four Ash and one cobblestone. | 4 |
+| Tailings Aggregate · Phase D | Four Tailings and one cobblestone. | 4 |
+| Industrial Flooring | Four Tailings Aggregate and one Iron Pressed Plate. | 4 |
 
 ## Phase D ports and crafting quantities
 
@@ -66,4 +80,4 @@ The Boiler has a rear water inlet, top steam outlet and front fuel service. The 
 | Engineer’s equipment · Phase E | Assemble a drive, head and Workshop Shaft Assembly for a tool. Armor uses a drive, leather and two to four panels. | Five conventional tools and four independently powered armor pieces. |
 | Workbench service · Phase E | Select Equipment Service and load one worn piece, one Contact Strip and one Iron Pressed Plate. | 640 FE restores capacity and preserves charge and fittings. |
 
-The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The current line uses components to make reinforced wiring and higher-order parts. Motors power Engineer Drives. Ash remains available for later production. Capacitors, relays and fuse cartridges support the first storage and branch protection line.
+The [Engineer’s equipment specification](../ages/02-electrical.md#engineers-equipment) defines all nine recipes, FE, wear, service and fallback rules. Defer battery backpacks, specialized tools, vehicles, extensive household utilities, large networks and remote orchestration. The current line uses components to make reinforced wiring and higher-order parts. Motors power Engineer Drives. Capacitors, relays and fuse cartridges support the first storage and branch protection line.

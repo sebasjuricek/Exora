@@ -26,7 +26,10 @@ public final class ElectricPressEntity extends BlockEntity {
     static final int INPUT = 0;
     static final int OUTPUT = 1;
     static final int FITTING = 2;
-    public enum Condition { EMPTY, READY, WORKING, NO_POWER, LIMITED, BLOCKED, PAUSED, OUTPUT, INVALID, CIRCUIT_LIMIT }
+    public enum Condition {
+        EMPTY, READY, WORKING, NO_POWER, LIMITED, BLOCKED, PAUSED, OUTPUT, INVALID, CIRCUIT_LIMIT,
+        DISCONNECTED, MISSING_INPUT
+    }
 
     private record Job(ItemStack blank, ItemStack fitting, ItemStack result, int needed, ResourceLocation id) {}
     private Job job;
@@ -135,8 +138,11 @@ public final class ElectricPressEntity extends BlockEntity {
         } else if (!hasRoom(job.result)) return Condition.BLOCKED;
         if (runningRate > 0) return limited ? Condition.LIMITED : Condition.WORKING;
         if (energy.getEnergyStored() > 0) return Condition.READY;
-        if (level instanceof ServerLevel server && LocalPowerGrid.exceedsLimit(server, worldPosition.relative(rear())))
-            return Condition.CIRCUIT_LIMIT;
+        if (level instanceof ServerLevel server) {
+            BlockPos neighbor = worldPosition.relative(rear());
+            if (LocalPowerGrid.exceedsLimit(server, neighbor)) return Condition.CIRCUIT_LIMIT;
+            if (!LocalPowerGrid.physicalTerminal(server, neighbor, rear().getOpposite())) return Condition.DISCONNECTED;
+        }
         return Condition.NO_POWER;
     }
 
@@ -193,6 +199,7 @@ public final class ElectricPressEntity extends BlockEntity {
     }
 
     public int spent() { return spent; }
+    public int runningRate() { return runningRate; }
     public int needed() { return job == null ? 0 : job.needed; }
     public int stored() { return energy.getEnergyStored(); }
     private ItemStack visibleStock() { return job != null ? job.blank : slots.getStackInSlot(INPUT); }

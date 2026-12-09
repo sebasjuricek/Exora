@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "PGP",
+    "IWI"
+  ],
+  "key": {
+    "I": {"item": "exora:iron_pressed_plate"},
+    "C": {"item": "exora:formed_case"},
+    "P": {"item": "exora:copper_pressed_plate"},
+    "G": {"item": "minecraft:glass_pane"},
+    "W": {"item": "exora:water_pipe"}
+  },
+  "result": {
+    "id": "exora:water_storage_tank",
+    "count": 1
+  }
+}

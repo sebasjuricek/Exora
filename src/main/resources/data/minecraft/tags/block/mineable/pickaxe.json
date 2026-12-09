@@ -19,7 +19,14 @@
     "exora:water_pipe",
     "exora:relief_valve",
     "exora:electric_pump",
+    "exora:water_storage_tank",
     "exora:ore_crusher",
-    "exora:tailings_aggregate"
+    "exora:tailings_aggregate",
+    "exora:electrical_status_indicator",
+    "exora:iron_casing",
+    "exora:copper_panel",
+    "exora:metal_grating",
+    "exora:industrial_flooring",
+    "exora:ash_aggregate"
   ]
 }

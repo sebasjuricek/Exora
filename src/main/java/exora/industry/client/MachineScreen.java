@@ -2,6 +2,8 @@ package exora.industry.client;
 
 import exora.core.Exora;
 import exora.core.MachineMenu;
+import exora.core.client.MachinePanel;
+import exora.core.client.MachinePanel.Role;
 import exora.energy.CoalGeneratorEntity;
 import exora.energy.LocalPowerGrid;
 import exora.industry.ElectricPressEntity;
@@ -75,10 +77,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (int i = 0; i < menu.layout().slots(); i++) {
             int x = menu.layout().x(i);
             int y = menu.layout().y(i);
-            boolean result = i >= menu.layout().inputs();
-            graphics.fill(x - 2, y - 2, x + 18, y + 18, result ? 0xff855237 : 0xff776a57);
-            graphics.fill(x - 1, y - 1, x + 17, y + 17, 0xff3b3830);
-            graphics.fill(x, y, x + 16, y + 16, 0xffc2b297);
+            MachinePanel.slot(graphics, x, y, slotRole(i));
         }
         var recipe = selected();
         if (recipe != null) {
@@ -101,25 +100,14 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         boolean assembly = menu.layout() == MachineMenu.Layout.BENCH;
         int start = assembly ? 109 : 61;
         int end = menu.layout() == MachineMenu.Layout.CRUSHER ? 121 : 133;
-        int width = end - start - 6;
-        int duration = menu.value(2);
-        int progress = duration == 0 ? 0 : width * menu.value(1) / duration;
-        int color = active() ? GREEN : COPPER;
-        graphics.fill(start, 56, end, 67, WELL);
-        graphics.fill(start + 2, 58, start + 2 + progress, 65, color);
-        graphics.hLine(start + 1, end - 4, 55, 0xff9e896b);
+        MachinePanel.gauge(graphics, start, 56, end - start, 11, menu.value(1), menu.value(2),
+                active() ? MachinePanel.LIVE : COPPER);
         graphics.fill(end, 58, end + 2, 65, WELL);
         graphics.fill(end + 2, 60, end + 4, 63, WELL);
     }
 
     private void renderReadout(GuiGraphics graphics) {
-        int cap = menu.value(4);
-        if (cap > 0) {
-            int length = 154 * menu.value(3) / cap;
-            graphics.fill(19, 95, 173, 99, 0xff151719);
-            graphics.fill(19, 95, 19 + length, 99, COPPER);
-            for (int i = 1; i < 10; i++) graphics.vLine(19 + i * 15, 94, 99, 0xff3b3731);
-        }
+        MachinePanel.gauge(graphics, 19, 94, 154, 6, menu.value(3), menu.value(4), MachinePanel.ENERGY);
     }
 
     private void renderMeter(GuiGraphics graphics) {
@@ -156,9 +144,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, 15, 9, LINEN, false);
-        boolean live = active();
-        graphics.fill(14, 23, 20, 29, live ? 0xff467346 : 0xff925a2c);
-        graphics.drawString(font, status(), 25, 22, INK, false);
+        MachinePanel.ports(graphics, font);
+        MachinePanel.status(graphics, font, status(), 22, active() ? MachinePanel.LIVE : MachinePanel.CAUTION);
         if (menu.layout() != MachineMenu.Layout.METER) {
             if (menu.layout() == MachineMenu.Layout.BENCH) {
                 var recipe = selected();
@@ -179,14 +166,16 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 centered(graphics, label(menu.layout() == MachineMenu.Layout.GENERATOR ? "machine.exora.ash" : "machine.exora.output"), 154, 73, INK);
             }
             if (menu.layout() == MachineMenu.Layout.GENERATOR)
-                centered(graphics, label("machine.exora.burn", menu.value(1)), 96, 41, INK);
-            else if (menu.value(2) > 0 && menu.layout() != MachineMenu.Layout.BENCH)
-                centered(graphics, label("machine.exora.energy", menu.value(1), menu.value(2)), 96, 39, INK);
-            if (menu.layout() == MachineMenu.Layout.BENCH && menu.value(2) > 0)
-                centered(graphics, label("machine.exora.energy", menu.value(1), menu.value(2)), 64, 73, INK);
-            graphics.drawString(font, label("machine.exora.energy", menu.value(3), menu.value(4)), 19, 84, LINEN, false);
-            Component rate = menu.layout() == MachineMenu.Layout.GENERATOR ? label("machine.exora.output_rate", menu.value(5))
-                    : label("machine.exora.rate", menu.value(7), menu.value(4));
+                centered(graphics, label("machine.exora.burn", MachinePanel.number(menu.value(1))), 96, 41, INK);
+            else if (menu.value(2) > 0) {
+                int x = menu.layout() == MachineMenu.Layout.BENCH ? 64 : 96;
+                int y = menu.layout() == MachineMenu.Layout.BENCH || menu.layout() == MachineMenu.Layout.CRUSHER ? 73 : 39;
+                centered(graphics, MachinePanel.energy(menu.value(1), menu.value(2)), x, y, INK);
+            }
+            graphics.drawString(font, MachinePanel.energy(menu.value(3), menu.value(4)), 19, 84, LINEN, false);
+            Component rate = menu.layout() == MachineMenu.Layout.GENERATOR
+                    ? MachinePanel.rate(menu.value(5), CoalGeneratorEntity.RATE)
+                    : MachinePanel.rate(menu.value(7), menu.value(4));
             graphics.drawString(font, rate, 173 - font.width(rate), 84, LINEN, false);
         }
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, INK, false);
@@ -219,11 +208,38 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     private static Component label(String key, Object... arguments) { return Component.translatable(key, arguments); }
 
+    private Role slotRole(int index) {
+        return switch (menu.layout()) {
+            case GENERATOR -> index == 0 ? Role.FUEL : Role.BYPRODUCT;
+            case CRUSHER -> index == 0 ? Role.INPUT : index == 1 ? Role.OUTPUT : Role.BYPRODUCT;
+            default -> index < menu.layout().inputs() ? Role.INPUT : Role.OUTPUT;
+        };
+    }
+
+    private Component ports() {
+        return label(switch (menu.layout()) {
+            case GENERATOR -> "machine.exora.ports_generator";
+            case METER -> "machine.exora.ports_meter";
+            default -> "machine.exora.ports_consumer";
+        });
+    }
+
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (back != null) back.active = forward.active = menu.value(6) == 0 && selected() != null;
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
-        if (menu.layout() == MachineMenu.Layout.BENCH) renderBenchTooltip(graphics, mouseX, mouseY);
+        if (isHovering(151, 7, 30, 13, mouseX, mouseY)) {
+            MachinePanel.tooltip(graphics, font, ports(), mouseX, mouseY);
+        } else if (menu.layout() != MachineMenu.Layout.METER && isHovering(19, 84, 154, 16, mouseX, mouseY)) {
+            Component hint = label(menu.layout() == MachineMenu.Layout.GENERATOR
+                    ? "machine.exora.export_hint" : "machine.exora.consume_hint");
+            MachinePanel.tooltip(graphics, font, hint, mouseX, mouseY);
+        } else if (menu.layout() == MachineMenu.Layout.BENCH) {
+            renderBenchTooltip(graphics, mouseX, mouseY);
+        } else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < menu.layout().slots()) {
+            String key = slotRole(hoveredSlot.index).name().toLowerCase(Locale.ROOT);
+            graphics.renderTooltip(font, label("machine.exora.slot." + key), mouseX, mouseY);
+        }
     }
 
     private void renderBenchTooltip(GuiGraphics graphics, int mouseX, int mouseY) {

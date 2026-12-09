@@ -2,6 +2,10 @@ package exora.energy.client;
 
 import exora.core.Exora;
 import exora.core.MachineMenu;
+import exora.core.client.MachinePanel;
+import exora.core.client.MachinePanel.Role;
+import exora.energy.BoilerEntity;
+import exora.energy.SteamEngineEntity;
 import exora.energy.SteamMachineEntity.Status;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,9 +21,6 @@ public final class SteamScreen extends AbstractContainerScreen<MachineMenu> {
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "textures/gui/steam_panel.png");
     private static final int INK = 0xff2b2924;
     private static final int CREAM = 0xfff5e9d0;
-    private static final int WATER = 0xff65b9c6;
-    private static final int STEAM = 0xffe4dcc1;
-    private static final int COPPER = 0xffd7834d;
     private Button vent;
 
     public SteamScreen(MachineMenu menu, Inventory inventory, Component title) {
@@ -45,55 +46,63 @@ public final class SteamScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, 15, 9, CREAM, false);
+        MachinePanel.ports(graphics, font);
         Status status = Status.values()[menu.value(0)];
-        graphics.fill(15, 26, 20, 31, status == Status.WORKING ? 0xff70a870 : 0xffb87849);
-        graphics.drawString(font, label("status." + status.name().toLowerCase(Locale.ROOT)), 25, 25, INK, false);
+        int lamp = switch (status) {
+            case WORKING -> MachinePanel.LIVE;
+            case OUTPUT_BLOCKED, STEAM_FULL, NO_COUPLING, NO_OUTLET -> MachinePanel.FAULT;
+            default -> MachinePanel.CAUTION;
+        };
+        MachinePanel.status(graphics, font, label("status." + status.name().toLowerCase(Locale.ROOT)), 25, lamp);
         switch (menu.layout()) {
             case BOILER -> {
                 graphics.drawString(font, label("fuel"), 23, 39, INK, false);
-                graphics.fill(25, 52, 45, 72, 0xff49372e);
-                graphics.fill(27, 54, 43, 70, 0xffc2b297);
-                gauge(graphics, "water", "volume", 62, 39, menu.value(1), menu.value(2), WATER);
-                gauge(graphics, "steam", "volume", 126, 39, menu.value(3), menu.value(4), STEAM);
-                gauge(graphics, "heat", "ticks", 62, 69, menu.value(5), menu.value(6), COPPER);
-                graphics.drawString(font, label("boiler_ports"), 15, 96, INK, false);
+                MachinePanel.slot(graphics, 27, 54, Role.FUEL);
+                gauge(graphics, "water", "volume", 62, 39, 56, 1, 2, MachinePanel.WATER);
+                gauge(graphics, "steam", "volume", 126, 39, 56, 3, 4, MachinePanel.STEAM);
+                gauge(graphics, "heat", "ticks", 62, 69, 120, 5, 6, MachinePanel.ENERGY);
+                int generated = status == Status.WORKING ? BoilerEntity.STEAM_RATE : 0;
+                text(graphics, label("steam_made", generated), 15, 98);
+                text(graphics, label("steam_sent", menu.value(7)), 98, 98);
             }
             case ENGINE -> {
-                gauge(graphics, "steam", "volume", 15, 42, menu.value(1), menu.value(2), STEAM);
-                center(graphics, "drive_rate", menu.value(7), 128, 50);
-                graphics.drawString(font, label("engine_ports"), 15, 96, INK, false);
+                gauge(graphics, "steam", "volume", 15, 40, 74, 1, 2, MachinePanel.STEAM);
+                text(graphics, label("shaft_output"), 100, 40);
+                text(graphics, MachinePanel.rate(menu.value(7), SteamEngineEntity.POWER), 100, 51);
+                text(graphics, label("steam_drawn", menu.value(3)), 15, 75);
+                text(graphics, label("engine_ports"), 15, 96);
             }
             case PUMP -> {
-                gauge(graphics, "water", "volume", 15, 40, menu.value(1), menu.value(2), WATER);
-                gauge(graphics, "power_buffer", "machine.exora.energy", 100, 40, menu.value(3), menu.value(4), COPPER);
-                center(graphics, "feed_rate", menu.value(7), 96, 74);
-                graphics.drawString(font, label("pump_ports"), 15, 96, INK, false);
+                gauge(graphics, "water", "volume", 15, 40, 74, 1, 2, MachinePanel.WATER);
+                gauge(graphics, "power_buffer", "energy", 100, 40, 75, 3, 4, MachinePanel.ENERGY);
+                text(graphics, label("pump_batch"), 15, 73);
+                text(graphics, label("pump_intake", menu.value(5), menu.value(6)), 15, 85);
+                text(graphics, label("pump_output", menu.value(7)), 112, 85);
+                text(graphics, label("pump_ports"), 15, 98);
+            }
+            case WATER_TANK -> {
+                gauge(graphics, "water", "volume", 15, 40, 162, 1, 2, MachinePanel.WATER);
+                text(graphics, label("water_sent", menu.value(7)), 15, 75);
+                text(graphics, label("water_tank_ports"), 15, 96);
             }
             default -> throw new IllegalStateException("Unknown steam panel");
         }
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, INK, false);
     }
 
-    private void gauge(GuiGraphics graphics, String name, String format, int x, int y, int amount, int capacity, int color) {
-        Component caption = label(name);
-        Component readout = format.startsWith("machine.") ? Component.translatable(format, amount, capacity)
-                : label(format, amount, capacity);
-        int width = Math.max(52, Math.max(font.width(readout), font.width(caption)) + 4);
-        graphics.drawString(font, caption, x, y, INK, false);
-        graphics.fill(x, y + 10, x + width, y + 17, 0xff79644e);
-        graphics.fill(x + 1, y + 11, x + width - 1, y + 16, 0xff292d2b);
-        int filled = capacity == 0 ? 0 : (width - 2) * amount / capacity;
-        graphics.fill(x + 1, y + 11, x + 1 + filled, y + 16, color);
-        for (int part = 1; part < 5; part++) {
-            int notch = x + part * width / 5;
-            graphics.fill(notch, y + 14, notch + 1, y + 16, 0xff79644e);
-        }
-        graphics.drawString(font, readout, x, y + 19, INK, false);
+    private void gauge(GuiGraphics graphics, String name, String unit, int x, int y, int width,
+            int amountIndex, int capacityIndex, int color) {
+        int amount = menu.value(amountIndex);
+        int capacity = menu.value(capacityIndex);
+        Component readout = unit.equals("energy") ? MachinePanel.energy(amount, capacity)
+                : label(unit, MachinePanel.number(amount), MachinePanel.number(capacity));
+        text(graphics, label(name), x, y);
+        MachinePanel.gauge(graphics, x, y + 10, width, 7, amount, capacity, color);
+        text(graphics, readout, x, y + 19);
     }
 
-    private void center(GuiGraphics graphics, String key, int value, int x, int y) {
-        Component message = label(key, value);
-        graphics.drawString(font, message, x - font.width(message) / 2, y, INK, false);
+    private void text(GuiGraphics graphics, Component message, int x, int y) {
+        graphics.drawString(font, message, x, y, INK, false);
     }
 
     private static Component label(String key, Object... arguments) {
@@ -104,5 +113,15 @@ public final class SteamScreen extends AbstractContainerScreen<MachineMenu> {
         if (vent != null) vent.active = menu.value(3) > 0;
         super.render(graphics, mouseX, mouseY, partial);
         renderTooltip(graphics, mouseX, mouseY);
+        if (isHovering(151, 7, 30, 13, mouseX, mouseY)) {
+            Component ports = label(switch (menu.layout()) {
+                case BOILER -> "boiler_ports";
+                case ENGINE -> "engine_ports_hint";
+                case PUMP -> "pump_ports_hint";
+                case WATER_TANK -> "water_tank_ports_hint";
+                default -> throw new IllegalStateException("Unknown steam panel");
+            });
+            MachinePanel.tooltip(graphics, font, ports, mouseX, mouseY);
+        }
     }
 }

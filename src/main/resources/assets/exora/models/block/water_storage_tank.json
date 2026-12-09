@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "exora:block/electrical_iron",
+    "beam": "exora:block/press_iron",
+    "copper": "exora:block/steam_ribbed_copper",
+    "bronze": "exora:block/steam_brass",
+    "ceramic": "exora:block/steam_banding",
+    "port": "exora:block/water_socket",
+    "sight": "exora:block/water_tank_sight",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [2, 1.5, 2], "to": [14, 14, 14], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"from": [1, 1.5, 1], "to": [15, 3, 15], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [1, 12.5, 1], "to": [15, 14, 15], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [3, 14, 3], "to": [13, 15, 13], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#bronze"}}},
+    {"from": [1.5, 4, 1.75], "to": [14.5, 5.1, 14.25], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [1.5, 10.8, 1.75], "to": [14.5, 11.9, 14.25], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [5.2, 2.5, 1.1], "to": [10.8, 13.5, 2.25], "faces": {"north": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [5.75, 3, 1.08], "to": [10.25, 13, 1.08], "faces": {"north": {"texture": "#sight", "uv": [0, 0, 16, 16]}}},
+    {"from": [4.8, 2.65, 0.75], "to": [11.2, 3.4, 1.82], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [4.8, 12.6, 0.75], "to": [11.2, 13.35, 1.82], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [4.75, 4.75, 13.5], "to": [11.25, 11.25, 15], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
+    {"from": [5.5, 5.5, 14.7], "to": [10.5, 10.5, 16], "faces": {"east": {"texture": "#bronze"}, "south": {"texture": "#port", "uv": [0, 0, 16, 16]}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
+    {"from": [5.5, 0, 5.5], "to": [10.5, 1.6, 10.5], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "down": {"texture": "#port", "uv": [0, 0, 16, 16]}}}
+  ]
+}

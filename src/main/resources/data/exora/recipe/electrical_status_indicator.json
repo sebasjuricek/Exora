@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "ERC",
+    " P "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "exora:ceramic_insulator"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:electrical_status_indicator",
+    "count": 1
+  }
+}

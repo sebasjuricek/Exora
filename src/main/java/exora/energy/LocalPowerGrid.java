@@ -113,10 +113,12 @@ public final class LocalPowerGrid {
         return state == null || state.isAir() ? null : level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, face);
     }
 
-    static boolean physicalTerminal(ServerLevel level, BlockPos pos, Direction face) {
+    public static boolean physicalTerminal(ServerLevel level, BlockPos pos, Direction face) {
         BlockState state = loadedState(level, pos);
         if (state != null && (state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get())))
             return UtilityBlock.onAxis(state, face);
+        if (state != null && state.is(ElectricalBlocks.STATUS_INDICATOR.get()))
+            return face == state.getValue(StatusIndicatorBlock.FACING).getOpposite();
         return endpoint(level, pos, face) != null;
     }
 
@@ -142,7 +144,7 @@ public final class LocalPowerGrid {
                 || UtilityBlock.onAxis(state, face);
     }
 
-    private static BlockState loadedState(ServerLevel level, BlockPos pos) {
+    static BlockState loadedState(ServerLevel level, BlockPos pos) {
         var chunk = level.getChunkSource().getChunkNow(
                 SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
         return chunk == null ? null : chunk.getBlockState(pos);
@@ -171,11 +173,22 @@ public final class LocalPowerGrid {
 
     /** Native producers push after machine ticks. Consumers pull only from third-party supplies. */
     public static int pullExternal(ServerLevel level, BlockPos machine, Direction side, int amount) {
+        if (amount <= 0) return 0;
         BlockPos neighbor = machine.relative(side);
         Direction face = side.getOpposite();
         BlockState state = loadedState(level, neighbor);
         if (state == null) return 0;
-        if (conductorRate(state) > 0) return grid(level).route(level, neighbor, face, amount, false, false, true);
+        if (conductorRate(state) > 0) {
+            var grid = grid(level);
+            int total = 0;
+            // A route commits against one source. Continue while another source can cover the remaining demand.
+            while (total < amount) {
+                int drawn = grid.route(level, neighbor, face, amount - total, false, false, true);
+                if (drawn == 0) break;
+                total += drawn;
+            }
+            return total;
+        }
         if (level.getBlockEntity(neighbor) instanceof Source) return 0;
         IEnergyStorage source = endpoint(level, neighbor, face);
         return source == null || !source.canExtract() ? 0 : source.extractEnergy(source.extractEnergy(amount, true), false);
@@ -245,22 +258,22 @@ public final class LocalPowerGrid {
         return demand;
     }
 
-    static boolean hasSupply(ServerLevel level, BlockPos fuse, Direction side) {
-        for (Boundary connection : probeSide(level, fuse, side)) {
+    static boolean hasSupply(ServerLevel level, BlockPos probe, Direction side) {
+        for (Boundary connection : probeSide(level, probe, side)) {
             IEnergyStorage device = endpoint(level, connection.device, connection.face);
             if (device != null && device.canExtract() && device.extractEnergy(1, true) > 0) return true;
         }
         return false;
     }
 
-    private static List<Boundary> probeSide(ServerLevel level, BlockPos fuse, Direction side) {
-        BlockPos neighbor = fuse.relative(side);
+    private static List<Boundary> probeSide(ServerLevel level, BlockPos probe, Direction side) {
+        BlockPos neighbor = probe.relative(side);
         BlockState state = loadedState(level, neighbor);
         if (state == null || state.isAir()) return List.of();
         Direction face = side.getOpposite();
-        if (conductorRate(state) <= 0) return List.of(new Boundary(fuse, neighbor, face));
+        if (conductorRate(state) <= 0) return List.of(new Boundary(probe, neighbor, face));
         if (!allowsFace(state, face)) return List.of();
-        Segment segment = discover(level, neighbor, Map.of(), fuse);
+        Segment segment = discover(level, neighbor, Map.of(), probe);
         return segment == null ? List.of() : segment.boundaries;
     }
 

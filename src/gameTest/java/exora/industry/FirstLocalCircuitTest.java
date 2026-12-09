@@ -102,8 +102,8 @@ public final class FirstLocalCircuitTest {
         }).thenExecuteAfter(8, () -> {
             helper.assertTrue(rig.press().spent() == 80 && rig.dynamo().stored() == 80,
                     "Disconnected circuit or reload changed saved balances");
-            helper.assertTrue(rig.press().condition() == ElectricPressEntity.Condition.NO_POWER,
-                    "Disconnected press should show that power is missing");
+            helper.assertTrue(rig.press().condition() == ElectricPressEntity.Condition.DISCONNECTED,
+                    "An unplugged press did not distinguish a disconnected port from an unpowered line");
             rig.level.setBlockAndUpdate(rig.cable, ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
             rig.turn(rig.operator);
         });

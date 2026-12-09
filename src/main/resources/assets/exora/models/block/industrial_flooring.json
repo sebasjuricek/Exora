@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "exora:block/industrial_flooring",
+    "side": "exora:block/industrial_flooring_edge",
+    "bottom": "exora:block/tailings_aggregate"
+  }
+}

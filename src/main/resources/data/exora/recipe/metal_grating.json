@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "BNB"
+  ],
+  "key": {
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "exora:metal_grating",
+    "count": 6
+  }
+}

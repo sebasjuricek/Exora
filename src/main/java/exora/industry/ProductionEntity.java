@@ -206,13 +206,19 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             if (input.isEmpty()) return signal() == 0 ? Condition.EMPTY : Condition.OUTPUT;
             if (paused()) return Condition.PAUSED;
             Order available = candidate();
-            if (available == null) return Condition.INVALID;
+            if (available == null) {
+                if (kind == ProductionBlock.Kind.BENCH && selectedRecipe() != null) return Condition.MISSING_INPUT;
+                return Condition.INVALID;
+            }
             if (!room(available)) return Condition.BLOCKED;
         } else if (!room(job)) return Condition.BLOCKED;
         if (runningRate > 0) return limited ? Condition.LIMITED : Condition.WORKING;
         if (stored() > 0) return Condition.READY;
-        if (level instanceof ServerLevel server && LocalPowerGrid.exceedsLimit(server, worldPosition.relative(rear())))
-            return Condition.CIRCUIT_LIMIT;
+        if (level instanceof ServerLevel server) {
+            BlockPos neighbor = worldPosition.relative(rear());
+            if (LocalPowerGrid.exceedsLimit(server, neighbor)) return Condition.CIRCUIT_LIMIT;
+            if (!LocalPowerGrid.physicalTerminal(server, neighbor, rear().getOpposite())) return Condition.DISCONNECTED;
+        }
         return Condition.NO_POWER;
     }
 

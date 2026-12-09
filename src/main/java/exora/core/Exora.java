@@ -11,6 +11,7 @@ import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
 import exora.industry.ProductionMachines;
 import exora.materials.ElectricalMaterials;
+import exora.materials.IndustrialBlocks;
 import exora.materials.WorkshopMaterials;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -32,6 +33,7 @@ public final class Exora {
         UtilityBlocks.register(modBus);
         SteamWorks.register(modBus);
         OreMaterials.register(modBus);
+        IndustrialBlocks.register(modBus);
         ExoraCreativeTab.register(modBus);
     }
 }

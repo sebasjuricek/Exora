@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "level": "exora:block/water_tank_level",
+    "particle": "exora:block/electrical_iron"
+  },
+  "elements": [
+    {"from": [7, 3.5, 1.04], "to": [9, 12.5, 1.04], "faces": {"north": {"texture": "#level", "uv": [0, 0, 16, 16]}}}
+  ]
+}

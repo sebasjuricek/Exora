@@ -15,36 +15,37 @@ public final class SteamEngineEntity extends SteamMachineEntity {
     private static final int STEAM_SCALE = 32;
     private static final int STEAM_PER_FE = 5;
 
-    private final MachineTank steam = new MachineTank(SteamWorks.STEAM, CAPACITY, true,
-            () -> level instanceof ServerLevel && !isRemoved(), this::markDirty);
+    private final MachineTank steam = new MachineTank(SteamWorks.STEAM, CAPACITY, this::markDirty);
+    private final IFluidHandler inlet = steam.port(true, () -> level instanceof ServerLevel && !isRemoved());
     // Whole mB are withdrawn immediately. Credit is the unspent fraction of the last mB, in 32nds.
     private int credit;
     private int generated;
+    private int withdrawn;
 
     SteamEngineEntity(BlockPos pos, BlockState state) {
         super(SteamWorks.ENGINE_ENTITY.get(), pos, state, 0);
     }
 
-    IFluidHandler fluidPort(Direction side) { return side == Direction.UP ? steam : null; }
+    IFluidHandler fluidPort(Direction side) { return side == Direction.UP ? inlet : null; }
 
     boolean drives(BlockPos dynamo, Direction face) {
         return front() == face.getOpposite() && worldPosition.relative(front()).equals(dynamo);
     }
 
     @Override Status work(ServerLevel server) {
-        generated = 0;
+        generated = withdrawn = 0;
         if (paused()) return Status.PAUSED;
-        int available = Math.min(POWER, (steam.amount() * STEAM_SCALE + credit) / STEAM_PER_FE);
-        if (available == 0) return Status.NO_STEAM;
         Direction shaft = front();
         BlockPos next = worldPosition.relative(shaft);
         var state = FluidRoutes.loaded(server, next);
         if (state == null || !state.is(ElectricalBlocks.DYNAMO.get()) || state.getValue(DynamoBlock.FACING) != shaft.getOpposite()
                 || !(server.getBlockEntity(next) instanceof DynamoEntity dynamo)) return Status.NO_COUPLING;
+        int available = Math.min(POWER, (steam.amount() * STEAM_SCALE + credit) / STEAM_PER_FE);
+        if (available == 0) return Status.NO_STEAM;
         generated = dynamo.drive(available);
         if (generated == 0) return Status.RESERVE_FULL;
         int cost = generated * STEAM_PER_FE - credit;
-        int withdrawn = (cost + STEAM_SCALE - 1) / STEAM_SCALE;
+        withdrawn = (cost + STEAM_SCALE - 1) / STEAM_SCALE;
         credit = withdrawn * STEAM_SCALE - cost;
         steam.move(-withdrawn);
         markDirty();
@@ -57,6 +58,7 @@ public final class SteamEngineEntity extends SteamMachineEntity {
             case 0 -> status.ordinal();
             case 1 -> steam.amount();
             case 2 -> CAPACITY;
+            case 3 -> withdrawn;
             case 7 -> generated;
             default -> 0;
         };

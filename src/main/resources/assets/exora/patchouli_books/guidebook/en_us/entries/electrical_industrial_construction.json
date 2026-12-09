@@ -1,0 +1,28 @@
+{
+  "category": "exora:electrical",
+  "name": "Industrial construction",
+  "icon": "exora:industrial_flooring",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:iron_casing",
+      "recipe2": "exora:copper_panel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:metal_grating",
+      "text": "Use matching metals to frame machines, line service aisles and build grated walkways."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:ash_aggregate",
+      "recipe2": "exora:tailings_aggregate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:industrial_flooring",
+      "text": "Combine Coal Generator Ash with cobblestone for Ash Aggregate. Use Crusher Tailings for Tailings Aggregate, then edge the aggregate with an iron plate for Industrial Flooring."
+    }
+  ]
+}

@@ -94,6 +94,8 @@ public final class ExoraJeiPlugin implements IModPlugin {
         utilityInfo(registration, SteamWorks.RELIEF_VALVE.get(), "relief_valve");
         utilityInfo(registration, SteamWorks.STEAM_PIPE.get(), "steam_pipe");
         utilityInfo(registration, SteamWorks.WATER_PIPE.get(), "water_pipe");
+        utilityInfo(registration, SteamWorks.WATER_STORAGE_TANK.get(), "water_storage_tank");
+        utilityInfo(registration, ElectricalBlocks.STATUS_INDICATOR.get(), "electrical_status_indicator");
         utilityInfo(registration, ProductionMachines.ORE_CRUSHER.get(), "ore_crusher");
         utilityInfo(registration, OreMaterials.TAILINGS.get(), "tailings");
         registration.addRecipes(ASSEMBLY, manager.getAllRecipesFor(ProductionMachines.ASSEMBLY.get()));
@@ -149,7 +151,7 @@ public final class ExoraJeiPlugin implements IModPlugin {
                 return switch (screen.getMenu().layout()) {
                     case BOILER -> List.of(IGuiClickableArea.createBasic(126, 49, 56, 7, Process.BOILER.type));
                     case ENGINE -> List.of(IGuiClickableArea.createBasic(91, 44, 82, 24, Process.ENGINE.type));
-                    case PUMP -> List.of(IGuiClickableArea.createBasic(44, 68, 104, 23, Process.PUMP.type));
+                    case PUMP -> List.of(IGuiClickableArea.createBasic(15, 69, 162, 24, Process.PUMP.type));
                     default -> List.of();
                 };
             }
