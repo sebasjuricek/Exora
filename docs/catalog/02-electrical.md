@@ -3,6 +3,8 @@
 **Phases A–F are implemented.** Unmarked future uses remain proposed. Quantities are the current baseline for the [Electrical specification](../ages/02-electrical.md). Physical devices, available materials and adequate supplies determine what the player can make.
 
 
+The shipped cells, packs, banks and docks form Level I of the [storage hierarchy](../systems/energy-storage.md). Higher ratings are proposed in later ages.
+
 ## Materials and components
 
 | Item | Proposed supply and baseline yield | First uses |

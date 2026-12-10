@@ -2,6 +2,8 @@
 
 **Status** — The manual crafting and mechanical press line is playable. Start with vanilla mining, smelting and a crafting table. Shape a blank, stamp a plate and make a mechanical assembly that can supply larger machines. [Recipes](../catalog/01-workshop.md) · [Machine interaction standard](../systems/machine-interaction.md)
 
+Workshop has no Exora electrical storage. Hand work and physical stock carry the first manufacturing steps. Electrical introduces [Level I](../systems/energy-storage.md).
+
 ## From ingot to plate
 
 1. Use two iron ingots and two sticks to craft a Workshop Hammer. Use it in the grid with one copper or iron ingot to make the corresponding Metal Blank. The hammer remains in the grid until its 64th use.

@@ -1,6 +1,6 @@
 # Content catalog · Age I · Workshop
 
-All entries in the main table are implemented. Common ingredients come from vanilla survival. [Workshop walkthrough](../ages/01-workshop.md)
+All entries in the main table are implemented. Workshop introduces no electrical storage. [Storage levels](../systems/energy-storage.md) Common ingredients come from vanilla survival. [Workshop walkthrough](../ages/01-workshop.md)
 
 | Entry | Ingredients or source | Result and use |
 | --- | --- | --- |

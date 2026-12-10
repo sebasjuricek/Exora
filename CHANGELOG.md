@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Documented the proposed Mechanized and Applied Technology phases, civilian vehicle and robot applications, optional field systems, graded fuel and launch supply, seven storage levels, and distinct age presentation. Reviewed the external vehicle and combat architecture references.
+
 - Implemented Electrical Phase F. Buffer 8,000 mB of water between the Electric Pump and Steam Boiler. Add local FE, operating-state and redstone lamps, and use Ash and Tailings in industrial construction. Workshop and Electrical panels share gauge and slot conventions, show more operating and connection details, and distinguish actual transfer from rated capacity. External FE pulls can combine multiple supplies within cable limits. Fluid pipes rotate delivery between valid destinations. Added guidebook diagrams, JEI utility information and regression coverage. [Electrical Phase F](docs/ages/02-electrical.md#phase-f-workshop-utilities)
 
 - Implemented Electrical Phase E. Five Engineer’s tools and four armor pieces draw from individual cells. The Electric Press forms their iron fittings and the Electronics Workbench assembles and services their drives. Charge powers conventional netherite performance, with iron fallback below 20 FE. Added capacity wear, Unbreaking and Mending support, original gauge sprites and worn armor textures, JEI recipes and two Patchouli entries. [Manufacturing and servicing](docs/ages/02-electrical.md#engineers-equipment)

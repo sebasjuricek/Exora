@@ -16,6 +16,10 @@ The first storage is the chest, hopper, and machine inventory. Mechanized factor
 | Robotics, vehicle cargo, and service ports | Mechanized through Orbital | Reserve a pickup, destination capacity, and, where relevant, a berth or dock. Haul jobs and stocked stops bridge gaps where a fixed route would be inconvenient. |
 | Orbital and later phase freight | Orbital and Cosmic | Configure manifests, itinerary, departure budget, and receiving capacity. A cargo service acknowledges a receipt and keeps ownership and return policy visible. Destination energy and handling requirements remain local. |
 
+### Graded supply and service
+
+Age III gives the Fuel Processor, Feed Tanks, and Fuel Service Ports explicit grade filters and service reservations. A road depot can deliver Motor Fuel or charge a fitted pack. Later depots add Flight Fuel and Launch Propellant without joining unlike grades to one pipe. A launch or freight order ties outbound and return stock to separate uses. [Fuel system](fuel.md)
+
 ## Routing behavior
 
 A belt circuit has named stock and machine ports accessible to autonomous handlers. Keep exit rules explicit. If a selected destination cannot accept an item, wait within a small staging area, route to a configured overflow, or signal a stop upstream. A Filter Gate should never discard items on a blocked route. Avoid loose world item entities for belt movement. Render a representation of the committed transfer, bounded by the length and rate of visible routes.

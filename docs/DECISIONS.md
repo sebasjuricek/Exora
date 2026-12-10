@@ -15,6 +15,8 @@ This record reflects the master specification, the owner's scope clarification, 
 | EX-009 | The initial repository task establishes the repository and designs the Workshop vertical slice. Gameplay implementation belongs to future development. |
 | EX-010 | Exora uses the MIT License selected in the original GitHub repository. |
 | EX-011 | Applied technologies use earlier manufacturing and expand what players can build and operate. The Exora Nexus is the campaign finale and supports continued expansion. Military-themed content and the planned Valkron collection are elective, abstract and server-configurable. |
+| EX-012 | Age III is Mechanized and Applied Technology. Its civilian industry, power and fuel chains support later aerospace. Ground combat and payloads are elective game systems under EX-011. |
+| EX-013 | Age I has no electrical storage. Ages II–VIII introduce Levels I–VII in order. Age II's implemented storage is Level I. Later ratings and compatibility details remain proposals. Each age has a distinct visual and interface identity with shared readable control conventions. |
 
 ## Gameplay scope clarification
 

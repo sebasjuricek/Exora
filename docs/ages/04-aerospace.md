@@ -1,6 +1,6 @@
 # Age IV · Aerospace
 
-**Status** — Proposed. Steel Frames, Linear Actuators and a working FE grid support construction. Flight equipment and suitable protection make the first lunar expedition practical. [Mechanized](03-mechanized.md)
+**Status** — Proposed. Steel Frames, Linear Actuators and a working FE grid support construction. Flight equipment and suitable protection make the first lunar expedition practical. [Mechanized and Applied Technology](03-mechanized.md)
 
 The central loop is to order parts from existing workcells, cure composite panels, assemble instruments and an aircraft, charge it, and bring back evidence from a local flight. That same fabrication and recovery equipment can then support exploration suits, survey drones, and a cargo route.
 
@@ -32,9 +32,9 @@ Manufacture three reusable assemblies at the Assembly Bench.
 
 - An **Aircraft Frame** combines Composite Panels, Steel Rods, and Steel Frames. It supplies the fuselage and landing supports used by the Survey Plane and its cargo variant.
 - A **Flight Drive** combines a Linear Actuator, Workshop Shaft Assembly, Copper Wire, and a Steel Frame. It supplies powered flight and can replace a damaged drive on compatible vehicles.
-- A **Flight Battery** combines empty Battery Cells, a Pressed Plate housing, and Insulated Cable. Flight Systems brings the cell recipe to the Electronics Workbench for players who skipped Stored Charge in the Electrical Age. Finished packs must acquire their charge from a grid. Pack assembly transfers existing charge only within the output capacity.
+- A **Flight Battery** is an application-rated Level III pack. Assemble empty Level III Battery Cells, a lightweight enclosure, insulation and monitored contacts at a powered station. Charge the finished pack from the grid. The existing Level I cell recipe and devices remain useful for ordinary tools and service.
 
-Build a **Flight Hangar** using a Hangar Controller, Steel Frames, Composite Panels, and a **Hangar Pad**. A free area above the pad and an aligned exit give the aircraft room for the introductory takeoff and return. The hangar owns aircraft assembly and docking. Load the Aircraft Frame, Flight Drive, Sensor Module, Control Module, and Flight Battery, then run the powered assembly job to produce a persistent **Survey Plane**. Wire a **Charge Bay** to the low-voltage bus to fill the pack before installation or while the hangar services the docked aircraft. The hangar checks pad clearance, safe launch charge, and installed modules before releasing the vehicle. Manual flying uses familiar movement and direction controls, a landing aid, and a visible return-charge reserve.
+Build a **Flight Hangar** using a Hangar Controller, Steel Frames, Composite Panels, and a **Hangar Pad**. A free area above the pad and an aligned exit give the aircraft room for the introductory takeoff and return. The hangar owns aircraft assembly and docking. Load the Aircraft Frame, Flight Drive, Sensor Module, Control Module, and Flight Battery, then run the powered assembly job to produce a persistent **Survey Plane**. Fit a Level III charge interface at the **Charge Bay** and wire it to a metered plant branch to fill the pack before installation or while the hangar services the docked aircraft. The hangar checks pad clearance, safe launch charge, and installed modules before releasing the vehicle. Manual flying uses familiar movement and direction controls, a landing aid, and a visible return-charge reserve.
 
 ### IV-4 · Flight Telemetry
 
@@ -50,7 +50,7 @@ Build the Flight Console, Suit Fitting Station and vacuum fittings from their ph
 
 Fit a basic seal and a Life Support Module to the Exploration Suit. Fill reusable Air Cartridges at a powered Air Service Rack in a breathable area. The Life Support Test Chamber verifies the fitted Moon profile and opens a safe exit on interruption. Starter fittings use composites, steel, gaskets, circuits, cells and sensors. The same service equipment supports later suit diagnostics.
 
-Book the surveyed Moon beacon at the Flight Console. Reserve separate outbound and return Launch Charges prepared from reusable steel casings, charcoal and power. Carry a charged pack and enough air for the sortie. Land, collect the marked Selenite Regolith with an iron pickaxe and return to the dispatch pad. The cabin serves as the refuge, so surface construction can wait until Orbital. Test the round trip without any Atomic or Fusion stock and verify safe return after a blocked landing. [Mission lifecycle](../systems/aerospace.md)
+Book the surveyed Moon beacon at the Flight Console. Add a graded processing unit to the Mechanized Fuel Processor and refine Fuel Base into Launch Propellant. At the Service Port, fill separate outgoing and return Launch Charges from a rated tank. Preflight also requires measured pad FE and a charged Level III pack for control and cabin services. Carry enough air for the sortie and protect the reserved stock for the return leg. Land, collect the marked Selenite Regolith with an iron pickaxe and return to the dispatch pad. The cabin serves as the refuge, so surface construction can wait until Orbital. Test the round trip without any Atomic or Fusion stock and verify safe return after a blocked landing. [Mission lifecycle](../systems/aerospace.md)
 
 ## Additional equipment
 
@@ -68,11 +68,13 @@ The Suit Fitting Station gives the **Exploration Suit** power, utility, mobility
 
 ## Energy, production, and recovery
 
-- The autoclave heater, benches, hangar assembly, and Charge Bay compete for electricity. Set a charging priority and time autoclave jobs, or use a Battery Bank to smooth overlapping loads. The required route works with adequately sized low-voltage generation and scheduling.
+- The autoclave, graded plant, pad and Charge Bay compete for electricity. Schedule heavy jobs and use a Level III bank or separate metered feeders. An earlier source may refill a compatible buffer slowly through a rate-limited interface. The buffer must meet the required delivery rate when the pad runs, and launch propellant is a separate consumable. [Fuel and launch budget](../systems/fuel.md) · [Storage](../systems/energy-storage.md)
 - Flight batteries store movable energy and retain their actual charge when packed away. A charged spare from a second Charge Bay can extend a field expedition or recover an aircraft. The Charge Bay extends the Electrical Charging Dock's charging behavior to full flight packs and docked aircraft. The same electrical accounting applies to drone docking, suit charging, and jetpack operation.
 - Reserve heat-sensitive inputs and output space at the correct point in each cure. Incomplete structures show the missing block or port. Unloading pauses jobs and releases transient predictions. Recheck a complete structure and valid inventories before resuming.
 - Gate flight controls, docking, service, and dispatch on server-owned permissions and states. Persist the occupied pad or flight entity as the aircraft's current location, and restore each serial in only one location after a save.
-- Players can keep the Workshop press and simple generator at a remote landing field to make and use spares. Mechanized lines keep supplying steel and actuators as new voltage tiers and aviation tools arrive.
+- Players can keep the Workshop press and simple generator at a remote landing field to make and use spares. Mechanized lines keep supplying frames, actuators and Fuel Base. Aircraft engines fitted for Flight Fuel use Flight Cartridges or rated tanks. An electric Survey Plane remains a separate charge-only application.
+
+Optional aircraft range fittings use the shared game payload and server rules from Age III. The rocket, Survey Plane program and all campaign destinations work with field systems disabled. [Combat](../systems/combat.md)
 
 ## Factory example
 

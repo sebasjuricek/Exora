@@ -23,6 +23,8 @@ The hand-held Survey Instrument, made from a Sensor Module and a Basic Circuit a
 
 Habitat volume is a build constraint the controller can explain. Larger settlements connect independent sections with Airlocks. Opening an internal service door or detaching a cable reports the affected section. The sealed Lander remains the first fallback shelter.
 
+Level VI expedition banks, carried packs and habitat reserves let a settled site ride through weak solar windows and receive measured power. Keep the first shelter capable of starting on the carried Aerospace Flight Battery. Use a rated bridge with older sources, and prioritize environmental services before freight or charging. [Storage](../systems/energy-storage.md)
+
 ### VII-3 · Local Industry
 
 The starter biome exposes a guaranteed accessible selenite deposit within the landing area's exploration range. Mark a route on the map, collect regolith with a standard iron pickaxe or an Age VI tool, and bring it back to the shelter.
@@ -81,9 +83,11 @@ With the physical facilities, demonstrate a harmless light display from the Flig
 
 Use the device at an approved arena beacon during a visible satellite service window. The station reserves a charge and shows the player a preview of the pending game effect. On confirmation, a pillar of color and concentric light rings can clear multiple virtual shield layers or light a team objective in one event. Each confirmed event draws one station allocation. Power loss, an expired window or a suspended arena cancels pending work and releases unspent charge. Server presets control availability, visuals and practice effects. The default scenario uses arena props, and the effect leaves terrain intact.
 
+A separately enabled nuclear-themed missile scenario may share the same late range facilities. Its authored effect has a fictional reserve and a declared protected boundary. Normal vehicles, flight and freight remain available with the scenario disabled. [Combat rules](../systems/combat.md#advanced-branches)
+
 ### Vector Lift Meridian
 
-At a supplied Orbital Shipyard, build the **Vector Lift Meridian**. Its original silhouette uses a split glass canopy, swept fenders, retracting wheels and a luminous tail. Start with a Nacre Alloy road frame. Add cured composite body panels, a matched Field Coil lift assembly, a precision flight controller and two removable Flight Battery packs. Machine the light frame fittings at the Orbital Fabricator, then fit the vehicle at the Shipyard. An ordinary Charge Bay services the packs after delivery.
+At a supplied Orbital Shipyard, build the **Vector Lift Meridian**. Its original silhouette uses a split glass canopy, swept fenders, retracting wheels and a luminous tail. Start with a Nacre Alloy road frame. Add cured composite body panels, a matched Field Coil lift assembly, a precision flight controller and two removable Level VI vehicle packs. Machine the light frame fittings at the Orbital Fabricator, then fit the vehicle at the Shipyard. A Charge Bay with a Level VI interface services the packs after delivery.
 
 Drive on wheels for efficient travel, switch to hover for gaps or ground work, and engage powered atmospheric flight for sustained travel between registered landing sites. Road, hover and flight share the same charge meter. Flight draws the most and reserves enough energy for a controlled descent. Fit a survey rack, courier locker or rescue cradle in the interchangeable utility bay. Paint, accent lighting and wheel finish use separate cosmetic slots.
 
