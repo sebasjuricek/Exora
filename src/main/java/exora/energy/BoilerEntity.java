@@ -23,12 +23,15 @@ public final class BoilerEntity extends SteamMachineEntity {
     public static final int STEAM_RATE = 20;
     public static final int BURN_TICKS = 400;
     private static final int BUCKET = 1000;
-    private final MachineTank water = new MachineTank(() -> Fluids.WATER, CAPACITY, true, this::isLive, this::markDirty);
-    private final MachineTank steam = new MachineTank(SteamWorks.STEAM, CAPACITY, false, this::canExport, this::markDirty);
+    private final MachineTank water = new MachineTank(() -> Fluids.WATER, CAPACITY, this::markDirty);
+    private final MachineTank steam = new MachineTank(SteamWorks.STEAM, CAPACITY, this::markDirty);
+    private final IFluidHandler inlet = water.port(true, this::isLive);
+    private final IFluidHandler outlet = steam.port(false, this::canExport);
     private final IItemHandler fuelPort = new RangedWrapper(slots, 0, 1) {
         @Override public ItemStack extractItem(int slot, int count, boolean simulate) { return ItemStack.EMPTY; }
     };
     private int burn;
+    private int steamExported;
 
     BoilerEntity(BlockPos pos, BlockState state) {
         super(SteamWorks.BOILER_ENTITY.get(), pos, state, 1);
@@ -38,8 +41,8 @@ public final class BoilerEntity extends SteamMachineEntity {
     private boolean canExport() { return isLive() && !paused(); }
 
     IFluidHandler fluidPort(Direction side) {
-        if (side == front().getOpposite()) return water;
-        return side == Direction.UP ? steam : null;
+        if (side == front().getOpposite()) return inlet;
+        return side == Direction.UP ? outlet : null;
     }
     IItemHandler itemPort(Direction side) { return side == Direction.UP || side == front() ? fuelPort : null; }
 
@@ -50,9 +53,12 @@ public final class BoilerEntity extends SteamMachineEntity {
     }
 
     @Override Status work(ServerLevel server) {
-        if (paused()) return Status.PAUSED;
+        if (paused()) {
+            steamExported = 0;
+            return Status.PAUSED;
+        }
         if (FluidRoutes.onBatch(server, worldPosition))
-            steam.push(server, worldPosition, Direction.UP, STEAM_RATE * FluidRoutes.BATCH_TICKS);
+            steamExported = steam.push(server, worldPosition, Direction.UP, STEAM_RATE * FluidRoutes.BATCH_TICKS);
         if (water.amount() < WATER_RATE) return Status.NO_WATER;
         if (steam.space() < STEAM_RATE) return Status.STEAM_FULL;
         if (burn == 0) {
@@ -85,7 +91,7 @@ public final class BoilerEntity extends SteamMachineEntity {
             case 4 -> CAPACITY;
             case 5 -> burn;
             case 6 -> BURN_TICKS;
-            case 7 -> status == Status.WORKING ? STEAM_RATE : 0;
+            case 7 -> steamExported;
             default -> 0;
         };
     }

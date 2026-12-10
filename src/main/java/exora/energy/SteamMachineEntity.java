@@ -33,7 +33,8 @@ public abstract class SteamMachineEntity extends BlockEntity implements MenuProv
     }
 
     public enum Status {
-        IDLE, WORKING, PAUSED, NO_WATER, NO_FUEL, STEAM_FULL, NO_STEAM, NO_COUPLING, RESERVE_FULL, NO_POWER, NO_OUTLET
+        IDLE, WORKING, PAUSED, NO_WATER, NO_FUEL, STEAM_FULL, NO_STEAM, NO_COUPLING, RESERVE_FULL, NO_POWER, NO_OUTLET,
+        OUTPUT_BLOCKED
     }
 
     final Direction front() { return getBlockState().getValue(SteamMachineBlock.FACING); }

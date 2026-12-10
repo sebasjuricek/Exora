@@ -1,0 +1,46 @@
+{
+  "category": "exora:electrical",
+  "name": "Water storage",
+  "icon": "exora:water_storage_tank",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:water_storage_tank",
+      "text": "Reserve up to 8,000 mB of water for a boiler or for bucket service. The front sight glass shows the level. Open the panel for exact volume and recent outlet flow."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Buffered water supply",
+      "enable_visualize": false,
+      "text": "Power the Pump at its rear. Route its top outlet into the Tank rear. The Tank bottom feeds the Boiler rear.",
+      "multiblock": {
+        "pattern": [
+          ["    ", "ABC "],
+          ["  T ", "P D "],
+          ["  E ", "W F0"]
+        ],
+        "mapping": {
+          "A": "exora:water_pipe[down=true,east=true]",
+          "B": "exora:water_pipe[west=true,east=true]",
+          "C": "exora:water_pipe[west=true,down=true]",
+          "D": "exora:water_pipe[up=true,north=true]",
+          "E": "exora:water_pipe[up=true,south=true]",
+          "F": "exora:water_pipe[north=true,east=true]",
+          "P": "exora:electric_pump[facing=west]",
+          "T": "exora:water_storage_tank[facing=north]",
+          "W": "minecraft:water[level=0]",
+          "0": "exora:steam_boiler[facing=east]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use a Water Bucket to fill the tank or an empty Bucket to draw 1,000 mB. A comparator reads the stored level. Redstone stops pipe intake and output, and buckets still work. Recover water with buckets before breaking the tank."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If the tank fills while the Boiler stays dry, check the bottom outlet and the Boiler's rear blue fitting. If the tank stays empty, check the Pump's water source, FE socket and top outlet. Keep each water line within 128 connected pipes."
+    }
+  ]
+}

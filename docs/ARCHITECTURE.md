@@ -86,6 +86,10 @@ The loader’s bundled Mixin hooks sample confirmed server block removal, commit
 
 Electric Press recipes can specify an input count. The default is one. The Electronics Workbench service recipe uses the existing selected order and snapshots both the original reserved piece and its restored output. Dismantling returns the original inputs. Completion publishes only the restored output. Recipe selection, blocked trays and save recovery use the existing machine contracts.
 
+### Electrical workshop utilities
+
+The Water Storage Tank uses separate input and output faces with one saved water balance. Pipe pushes and direct fluid handlers settle against that balance. The client receives an exact menu count and a visual gauge driven by synchronized block-entity state. The indicator uses local block state and server-side probes. Its FE mode checks simulated availability on the attached branch and never schedules a transfer.
+
 ## Proposed simulation boundaries
 
 | Shared operation | Authoritative owner | State exchanged |

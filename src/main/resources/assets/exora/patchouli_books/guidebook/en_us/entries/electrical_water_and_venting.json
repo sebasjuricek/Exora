@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Blue-banded pipes run from the Pump top outlet to the Boiler rear inlet. Pale ceramic bands mark the steam run. Each pipe can move up to 100 mB per tick. Keep each network within 128 connected pipes. The arms show which ports are attached."
+      "text": "Blue pipes run from the Pump top to the Boiler rear, with an optional $(l:electrical_water_storage)Water Storage Tank$(/l) in between. Pale ceramic bands mark steam pipes. Each pipe shares 100 mB/t. Keep each line within 128 pipes."
     },
     {
       "type": "patchouli:crafting",

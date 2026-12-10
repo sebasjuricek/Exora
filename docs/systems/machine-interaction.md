@@ -14,4 +14,6 @@ Give each machine a clear operating face, visible port roles and a recovery path
 
 The Electrical service bench previews one worn Engineer’s piece, a Contact Strip and an Iron Pressed Plate. Its existing progress bar links to the JEI assembly category. The Dock’s gauge follows the inserted item’s effective capacity. Its lower hopper releases fully charged stock at that capacity.
 
+Workshop and Electrical panels use shared recessed gauges, grouped quantities with units, and a text state paired with an indicator lamp. The slot rim and tooltip identify input, fuel, fitting, service, output and byproduct trays. The Ports tooltip describes the connections relative to the machine’s front. A working rate, last batch, or transfer window is shown separately from a capacity or limit. The Pump reports intake and outlet batches separately, the Boiler reports generation and pipe delivery, and the Engine shows electricity delivered to the coupled Dynamo’s reserve.
+
 For future machines, cover a normal job, wrong input, empty supply, blocked output, cancellation, extraction, reload, and two players using one machine. Test action feedback in a real client, especially when a menu changes during a shared job.

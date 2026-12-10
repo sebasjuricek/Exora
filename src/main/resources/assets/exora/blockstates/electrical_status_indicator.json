@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,lit=false,mode=power": {
+      "model": "exora:block/electrical_status_indicator"
+    },
+    "facing=east,lit=false,mode=power": {
+      "model": "exora:block/electrical_status_indicator",
+      "y": 90
+    },
+    "facing=south,lit=false,mode=power": {
+      "model": "exora:block/electrical_status_indicator",
+      "y": 180
+    },
+    "facing=west,lit=false,mode=power": {
+      "model": "exora:block/electrical_status_indicator",
+      "y": 270
+    },
+    "facing=north,lit=true,mode=power": {
+      "model": "exora:block/electrical_status_indicator_power_lit"
+    },
+    "facing=east,lit=true,mode=power": {
+      "model": "exora:block/electrical_status_indicator_power_lit",
+      "y": 90
+    },
+    "facing=south,lit=true,mode=power": {
+      "model": "exora:block/electrical_status_indicator_power_lit",
+      "y": 180
+    },
+    "facing=west,lit=true,mode=power": {
+      "model": "exora:block/electrical_status_indicator_power_lit",
+      "y": 270
+    },
+    "facing=north,lit=false,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine"
+    },
+    "facing=east,lit=false,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine",
+      "y": 90
+    },
+    "facing=south,lit=false,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine",
+      "y": 180
+    },
+    "facing=west,lit=false,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine",
+      "y": 270
+    },
+    "facing=north,lit=true,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine_lit"
+    },
+    "facing=east,lit=true,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine_lit",
+      "y": 90
+    },
+    "facing=south,lit=true,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine_lit",
+      "y": 180
+    },
+    "facing=west,lit=true,mode=machine": {
+      "model": "exora:block/electrical_status_indicator_machine_lit",
+      "y": 270
+    },
+    "facing=north,lit=false,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone"
+    },
+    "facing=east,lit=false,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone",
+      "y": 90
+    },
+    "facing=south,lit=false,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone",
+      "y": 180
+    },
+    "facing=west,lit=false,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone",
+      "y": 270
+    },
+    "facing=north,lit=true,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone_lit"
+    },
+    "facing=east,lit=true,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone_lit",
+      "y": 90
+    },
+    "facing=south,lit=true,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone_lit",
+      "y": 180
+    },
+    "facing=west,lit=true,mode=redstone": {
+      "model": "exora:block/electrical_status_indicator_redstone_lit",
+      "y": 270
+    }
+  }
+}

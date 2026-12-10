@@ -15,7 +15,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
     private static final int HOTBAR_START = PLAYER_START + 27;
     private static final int PLAYER_END = HOTBAR_START + 9;
 
-    private final SimpleContainerData view = new SimpleContainerData(4);
+    private final SimpleContainerData view = new SimpleContainerData(5);
     private final ElectricPressEntity press;
     private final ContainerLevelAccess access;
 
@@ -51,6 +51,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
         view.set(1, press.spent());
         view.set(2, press.needed());
         view.set(3, press.stored());
+        view.set(4, press.runningRate());
     }
 
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
@@ -58,6 +59,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
     public int spent() { return view.get(1); }
     public int needed() { return view.get(2); }
     public int stored() { return view.get(3); }
+    public int runningRate() { return view.get(4); }
 
     @Override
     public boolean stillValid(Player player) {

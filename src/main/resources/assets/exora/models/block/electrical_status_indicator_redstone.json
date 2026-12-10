@@ -1,0 +1,6 @@
+{
+  "parent": "exora:block/electrical_status_indicator",
+  "textures": {
+    "lens": "exora:block/indicator_redstone"
+  }
+}

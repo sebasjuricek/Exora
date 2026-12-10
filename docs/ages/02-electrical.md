@@ -1,6 +1,6 @@
 # Age II · Electrical
 
-**Status** — Phases A–E are implemented. Phase F covers the full-age balance pass and Mechanized handoff. Workshop plates, the hammer, hand crank and shaft assembly provide the starting stock. The age describes a scale of equipment and production that players can build wherever the materials and infrastructure are available. [Catalog and recipe dependencies](../catalog/02-electrical.md) · [Machine interaction standard](../systems/machine-interaction.md)
+**Status** — Phases A–F are implemented. Workshop plates, the hammer, hand crank and shaft assembly provide the starting stock. The age describes a scale of equipment and production that players can build wherever the materials and infrastructure are available. [Catalog and recipe dependencies](../catalog/02-electrical.md) · [Machine interaction standard](../systems/machine-interaction.md) · [Remaining validation](../ROADMAP.md#evidence-for-a-release)
 
 ## Phase A first local circuit
 
@@ -43,6 +43,21 @@ For continuous water, place an Electric Pump above a water source. Connect FE at
 Feed raw iron or copper to the Ore Crusher above, or load it in the panel. Run FE into the rear. One raw ore makes two crushed pieces and one Tailings for 960 FE at up to 24 FE/t. Both trays need space before reservation and again at settlement. A lower hopper can extract both. Sort Tailings before feeding the crushed material to a Furnace. Smelt each piece into a matching ingot in a vanilla furnace or the Electric Furnace. Combine four Tailings with cobblestone to make four Tailings Aggregate blocks.
 
 The Boiler, Engine and Pump panels show tank contents and their current stall cause. The Crusher uses a two-output version of the production panel. Steam sockets use pale ceramic, water fittings have a blue tracer, and active machines show motion or combustion. JEI supplies actual crushing and smelting ingredients and the fixed operating exchanges for steam appliances. Patchouli includes a working layout, port descriptions and recovery instructions.
+
+## Phase F workshop utilities
+
+Raise a Water Storage Tank so a Water Pipe can leave from the bottom. Run a line from the Electric Pump’s top outlet to the Tank’s rear inlet. Run the bottom line to the blue rear inlet of the Boiler. Keep the water inlet and outlet runs separate. The sight glass shows fill level, a comparator reports it on a 0–15 scale, and the panel shows the stored volume up to 8,000 mB. The automatic outlet offers 100 mB every four ticks. Sided fluid handlers accept or supply water within the available capacity. Redstone pauses automatic transfers. A Water Bucket fills 1,000 mB and an empty bucket draws 1,000 mB. Recover water before removing a tank.
+
+Face the Electrical Status Indicator’s rear terminal toward the source to inspect. Use an empty hand to cycle FE Available, Machine Running and Redstone Input. Sneak-use reads the setting. FE Available checks a source or the loaded branch for available output without spending energy. Machine Running follows the active state of an adjacent supported Exora machine. Redstone Input follows the rear signal. Use the Power Meter for actual FE/t.
+
+Use Iron Casing, Copper Panel and Metal Grating to build service rooms and machine surrounds. Turn Coal Generator Ash into Ash Aggregate. Turn Ore Crusher Tailings into Tailings Aggregate, then combine it with an Iron Pressed Plate to make Industrial Flooring. The Guidebook shows both utility installations and all construction recipes. JEI discovers their crafting recipes and describes the two utility blocks.
+
+### Operating tradeoffs
+
+- A full Coal Generator burn supplies 9,600 FE over 400 work ticks. Its output covers one 24 FE/t Crusher or one 20 FE/t Furnace at full speed. Run them in batches, buffer shorter peaks, or expand supply to run both together.
+- One Boiler produces 20 mB/t when heating. A loaded Engine consumes 10 mB/t and supplies up to 64 FE/t to an aligned Dynamo. A second Engine and Dynamo can use the other half of that production if the electrical demand can absorb it. A single Engine can run from a Boiler that pauses under backpressure. A Relief Valve keeps the Boiler moving by spending surplus steam. Start an empty pumped installation with one or more buckets, the Coal Generator or a charged pack.
+- Smelting doubled ore electrically takes 2,560 FE per raw ore across the Crusher and Furnace. Vanilla furnace smelting can cover the two smelts with fuel instead. The two routes give the same metal and keep Tailings separate.
+- The equipment overhaul consumes 640 FE, one Contact Strip and one Iron Pressed Plate. A replacement tool alone needs at least a 1,280 FE drive and a 960 FE head, plus upstream components. Overhaul preserves the piece’s stored charge, name and enchantments.
 
 ## Survival route
 
@@ -132,10 +147,12 @@ One raw iron or raw copper at the Ore Crusher consumes 960 FE and produces two m
 | C · Local utility and storage · Implemented | Battery Bank, Battery Cells, Portable Battery, Charging Dock, switch and Fuse Box, work light and field meter. | Establish empty and full behaviours, external FE compatibility, battery item transfer across machines and players, clean world reload, redstone pause, fuse reset and no duplicated storage when a network splits. |
 | D · Mechanical alternative and ore line · Implemented | Boiler, Steam Engine, typed pipe runs, Relief Valve, Electric Pump and Ore Crusher. | Run a coal and a steam workshop from the same stock. Confirm downtime, controlled restart, pump and fluid accounting, stopped generation on blocked output, ore and tailings recovery, hoppers and a full dedicated-server soak. |
 | E · Engineer equipment · Implemented | All nine recipes, dock charging, wear, service, enchantments and depleted fallbacks. | Verify each charged item against vanilla netherite attributes, each fallback against iron, exact FE and wear boundaries, per-piece armor events, all enchantments, repair, dock automation, multiplayer and reload without duplication. |
-| F · Balance and next-age handoff | Recipe yield/cost tuning, texture and GUI polish, updated Guidebook, JEI categories and validation. | Test from spawn, from Workshop saves, and with two live dedicated clients. Profile a compact grid and the largest supported segment. Use actual Electrical stock for a representative future foundry recipe plan at the documentation level. |
+| F · Workshop utilities and next-age handoff · Implemented | Water buffer, local status light, industrial blocks, machine feedback and updated discovery. | Test from spawn, from Workshop saves, and with two live dedicated clients. Profile a compact grid and the largest supported segment. |
 
-Phases A–E use the specified starting values. Phase F remains proposed. Numerical rates and costs are subject to playtesting. Compare startup effort, sustained production, and making duplicate machines before splitting cable tiers further. Keep the shared job and endpoint contracts independent of the individual generator and recipe. [Development roadmap](../ROADMAP.md)
+The existing generation, recipe and servicing ratings remain the balance baseline. External power pulls can combine supply ports in one tick within the requested load and conductor limits. Steam pipes rotate dispatch between valid destinations, so a Boiler outlet does not take a turn away from either Engine. Compare startup effort, sustained production, and making duplicate machines during survival validation. [Development roadmap](../ROADMAP.md)
 
 ## Electrical versus Mechanized
 
 Electrical gives an individual player several independent machines connected by a room-scale FE grid. Hoppers, comparators and levers handle local stock and simple pauses. Mechanized adds steel structures, process heat, dedicated fluid and bulk routing, conveyors, task equipment, and controllers coordinating several production stages. Basic Circuits, Control Relays, motors and measured supplies feed that infrastructure directly. Players can build a small foundry while keeping their original wiring and use starter machines for reliable backup or outposts.
+
+For the proposed first foundry fixture, stage Workshop iron plates, fired bricks, Iron Ingots, a Basic Circuit and Insulated Cable for construction. Keep charcoal and an iron feed at the worksite and route a metered FE branch to the future control port. Measure the branch while the existing Crusher and Furnace draw 24 and 20 FE/t. A single 32 FE/t Local Cable cannot serve their combined 44 FE/t demand, so budget a reinforced trunk or schedule the stock runs separately. The foundry recipe and its FE rating will be established with the first Mechanized prototype. [Mechanized proposal](03-mechanized.md#iii-1--foundry-ready)

@@ -124,6 +124,39 @@ public final class SteamAndOreTest {
         }).thenSucceed();
     }
 
+    @GameTest(template = "steam_works_rig", timeoutTicks = 480)
+    public static void pairedEnginesUseAnEntireBoilerBurnWithoutVenting(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        BlockPos boilerPos = rig.pos(5, 4, 5);
+        rig.place(boilerPos, SteamWorks.BOILER.get(), Direction.NORTH);
+        for (int offset = -2; offset <= 2; offset++)
+            rig.place(boilerPos.above().east(offset), SteamWorks.STEAM_PIPE.get());
+
+        BlockPos west = boilerPos.west(2);
+        BlockPos east = boilerPos.east(2);
+        rig.place(west, SteamWorks.ENGINE.get(), Direction.WEST);
+        rig.place(east, SteamWorks.ENGINE.get(), Direction.EAST);
+        rig.place(west.west(), ElectricalBlocks.DYNAMO.get(), Direction.EAST);
+        rig.place(east.east(), ElectricalBlocks.DYNAMO.get(), Direction.WEST);
+        rig.place(west.west(2), UtilityBlocks.BANK.get(), Direction.NORTH);
+        rig.place(east.east(2), UtilityBlocks.BANK.get(), Direction.SOUTH);
+        var westBank = (BatteryBankEntity) rig.level.getBlockEntity(west.west(2));
+        var eastBank = (BatteryBankEntity) rig.level.getBlockEntity(east.east(2));
+        var boiler = (BoilerEntity) rig.level.getBlockEntity(boilerPos);
+        helper.assertTrue(boiler.addBucket() && boiler.addBucket(), "Could not fill the Boiler for one burn");
+        rig.feed(boilerPos, Direction.NORTH, Items.COAL.getDefaultInstance());
+
+        helper.runAfterDelay(440, () -> {
+            helper.assertTrue(boiler.read(5) == 0 && boiler.read(1) == 0 && boiler.read(3) == 0,
+                    "A two-engine plant should use an entire coal burn and its steam");
+            helper.assertTrue(westBank.stored() + eastBank.stored() == 51_200
+                            && westBank.stored() > 24_000 && eastBank.stored() > 24_000,
+                    "Both Dynamo branches should receive their share of 51,200 FE: west "
+                            + westBank.stored() + ", east " + eastBank.stored());
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "steam_works_rig", timeoutTicks = 170)
     public static void pumpRespectsBackpressureAndChargesOnlyForDrawnBatches(GameTestHelper helper) {
         var rig = new Rig(helper);
@@ -158,6 +191,38 @@ public final class SteamAndOreTest {
             var boiler = (BoilerEntity) rig.level.getBlockEntity(boilerPos);
             helper.assertTrue(pump.read(1) == 0 && boiler.read(1) == 400,
                     "Restarting the pump failed to deliver exactly its saved water");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 90)
+    public static void pumpReportsIntakeSeparatelyFromDelivery(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var pos = rig.pos(2, 4, 2);
+        for (Direction side : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN))
+            rig.place(pos.below().relative(side), Blocks.STONE);
+        rig.place(pos.below(), Blocks.WATER);
+        rig.place(pos, SteamWorks.PUMP.get(), Direction.NORTH);
+        var pump = (ElectricPumpEntity) rig.level.getBlockEntity(pos);
+        var feed = rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.SOUTH);
+        helper.assertTrue(feed != null && feed.receiveEnergy(8, false) == 8, "Pump could not accept one batch of FE");
+
+        helper.startSequence().thenWaitUntil(() -> {
+            helper.assertTrue(pump.read(5) == 100, "No intake batch was reported");
+            helper.assertTrue(pump.read(6) == 8 && pump.read(7) == 0 && pump.read(1) == 100
+                    && pump.read(0) == SteamMachineEntity.Status.WORKING.ordinal()
+                    && rig.level.getBlockState(pos).getValue(SteamMachineBlock.LIT),
+                    "A committed intake was reported as an idle or delivered batch");
+        }).thenExecute(() -> {
+            var outlet = rig.fluid(pos, Direction.UP);
+            helper.assertTrue(outlet.drain(75, FluidAction.EXECUTE).getAmount() == 75, "Could not leave a partial buffer");
+        }).thenExecuteAfter(8, () -> {
+            helper.assertTrue(pump.read(0) == SteamMachineEntity.Status.NO_OUTLET.ordinal() && pump.read(1) == 25,
+                    "A missing outlet with partial water was displayed as missing FE");
+            rig.place(pos.above(), SteamWorks.WATER_PIPE.get());
+        }).thenExecuteAfter(8, () -> {
+            helper.assertTrue(pump.read(0) == SteamMachineEntity.Status.OUTPUT_BLOCKED.ordinal() && pump.read(1) == 25
+                    && pump.read(5) == 0 && pump.read(6) == 0 && pump.read(7) == 0,
+                    "A connected but blocked outlet was reported as working or disconnected");
         }).thenSucceed();
     }
 

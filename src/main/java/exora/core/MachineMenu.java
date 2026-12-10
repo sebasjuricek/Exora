@@ -17,7 +17,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     public enum Layout {
         GENERATOR(30, 53, 146, 53), METER(),
         FURNACE(30, 53, 146, 53), MILL(30, 53, 146, 53),
-        CRUSHER(30, 53, 132, 53, 157, 53), BOILER(27, 54), ENGINE(), PUMP(),
+        CRUSHER(30, 53, 132, 53, 157, 53), BOILER(27, 54), ENGINE(), PUMP(), WATER_TANK(),
         BENCH(22, 53, 44, 53, 66, 53, 88, 53, 146, 53), BANK(26, 58, 48, 58), DOCK(26, 55), FUSE(26, 57);
 
         final int[] coordinates;

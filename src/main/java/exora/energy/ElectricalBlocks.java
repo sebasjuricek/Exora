@@ -45,6 +45,10 @@ public final class ElectricalBlocks {
     public static final DeferredBlock<SupplyBlock> POWER_METER = BLOCKS.register("power_meter", () ->
             new SupplyBlock(true, BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.METAL).noOcclusion()
                     .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<StatusIndicatorBlock> STATUS_INDICATOR = BLOCKS.register("electrical_status_indicator", () ->
+            new StatusIndicatorBlock(BlockBehaviour.Properties.of().strength(2F).sound(SoundType.METAL).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false).requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(StatusIndicatorBlock.LIT) ? 7 : 0)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorEntity>> GENERATOR_ENTITY =
             ENTITIES.register("coal_generator", () -> BlockEntityType.Builder.of(CoalGeneratorEntity::new, COAL_GENERATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerMeterEntity>> METER_ENTITY =
@@ -68,6 +72,7 @@ public final class ElectricalBlocks {
         ITEMS.registerSimpleBlockItem(REINFORCED_CABLE);
         ITEMS.registerSimpleBlockItem(COAL_GENERATOR);
         ITEMS.registerSimpleBlockItem(POWER_METER);
+        ITEMS.registerSimpleBlockItem(STATUS_INDICATOR);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

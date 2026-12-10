@@ -51,7 +51,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A full Dynamo pauses the engine. A full steam tank or empty water tank pauses the burn. Take away the redstone signal or restore the supply to restart. Use the Boiler panel to check both tanks. Vent empties the Boiler steam tank."
+      "text": "A full Dynamo pauses the Engine. Open the Boiler panel to check both tanks and remaining fuel. Refill water if dry, align the shafts if uncoupled, and clear redstone to resume. Use a Relief Valve for excess steam or Vent to empty the Boiler."
     }
   ]
 }

@@ -36,7 +36,7 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 
 ## Availability and status
 
-The catalogs distinguish implemented Workshop and Electrical Phases A–E content from later proposals. Players use available ingredients, equipment and valid operating conditions. Valkron integration and branded content have separate ownership dependencies.
+The catalogs distinguish implemented Workshop and Electrical Phases A–F content from later proposals. Players use available ingredients, equipment and valid operating conditions. Valkron integration and branded content have separate ownership dependencies.
 
 - **Confirmed** applies to project requirements, such as eight ages, the hybrid energy architecture, suitable powersuits in hazardous environments and a campaign finale. See [confirmed decisions](DECISIONS.md).
 - **Proposed** identifies future content and provisional balance. **Route** or **Path** identifies useful projects or manufacturing branches.

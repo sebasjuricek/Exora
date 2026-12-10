@@ -1,0 +1,37 @@
+{
+  "category": "exora:electrical",
+  "name": "Status indicators",
+  "icon": "exora:electrical_status_indicator",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:electrical_status_indicator",
+      "text": "Point the rear terminal toward the source you want to inspect. Use an empty hand to cycle modes, or sneak-use to read the current setting."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lamp modes",
+      "text": "$(bold)FE Available$() checks a supply port or loaded cable behind the lamp without drawing FE.$(br)$(bold)Machine Running$() reads an adjacent Exora machine's activity.$(br)$(bold)Redstone Input$() follows the rear redstone signal."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Branch supply lamp",
+      "enable_visualize": false,
+      "text": "Put the lamp beyond a branch switch. Opening the switch disconnects the lamp from the upstream supply.",
+      "multiblock": {
+        "pattern": [["DCF0"]],
+        "mapping": {
+          "D": "exora:dynamo[facing=west]",
+          "C": "exora:local_cable[west=true,east=true]",
+          "F": "exora:disconnect_switch[facing=north,open=false]",
+          "0": "exora:electrical_status_indicator[facing=east,mode=power,lit=true]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use a Power Meter for actual FE/t. If FE Available is dark, check the generator reserve and any switch or fuse between it and the lamp. If Machine Running is dark while the circuit has power, open the machine panel to see its stall reason."
+    }
+  ]
+}

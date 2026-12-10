@@ -6,6 +6,7 @@ import exora.energy.UtilityBlocks;
 import exora.energy.SteamWorks;
 import exora.energy.client.SteamScreen;
 import exora.energy.client.SteamMotionRenderer;
+import exora.energy.client.WaterTankGaugeRenderer;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import exora.energy.client.UtilityScreen;
@@ -71,6 +72,7 @@ public final class ExoraClient {
         event.register(MachineMotionRenderer.JAW);
         event.register(SteamMotionRenderer.FLYWHEEL);
         event.register(SteamMotionRenderer.IMPELLER);
+        event.register(WaterTankGaugeRenderer.LEVEL_MODEL);
     }
 
     @SubscribeEvent
@@ -87,6 +89,7 @@ public final class ExoraClient {
         event.register(SteamWorks.BOILER_MENU.get(), SteamScreen::new);
         event.register(SteamWorks.ENGINE_MENU.get(), SteamScreen::new);
         event.register(SteamWorks.PUMP_MENU.get(), SteamScreen::new);
+        event.register(SteamWorks.WATER_TANK_MENU.get(), SteamScreen::new);
         event.register(UtilityBlocks.BANK_MENU.get(), UtilityScreen::new);
         event.register(UtilityBlocks.DOCK_MENU.get(), UtilityScreen::new);
         event.register(UtilityBlocks.FUSE_MENU.get(), UtilityScreen::new);
@@ -105,5 +108,6 @@ public final class ExoraClient {
                 context -> new SteamMotionRenderer<>(SteamMotionRenderer.FLYWHEEL, 8.25, 12));
         event.registerBlockEntityRenderer(SteamWorks.PUMP_ENTITY.get(),
                 context -> new SteamMotionRenderer<>(SteamMotionRenderer.IMPELLER, 8, 8));
+        event.registerBlockEntityRenderer(SteamWorks.WATER_TANK_ENTITY.get(), WaterTankGaugeRenderer::new);
     }
 }

@@ -12,6 +12,8 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Electrical Phase E.** Form tool heads and armor panels in the Electric Press. Assemble a motor, circuit, wire and empty cell into a drive at the Electronics Workbench, then fit the piece you need. Charge it at the Dock for netherite performance. When the cell wears, overhaul the original piece at the bench. [Engineer’s equipment and service](docs/ages/02-electrical.md#engineers-equipment)
 
+**Electrical Phase F.** Buffer boiler water, place local status lights, and put Ash and Tailings to work in industrial construction. Machine panels show port roles, operating conditions and live readings. [Workshop utilities and operating tradeoffs](docs/ages/02-electrical.md#phase-f-workshop-utilities)
+
 ## Development
 
 Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat in place of ./gradlew.

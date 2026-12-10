@@ -42,7 +42,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class SteamMachineBlock extends HorizontalDirectionalBlock implements EntityBlock {
     enum Kind implements StringRepresentable {
         BOILER("steam_boiler", MachineMenu.Layout.BOILER), ENGINE("steam_engine", MachineMenu.Layout.ENGINE),
-        PUMP("electric_pump", MachineMenu.Layout.PUMP), VALVE("relief_valve", null);
+        PUMP("electric_pump", MachineMenu.Layout.PUMP),
+        WATER_TANK("water_storage_tank", MachineMenu.Layout.WATER_TANK), VALVE("relief_valve", null);
 
         private final String id;
         private final MachineMenu.Layout layout;
@@ -61,6 +62,8 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
     private static final VoxelShape VALVE_SHAPE = Shapes.or(box(4, 0, 4, 12, 3, 12), box(4, 3, 4, 12, 13, 12));
     private static final VoxelShape BOILER_SHAPE = Shapes.or(box(0, 0, 0, 16, 4, 16), box(1, 4, 1, 15, 14, 15),
             box(4, 14, 4, 12, 16, 12));
+    private static final VoxelShape TANK_SHAPE = Shapes.or(box(1, 2, 1, 15, 14, 15), box(2, 1, 2, 14, 3, 14),
+            box(5, 0, 5, 11, 2, 11), box(3, 14, 3, 13, 15, 13));
     private final Kind kind;
 
     SteamMachineBlock(Kind kind, Properties properties) {
@@ -85,10 +88,19 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
     }
 
     boolean connects(BlockState state, Direction face, boolean steam) {
-        return switch (kind) {
-            case BOILER -> steam ? face == Direction.UP : face == state.getValue(FACING).getOpposite();
-            case ENGINE -> steam && face == Direction.UP;
+        return receivesPipedFluid(state, face, steam) || switch (kind) {
+            case BOILER -> steam && face == Direction.UP;
             case PUMP -> !steam && face == Direction.UP;
+            case WATER_TANK -> !steam && face == Direction.DOWN;
+            case ENGINE, VALVE -> false;
+        };
+    }
+
+    boolean receivesPipedFluid(BlockState state, Direction face, boolean steam) {
+        return switch (kind) {
+            case BOILER, WATER_TANK -> !steam && face == state.getValue(FACING).getOpposite();
+            case ENGINE -> steam && face == Direction.UP;
+            case PUMP -> false;
             case VALVE -> steam && face == state.getValue(FACING).getOpposite();
         };
     }
@@ -97,6 +109,7 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
         return switch (kind) {
             case BOILER -> BOILER_SHAPE;
             case ENGINE -> Shapes.block();
+            case WATER_TANK -> TANK_SHAPE;
             case PUMP -> PUMP_SHAPE;
             case VALVE -> VALVE_SHAPE;
         };
@@ -107,6 +120,7 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
             case BOILER -> new BoilerEntity(pos, state);
             case ENGINE -> new SteamEngineEntity(pos, state);
             case PUMP -> new ElectricPumpEntity(pos, state);
+            case WATER_TANK -> new WaterStorageTankEntity(pos, state);
             case VALVE -> null;
         };
     }
@@ -120,14 +134,22 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
-        if (kind != Kind.BOILER || !stack.is(Items.WATER_BUCKET) || player.isSpectator())
+        boolean filling = stack.is(Items.WATER_BUCKET);
+        boolean draining = kind == Kind.WATER_TANK && stack.is(Items.BUCKET);
+        if (player.isSpectator() || (kind != Kind.BOILER && kind != Kind.WATER_TANK) || (!filling && !draining))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof BoilerEntity boiler) {
-            if (boiler.addBucket()) {
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
-                server.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.75F, 1F);
+        if (level instanceof ServerLevel server) {
+            var entity = level.getBlockEntity(pos);
+            boolean transferred = entity instanceof BoilerEntity boiler && filling && boiler.addBucket();
+            if (entity instanceof WaterStorageTankEntity tank) transferred = tank.transferBucket(filling);
+            if (transferred) {
+                var result = new ItemStack(filling ? Items.BUCKET : Items.WATER_BUCKET);
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, result));
+                server.playSound(null, pos, filling ? SoundEvents.BUCKET_EMPTY : SoundEvents.BUCKET_FILL,
+                        SoundSource.BLOCKS, 0.75F, 1F);
             } else {
-                player.displayClientMessage(Component.translatable("steam.exora.bucket_full"), true);
+                player.displayClientMessage(Component.translatable(
+                        filling ? "steam.exora.bucket_full" : "steam.exora.bucket_empty"), true);
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -148,9 +170,14 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
-        if (!replacement.is(this) && level instanceof ServerLevel server) {
-            if (level.getBlockEntity(pos) instanceof SteamMachineEntity machine) machine.dropContents();
-            FluidRoutes.invalidate(server);
+        if (level instanceof ServerLevel server) {
+            if (!replacement.is(this)) {
+                if (level.getBlockEntity(pos) instanceof SteamMachineEntity machine) machine.dropContents();
+                FluidRoutes.invalidate(server);
+            } else if (replacement.getValue(FACING) != state.getValue(FACING)) {
+                server.invalidateCapabilities(pos);
+                FluidRoutes.invalidate(server);
+            }
         }
         super.onRemove(state, level, pos, replacement, moved);
     }
