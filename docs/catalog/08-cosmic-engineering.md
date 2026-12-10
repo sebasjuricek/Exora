@@ -26,7 +26,7 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 
 | Content | Status | Production chain and applications |
 | --- | --- | --- |
-| Reserve Buffer | Proposed | Reinforced housing, Flight Batteries, and Control Module → bounded electrical storage for Gate standby and separately metered export or receipt. |
+| Reserve Buffer | Proposed | Level VII modules, reinforced housing, and Control Module → bounded electrical storage for Gate standby and separately metered export or receipt. Field Cells use separate fictional charge. [Storage levels](../systems/energy-storage.md) |
 | Stellar Collector | Proposed | Lens Stacks, Composite Panels, Control Modules, Field Lattice, and sky access → modular surface-scale generation and flexible export allocation. |
 | Stellar Relay | Proposed | Field Lattice, Field Coil, Control Module, and charged Reserve Buffer → a metered export reservation tied to one paired receiver. |
 | Grid Coupler | Proposed | Relay-capable frame, Field Coil, and Industrial Controller → receives each verified export once and supplies a standard electrical grid or measured load. |

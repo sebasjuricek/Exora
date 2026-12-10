@@ -21,10 +21,12 @@ Use vanilla rendering, model assets, and NeoForge hooks for the Workshop; the Ha
 
 Before adding a candidate, verify the exact artifact and its terms, test it on a dedicated server where applicable, and measure the relevant client, server, or reload costs. Preserve core gameplay with the candidate absent when it is an optional integration.
 
+The reference review compares actual code seams for vehicles, seats, modules, animation and server validation. SuperbWarfare, Immersive Vehicles and TACZ are design references. Their code, assets and runtime dependencies are outside this proposal. [Technical reference review](TECHNICAL_REFERENCES.md)
+
 ## Proposed Valkron integration and vehicle identity
 
 The reviewed Valkron repository at [commit 87eb536](https://github.com/sebasjuricek/Valkron/tree/87eb536d907bcbecce4728409c7754a198220557) describes five original sci-fi equipment items and their ammunition families. Its metadata names Minecraft 1.21.1, NeoForge 21.1.267 or later within the 21.1 range, and All Rights Reserved. The matching Minecraft version makes the project a candidate for a future compatibility review. The source and assets remain under Valkron's terms.
 
 The proposal is an internal Exora content collection made from endgame materials. Before carrying code or assets into the Exora JAR, confirm redistribution terms with the rights holder and document notices, content ID mapping, standalone coexistence, migration, networking and server policy. Build the gate around the campaign's own fictional parts and capability evidence. The migration design covers legacy inventory and saved rounds, separate registries and protocol, source-world verification and rollback before standalone retirement. [Collection and migration](catalog/valkron-collection.md)
 
-The requested Tesla Cybertruck is the target for one electric pickup configuration. Confirm naming, logo and design permissions before distributing branded assets. Use an original electric utility pickup as the viable alternate design. The proposed Vector Lift car draws on the retrofuturistic road-to-flight concept associated with the DeLorean and Deluxo, with original models, names and art.
+The proposed Facet electric pickup is Exora's original angular utility vehicle. A wedge profile, enclosed battery tray and load bed give it the general electric pickup role. Use original names, proportions, lighting, models and textures. Branded or copied models require separate rights review before consideration. The proposed Vector Lift car draws on the retrofuturistic road-to-flight concept associated with the DeLorean and Deluxo, with original models, names and art.

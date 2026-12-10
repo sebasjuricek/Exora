@@ -22,7 +22,7 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | Launch Pad | Reused · IV | Workshop Shaft Assemblies, Steel, Industrial Controller → staging and qualified departure position. The pad supports all same-class routes. |
 | Flight Console | Proposed reuse | Control Module and Sensor Module → the existing console handles aerospace routes, warnings, readiness checks, and manifest booking at the pad. |
 | Service Port | Reused · IV | Steel and Basic Circuits → cargo intake and return reserve, Flight Battery charging and local grid connection, and Launch Charge preparation. |
-| Launch Charge | Reused · IV | Reusable Steel casing, charcoal, and electricity at the Service Port → abstract route consumable. Reserve distinct consumables for outbound and return transitions. |
+| Launch Charge | Reused · IV | Fill reusable casings with Launch Propellant at a rated Service Port. Reserve distinct amounts for outbound and return transitions, plus separate pad FE. |
 | Survey Rocket | Reused · IV | Refit the IV rocket with a VI Launch Assembly and a rated route kit. |
 | Pressurized Lander | Reused · IV | Reuse the IV staging cabin. Larger refits use Pressure Hull and VI Seal Kits. |
 | Supply Beacon | Proposed | Sensor Module, Lens Stack, Basic Circuit → registered receiving inventory, route authorization, and delivery receipts. |
@@ -40,6 +40,7 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | --- | --- | --- |
 | Survey Instrument | Proposed | Sensor Module, Basic Circuit, Battery Cell → survey material sites and check exposure before habitat setup. |
 | Pressure Hull and Airlock | Proposed | Field Ceramic and Composite Panels form the enclosure. Seal Kits fit controlled entrances. |
+| Level VI expedition and habitat storage | Proposed | Pressure-rated fittings, local insulation and monitored reserves → sustain critical loads between supply windows. [Storage levels](../systems/energy-storage.md) |
 | Atmosphere Controller | Proposed | Control Module, Life Support Module, and sealed chassis → monitor and pressurize supported rooms with electricity and Air Cartridges. A charged Flight Battery fits the starter service slot. |
 | Solar Mast | Proposed | Electrical generation components, Sensor Module, and Composite Panel mount → skylight-fed local supply. Build on unobstructed land and buffer with earlier batteries. |
 | Pressure Window | Proposed | Selenite Glass and Seal Kits → transparent sealed wall for habitation, vehicle cabins, or air service fixtures. |
@@ -78,6 +79,7 @@ See the [planetary resources and side expeditions](destinations.md), [individual
 | Product | Manufacturing and infrastructure | Function and service |
 | --- | --- | --- |
 | Orbital Strike Gun and optics service module | Assembly Bench forms the Nacre Alloy housing. Sensor Bench prepares a Selenite Lens Stack. Orbital Fabricator fits the optics, precision control board and cell socket. Fit the station module with a second Lens Stack and board. Pair the device with the console and service module. | Ask the station for one arena effect during its advertised window. Takes a reserved charge, a permitted beacon and an enabled server preset. The light column can clear several virtual shield layers in a single game event. |
-| Vector Lift Meridian | Orbital Fabricator shapes a light Nacre frame. Shipyard combines cured composite bodywork, precision controller, Field Coils, retracting wheels and two Flight Battery packs. | Road, hover and powered atmospheric flight. Recharges at the existing Charge Bay. Trade more charge and lower cargo capacity for powered flight and a landing reserve. |
+| Nuclear-themed scenario missile | Proposed elective range fixture with a separately metered fictional effect buffer. | An authored game-only effect with declared protected boundaries and independent server consent. It uses no civilian launch reserve. [Field systems](../systems/combat.md#advanced-branches) |
+| Vector Lift Meridian | Orbital Fabricator shapes a light Nacre frame. Shipyard combines cured composite bodywork, precision controller, Field Coils, retracting wheels and two Level VI vehicle packs. | Road, hover and powered atmospheric flight. Recharges at an appropriately rated Charge Bay. Trade more charge and lower cargo capacity for powered flight and a landing reserve. |
 | Meridian utility and cosmetic kits | Assembly Bench adds a survey rack from sensors, a courier locker from alloy stock or a rescue cradle from steel and composite panels. Fit cosmetic panels, wheel finish and colored accent lamps at a berth. | Reconfigure for inspection, urgent freight or rescue. Swaps preserve the hull, installed batteries and returned parts. |
 | Aurora Lens Pod | Fit a Lens Stack, precision control board and Field Coil at the Orbital Fabricator. Connect the effect buffer at the Shipyard. | Manual laser sweep for an approved arena. Fills the range with light and clears multiple virtual shield props in one surge. Recharge before the next use. |

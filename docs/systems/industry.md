@@ -10,7 +10,7 @@ Factories grow from making one part by hand to running connected lines and const
 | --- | --- | --- |
 | I. Workshop | Workshop Hammer, Hand Crank, and Mechanical Press | Make a Metal Blank, drive the press to stamp a Pressed Plate, and build a Workshop Shaft Assembly. |
 | II. Electrical | Local power, Workshop tooling, Electric Press, Wire Mill, Electronics Workbench, Ore Crusher and Electric Furnace | Produce plates, cases, wire and circuits. Form Engineer Tool Heads and Armor Panels in the press, assemble drives at the Electronics Workbench, and return worn pieces there for servicing. Use a steam-driven Dynamo to supply repeat manufacturing, recover two smeltable pieces per raw iron or copper, and use tailings in construction. |
-| III. Mechanized | Industrial Furnace, Power Lathe, Assembly Bench, Belt Conveyors, and Industrial Controller | Turn iron into Steel Ingot, steel into Steel Rod, and rod, wire, a Pressed Plate, and a shaft assembly into a Linear Actuator. Link lathe and assembly with controlled transfer and safe stops. |
+| III. Mechanized and Applied Technology | Industrial Furnace, Power Lathe, Assembly Bench, controlled conveyors, Works Generator and Fuel Processor | Produce steel, rods and actuators, reserve controlled factory jobs, and establish graded fuel and charge facilities for the Vehicle Works and robots. |
 | IV. Aerospace | Composite Layup Table, Curing Autoclave, Sensor Bench, and Flight Hangar | Cure Composite Panels, build sensors and controls, and assemble a serviceable Survey Plane. Schedule assembly after materials, instrument, and energy availability. |
 | V. Atomic | Wet Chemistry Vat, Clarifier, Ceramic Kiln, and Spectrum Analyzer | Create an industrial binder, recover reusable water, fire Field Ceramic, and collect Verified Instrument Data. Run batch chemistry alongside material measurements on a shared power budget. |
 | VI. Fusion | Quantum Compute Rack, Nanofabricator, Fusion Reactor and optional worksites | Build Field Coils and fabricate precision stock. Meter a real reactor-powered fabrication job. Launch Assembly refits an existing rocket for deep range. |
@@ -61,6 +61,8 @@ Build a Steel Ingot buffer with a manual supply port beside the Industrial Furna
 - For later multiblocks, test partial structure unload, replacement, fluid return saturation, and diagnostics. Measure active idle and saturated workloads on a dedicated server. [Architecture](../ARCHITECTURE.md) · [Energy](energy.md) · [Logistics](logistics.md)
 
 ## Applied assembly and construction
+
+Use the same process and ownership rules for Fuel Base and each service grade. Stage fluid in rated tanks, hold the full batch when output or residue is blocked, and keep propulsion stock separate from FE. [Fuel chain](fuel.md)
 
 The Assembly Bench makes repeatable frames, controls, actuators and service kits. A Vehicle Works selects a predefined configuration and reserves those parts before it creates one persistent vehicle identity. Flight Hangars and Orbital Shipyards apply the same staging rules at a different scale. Shipyard sections and surface worksites can enter service in completed phases.
 

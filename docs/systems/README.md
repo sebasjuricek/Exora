@@ -5,7 +5,9 @@ These documents specify gameplay rules shared across ages. The age specification
 | System | Responsibility |
 | --- | --- |
 | [Core](core.md) | Lifecycle, registries, config, networking, persistence, and authorization |
-| [Energy](energy.md) | Production, storage, and transfer |
+| [Energy](energy.md) | Production and transfer |
+| [Energy storage](energy-storage.md) | Levels I–VII, rated interfaces, and charge accounting |
+| [Fuel](fuel.md) | Feedstock, graded fluids, and vehicle and launch supply |
 | [Materials](materials.md) | Material identities, interchange, and reusable components |
 | [Industry](industry.md) | Processing machines and production |
 | [Instrumentation](science.md) | Instrument calibration, telemetry and local diagnostics |
@@ -14,6 +16,8 @@ These documents specify gameplay rules shared across ages. The age specification
 | [Robotics](robotics.md) | Serviceable automation and mobile robots |
 | [Equipment](equipment.md) | Modular suits and personal tools |
 | [Vehicles](vehicles.md) | Vehicle fabrication, travel, cargo, and service |
+| [Combat](combat.md) | Optional platforms, handheld roles, and game-only payloads |
+| [Visual language](visual-language.md) | Age palettes, machine appearance and readable interfaces |
 | [Aerospace](aerospace.md) | Flight, transport beyond the Overworld, and orbital infrastructure |
 | [Worlds](worlds.md) | Local environments, dimensions, and resources |
 | [Frontiers](frontiers.md) | Exotic technologies and the campaign finale |

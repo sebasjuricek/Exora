@@ -14,6 +14,8 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Electrical Phase F.** Buffer boiler water, place local status lights, and put Ash and Tailings to work in industrial construction. Machine panels show port roles, operating conditions and live readings. [Workshop utilities and operating tradeoffs](docs/ages/02-electrical.md#phase-f-workshop-utilities)
 
+**Design previews.** Proposed Age III turns a steel and actuator line into a factory with industrial power, typed fuels, road vehicles, specialized robots and optional field systems. Its processing and service facilities grow into Aerospace and the later ages. [Age III design](docs/ages/03-mechanized.md) · [Energy storage levels](docs/systems/energy-storage.md) · [Visual language by age](docs/systems/visual-language.md) · [Technical references](docs/TECHNICAL_REFERENCES.md)
+
 ## Development
 
 Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat in place of ./gradlew.

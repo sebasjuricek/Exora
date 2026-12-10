@@ -6,7 +6,7 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 | --- | --- | --- |
 | I · Workshop | [Workshop inventory](catalog/01-workshop.md) | Workshop Hammer and Metal Blank bootstrapped with vanilla materials. Hand Crank and Mechanical Press make Pressed Plates for reusable shaft assemblies. |
 | II · Electrical | [Electrical inventory](catalog/02-electrical.md) | The first local circuit, coal-driven batches, local storage, branch protection, rechargeable service equipment, steam drive and the ore line are implemented. Engineer’s tools and armor use the same grid for charging and the Electronics Workbench for overhaul. |
-| III · Mechanized | [Mechanized inventory](catalog/03-mechanized.md) | Steel factories, programmable control, mining and freight robots, industrial vehicles, rail and water transport. |
+| III · Mechanized and Applied Technology | [Mechanized inventory](catalog/03-mechanized.md) | Steel works, Level II storage, graded fuel, road vehicles, job-specific robots and elective range equipment. |
 | IV · Aerospace | [Aerospace inventory](catalog/04-aerospace.md) | Composites, flight instruments, aircraft families and first lunar spaceflight. |
 | V · Atomic | [Atomic inventory](catalog/05-atomic.md) | Field Ceramic, modular Atomic Reactor, three powersuit plans and Cinder access. |
 | VI · Fusion | [Fusion inventory](catalog/06-fusion.md) | Precision manufacture, productive reactor, deep-range refits and bulk construction and excavation. |
@@ -30,6 +30,8 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 | [Materials](systems/materials.md) and [Industry](systems/industry.md) | Manual plate line (I), wire and circuits (II), steel and actuators (III), composites and sensors (IV), field ceramic (V), precision fabrication (VI), lunar glass (VII), field lattices (VIII). |
 | [Energy](systems/energy.md) | Cranks and rotary sources (I), dynamo, cables and storage (II), power controls (III), charging (IV), abstract atomic power and process heat (V), fictional fusion (VI), site, orbital and stellar power (VII–VIII). |
 | [Logistics](systems/logistics.md), [Computing](systems/computing.md), and [Robotics](systems/robotics.md) | Chutes and buffers (I–II), conveyors, filters, controllers, digital storage and robotic arms (III), drones (IV), lab compute and advanced devices (V–VI), cross-world freight and control (VII–VIII). |
+| [Storage hierarchy](systems/energy-storage.md) and [Fuel](systems/fuel.md) | Electrical Levels I–VII, industrial Motor Fuel and the later aircraft and launch grades. |
+| [Combat](systems/combat.md) | Optional ground platforms and payloads (III), aircraft fittings (IV), and fictional later-age effects. |
 | [Instrumentation](systems/science.md) | Grid readings, flight telemetry, calibrated samples, suit tests and environmental measurements. |
 | [Equipment](systems/equipment.md) and [Vehicles](systems/vehicles.md) | Hand tools (I), electric and local service equipment (II–III), suit, aircraft and drone platforms (IV), advanced equipment and sealing (V–VI), spacecraft servicing and hostile environments (VII), specialized gravity and expedition equipment (VIII). |
 | [Aerospace](systems/aerospace.md), [Worlds](systems/worlds.md), and [Frontiers](systems/frontiers.md) | Aircraft, sealed suits and Moon flight (IV), Cinder (V), deep-range hardware (VI), Nacre, Prism and supplied habitats (VII), Exora Nexus and megaprojects (VIII). |

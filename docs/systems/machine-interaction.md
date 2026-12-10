@@ -16,4 +16,6 @@ The Electrical service bench previews one worn Engineer’s piece, a Contact Str
 
 Workshop and Electrical panels use shared recessed gauges, grouped quantities with units, and a text state paired with an indicator lamp. The slot rim and tooltip identify input, fuel, fitting, service, output and byproduct trays. The Ports tooltip describes the connections relative to the machine’s front. A working rate, last batch, or transfer window is shown separately from a capacity or limit. The Pump reports intake and outlet batches separately, the Boiler reports generation and pipe delivery, and the Engine shows electricity delivered to the coupled Dynamo’s reserve.
 
+Give later interfaces their own palette, materials, casing silhouettes and panel styling while keeping shared units and status text. Mechanized uses green enamel, slate, ivory and amber, with numbered ports and a compact route view. Apply the same level marking and readable status vocabulary to electrical storage. [Visual language](visual-language.md) · [Storage levels](energy-storage.md)
+
 For future machines, cover a normal job, wrong input, empty supply, blocked output, cancellation, extraction, reload, and two players using one machine. Test action feedback in a real client, especially when a menu changes during a shared job.

@@ -29,6 +29,7 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | Content | Status | Access | Inputs, output, and later use |
 | --- | --- | --- | --- |
 | Existing generators and storage | Reused · II–IV | A working FE grid | Ordinary grid equipment supports required lab and kiln loads. Can start and back up the Atomic Reactor. |
+| Level IV electrical storage | Proposed | Ceramic-lined rated cores, isolated interfaces and prior control stock | Separate startup and laboratory reserves. Heat remains separately metered. [Storage levels](../systems/energy-storage.md) |
 | Powered heat buffer | Proposed · built into Kiln | Ceramic Kiln frame | Electrical input → buffered heat for scheduled ceramic jobs. Ordinary thermal diagnostics and control rules apply. |
 | Item and fluid ports, tanks, pipes | Reused · III | Mechanized logistics | Handle binder, Washwater, water, feedstock, and output without mandatory bespoke transport blocks. |
 | Atomic Reactor | Proposed | Core Engineering after Field Ceramic | Steel structure, Field Ceramic, Control Module, electrical outlet, service socket, and abstract cooling buffer → sustained electrical generation from Token Cores. |

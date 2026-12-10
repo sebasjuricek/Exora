@@ -61,9 +61,13 @@ An expanded Age II grid with existing generation and electrical storage can powe
 
 The Atomic Reactor supplies a bulk load through a separate circuit. Its controls choose a game output setting, forecast core charge, and announce maintenance. Low cooling, blocked servicing, or saturated electrical storage throttles the machine into standby. Existing steam and combustion sources remain available for startup and backup. The design uses invented cores and abstract machine meters.
 
+Atomic introduces proposed Level IV storage with ceramic-lined cells, sealed fittings and a startup reserve. An earlier bank can still run isolated lab loads or supply startup through a rated bridge. Keep thermal and electrical reserves distinct. [Energy storage](../systems/energy-storage.md)
+
 ## Laboratory applications
 
 Operate the analyzer, vat, kiln and clarifier as independent facilities. The analyzer compares physical samples. The vat supplies binder, and a clarifier recovers water. The optional reactor uses Field Ceramic and ordinary structural stock.
+
+An elective range extension adds fictional containment support and temporary scenario effects to the Age III Range Console contract. It prepares a later nuclear-themed missile option. The reactor, lab and expedition routes never require field systems. [Combat](../systems/combat.md)
 
 ## Automation and logistics
 

@@ -13,6 +13,8 @@
 
 The reactor screen shows startup charge, capsule, shielding, heat capacity and output room. An overload or missing part throttles or stops the plant and shows the recovery step. Earlier grids can power the first precision jobs, refit a reactor or keep a critical load alive through a shutdown. A new **Launch Assembly** combines Heat-Shield Tiles, Control Modules, steel, composites and a Field Coil for the existing rocket's deep-range refit. Aerospace's starter launch hardware remains serviceable for the Moon.
 
+Level V cells and banks buffer fabrication bursts behind rated ports. A deep-range refit draws on the existing launch grades and a larger prepared propellant allocation. Keep pad FE, onboard controls and return supply independently metered. Earlier aerospace service remains useful on short routes. [Storage](../systems/energy-storage.md) · [Fuel by grade](../systems/fuel.md)
+
 ## Applied fabrication
 
 | Application | Build and operate | Practical use and limits |

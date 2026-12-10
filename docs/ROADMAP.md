@@ -19,7 +19,11 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 
 | Age | First prototype and acceptance |
 | --- | --- |
-| III · Mechanized | Build a steel and actuator line from Electrical coils, controls and FE. Measure backpressure and recovery. Add a utility vehicle after a useful manufacturing loop works. |
+| III-A · Materials and Foundry | From Electrical stock, hand-feed steel, rod, frame and actuator jobs. Verify heat, FE and blocked byproduct recovery. |
+| III-B · Works Power and Production | Prove a reserved conveyor job and a metered generator, trunk and Level II bank. Process a road-grade batch with typed storage and exact transfer. |
+| III-C · Mobility | Drive, load, refuel or recharge, and recover a first ground vehicle. Compare electric and fuel operation over two service points before expanding fleets. |
+| III-D · Applied Automation | Prove one fixed workcell and one round-trip mobile job with a return reserve. Extend to dedicated roles after reload and permissions checks. |
+| III-E · Field Systems (elective) | Verify vehicle seats, manual operation, scenario permission and effect cleanup on a bounded range. Complete A–D and Aerospace supply with all field systems disabled. |
 | IV · Aerospace | Build, recover and service an aircraft. Complete a round trip to the Moon with a rated craft, sealed suit and independent return supply. Restart during travel and reconcile the craft and sample. |
 | V · Atomic | Make Field Ceramic with an existing grid. Fit the Shield frame and return Cinder Ferrite. Prototype a modular reactor as an equipment choice and exercise a safe stop. |
 | VI · Fusion | Make precision stock on an existing grid and run a productive batch on Fusion power. Refit an existing rocket for deep range. |

@@ -2,7 +2,7 @@
 
 ## Repository scaffold
 
-Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point connects Equipment, Materials, Workshop machine registrations to the mod event bus. The remaining package directories reserve ownership for planned modules.
+Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point registers the Workshop and Electrical blocks, machinery, materials and equipment on the mod event bus. The remaining package directories reserve ownership for planned modules.
 
 ## Package ownership
 
@@ -22,7 +22,7 @@ Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile e
 | `exora.aerospace` | Rockets, spacecraft, trajectory abstractions and orbital facilities | Core, Energy, Science, Equipment, Vehicles, Worlds |
 | `exora.frontiers` | Exotic applications and campaign-scale engineering | Capability APIs of earlier modules |
 
-Dependencies in this table are proposed upper bounds. Producers of gameplay events stay independent of the consumers. For example, Industry owns machine work and emits results only when a consumer needs a committed result.n event owned by Industry. Science subscribes and derives progression evidence from it.
+Dependencies in this table are proposed upper bounds. Producers of gameplay events stay independent of the consumers. For example, Industry owns machine work and emits a committed result when a consumer needs it. Science can subscribe and derive progression evidence from it.
 
 ## Foundation contracts
 
@@ -31,7 +31,7 @@ These are proposed boundaries for the first implementation. Use concrete types u
 | Contract | Responsibility |
 | --- | --- |
 | Material and component identity | Stable resource IDs and Minecraft tags resolve interchangeable ingredients. Definitions describe properties used by recipes. |
-| Energy endpoint and transfer | Explicit energy type, access direction, maximum throughput, and simulation before committed transfer. Use bounded integer quantities and account for losses. Expose the electrical adapter through NeoForge energy capabilities. |
+| Energy endpoint and transfer | Explicit energy type, access direction, maximum throughput and simulation before committed transfer. Use bounded quantities and account for losses. Expose the electrical adapter through NeoForge's integer energy capability. Keep storage level, connector compatibility and throughput independent. |
 | Machine and recipe | A recipe describes ingredients, result, duration, and required capability. Persist progress and in-flight work, and commit output once per successful job. Distinguish stalled states so UI and automation can act on causes. |
 | Network and maintenance | Loaded endpoints expose transfer or status. A network owns topology. Machine status describes measurable wear and servicing needs when the feature exists. |
 | Environment and ownership | Query local atmosphere, gravity, temperature, and exposure. Resolve ownership and action permissions on the logical server at the point of use. |
@@ -69,6 +69,16 @@ The Electric Furnace, Wire Mill and Electronics Workbench share a saved-order im
 The Battery Bank extends the existing FE buffer with one shared input and output allowance. It treats local pack exchange as a real transfer and reserves stationary energy for its trays. The Charging Dock is a sided adapter to the inserted item's NeoForge energy capability and owns no second FE pool. Item charge persists and syncs as a data component. Both devices publish as backup sources after the primary generators.
 
 The existing grid treats closed switches and armed fuses as two-sided conductors. Physical cable arms still show the connected terminals on open controls. A fuse probes the two loaded sides before native dispatch. It checks upstream supply separately from downstream requested load, so ordinary cable throughput saturation does not masquerade as demand. The fuse snapshots configuration, overload count, cartridge and trip state. Phase B production menus share their slot and control-validation code with the Phase C devices. This preserves existing processor layouts and makes the new service trays accessible through the same click and inventory rules.
+
+### Proposed higher storage levels
+
+Electrical's Battery Bank, Charging Dock, Battery Cell and Portable Battery are the implemented Level I baseline. Keep the existing identifiers, recipes, ratings, persisted values and UI. A future Level II store can reuse the bank's rating, separate line ports, reserve behavior and wide menu values. Later forms can define their own capacity, per-socket limits, compatible item or vehicle fittings, and shared transfer budget using the same concepts. Introduce a new schema or contract only when a real load exceeds the existing one. [Storage design and rating sketch](systems/energy-storage.md)
+
+Keep a single balance under the block entity, installed equipment, item stack or assembly controller that owns it. A dock or grid view can expose that balance from an authorized endpoint. A reservation protects an amount against competing use until commitment, expiry or cancellation. The menu and the route planner read the reservation without duplicating the stored FE. Swapping a pack between a vehicle and dock transfers its stack and exact charge under one server-side operation.
+
+The Minecraft 1.21.1 NeoForge `IEnergyStorage` methods use signed `int` values. Limit each stored/capacity value and each transaction at the adapter to the range `0..Integer.MAX_VALUE`. Allow simulation without changing resources or consuming a tick's allowance. On commit, enforce the source, destination and shared route budgets and meter only the successful exchange. Aggregate capacities and allocation totals may use checked `long` arithmetic and exact UI synchronization. If a proposed controller ever holds more FE than one capability can represent, partition its actual storage among identifiable segments with bounded port views. Invalidate sided capability caches whenever ports change or disappear. [NeoForge 1.21.1 capabilities](https://docs.neoforged.net/docs/1.21.1/inventories/capabilities/) · [NeoForge energy interface](https://github.com/neoforged/NeoForge/blob/1.21.1/src/main/java/net/neoforged/neoforge/energy/IEnergyStorage.java)
+
+Deployment checks should exercise two opposing port requests in one tick, full and empty segments, loaded boundaries, owner changes, forced unload, save/restart and a failed transfer after simulation. Verify the sum of the individual balances and metered transfers, including when a displayed network aggregate exceeds the FE limit. Treat charged equipment, committed work and export manifests as distinct owners or records with tested recovery.
 
 ### Steam drive and dual-output manufacturing
 
