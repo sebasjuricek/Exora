@@ -4,7 +4,7 @@
 
 ## Identity and gameplay loop
 
-Build a scientific complex that observes materials and changes how the factory makes them. Use the flight program's sensors and telemetry to build a calibrated instrument. Measure familiar samples, learn to formulate a process fluid, then manufacture a ceramic that insulates high-load equipment. Afterward the same complex can characterize new recipes and feed a steady supply of advanced materials into Fusion and off-world production.
+Build a scientific complex that observes materials and changes how the factory makes them. Reuse Aerospace Sensor Modules to build a calibratable instrument. Recorded flight telemetry is optional diagnostic data. Measure familiar samples, learn to formulate a process fluid, then manufacture a ceramic that insulates high-load equipment. Afterward the same complex can characterize new recipes and feed a steady supply of advanced materials into Fusion and off-world production.
 
 The manufacturing loop is **collect samples → calibrate and measure → improve the process → manufacture the material**. Operators balance a measured power supply, an instrument schedule, and fluid buffers. Material analysis is optional; batch processing and physical protection support a Cinder expedition. Atomic generation is elective.
 
@@ -30,7 +30,7 @@ The Fitting Station shows compatible modules, air and charge. The Life Support T
 | Expedition Powersuit · VII | Fit composites, Heat-Shield Tiles, Seal Kits and a precision sensor. Fit cold protection and sufficient air reserve. | Reach Nacre in the deep-range Survey Rocket. Extra reserve and a utility slot support long surveys at the cost of mobility modules. |
 | Phase Powersuit · VII | Shape an alloy frame with Field Coil, precision board and Seal Kits at a Nanofabricator. Fit protection for Prism interference. | Stabilize the wearer on Prism at a high electrical draw. Fit an alloy and field-component route kit to the same deep-range craft. |
 
-Cinder has a marked ferrite outcrop within reach of the starting beacon. Mine with a steel tool and return with the expedition receipt. Prior materials supply every fitting and the route kit. Rebuild lost frames with the same inputs. Air cartridges, standard cells and compatible service modules transfer between frames.
+Cinder has a marked ferrite outcrop within reach of the starting beacon. Mine with a steel tool and return with the actual material. A receipt records the journey for later trips. Prior materials supply every fitting and the route kit. Rebuild lost frames with the same inputs. Air cartridges, standard cells and compatible service modules transfer between frames.
 
 ## Laboratory and chemical works
 
@@ -39,17 +39,16 @@ The [content catalog](../catalog/05-atomic.md) lists planned structures, compone
 | Machine or infrastructure | Placement, inputs, and work | Output and role |
 | --- | --- | --- |
 | **Spectrum Analyzer** | Powered block with sample tray, Sensor Module, Industrial Controller, and a glass observation face. Calibration reads copper and steel references. Characterization jobs spend an electrical budget and reserve the tray while sampling. | Builds a persistent material profile attached to the operator's instrument. Also tests field-coil stability in Age VI and characterizes samples from orbital prospecting. |
-
 | **Wet Chemistry Vat** | Powered batch machine built at the Assembly Bench from a steel enclosure, Control Module, item ports, and fluid ports. Uses clay, water, and charcoal for a game recipe. Steel and Pressed Plates make its included fill and drain fittings. | **Process Binder** feeds Field Ceramic and a durable sealant recipe. **Washwater** goes to an output tank. Production pauses safely while an output is blocked. |
 | **Ceramic Kiln** | Small multiblock with insulated walls made from vanilla bricks, a controller, electric heat input, an ingredient tray, and a Process Binder port. Pour binder over clay and quartz through a selected recipe. | **Field Ceramic** for field coils, heat shielding, chemical machine linings, and later environmental construction. It also fires ordinary bricks and other ceramic recipes with the same controller and heat path. |
-| **Clarifier** | Powered utility block with Washwater inlet and physically separate water and solid outlets. Accessible after the player's first Vat batch. | Returns part of the water and produces **Mineral Fines**, a partial clay substitute in the Vat and a feedstock for bulk filler recipes. Buffer changes cause controllable pauses. |
+| **Clarifier** | Powered utility block with Washwater inlet and physically separate water and solid outlets. Uses the same rated ports as the earlier plant, with no required trial. | Returns part of the water and produces **Mineral Fines**, a partial clay substitute in the Vat and a feedstock for bulk filler recipes. Buffer changes cause controllable pauses. |
 | **Atomic Reactor** | Generator multiblock with fictional Token Core socket, coolant buffer, service socket, and electrical outlet. Standard manufactured parts and Field Ceramic form the bay. The electronics read game-only core charge and cooling meters. | Supplies sustained electrical power. Spent Token Cores can be rebuilt in the Assembly Bench using fresh material. Accessible earlier generators keep producing power while the bay is being built or serviced. |
 
 Field Ceramic can be made entirely with inputs from the Overworld or Nether. Quartz is a vanilla ingredient and can be brought in by mining or vanilla trade. Clay, water, charcoal, glass, and copper give earlier extraction and farming a reason to keep running. The Vat and Kiln have independent capacities, so the player can add a second kiln for production or use a spare line for smaller chemical batches.
 
 ## Configurable Atomic Reactor
 
-Build a reactor controller from an Industrial Controller, Field Ceramic and a Sensor Module. Build the minimum ceramic-lined casing with a fictional Token Core slot, heat port and rated electrical output. Add shielding banks, casing segments or heat ports to trade room and service capacity for output and reserve. The plant uses the existing industrial heat loop or a standalone buffer. The game recipe for catalyst uses redstone and quartz at the calibrated lab. Form reusable Token Cores with the catalyst and ceramic shells at the Kiln and Assembly Bench. Service spent shells with fresh catalyst and power.
+Build a reactor controller from an Industrial Controller, Field Ceramic and a Sensor Module. Build the minimum ceramic-lined casing with a fictional Token Core slot, heat port and rated electrical output. Add shielding banks, casing segments or heat ports to trade room and service capacity for output and reserve. The plant uses the existing industrial heat loop or a standalone buffer. Make a sealed fictional Token Core from Uranium stock and ceramic hardware at the Assembly Bench using an abstract game recipe. No core or reactor output is needed to manufacture Field Ceramic or fit the first Cinder mission. Service the chamber locally and use replaceable contained modules. [Terrestrial resources](../systems/resources.md)
 
 The panel has Ready, Running, Cooling and Service states with Start, Pause and Safe Stop. A short checklist shows the current blocker. Fictional radiation uses readable local exposure bands. Contamination appears as tagged residue near a service fault. A Cleanup Station from a filter, ceramic housing and Basic Circuit collects residue into a service buffer. Server presets tune exposure and faults. The chamber optionally reports the fitted profile and reserves even when local hazards are disabled.
 
@@ -65,7 +64,7 @@ Atomic introduces proposed Level IV storage with ceramic-lined cells, sealed fit
 
 ## Laboratory applications
 
-Operate the analyzer, vat, kiln and clarifier as independent facilities. The analyzer compares physical samples. The vat supplies binder, and a clarifier recovers water. The optional reactor uses Field Ceramic and ordinary structural stock.
+Operate the analyzer, vat, kiln and clarifier as independent facilities. The analyzer compares physical samples. The vat supplies binder, and a clarifier recovers water. The optional reactor uses Field Ceramic, earlier controls and sealed game cores. The core workflow reuses ports, tanks and batch controls instead of adding an unrelated chemical chain.
 
 An elective range extension adds fictional containment support and temporary scenario effects to the Age III Range Console contract. It prepares a later nuclear-themed missile option. The reactor, lab and expedition routes never require field systems. [Combat](../systems/combat.md)
 
@@ -86,7 +85,7 @@ A player adds an enclosed laboratory above the existing workshop. The first circ
 - Calibrate the analyzer from earlier stock, then repeat a measurement after relocation.
 - Power each required machine from prior generation and storage. Verify that the first Vat and Kiln can be built entirely with earlier parts and accessible vanilla materials. Verify there is no dependency on Field Ceramic in the first Kiln build.
 - Complete a successful scan and a ceramic batch. Pause both with power loss, full outputs, chunk unload, or save and reload, then resume without duplicated items or evidence. Confirm a previously complete measurement stays available.
-- Move Process Binder with a manual container and store Washwater separately. Verify the mission can finish with no network automation, Clarifier, or Atomic Reactor.
+- Move Process Binder with a manual container and store Washwater separately. Verify the mission can finish with no network automation, Clarifier, Atomic Reactor or resource expedition.
 - Submit work in a shared instrument and verify current permissions and sample ownership.
 
-**Carry forward** — Cinder Ferrite, Field Ceramic, Verified Instrument Data, Process Binder, dense thermal and electrical buffers, and a lab that can test later materials and components. The first Fusion machine can build on these capabilities and ordinary grid power. [Fusion](06-fusion.md) · [Science](../systems/science.md) · [Energy](../systems/energy.md) · [Industry](../systems/industry.md)
+**Carry forward** — Cinder Ferrite, Field Ceramic, optional Material Profiles, Process Binder, dense thermal and electrical buffers, and a lab that can test later materials and components. The first Fusion machine can build on these capabilities and ordinary grid power. [Fusion](06-fusion.md) · [Science](../systems/science.md) · [Energy](../systems/energy.md) · [Industry](../systems/industry.md)

@@ -1,27 +1,36 @@
 # Survival progression
 
-The eight ages describe an intended manufacturing path. Players may share equipment and trade any ordinary component. A recipe becomes practical when the ingredients and station are within reach. Equipment may need its own fuel, power, service state, permissions or environmental protection.
+The ages identify new capabilities and an order that works from fresh survival. Recipes depend on actual ingredients and equipment. Power, physical workspace, service and environment matter at operation time. Discoveries, readings and demonstrated builds help the player understand the game. None is an unlock currency or an invisible prerequisite.
 
-| Age | Suggested project | What it supplies |
+| Age | Defining player project | What goes forward |
 | --- | --- | --- |
-| I · Workshop · playable | Produce a plate on a hand-cranked press and make a shaft assembly. | Copper and iron plates and reusable mechanical parts. |
-| II · Electrical · Phases A–F playable | Build a local FE grid, automate parts, buffer charge and boiler water, then run a steam-driven shop, crush raw ore and build rechargeable equipment. | Cases, circuits, motors, local batteries, metered power and two smeltable pieces per raw iron or copper. Motors and empty cells power nine serviceable Engineer’s pieces. Ash and Tailings supply construction stock. |
-| III · Mechanized and Applied Technology · proposed | Make steel and actuators, run a metered works, then serve a second yard by vehicle or automate a local job. | Frames, actuators, Level II storage, Fuel Base and Motor Fuel, typed logistics, and optional field systems. |
-| IV · Aerospace · proposed | Build and recover a survey aircraft, then equip a round trip to the Moon. | Composites, instruments, vacuum equipment, launch facilities and selenite. |
-| V · Atomic · proposed | Calibrate a materials lab, make Field Ceramic and equip an expedition to Cinder. | Ceramic, sealed suit components and Cinder Ferrite. |
-| VI · Fusion · proposed | Fabricate a Field Coil, run precision work on Fusion power and refit a craft for deep range. | Precision parts, high-output power and deeper reach. |
-| VII · Orbital and Planetary · proposed | Supply a lunar habitat and factory, then source Nacre Alloy and Prism Crystal. | Local glass, alloy, optical resources, serviceable freight and stations. |
-| VIII · Cosmic Engineering · proposed | Operate a two-site Nexus corridor, then grow the network independently. | Field Lattice, interworld services, settlements and large utility projects. |
+| I · Workshop · playable | Stamp a plate by hand and assemble a shaft. | A portable, power-free forming route. |
+| II · Electrical · playable A–F | Make and meter an electrical line, choose coal or steam, then charge, use and service powered gear. | Controls, motors, steel-shop power, ore concentrate and Level I storage. |
+| III · Mechanized and Applied Technology · proposed | Make steel, establish a permanent petroleum site, and scale industrial power. Drive a car or build a digital workshop with robots doing routine work. | Frames, motion, Polymer, Synthetic Rubber, fuel products, Level II storage and the first connected factory. |
+| IV · Aerospace · proposed | Make composite and aluminum structures, fly an aircraft, stage a launch and bring a lunar sample home. | Flight fittings, a reusable rocket service chain, Level III storage, Selenite and a physical vacuum protection system. |
+| V · Atomic · proposed | Characterize samples and produce Field Ceramic. Optionally build a ceramic-lined power plant and fit a Cinder expedition for heat and exposure. | Field Ceramic, material diagnostics, Level IV storage and Cinder Ferrite. |
+| VI · Fusion · proposed | Use a Field Coil and precision fabrication to refit a deep-range craft. Put fictional fusion output to work on a real batch. | High-throughput fabrication, heat shields, Level V reserves and deep-range service. |
+| VII · Orbital and Planetary · proposed | Work from a supplied outpost, construct an orbital facility and explore Nacre and Prism. | Orbital fabrication and logistics, Level VI storage, cold-rated alloy and optical field material. |
+| VIII · Cosmic Engineering · proposed | Manipulate fields and matter, then operate a two-site Exora Nexus. | Level VII reserves, phase travel, metered cross-world power, industrial remote work and large optional engineering experiments. |
 
-Earlier infrastructure remains useful for field repairs, backups, small production and separate sites. Physical suit, vehicle and reserve checks apply to the intended trip. A successfully tested reactor, habitat or transport route describes current infrastructure. Players can inspect, repair and retest it in place. [Age specifications](ages/README.md) · [Content catalog](CONTENT_CATALOG.md)
+## Capability chain
 
-Workshop uses no electrical storage. Electrical introduces Level I, and each subsequent age adds one level through VII. Mechanized fuel grading and service lead into flight and launch supply. Expedition readiness uses independent power, propulsion and life support reserves. [Storage levels](systems/energy-storage.md) · [Fuel service](systems/fuel.md)
+1. **I → II:** vanilla iron, copper, wood, and fuel → Workshop plates and shaft assemblies → Dynamo and electric forming → Electrical circuits, motors and useful tools.
+2. **II → III:** previous power and components + vanilla iron and brick → first steel and motion parts → Geological Scanner, Pumpjack and Petroleum Refinery → fuel, polymer and rubber. Before buying any fuel-powered machine, use the old electrical grid to make the first batch.
+3. **III branches:** roads and car collection spend steel, rubber and fuel or charge. A network supplies real factory stock and can request processing. A powered expedition dock brings mineral feed back into that factory. Any one of these branches can run without the others.
+4. **III → IV:** Bauxite yields Aluminum Stock, and the earlier refinery supplies gradeable stock. Frames, composites and flight controls feed the hangar. Separate Flight Fuel and Launch Propellant, service FE, and life support let different craft fulfill different jobs. The rocket does not require a car, premium craft, drone, network, or recorded trial.
+5. **IV → VII:** the Moon opens regolith and useful optics; ceramic and Cinder Ferrite lead to Field Coils and a deep-range refit. Nacre extends cold-rated structures; Prism supplies field optics. Return to each site for a capability or recurring regional supply.
+6. **VII → VIII:** combine developed stations, power and inventory services with Field Lattice. A local network remains independently useful when a distant link pauses. Nexus operation is a satisfying capstone after all its services demonstrably work, not a reward screen that gates regular recipes.
+
+A simple workshop can remain useful in survival without a digital bus, and a network can power a factory without owning a fleet. An industrial upgrade earns its place by adding capacity, convenient automation, a capability, or an interesting application. [System map](README.md) · [Age specifications](ages/README.md) · [Storage levels](systems/energy-storage.md)
 
 ## Expedition order
 
-| Destination | Practical access | First useful material |
+| Destination | Practical access | Defining opportunity |
 | --- | --- | --- |
-| Moon | A Survey Rocket, Pressurized Lander, fitted vacuum protection and a return reserve. | Selenite Regolith for local glass. |
-| Cinder | A rated craft and a Shield loadout for heat and exposure. | Cinder Ferrite for field components. |
-| Nacre | A deep-range Launch Assembly and an Expedition loadout with cold protection. | Nacre Mineral for alloy and optical equipment. |
-| Prism | Deep-range transport and a Phase loadout using Nacre Alloy. | Prism Crystal for proposed Field Lattice. |
+| Moon | Survey Rocket and Pressurized Lander, vacuum suit, metered flight and return supplies | Selenite Regolith for glass and optics. Contrast sunlit and shadowed sites for early power and shelter. |
+| Cinder | Heat/exposure-rated Shield fitting, rated craft, independent return | Cinder Ferrite for Field Coils. Survey sheltered vs exposed sites before establishing thermal equipment. |
+| Nacre | Deep-range refit and cold-protected Expedition fitting | Nacre Mineral for lightweight cold-rated alloy and sealed habitats. |
+| Prism | Deep-range transport and Phase fitting using Nacre Alloy | Prism Crystal for Field Lattice and optical field hardware. Interference changes equipment and route planning. |
+
+Talus and Tessera are later optional expansions. No required resource is confined to one finite or easily missed deposit. Combat-enabled worlds can add authored hostile encounters, with a scientific and industrial route under peaceful settings. [Destinations](catalog/destinations.md)

@@ -1,57 +1,38 @@
 # Logistics
 
-**Status** — Proposed. The aim is letting players build visible local routes, then add inventory and transport coordination as volume and distance increase.
+Hoppers, chests and the sided inventories of shipped Workshop and Electrical machines are implemented. Everything else below is proposed. The goal is to spend less time carrying repeated materials and more time operating the shop, vehicles and exploration equipment.
 
-The first storage is the chest, hopper, and machine inventory. Mechanized factories need to sort, stage, and interrupt work without spilling items. Later networks add a terminal for searching, vehicle docks for site-to-site movement, and robot jobs for places a fixed route cannot conveniently reach.
+## Physical paths and digital convenience
 
-## Transport and storage
-
-| Method | Earliest target | Player-facing controls and use |
+| Method | First useful build | Player-facing job |
 | --- | --- | --- |
-| Manual handling and vanilla containers | Workshop | Pick up materials, maintain local stock, and feed a machine. A chest or hopper can remain a sensible local buffer where the respective machine supports it. |
-| Belt Conveyor and Filter Gate | Mechanized | Show direction on the belt. Route a matching item to a chosen output and give unmatched material a declared direction or waiting buffer. Set filters by item, tag, or a recipe slot that accepts a documented group. |
-| Fluid Pump, Fluid Pipe, Feed Tank, and valves | Mechanized expansion | Configure a valid fluid path from a bounded source to a valid machine port. A valve controls direction or closes a leg. Separate process inputs and returns where machine definitions require it. |
-| Buffer Crate and configured stock thresholds | Mechanized expansion | Set a lower reorder threshold and a higher stop threshold. Keep a small reserve before feeding discretionary jobs or shipping material to a different factory. |
-| Storage Drive and Stock Terminal | Mechanized specialization and beyond | Store supported stacks in a drive inventory and request withdrawal or sorting from a terminal. Set read/withdraw/deposit rights and per-route quotas. Starter lines use physical output. |
-| Robotics, vehicle cargo, and service ports | Mechanized through Orbital | Reserve a pickup, destination capacity, and, where relevant, a berth or dock. Haul jobs and stocked stops bridge gaps where a fixed route would be inconvenient. |
-| Orbital and later phase freight | Orbital and Cosmic | Configure manifests, itinerary, departure budget, and receiving capacity. A cargo service acknowledges a receipt and keeps ownership and return policy visible. Destination energy and handling requirements remain local. |
+| Manual handling, containers and hoppers | Workshop and Electrical | Feed the first stock and take a finished product. Keep useful low-cost buffers at each machine. |
+| Belt Conveyor, Filter Gate and Buffer Crate | III · Industrial production | Move visible stacks through a short factory route and separate matching items. Keep a local waiting or overflow buffer and stop upstream on backpressure. |
+| Rated fluid pipe, transfer pump, tank and valve | III · Petroleum and Industrial Power | Deliver typed Crude Oil to a refinery, route finished grades and meter actual flow. A valve isolates or directs a branch. Later pipes feed compatible aviation and launch services. |
+| Workcell Arm and Robot Dock | III · Factory Networks and Robotics | Transfer between configured machine faces or expose expedition and farm results. Give each job a real output buffer accessible to an ordinary side/face. |
+| Controller, Storage Drive and Access Terminal | III · Factory Networks and Robotics | Store and search large amounts of real items. Refill or withdraw through interfaces while retaining exact inventories, filters and process output ownership. |
+| Vehicle cargo and service | III · Road Mobility and beyond | Load goods, drive or tow them, then unload at an authorized destination. A cargo fixture or powered Loading Bay can make repeated handling faster. |
+| Freight capsules and phase endpoints | VII–VIII | Pay a mission or link budget and move a known batch to one available receiving port. Remote stock search works independently of a delivery. |
 
-### Graded supply and service
+To route physical products, set a filter and attach a physically navigable destination. If acceptance fails, wait in a modest staging buffer, use an optional overflow or stop. Draw belt motion from committed work or its staging slot rather than scattering loose entities. Devices have a visible input/output direction and report disposed, blocked or paused stock. A fluid port keeps an explicit material type, and a valve prevents unintended backflow into the wrong buffer. Water, Crude Oil, Motor Fuel, Industrial Gas, Flight Fuel and Launch Propellant use eligible tanks and cannot be silently substituted. [Fuel system](fuel.md)
 
-Age III gives the Fuel Processor, Feed Tanks, and Fuel Service Ports explicit grade filters and service reservations. A road depot can deliver Motor Fuel or charge a fitted pack. Later depots add Flight Fuel and Launch Propellant without joining unlike grades to one pipe. A launch or freight order ties outbound and return stock to separate uses. [Fuel system](fuel.md)
+The [digital network](digital-storage.md) is the convenience layer for item stock, powering one searchable storage service and supplying configured machines directly. A plant can keep its busiest production chain visible on a belt even with one shared access terminal. A Workcell Arm is useful across misaligned ports. A farm or expedition deposit enters storage only through a real completed buffer result. Use one keep-stocked rule instead of a new transport administration layer. The first network needs just a controller, fitted drive, data cable and an access terminal; occasional work remains possible at the original machine.
 
-## Routing behavior
+## Settlement and bounded work
 
-A belt circuit has named stock and machine ports accessible to autonomous handlers. Keep exit rules explicit. If a selected destination cannot accept an item, wait within a small staging area, route to a configured overflow, or signal a stop upstream. A Filter Gate should never discard items on a blocked route. Avoid loose world item entities for belt movement. Render a representation of the committed transfer, bounded by the length and rate of visible routes.
+A local routing service predicts destination acceptance, commits an allowed transfer and debits the source by the actual transfer size. A long-lived reservation names concrete available stock, a destination, permission, and expiry or cancellation behavior, and reflects actual ownership. A buffer or carrier retains items already handed over. Progress and output ownership remain visible if a job pauses between stages. Settlement records bound to stable operation IDs prevent retries and reconnects from committing the same inbound delivery twice. Test external component compatibility before automating it under failures.
 
-Use short direct connections for high-frequency internal lanes and machines with at least one local output slot. A port advertises the item or fluid and quantity it can accept. Simulate destination capacity, commit the accepted move once, and adjust the source by exactly the moved amount. Define stable arbitration for many producers and prevent a single fast source from starving other equal-priority inputs. Use numeric transfer limits as budgets that can be inspected with a route overlay or meter.
+Cache loaded topology with bounded invalidation after a cable, valve, block, or chunk changes. Machines and vehicles on physical routes stop advancing through unloaded sections. They never reserve phantom stock, void remaining cargo, or load chunks merely to run. A completed paid Resource Expedition is a special durable timer with no routed entity and belongs to the Robot Dock. A physical delivery to an unloaded digital interface still waits. The remote console may display the last known value as stale, but the player cannot use it as live withdrawable stock. [Robotics](robotics.md)
 
-Digital storage addresses existing machines and drives behind a network graph. The Stock Terminal aggregates inventory from permitted loaded endpoints and distinguishes available, reserved, and unreachable stock. Real inventories remain the owners of their contents. Moving a drive or splitting the route makes those items unavailable at the former terminal and preserves them on their physical drive or buffer. Wireless or ship access uses explicit ranges/links, permission, and power. A remote request can be queued with a visible reason if its destination is unloaded.
+## Examples along the progression
 
-## Reservations and failure
+- The first powered factory belts Steel Rods from a Lathe to a Buffer Crate. A full actuator output stops new work. Behind it, an Arm loads an inconvenient side port with circuit stock. Import the completed actuator stack for a vehicle or robot chassis.
+- A Pumpjack loads its Crude Oil buffer. The refinery shares products with Motor Fuel service, Industrial Gas generation and polymer or rubber production. Keep fluid storage and pipes typed. Send solid stock to the digital line for cable jackets, sealed electronics and vehicle parts.
+- A Research Lab can observe actual isolated storage and instrument readings. Its instruments report sample runs and failures, while the protected reactor and associated coolant loops retain local control.
+- Ship bulk off-world freight as a real cargo manifest to a powered, accessible habitat or shop. Choose one receiving endpoint and account for return stock separately. Leave enough shelter reserve for a late delivery. VII relay access lets players inspect stock and request work locally at that outpost. VIII Phase Link endpoints add direct, powered movement with a checked receiving buffer and one settlement. [Aerospace](aerospace.md) · [Computing](computing.md)
 
-For long-lived jobs, record resource identity, amount, source, requested destination, owner, and expiry or cancellation rules. A reservation indicates intent. The machine, depot, or carrier committing a transfer records the real inventory ownership. Help players find rather than duplicate stranded goods. Inspect the job to see where it is waiting and settle expired reservations without creating resources. Route ownership needs permission at each transfer endpoint. A carrier that loses access keeps its committed cargo and returns it to an authorized fallback or presents the cargo for supervised recovery.
-
-Pipes obey a bounded network throughput. Report wrong fluid, isolated tank, full tank, and closed valve separately. A buffered return tank makes occasional congestion visible. It can pause a Wet Chemistry Vat or Thermal plant until a Clarifier or coolant return line is restored. For process fluid with a normal disposal route, provide a deliberate in-world action and display its cost.
-
-When topology changes, invalidate only affected loaded routes. Rebuild or rescan a bounded segment. Capturing an intermediate origin/destination transfer for an entity, another dimension, or a remote batch requires a matching commit record, so a retry settles to a single recorded result. Cross-world service checks departure and arrival on the server. Logistics cannot rely on automatic chunk loading. Transfer units at a loaded boundary wait, and the affected job reports a disconnected or sleeping route.
-
-### Factory examples
-
-- In the Mechanized factory, a Filter Gate sends Steel Rod from the Power Lathe to an Assembly Bench. A full actuator buffer signals the Industrial Controller and pauses replenishment until space returns. A separate port keeps imported Workshop Shaft Assemblies available.
-- In an Atomic process, the Wet Chemistry Vat sends Washwater into a labeled tank. The Clarifier returns recoverable water to appropriate feeders and leaves mineral fines in a separate outlet. The player can isolate either leg to service it.
-- Off-world, set minimum reserves at a shelter and provision it before partial shipments for a furnace. Use a manual capsule manifest initially, then adopt automated hauling or relays when the equipment is available. The shelter keeps a local reserve for the time between deliveries.
+Large rail networks and marine freight are deferred. Road vehicles, fixed pipes, and later freight capsules handle the first transport problems. Add a specialized carrier only when its distinct route, cargo or play role makes it worthwhile. [Vehicle families](../catalog/vehicle-families.md)
 
 ## Validation targets
 
-Test valid and mismatched filters, saturated outputs, partial accepts, multiple concurrent sources, load boundaries, valve changes, blocked fluid return, and transfer recovery after save and reload. Split a storage network, remove a drive while a request is pending, cancel a remote job, and confirm that the measured change in real inventory equals the committed transfer. Validate authorization for route configuration, withdrawal, and delivery. [Industry](industry.md) · [Computing](computing.md) · [Robotics](robotics.md)
-
-## Dispatch from worksites to planets
-
-Loading bays, rail yards and mooring ports share berth locks and cargo receipts. Road trucks serve flexible local routes, rail carries dense predictable loads, and barges move bulk material along rivers. Payload and loading space determine trip margins. A routine route can hold an approved program or manual schedule to fill a production quota.
-
-Orbital freight adds departure and receiving reserves across worlds. A Nexus service groups the site, route and authorization for a freight request, then calls the same manifest flow. A delivery is complete when actual stock is credited to the registered receiver. A computing request or a reservation alone never creates cargo. [Nexus](../ages/08-cosmic-engineering.md#viii-4--operate-the-exora-nexus)
-
-## Rail and water traffic
-
-Register track blocks, junctions, dock approaches and cargo bays with explicit capacities. A train holds its current section and waits before an occupied block. A boat waits at the marked holding point until its berth or lock chamber opens. An unloaded segment keeps its last reservation with the manifest until reconciliation. Match the destination, authorized cargo and physical unloading space before departing. [Rail and marine products](../catalog/industrial-products.md#rail-and-marine-products)
+Try a short filter overflow, saturated output, simultaneous pickup requests, an inserted wrong fluid grade, and a visible isolated tank. Test unloading near a transfer boundary, cancelling before and after pickup, moving a storage module during a pending reservation, a contested receiving port, and retry after save/load. Confirm that every successfully routed item or fluid unit has exactly one owning location and that a rejected transfer preserves its inputs. [Industry](industry.md) · [Robotics](robotics.md) · [Architecture](../ARCHITECTURE.md)

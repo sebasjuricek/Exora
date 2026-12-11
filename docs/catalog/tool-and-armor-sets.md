@@ -52,7 +52,7 @@ Engineer’s equipment sets the conventional charged performance ceiling for the
 | III · Mechanized | Steel production, handling and serviceable road or yard vehicles. | Foundry Steel is a passive, field-serviceable alternative with no charge dependency; no superior ordinary stats. |
 | IV · Aerospace | Aircraft, drones, surveys and a lunar sortie using composites. | Composite Weave trades field durability for flight and survey utility; no universal protection upgrade. |
 | V · Atomic | Field Ceramic, optional reactor and protected Cinder exploration. | Field Ceramic addresses heat and residue; Engineer’s gear remains preferable for ordinary work. |
-| VI · Fusion | Precision fabrication, powered construction and optional bulk excavation. | Ferrite Precision offers bounded material selection and specialist service, at higher operating cost, not stronger conventional stats. |
+| VI · Fusion | Precision fabrication, optional powered construction and more selective resource expeditions. | Ferrite Precision offers bounded material selection and specialist service, at higher operating cost, not stronger conventional stats. |
 | VII · Orbital and Planetary | Habitats, distant expeditions, local industry and resupply. | Nacre Alloy provides cold and low-gravity utility with higher weight and power demand; it is not a general replacement. |
 | VIII · Cosmic Engineering | Linked sites, field services and modular construction. | Prism-Lattice provides bounded field tasks at separate Field Cell cost; ordinary work remains at or below the Engineer’s baseline. |
 

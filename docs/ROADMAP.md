@@ -19,16 +19,24 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 
 | Age | First prototype and acceptance |
 | --- | --- |
-| III-A · Materials and Foundry | From Electrical stock, hand-feed steel, rod, frame and actuator jobs. Verify heat, FE and blocked byproduct recovery. |
-| III-B · Works Power and Production | Prove a reserved conveyor job and a metered generator, trunk and Level II bank. Process a road-grade batch with typed storage and exact transfer. |
-| III-C · Mobility | Drive, load, refuel or recharge, and recover a first ground vehicle. Compare electric and fuel operation over two service points before expanding fleets. |
-| III-D · Applied Automation | Prove one fixed workcell and one round-trip mobile job with a return reserve. Extend to dedicated roles after reload and permissions checks. |
-| III-E · Field Systems (elective) | Verify vehicle seats, manual operation, scenario permission and effect cleanup on a bounded range. Complete A–D and Aerospace supply with all field systems disabled. |
-| IV · Aerospace | Build, recover and service an aircraft. Complete a round trip to the Moon with a rated craft, sealed suit and independent return supply. Restart during travel and reconcile the craft and sample. |
+| III-A · Materials and Foundry | From Electrical stock, hand-feed steel, rods, frame and actuator. Verify heat, FE, port roles, blocked byproduct and one settlement. |
+| III-B · Petroleum and Industrial Power | Find and pump crude in an existing world, then refine a typed batch using only A and prior power. Close one gas-to-works loop and deliver Polymer and Synthetic Rubber. |
+| III-C · Road Mobility | Drive, park, store, refuel or recharge, and recover one road hull. Follow with the Facet and Relay after server and range tests. Expand the collection only after the reusable chassis is good. |
+| III-D · Factory Networks and Robotics | Ship a powered terminal and real storage modules first, then import, export, an arm and one processing request. Prove one paid expedition and a loaded farm task before adding repeated requests and higher throughput. |
+| III-E · Field Systems (elective) | Validate a driven tracked hull, one authorized payload and cleanup. Then expand optional roles. Complete civilian III and IV supply with effects disabled. |
+| IV · Aerospace | Make a light frame and local survey aircraft, then reuse the refinery at a Fuel Finisher and make the Moon trip with separate power, propellant, air and return supplies. Add helicopters, jets, larger civil craft and drones after local flight and recovery. |
 | V · Atomic | Make Field Ceramic with an existing grid. Fit the Shield frame and return Cinder Ferrite. Prototype a modular reactor as an equipment choice and exercise a safe stop. |
 | VI · Fusion | Make precision stock on an existing grid and run a productive batch on Fusion power. Refit an existing rocket for deep range. |
 | VII · Orbital and Planetary | Verify a supplied lunar habitat and local glass line. Equip and run Nacre and Prism expeditions with distinct environment requirements. Validate one resupply route before a larger station. |
 | VIII · Cosmic Engineering | Demonstrate a two-site utility corridor with safe travel, delivered power, authorized remote work and distinct freight. Verify recovery after either site unloads. |
+
+### Recommended Age III implementation order
+
+1. Keep the shipped Electrical fixture as a baseline. Implement one furnace footprint, then a lathe and assembly job. Get actual measurements before choosing final recipes.
+2. Implement the region record and scanner on both old and new saves. Add a Pumpjack, typed tanks and one refinery. Use earlier power for first crude, then meter a useful load on gas.
+3. After A and B, develop C and D in parallel: one road hull plus recovery, and one Network Controller plus real drive storage. Finish one physical transfer and one network-requested machine batch before scaling patterns.
+4. Add the powered dock and its saved expedition transaction, then farming and further cars. Tune endurance, wait time, facility size and practical yield in a fresh survival run.
+5. Add elective field systems, construction or renewable variants when the core is robust. Keep an early route to IV open through steel, petroleum, light stock and an attainable launch plant.
 
 ## Evidence for a release
 

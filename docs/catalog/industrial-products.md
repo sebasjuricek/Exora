@@ -1,82 +1,76 @@
 # Industrial products and services
 
-**Status: Proposed where described, except explicitly implemented Electrical examples.** These products extend the machine chains. A small shop may hand-feed any base recipe at the named station. Factories use filters, buffers and recipes for recurring batches. A product needs a job that the player can see at a worksite, machine, facility or vehicle. Quantities, cycle times and capacities are playtest values.
+**Status: Proposed**, except the named Workshop and Electrical products that already ship. The catalog groups parts by what they let a player operate. Recipes should reuse existing components and machine recipes where useful. Timings, yields and ratings remain playtest values.
 
 ## Power and thermal service
 
-| Age | Build or manufacture | What players can operate |
+| Age | Build or manufacture | Use |
 | --- | --- | --- |
-| II · Level I (implemented) | The Electronics Workbench assembles Level I Battery Cells and Engineer Drives using formed metal and electrical components. | Carry a rechargeable work light, field meter or individually powered Engineer’s piece. Charge at the Dock and overhaul equipment at the bench. |
-| III B · Works Power and Production | Fabricate a Works Generator, Industrial Trunk, Industrial Meter and Level II Battery Bank from new steel stock, existing electrical parts and rated storage fittings. | Run a measured, dispatchable works branch with a limited backup reserve. Meter lathe, bench, fuel batch and dock demand against generation and shared line throughput. |
-| III B–C · Fuel and service | Manufacture a Fuel Processor, powered pumps, grade-specific tanks and a Fuel Service Port. Use process water, common biomass stock and FE to prepare Fuel Base, filter Motor Fuel, then fill a reusable Motor Cartridge. | Feed a cartridge vehicle or a configured works generator. Return empty casings and collect Process Residue at the source. Keep water, intermediate fuel and road fuel in dedicated inventories. |
-| IV · Graded Flight and Launch Supply | Feed the same Fuel Base to the graded unit and fit dedicated Flight Fuel and Launch Propellant tanks with their respective service ports. | Budget separate flight or launch stores and FE for processing, service, instrumentation and return. Use Flight Cartridges for compatible craft and Launch Charges for mission reserves. |
-| V · Core Engineering | Assembly Bench builds compact, heat-service and high-output reactor controllers from control boards, ceramic and sensors. The Press and Kiln make interchangeable lining panels, port plates and shielding banks. | The compact configuration supplies a remote lab. The heat-service configuration supplies a kiln or cold habitat through an isolated loop. High output needs more cooled casing and connected load. All three use the same Token Core lifecycle. |
-| V · Core Engineering and Water Reclamation | Kiln forms ceramic heat plates and residue chambers. Assembly Bench adapts the heat exchanger, Cleanup Station and service monitor with an earlier pump, filter, probe and steel case. | Connect a heat buffer or closed service loop. Protect a dedicated cooling reserve before exporting useful heat. A spent Token Core and collected residue move to separate service trays. |
-| V · an interrupted and restored reactor trial | Fit a Basic Circuit, insulated relay and shielded casing into a local isolation switch and sensor pole. | Start, regulate output, pause refuelling or safe stop at the panel. Prominent status reports useful output, load, cooling and service time. If service drops, preserve the safe-stop reserve and wait for checks before restarting. |
-| VI · Fusion Engineering | Use the Nanofabricator and Assembly Bench for Field Coils, ceramic shielding, surge dampers and high-load connectors. | Keep precision fabrication ready during a large draw. A powered buffer serves a constructor or spaceport without reducing a protected load. A metered diagnostic job still draws from the reactor. |
+| II · Electrical (implemented) | Battery Cell, Portable Battery, Battery Bank and Charging Dock | Serve a small circuit or recharge Engineer gear and field tools. Level I is the stable baseline. |
+| III B · Petroleum and Industrial Power | Industrial Trunk, Industrial Meter, Level II Battery Bank and an Industrial Gas-compatible generator | Power a lathe, Assembly Bench and refinery without rows of tiny generators. A bank fills at the actual surplus; the meter shows generator, trunk and charge demand. |
+| IV · Aviation and spaceflight | A powered refining upgrade, typed aircraft and launch tanks, and grade-specific service ports | Refine, meter and reserve Flight Fuel or spacecraft consumables. Use separate FE for servicing, instrumentation and electronics. |
+| V · Atomic | Compact or heat-service reactor and shielded power interface from controls, ceramics and fitting families | Supply sustained equipment demand, recover useful heat into an isolated loop and keep local safeguards. |
+| VI · Fusion | Field Coils, surge dampers and regulated high-load interconnects | Isolate short peaks from precision fabrication or spacecraft on their own working branch. |
+| VII–VIII · Orbital and Cosmic | Environment-rated storage and exotic energy adapters | Fit larger industrial plants and physically built links. Electrical, thermal and field services retain compatible inputs and their own energy accounting. |
 
-Atomic service has four player-facing readouts for core charge, room in the heat buffer, available output and local exposure. Casing changes alter service capacity through named presets. Keep fictional residue near a failed service point and collection recoverable. Store the history of a forced stop as a diagnostic. Earlier generators power metallurgy and ceramic production independently of the Atomic Reactor. [Atomic specification](../ages/05-atomic.md#configurable-atomic-reactor) · [Energy](../systems/energy.md) · [Storage](../systems/energy-storage.md) · [Fuel](../systems/fuel.md)
+[Energy](../systems/energy.md) · [Electrical storage](../systems/energy-storage.md) · [Fuel](../systems/fuel.md)
 
 ## Industrial computing and telecommunications
 
-| Age | Build or manufacture | What players can operate |
+| Age | Build or manufacture | Use |
 | --- | --- | --- |
-| III D · Applied Automation | Electronics Workbench builds processor and memory boards from a Basic Circuit, Fired Ceramic Tile and redstone. Assembly Bench fits a terminal and a Server Rack with a backplane, wiring and Steel Frame. | Build a program from event, comparison, delay and registered action steps. Use templates for restock, batch queue, tank warning and route calls. More fitted boards increase the published job or instruction budget. |
-| III D · Applied Automation | Make a local display, alarm relay and port adapter from a Basic Circuit, probe head, Data Cable and Pressed Plate housing. | Show stock, reported faults and schedule state on the workshop floor. Set a notification threshold or capped maintenance request. A simple line can retain hardwired controls. |
-| III D · Applied Automation | Winding Station makes matched antenna coils. Assembly Bench puts them with a circuit, mounting bracket and ceramic insulator in a Pairing Mast or rugged receiver. | Link an authorized rail yard, field dock or tank monitor. Height and obstructions affect range. Queued or stale messages show their age. |
-| IV · Remote Survey or Flight Instrumentation | Add a Sensor Bench lens and Control Module to a local beacon repeater at the Hangar. A VII Lens Stack is a later service upgrade. | Stage survey waypoints or rescue beacons from a regional mast. Priority flags reserve short status messages during high traffic. |
-| VII · Orbital Surveying | Fabricator shapes a lightweight antenna frame. Fit Lens Stacks, control electronics, a rated Level VI reserve and a relay payload at a supplied Station Hub. | Book satellite pass windows for authorized intersite alerts, instrument reports and traffic updates. The link can support a remote request while material delivery follows its own route. |
-| VIII · Nexus Engineering | Use the existing coordinator, field optics and compute components to manufacture a site dashboard or redundant network interface. | Mirror queue status, reconcile accepted requests across links and reserve capacity for a critical industry. Use an approved secondary link during maintenance. |
+| III B · Petroleum and Industrial Power | Steel case, Basic Circuit, simple control board and Data Cable make an Industrial Controller and local I/O | Monitor a powered line or run a short configured batch. Show a useful on-machine or controller fault reason. |
+| III D · Factory Networks and Robotics | Network Controller, data cable, Storage Drive, Storage Modules and Access Terminal use existing circuits, manufactured boards, steel and polymer housings | Consolidate real items into accessible module stock, browse item counts and hide needless address bookkeeping. Fill screens and drives are an industrial consumer of petroleum products. |
+| III D · Factory Networks and Robotics | Import and Export Interfaces; Crafting Terminal and later Processing Interface mode | Keep a machine supplied or collect products automatically. Attach to a dock result buffer. Request one configured batch and watch the manufactured output return. |
+| IV · Aerospace | Powered access point, Wireless Access Terminal and Flight Console from flight electronics and efficient power parts | Access nearby warehouse stock, schedule repeat part batches and see a real flight or survey result. |
+| V–VI · Atomic instruments and Fusion computing | Exposure and process adapters, then a Compute Rack for meaningful parallel work | Monitor scientific equipment and schedule larger jobs with actual power, supported inputs and output reservations. |
+| VII–VIII · Orbital and Cosmic | Paired relay endpoints, an established site's controller and funded Phase Link hardware | Read or request across separate authorized factories. Move actual cargo through freight or working Phase Links, with local inventory accounting. |
 
-A program reads **buffer below target**, requests a restock job, waits on its receipt and retries after a visible delay if the dock is unavailable. A dry run reports which endpoints would be called and what stock or berth the job would reserve. Provide an operator pause and a manual override at the owning machine. Bound job bursts, expose the last successful command and expire stale requests. Safety presets and manual range payloads cannot be invoked by factory programs. [Computing](../systems/computing.md)
+The first local program can keep a machine stocked, submit one batch or show a stop reason. Save at the request and commit boundaries so a delayed acknowledgement never copies an order. [Digital storage](../systems/digital-storage.md) · [Computing](../systems/computing.md)
+
+## Petroleum and manufactured materials
+
+| Build or stock | What it does | Reused products |
+| --- | --- | --- |
+| Geological Scanner and Pumpjack | Identify a regional reservoir and extract crude into a compatible buffer. Adjust throughput with power, rated ports and supply. | Basic Circuits, steel, actuators, fittings, tanks and pumps. |
+| Refinery multiblock | Separate delivered Crude Oil into Motor Fuel, Industrial Gas, Petrochemical Feedstock and optional road-building Bitumen. Reserve enough output space for actual products. | Typed pipe, steel framing, pumps, controllable ports and FE. |
+| Polymer and Synthetic Rubber | Use Petrochemical Feedstock in Materials Processor recipes to make plastic housing stock and rubber fittings. | Module and controller cases, insulation, seals, wheels, drive work and aerospace intermediates. |
+| Aluminum and composites | Use Bauxite and powered smelting for aluminum parts, then manufacture aerospace-grade laminates using petroleum-derived binders and other supported stock. | Aircraft frames, instruments, panels, engineered hulls and later tools. |
+
+[Resources](../systems/resources.md) · [Fuel and refining](../systems/fuel.md) · [Materials](../systems/materials.md)
 
 ## Robotics, extraction and construction
 
-| Age | Build or manufacture | What players can operate |
+| Age | Build or manufacture | Use |
 | --- | --- | --- |
-| III D · Applied Automation | Fit a Linear Actuator and controller to a Workcell Arm at the powered Dock Pedestal. | Exchange stock between configured adjacent machine faces where a straight belt is inconvenient. Set a filter and stop at a full inventory. |
-| III D · Applied Automation | Fit a marked-job head, cargo tray or service tray to the common mobile chassis at a powered Robot Dock. Use a Level II-compatible reserve. | The Claim Miner works a filtered claim; the Yard Hauler serves one buffer pair; the Service Rover refills supplies or services explicitly compatible wear parts. Each checks loaded route, berth, permission, return charge and relevant stock. |
-| III C–D · Mobility and Applied Automation | Press screen trays and cut steel teeth at the Power Lathe. Assemble a hopper-fed grading screen, site dump bay and truck weigh pad with actuators and a circuit. | Set a quarry's retained stone, concentrate and aggregate streams. Feed clean fragments to the mill or Ore Washer, and use coarse output as road base or construction fill. |
-| III C · Mobility and lifting worksites | Make lift anchors and prefab pallets at the Press and Assembly Bench with steel, shafts and actuator fittings. Press interchangeable road plates, stairs, gutters or bridge panels from Foundry stock and graded aggregate. | Stage physical modules for a crawler crane and manual crews. Inspect the target footprint, then lock the module into its approved position. Repair road surfaces using reclaimed aggregate. |
-| IV · Remote Survey | Flight Hangar fits the same drone base with a survey rack, sample carrier or inspection head, using composite panels and a Level III Flight Battery. | Survey loaded terrain, pick up supported specimens from marked points or report a broken cable on an authorized route. Cargo sampling and survey scanning compete for range. |
-| VI · Adaptive Robotics and Bulk Excavation | Nanofabricator makes a precision extraction head and geofilter from refined ferrite and Field Ceramic. Mount them on a Fusion Miner or adapt a supported earlier frame at its Dock. | Compare layer previews and estimated buffer needs. Select keep, sort or return-to-fill for eligible materials. Stop at unloaded or excluded blocks. |
-| VI · Blueprint Construction | Fabricate precision grippers and alignment guides. Assembly Bench builds a survey stake, pallet interface and placement verifier with probes and circuits. | Fusion Constructor lays one supported phase from a blueprint and stocked pallets. Preview footprint, exclusions, phase order and current inventory. Require new approval when the reserved design changes. |
-| VII · Orbital Fabrication | Fit orbital tether fixture, precision gripper and Level VI reserve pack into a service robot at the Shipyard. | Inspect an authorized hull section, replace a flagged fixture and tow portable solar parts between approved anchors. |
+| III D · Factory Networks and Robotics | Fit a Linear Actuator, controller and interchangeable gripper to a powered Workcell Arm | Connect two real inventory faces, select an optional filter and see the transfer move. A full destination waits without wasting parts. |
+| III D · Factory Networks and Robotics | Build one Utility Robot and Robot Dock; fit the Expedition Module or Farm Module and compatible Level II reserve | Start a paid resource expedition from a scanned regional profile, or collect mature crops in a marked loaded plot. Material reaches storage through a real dock buffer. |
+| IV · Aerospace survey | Fit a sensor to the Survey Drone and use a Flight Console or flight dock | Fly a bounded observation route and return data for mapping, scouting or maintenance. |
+| V–VI · Scientific and precision attachments | Manufacture protected sampler, precision gripper or extraction fitting as justified by a job | Inspect a specific site, improve placement or target a new material profile. Fit the attachment rather than re-buying a complete fleet. |
+| VII–VIII · Compatible outpost and planner attachments | Fit an environment-rated module or supported planner attachment | Stage an expedition at a remote reserve or put stocked components into a physically scoped science build. |
 
-Setup defines an owner, zone, service berth, tool and output. Autonomous work uses actual block changes and real stocks. After setup a robot can recharge, reserve cargo and resume a route without continuous player supervision. Docks service wear in batches, and report remaining head life and available spare parts. Repeated unload and recovery preserves one robot, cargo reservation and operation cursor. [Robotics](../systems/robotics.md) · [Industry](../systems/industry.md)
+Expeditions consume planned materials or FE at departure, complete as a single durable timed job and use profile-controlled results. Real crops remain subject to world growth, and factory work depends on stocked inventories. [Robotics](../systems/robotics.md) · [Industry](../systems/industry.md)
 
 ## Agriculture, water and environmental engineering
 
-| Age | Build or manufacture | What players can operate |
+| Age | Build or manufacture | Use |
 | --- | --- | --- |
-| II · Portable Power extension (proposed) | Fit copper pipe, valves and a Basic Circuit to a portable pump. Press cup-shaped ceramic trays and add a simple filter housing. | Water crops and fill field buffers. Reuse compatible clean fractions through a gravity drain. Each pump has a visible source, receiver and flow limit. |
-| III D · Controlled Agriculture | Make drip fittings, plot probes, seed trays and actuator harvest heads. A Greenhouse Controller accepts power, clean water, seed and a marked plot. | Set zones for fiber, kelp, grain or wool supply. A cart stocks trays and collects mature output before leaving seeds for another cycle. Growth respects the normal game clock. |
-| III C–D · Roadworks and Water Treatment | Use slag and Settled Grit for drainage aggregate. Fit screens and simple valves into a culvert, settling tank or swappable water filter. | Route runoff into an irrigation reserve or manage a low quarry. Sort fine solids for construction filler. Filters need periodic service. |
-| IV · a completed composite cure | Cure light preforms and install glass, pipe ports and Sensor Modules at the Assembly Bench. | Build modular greenhouse walls and cargo preservation crates. Ship fiber, seed and plant material to remote shops. |
-| V · Water Reclamation | Wet Chemistry Vat and Clarifier separate Washwater, reusable water and Mineral Fines. Ceramic Kiln refits heat-safe troughs and test tiles. | Reuse water in washing or approved irrigation. Test for a visible quality class before routing and service filters from an accessible tray. |
-| VII · Planetary Engineering | Build insulated hydroponic trays from Nacre Alloy, Field Ceramic and Selenite Glass. Add temperature probes and existing Atmosphere Controller service. | Grow ordinary crops in a verified habitat. Closed-loop trays use marked water and nutrient buffers. Shelter and air reserves take priority over crop work. |
-| VIII · Civilization Projects | Combine Environment Stations, ceramics and field fixtures into staged district service modules. | Expand terraformed settlements in small surveyed cells. Keep heat, water, crop output and freight requirements visible at the Nexus site dashboard. |
+| II · Electrical (implemented) | Electric Pump, Water Pipe and Water Storage Tank | Collect water, manage connected boiler supply and see actual tank volume. |
+| III D · Factory Networks and Robotics | Farm Module, powered Robot Dock, seed buffer and marked vanilla plots | Plant, harvest, replant and route real crop stock to an inventory. Vanilla growth, water and planted seeds still matter. |
+| IV–V · Environmental progress | Compact pressure or climate module where required by a vehicle or science site; later closed coolant and recovery loops | Service specialty equipment and keep water or coolant in an isolated reusable supply. |
+| VII · Orbital and Planetary | Environmental controls and compatible locally grown stock | Grow useful material inside a working habitat with light and water. Shelter budgets remain primary. |
 
 ## Rail and marine products
 
-| Age | Build or manufacture | What players can operate |
-| --- | --- | --- |
-| III C–D · Yard Logistics | Press rail strips, shape axle sets and assemble sleepers, switches and cargo drawbars. Steel, Basic Circuit and probes make a block signal and hands-off interlock. | Start with a manual yard shuttle. Add a controller only after the loaded route and boarding, braking, and recovery are usable. A yard marks the occupied segment and reserved berth. |
-| III C–D · Yard Logistics | Make a covered crate wagon, tank wagon or dump wagon at the Vehicle Works. A pallet exchanger uses stock buffers, actuators and a filter. | Exchange an authorized cargo tally at a berth, haul approved liquid, or unload aggregate to a controlled chute. Train length and unloading area differ by load. |
-| III C · Shore Services | Seal Hull Panels with resin-treated fiber and copper fittings. Lathe makes mooring hardware and the Press forms decking and tank fittings. | Build dock ramps, lock gates, floating markers and sealed freight pallets. Open a lock only when a permitted berth or chamber is free. |
-| III C–D · Shore Services and Water Treatment | Combine marine probe, pressure-safe pump, filter and crate buffer with the Workboat or a fixed shore mount. | Dredge marked silt to improve a shallow channel or sample a treatment site. Sort recoverable material at a quay. Full filters and waste buffers pause the job. |
-| VII · Surface Operations and a supplied station | Combine Nacre Alloy, pressure collars and route adapters into a cold-site track and sealed dock. | Carry habitat spares between off-world sites using an earlier freight controller. Reserve crew refuge and protect a minimum service buffer. |
+Deferred design space. If future playtests find a real transport problem remaining after road vehicles, pipes and spacecraft, prove one local rail or marine role. Keep the work optional and reuse the existing cargo and service contracts. [Vehicle families](vehicle-families.md)
 
 ## Small-batch goods
 
-| Age | Station and inputs | Product and reason to make it |
+| Age | Representative goods | Reason |
 | --- | --- | --- |
-| II · Electrical Instrumentation | Phase A uses Workshop tooling for Copper Wire and Ceramic Insulators. The Wire Mill draws wire in volume and the Electronics Workbench assembles Basic Circuits. | Build a local circuit for the Electric Press. Rechargeable work lights and field meters support field maintenance. |
-| III A · Materials and Foundry | Mechanical Press and Assembly Bench, steel or iron stock, reusable die and fasteners | Stackable steel crates, work stairs, safety rails, ventilation grilles and bridge fittings. Shared patterns reduce repeated crafting. |
-| IV · Flight Materials | Layup Table and Autoclave, resin, fiber and ceramic tiles | Lightweight shelter panels, insulated crates, launch pad markings and replaceable fairings. |
-| V · Field Materials | Ceramic Kiln and Press, Field Ceramic, seals and lens stock | Inspection ports, replaceable heat liners and workshop fume hoods. Retrofit a working machine instead of replacing its controller. |
-| VI · Precision Fabrication | Nanofabricator, verified field parts and earlier frames | Calibrated jigs, low-wear pump impellers and interchangeable tips for robot or hand tools. |
-| VII · Extraterrestrial Materials | Field Furnace and Assembly Bench, Selenite Glass, Nacre Alloy and seals | Pressure windows, modular crew lockers, reflector panels and return cargo sleeves. Local production saves payload space. |
-| VIII · Phase Engineering | Resonator and Assembly Bench, Prism optics, lattice offcuts and controls | Alignment beacons, field-safe instrument cases and short-range service panels for existing routes. |
+| II · Electrical (implemented) | Iron Casing, Copper Panel, Metal Grating, Ash Aggregate and Industrial Flooring | Build visually readable workshops using plate stock and existing waste products. |
+| III · Mechanized | Steel service plates, safety rails, crates and workshop lighting | Make working factory floors easy to read. Avoid a sprawling architectural catalog. |
+| IV · Aerospace | Replaceable fairings, launch pad markings and insulated equipment shells | Make servicing and routed flight zones legible. |
+| V–VIII · Later science | Replaceable heat liners, pressure windows, worksite probes and field fixtures | Distinguish and service existing hardware or solve one defined environmental problem. |
 
 [Content catalog](../CONTENT_CATALOG.md) · [Industry](../systems/industry.md) · [Vehicle families](vehicle-families.md)

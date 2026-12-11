@@ -2,7 +2,7 @@
 
 **Status** — Proposed. Lunar glass, Prism Crystal and earlier field hardware support the first installation. Resonant fields and stellar services are fictional.
 
-The player builds dependable links between specialized sites. The core loop is fabricate field hardware, build a route, test real transfers, use the resulting infrastructure to grow an industrial network, and choose new engineering projects. The Exora Nexus begins with a surface installation on the Moon and an Overworld factory, then adds other planets and services. A space station, Dyson project, or larger construction project can make the network larger after the infrastructure is operating.
+The player makes and controls exotic fields, then builds dependable links between specialized sites. A Field Lattice supports phase transport and metered interdimensional services. Matter manipulation starts with explicit, bounded recovery or fabrication recipes whose feedstock and energy are visible. The core loop is fabricate field hardware, build a route, test real transfers, use the resulting infrastructure to grow an industrial network, and choose new engineering projects. The Exora Nexus begins with a surface installation on the Moon and an Overworld factory, then adds other planets and services. A space station, Dyson project, or larger construction project can make the network larger after the infrastructure is operating.
 
 ## Progression
 
@@ -40,9 +40,9 @@ Assemble Nexus Coordinators from Field Lattices, Industrial Controllers, Quantum
 - One Nexus node sent a permitted work order to a linked site. The remote node accepted it and returned a completion receipt for the actual destination job.
 - The scheduler moved a separate physical cargo manifest through the same phase corridor and acknowledged unload once. Manufactured freight adapters, a basic coordinator queue and job templates provide this service without a technology unlock. Equip the freight adapter with a Control Module and Seal Kit and connect authorized stock at each end. An initial work order can ask the receiving node to run a metered Field Furnace batch from staged inputs. Further console and server upgrades expand scheduling.
 
-A solo player can stage the source reserve while the Moon is loaded, commit a flight or Gate trip, then run the imported test load after the Overworld loads. The same route ties the evidence together. A remote order or shipment can wait until its owner travels to the receiving site. Reserved energy, stock and job state persist separately. A staffed pair may perform live concurrent transfer while both sites are loaded. Timing requirements use active-operation intervals with clearly shown progress. Break a port or exhaust a reserve and the current test pauses or resets, with unused energy closed out .
+A solo player can stage the source reserve while the Moon is loaded, commit a flight or Gate trip, then run the imported test load after the Overworld loads. The same route ties the evidence together. A remote order or shipment can wait until its owner travels to the receiving site. Reserved energy, stock and job state persist separately. A staffed pair may perform live concurrent transfer while both sites are loaded. Timing requirements use active-operation intervals with clearly shown progress. Break a port or exhaust a reserve and the current test pauses or resets, with unused energy closed out.
 
-Both endpoints remain usable factory sites. Add alternate routes and larger projects as materials, capacity and site conditions allow.
+Both endpoints remain usable factory sites. The first Nexus closes a repeatable loop between independently useful sites. Its commissioning checks describe service behavior and never unlock other recipes. Add routes or large engineering experiments after the useful links work. Realm-scale construction and population systems are outside the core campaign.
 
 The electrical buffer and the Gate's Field Cell use separate media. Level VII wraps export and receiver storage in inspectable, rated sections that keep local use and committed deliveries separate. Higher-rate exports require matching ports at both sites. [Electrical storage architecture](../systems/energy-storage.md)
 
@@ -56,7 +56,7 @@ The electrical buffer and the Gate's Field Cell use separate media. Level VII wr
 | Unloaded and changing sites | Background jobs do not keep worlds loaded. A route using the stored export reserve can wait for ordinary destination loading. A committed player trip may use the explicit landing transition. Decommission a route to stop new work and safely settle reserved cargo and energy. |
 | Site controls | Industrial Controllers manage stop, resume, buffer minima, and per-destination limits. A status panel reports the first unmet condition, including missing permission, blocked arrival, invalid pressure, dark collector, depleted buffer, or unavailable port. |
 
-## Civilization projects
+## Optional engineering projects
 
 | Specialization | Construction and gameplay payoff |
 | --- | --- |

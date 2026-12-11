@@ -17,7 +17,7 @@ Worlds reports state and surface profiles to other modules. Each consumer decide
 
 ## The first off-world destination
 
-The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a physically rated suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-5--first-lunar-round-trip) · [Lunar industry](../ages/07-orbital-and-planetary.md)
+The Moon is accessible in Aerospace using a Survey Rocket and Pressurized Lander made with pre-Atomic stock. The first expedition has air, charge, a physically rated suit and a separate return allocation. The lander provides a safe cabin. Orbital adds Pressure Hull, Airlocks, an Atmosphere Controller and the Field Furnace at the same site. [First sortie](../ages/04-aerospace.md#iv-d--first-lunar-round-trip) · [Lunar industry](../ages/07-orbital-and-planetary.md)
 
 | Resource or block | Acquisition or prerequisite | Gameplay uses |
 | --- | --- | --- |
@@ -43,12 +43,14 @@ A protected settlement is the smallest example of planetary engineering. Planeta
 
 Test the first landing and safe habitat from prior-age items, losing and restoring service, relog at airlock transition, chunk unload and shape changes, protected players outside a deactivated enclosure, and receiving supplies when the local manufacturing chain is full. Check that waiting, protected return, and bounded recovery work under failure. [Aerospace](aerospace.md) · [Frontiers](frontiers.md)
 
-## Resource routes and settlement services
+## Resource routes and outpost services
 
 Cinder's heat and exposure, Nacre's cold endurance and Prism's field interference each require a physically rated fitted suit, a rated vehicle and a viable return leg. Each starter beacon has an accessible deposit and can be visited repeatedly. Later branches add the Talus Belt and Tessera. A surveyed arrival marker exposes local hazards and nearby expected materials before dispatch. [Expedition order](../PROGRESSION.md#expedition-order)
 
-Environmental services operate within surveyed, bounded districts. An irrigation or treatment plant meters available water. A Terraforming Array consumes supplied water and electrical service to condition a zone. Its Environment Station reports which blocks receive coverage and whether the refuge still has reserves. Settlement orders request useful power, shelter stock, food and parts through registered receivers. They reward continued service with capacity and access to larger staged projects.
+Environmental services operate within surveyed, bounded districts. An irrigation or treatment plant meters available water. A Terraforming Array consumes supplied water and electrical service to condition a zone. Its Environment Station reports which blocks receive coverage and whether the refuge still has reserves. Optional construction uses specific physical deliveries of power, air, water and parts. It needs neither civilian populations nor a managed economy. Add larger projects only when a small useful volume is already reliable.
 
-## Optional deposits and site surveying
+## Encounters and optional deposits
+
+Begin with one distinct optional encounter per supported environment, such as a Cinder ember crawler attracted to vent shelves or a Prism echo grazer that reacts visibly to active fields. Use original silhouettes, environmental behavior and escape alternatives. Protected arrivals and required specimens stay accessible on peaceful settings. No core material depends on a mob drop. A destination profile can offer a survey route, shelter or research equipment instead of a fight. [Fictional combat](combat.md)
 
 The [destination catalog](../catalog/destinations.md) identifies optional surface and underground deposits, processing options and useful reasons to revisit each body. Keep guaranteed first specimens independent of optional survey outcomes. Environmental snapshots are advisory until a receiver, suit or site confirms its real operating conditions. A survey returns a locator and service forecast from observations, with distinct records for the landing route and each elective exploration result.

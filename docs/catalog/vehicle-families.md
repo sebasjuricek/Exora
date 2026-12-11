@@ -1,67 +1,71 @@
 # Vehicle families and configurations
 
-All entries are proposed. The Survey Plane and Survey Rocket serve the Aerospace path. Other families support optional transport, service, or scenario branches. Each variant uses an authored model. A service facility previews the bill of materials, compatible parts, crew and cargo space, range at the selected load and the required berth. Start with the base chassis recipe and add the listed fittings at its assembly facility. Paint, trim and decals use a cosmetic slot.
+All models in this catalog are proposed. Each assembly facility shows compatible parts, seats, cargo, range at the selected load and clearance. One vehicle identity retains its fitted parts, charge and fuel across use, parking, paint and towing. The starter collection appears before expanding the catalog. Conventional cars remain desirable as later ages add flight, space and field equipment. [Vehicle system](../systems/vehicles.md)
 
 ## Mechanized fleets
 
-**Common builds.** The Power Lathe cuts Steel Rods into axles and hubs. The foundry and press line make sheet, wheel rims, tank panels and track plates. The Assembly Bench uses shafts, Linear Actuators, Wound Coils and controls for drives, suspension and payload fittings. In Phase C a Vehicle Works combines the result on a cleared Loading Bay. Charge a compatible pack at a capped Charge Bay or refill a reusable Motor Cartridge with Motor Fuel at the Fuel Service Port. Check height, terrain and towing limits with the payload attached. Phase D can automate approved cargo and berth actions after manual delivery works. [Vehicle system](../systems/vehicles.md)
+### The first three
 
-| Vehicle family | Model | Additional build | Configuration and work |
+All three use the **Vehicle Works** and an adjacent clear footprint. Steel and an interchangeable drivetrain family keep their recipes approachable. Phase III-C builds these first, tests their actual handling and service loops, then adds the rest of the collection from shared tooling. [Mechanized and Applied Technology](../ages/03-mechanized.md)
+
+| Model | Role and silhouette | Shared build and differentiator | Why drive it |
 | --- | --- | --- | --- |
-| Automobiles · Mobility | Runabout | Light steel frame, two axle sets, compact electric drive | One passenger or a small service rack. A Level I pack supports a reduced-range shop loop; a Level II traction pack supports a longer loaded route. |
-| Automobiles · Mobility | Utility Wagon | Extended frame, suspension kit, Motor Cartridge drive | Bench seat or enclosed parts rack. Rough-road tires trade range for traction. |
-| Automobiles · Mobility | Facet electric pickup | Reinforced frame, battery tray, towing coupler and cargo bed | Original angular electric pickup with bright metal panels, wedge profile, and a Level II tray. Choose a covered bed, charger socket or tow hitch. Heavy payload and grades reduce range. [Identity policy](../DEPENDENCIES.md#proposed-valkron-integration-and-vehicle-identity) |
-| Trucks · Mobility | Flatbed | Truck chassis, load rails and locking crate bed | Pallet rack or prefab cradle. Fast yard loading with room for fewer passengers. |
-| Trucks · fluid handling | Tanker | Sealed tank panels, valve block and approved fluid port | Fit a water or process tank. A wash cycle separates incompatible cargo. |
-| Trucks · loaded tow test | Recovery Truck | Reinforced chassis, actuator winch and service rack | Tow a parked, authorized vehicle or carry a field battery. Heavy towing slows steep climbs. |
-| Heavy machinery · Mobility | Excavator | Tracked chassis, swing bearing and actuator boom | Bucket for overburden, grab for pallets, or a survey head. Operates within a marked cut and needs a nearby dump bay. |
-| Heavy machinery · Mobility | Wheel Loader | Articulated chassis, quick coupler and loader arms | Bucket, fork or grader blade. Fast on prepared ground with lower reach than the excavator. |
-| Heavy machinery · a completed pad lift | Crawler Crane | Track plates, steel boom, counterweight block and hoist | Set outriggers at a registered worksite. Lift reserved modules to a marked footprint. Longer reach reduces rated payload. |
-| Rail · Yard Logistics | Battery Shunter | Steel bogies, coupler, Wound Coils and battery tray | Low-speed switching and short runs on high-use yard track. |
-| Rail · Yard Logistics | Freight Engine | Steel bogies, steel cab and fictional Motor Cartridge drive | Pull longer consists with crate, tank or aggregate wagons. Long consists need more berth length and reserve. |
-| Rail · Yard Logistics and a verified route | Maintenance Railcar | Powered bogies, probe and actuator service rack | Carry rail and signal spares. Inspect track state from a scheduled service stop. |
-| Marine · Shore Services | Survey Skiff | Buoyancy panels, sealed drive mount and depth probe | Light passenger or map rack. Maps shallow rivers with little payload. |
-| Marine · Shore Services | Workboat | Sealed hull, pump mount and steel tow fitting | Fit a silt collector, sampling boom or recovery hook. A full buffer or shallow channel stops the job. |
-| Marine · Shore Services with a supplied berth | Cargo Barge | Wide buoyant deck, sealed crate rails and low-speed drive | Exchange bulk aggregate or sealed tanks at a Mooring Port. Slow and deep-draft under load. |
+| **Juniper Hatchback** | Economy passenger compact with a rounded five-door body, inset rectangular lamps and upright rear glass. | Light steel frame, compact Motor Fuel drive, common axles and rubber tires. Optional electric fitting once the shared tray works. | Low running cost, two player seats, a small trunk and easy turns. Limited acceleration and off-road traction. |
+| **Facet** | Electric utility pickup with a clipped nose, stepped cab, faceted side panels and an open or covered cargo bed. | Reinforced frame, industrial motor, Level II traction pack tray and cargo rails. | Good towing launch, useful bed and distinctive look. Grades or heavy trailers reduce return range. |
+| **Relay Cabover** | Commercial flatbed with an upright forward cab, exposed chassis behind it and short loading deck. | Truck frame, high-torque Motor Fuel drive, locking bed rails and heavy tires. | Hauls more than the Facet and loads easily at a depot. Seats two, corners slowly and uses more fuel loaded. |
 
-Build track at the Press and Assembly Bench from steel strips, sleepers and couplers. A Yard Controller uses a Basic Circuit and switches from the existing routing line. Test clear track and braking margin before dispatch. A Mooring Port uses treated wood, steel fittings and an authorized cargo interface. Manufacture sealed hull seams from resin-treated fiber and copper fittings. Offer an electric short-range drive and cartridge options where the hull has a compatible mounting.
+### Collectible road cars
+
+Use the same driven entity and role profiles. Established sports car, executive saloon and luxury off-road categories inform proportion and character, with original body panels, glazing, lights, grille motifs, trim, sound and names. Maintain asset provenance. The Facet belongs to the recognizable angular electric pickup category and has its own proportions, fascia and cab plan. Paint, wheel style and one or two compatible options are enough for ownership and collecting. Cosmetic work leaves the underlying stats unchanged; rated tires or a tow point carry the stated tradeoff.
+
+| Model | Category | Distinct model and assembly choice | Handling and reason to own it |
+| --- | --- | --- | --- |
+| **Halcyon Grand** | Luxury sedan | Long four-door profile with a stepped rear deck, stacked horizontal lamps and adjustable touring suspension. | Four seats, steady cruising and a smooth ride. Less nimble than the Juniper. |
+| **Kestrel RS** | Sports coupe | Compact fastback with rounded quarter panels and a separate lower intake. Tuned Motor Fuel drive and balanced axle kit. | Agile, easy to recover from a slide, seats two. Small trunk and modest top speed among performance cars. |
+| **Aureline S** | Supercar | Low mid-cabin profile with split flying buttresses and swept side intakes. Lightweight panels and a precision gearbox. | Fast acceleration and high paved-road pace. Stiff setup and limited rough-ground grip. |
+| **Vanta R** | Hypercar | Long-tail double canopy, flat front winglets and recessed tail lamps. Precision Hybrid Drivetrain and lightweight body fittings from the same age's line. | Strong launch and high speed under good traction. Increased servicing and reserve demand; poor cargo and rough-terrain utility. |
+| **Flint Trek** | Off-road SUV | Tall three-box body, short ends, external spare carrier and split square lamps. Reinforced suspension and terrain tires. | Climbs and crosses uneven ground confidently. Heavier steering and lower paved-road speed. |
+| **Aster Court** | Luxury SUV | Upright long cabin with stepped beltline, wide slab door skins and a blade-shaped grille. Four-seat comfort package and tuned all-terrain suspension. | Passenger and light expedition loadout with good visibility. Larger turning circle, higher cost and less rock clearance than the Flint. |
+
+### Commercial and construction
+
+Two primary commercial chassis suffice at first. Offer only modules with a clear role. The **Relay Cabover** prioritizes boxed stock and yard maneuvering. The **Breakwater Service Truck** uses a longer Motor Fuel chassis, reinforced mounts and low-gear drive. Choose a rated tank, supply body or recovery winch on that one frame instead of adding three nearly identical truck models. A tanker carries a single declared compatible grade in its own tank with exact transfer accounting.
+
+| Model | Build | Useful work and limit |
+| --- | --- | --- |
+| **Pioneer Loader** | Relay-derived wheeled base, fork or bucket coupler and Linear Actuators. | Moves pallets and loose stock between authorized staging points. Useful on prepared ground; output blockage holds loads safely. |
+| **Terrace Excavator** | Dedicated low-speed tracks, steel boom and reinforced actuator group. | Shapes a player-authorized quarry footprint in loaded chunks or moves aggregated stock into an adjacent dump buffer. Uses explicit permissions; does not generate ore or probe arbitrary chunks. |
+
+Postpone a crawler crane, extensive rail and marine catalogs, remote vehicle fleets and road networks. A later niche depends on a tested player problem. Side roads and clear yards start as ordinary Minecraft terrain, with optional Asphalt from refinery Bitumen and marked cargo or service pads for convenience.
 
 ## Aerospace and Orbital fleets
 
-The Flight Hangar uses composites, airframes and shared sensors. Curing Autoclaves make lightweight or heat-rated panels from the same preforms. The Power Lathe machines rotor hubs and mount fittings. The Assembly Bench makes payload couplers, reserve trays and service kits. Module weight and power draw are visible before fitting.
+Aircraft share the Hangar, compatible fabrication families and flight data. The baseline flight architecture covers three movement classes: propeller fixed-wing, rotorcraft and jets. Rocket transit is a separate mission layer. The Hangar builds and services equipment; registered airports, specialized runway blocks and prior logged flights are unnecessary. Airfields and larger pads can be useful where a heavier aircraft's actual clearance calls for one. [Aerospace systems](../systems/aerospace.md)
 
-| Vehicle family | Model | Additional build | Configuration and work |
-| --- | --- | --- | --- |
-| Fixed wing · Flight Systems | Survey Plane | Aircraft Frame, Flight Drive, Sensor Module and Level III Flight Battery | Survey pod and spare pack compete for carry room. Service the original airframe after the trial. |
-| Fixed wing · Air Freight | Cargo Plane | Reinforced floor, loading ramp and Cargo Pod rails | Select crate rack or temperature-controlled locker. Payload reduces range and raises runway needs. |
-| Fixed wing · recovered trial | Bush Plane | Short composite wing panels and rugged landing kit | Deliver medical or tool supplies to short prepared strips. Gives up heavy freight capacity. |
-| Rotorcraft · utility flight | Utility Helicopter | Shaft gearbox, rotor hub, lightweight frame, Level III Flight Battery | Hover to inspect a tower. Fit a sensor pod or light cargo hook. |
-| Rotorcraft · verified hangar lift | Lift Helicopter | Heavy hub, reinforced frame, cargo coupler and Flight Cartridge drive | Carry one prefabricated module between registered lift pads. Long hovering uses extra reserve. |
-| Rotorcraft · recovered utility flight | Rescue Helicopter | Enclosed cabin, retrieval harness, beacon and spare pack socket | Retrieve consenting players or authorized items at a marked rescue site. Cabin takes cargo space. |
-| Jets · High-Speed Flight | Survey Jet | Heat-rated panels, ceramic-lined drive and Flight Cartridges | Map long survey legs. Needs a clear paved approach and loses low-speed hover control. |
-| Jets · High-Speed Flight and Air Freight | Cargo Jet | Reinforced landing assembly and pressure-rated cargo bay | Fast emergency supply across established airfields. Demands a larger loading apron and fuel budget. |
-| Jets · High-Speed Flight and Range Operations | Fighter Jet | Heat-rated airframe and fictional game payload interface | Pilot a marked range challenge. Fit a range pod or a permitted game payload. Agile with little cargo or endurance. |
-| Rockets · Starter Spaceflight | Survey Rocket | Starter Launch Frame, Pressurized Lander and compatible Launch Charges | Fit Moon and Cinder kits, then the VI Launch Assembly for deep-range refits. Inspect separate propellant, service power, crew and air reserves. |
-| Rockets · VII Scheduled Freight | Cargo Launcher | Launch Assembly, pressure-safe container collar and cargo controller | Trades cabin volume for a large capsule and reserved stock transfer. |
-| Rockets · VII Orbital Fabrication | Crew Shuttle | Launch Assembly, docking collar, habitat section and redundant air tray | Carries more passengers and emergency spares at higher service cost. |
-| Lift cars · Orbital Mobility | Vector Lift Commuter | Nacre frame, composite body, Field Coil, wheels and Level VI pack | Electrically powered road or short hover travel for passengers. Hover reduces range. |
-| Lift cars · Orbital Mobility | Vector Lift Courier | Short frame, lighter reserve and lockable cargo tray | Delivers urgent goods across gaps and road breaks. Low payload ceiling. |
-| Lift cars · Orbital Mobility | Vector Lift Surveyor | Reinforced frame, Lens Stack and probe rack | Inspect registered structures from the air. Sensor and hover draw share the pack. |
-| Lift cars · Orbital Mobility and supplied Shipyard trial | Vector Lift Meridian | Light Nacre frame, composite shell, precision controller, matched Field Coils, retracting wheels and two removable Level VI flight packs | Premium road, hover and powered flight. Fit a survey rack, courier locker or rescue cradle. Customize paint, trim, wheels and light colors. The optional Aurora Lens Pod adds a high-impact visual range effect. |
-
-Use an original wedge body and original art for the Vector Lift. Assemble at the Flight Hangar using Nacre Alloy, composites, Field Coils and Level VI flight packs. The Orbital Shipyard adds larger hulls and payload docks. The atmospheric Fighter Jet and the optional range equipment below use the same vehicle interface.
+| Model | Category and first materials | Distinct flight or collection role |
+| --- | --- | --- |
+| **Survey Plane** | IV electric propeller starter. Aircraft Frame, Flight Drive, controls, sensor and Level III Flight Battery. | Accessible two-seat flight, optional survey sample, room for a spare battery or probe rack. Its reserve warns and supports a descent. |
+| **Reedwing** | IV bush propeller plane. Reinforced low-speed kit and Flight Fuel drive option. | Shorter safe approach and a sturdy gear set for rough fields. Less speed and payload than the Survey Plane's larger relatives. |
+| **Tern Utility** | IV civilian helicopter. Rotor Hub, compact airframe, controls, Level III Flight Battery or compatible Flight Fuel drive. | Point landings, tower inspection and a light sling or passenger fit. Hover draws more reserve than forward travel. |
+| **Cirrusline** | IV private jet. Lightweight panels, heat-rated jet drive, controls, rated Flight Fuel tank. | Fast travel for a small group and a distinct cabin finish. Clear approach needed, with little freight room. |
+| **Cloudbridge Airliner** | IV commercial passenger aircraft. Reinforced floor, heat-rated drive, multi-seat cabin and Flight Fuel service. | Carry players on longer routes. No NPC administration or fares. More space for takeoff and higher cost than the private jet. |
+| **Cairn Freighter** | IV cargo aircraft. Reinforced floor, cargo rails and large Flight Fuel tank. | Hauls crates from one real inventory to another. Load weight limits runway flexibility, climb and endurance. |
+| **Survey Drone** | IV light electric rotorcraft. Drone Dock, small Level III pack, sensor and controller. | Site observation or small supply run over loaded waypoints. Returns to recharge and export observations. |
+| **Survey Rocket and Pressurized Lander** | IV lunar program. Launch Propellant, Starter Launch Frame, Level III service pack, seals and controls. | Take a protected first Moon round trip. Keep return propellant, pad FE and air separate. Fit Cinder and later deep-range kits on the same reusable craft. |
+| **Cargo Launcher** | VII freight configuration with a deep-range Launch Assembly and pressure-safe cargo collar. | Resupply an established destination. Trades cabin volume for freight. |
+| **Crew Shuttle** | VII orbital configuration with a Docking Collar, pressurized cabin and backup air tray. | Carries additional crew and emergency spares. Consumes more service capacity. |
+| **Vector Lift Meridian** | VII signature road, hover and atmospheric-flight build. Nacre frame, composites, Field Coils, retracting wheels and matched Level VI packs. | Switch mobility modes at service points, fit a light survey rack or locker and customize paint and wheels. A distinct changing mode earns the project, with no conventional car tier ladder. |
 
 ## Fictional range vehicles and payloads
 
-All configurations rely on the optional range branch in [Combat](../systems/combat.md). Phase E adds a Range Console, fitted manual controls, game effect stock, and a marked practice site. Build with the existing mechanized parts line. Larger payload fixtures compete with the space, power budget, or handling margin that civilian parts would use.
+The optional [field system](../systems/combat.md) uses original game parts, eligible sites and bounded effects. Support one verified tracked build and one compatible aircraft before expanding the range set. The same yards, clearance and recovery rules apply to all equipped hulls.
 
-| Vehicle or product | First age and parts | Player control and use |
+| Model or item | In-game build | Operation and use |
 | --- | --- | --- |
-| Scout Tank | III. Tracked chassis, armor plates, actuator drive, Range Console interface and one compatible turret fixture at the Vehicle Works. | Drive, brake and steer; traverse a game turret and operate an authorized marker, charge or missile fixture. Load and service at a bay. |
-| Shield Tank | III. Shared tracked chassis with a shield fixture and greater reserve allowance. | Support marked scenario objectives with a brief game shield. More weight and reserve demand reduce hauling range. |
-| Recovery Tank | III. Shared tracked chassis, reinforced tow point and service tray. | Recover an authorized disabled hull or range prop. Keeps the tracked transport role when effects are disabled. |
-| Marker Bomb and Signal Missile | III. Data-defined game effect payloads using the Range Bench fixture and authorized compatible fittings. | Confirm a bounded zone effect or marked target action. Practice presets apply light, score or shield effects. Optional server modes can enable other game effects on allowed targets. |
-| Attack helicopters · light attack, escort, heavy attack | IV. Reinforced cabin, rotor parts and interchangeable game payload pods at the Hangar. | Fly a marked course. An extra fixture or heavy payload limits usefulness for cargo and costs endurance. |
-| Fighter aircraft · trainer, fighter, fleet fighter | IV. Heat-rated panels, flight drive and approved game payload interface. A fleet model can use a rugged landing kit. | Fly timed courses or optional scenario events. A trainer favors handling, a fighter favors agility, and a fleet fit favors shorter approaches. |
+| **Scout Tank** | III tracked chassis, composite-free steel panels, standard controls and game mount. | Drive, steer, brake and traverse a turret from the assigned crew seat. Select a compatible bounded range effect. Fit a shield or recovery tray as optional roles on the same hull. |
+| **Marker Bomb** and **Signal Missile** | III authored game payload cards and compatible mount slots. | Apply a brief Minecraft zone or tagged-target effect under active range rules. An inert practice profile is the default. |
+| **Peregrine Fighter** | IV heat-rated lightweight jet with elective range socket. | Agile course runs, an optional marked-target effect and little freight room. |
+| **Bastion Rotorcraft** | IV cooled rotor drive, reinforced shell and optional support pod. | Hover along a marked practice course and apply an authorized marker or shield effect. Reduced range when fitted. |
+| **Nightjar Bomber** | IV larger reinforced airframe, Flight Fuel drive and elective range bay. | Carry virtual marker payloads through a practice event. Its larger nominal handling envelope comes from the cargo class. Default effects preserve terrain. |
 
-The server validates loaded boundary, owner, seat, stock, and active scenario on each action. Temporary game markers expire after leaving the range, losing authorization or cancellation. Scenario modes and protected targets stay configurable. Civilian parts and campaign routes still work when range content is disabled. [Vehicle system](../systems/vehicles.md) · [Aerospace](../systems/aerospace.md)
+A range fitting needs an eligible site, operator, loaded boundary, stock and server policy when it is used. Flight, driving, service, and campaign access are independent of the range settings. Later fictional shields and visual beam events should change the scenario's available effects without introducing new copies of the flight or vehicle framework.
