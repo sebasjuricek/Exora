@@ -58,10 +58,12 @@ A stranded pilot can use a clearly marked recovery service at the Lander or Supp
 
 ## Additional equipment
 
+Build optional infrastructure only where it serves the expedition: one receiving berth, one power buffer and one local production line are enough for an initial outpost. Introduce survey drones and remote service after landing, shelter and return work independently.
+
 | Application | What the player builds |
 | --- | --- |
 | **Orbital Surveying** | Fit Lens Stacks, a Control Module, and charged batteries into a Survey Satellite. The Flight Console uses its pass windows to reveal orbit transfer routes and scan asteroid targets. A Station Hub with Pressure Hull, an Airlock, a Docking Collar, and arrays becomes a pressurized transfer point. The first transfer brings a pressurized starter cabin and its reserve from a prior surveyed site. |
-| **Asteroid Prospecting** | A verified satellite survey reveals a route to the **Talus Belt**. Bring a Survey Instrument and portable shelter to an anchored transit point. Hand-mine nickel-bearing stone or deploy a powered Mining Head built from Steel, a Linear Actuator, and a Sensor Module. Bolt its ore buffer to a surveyed outcrop and configure the working face and stock limit. It stops if its buffer is full, the surveyed deposit is depleted, or the equipment has lost its anchor. Process it in the Field Furnace to recover **Nickel Concentrate**. An Industrial Furnace combines the concentrate with Steel to make **Nickel Alloy**, a durable substitute in heavy drive housings and cold-zone machine casings. |
+| **Asteroid Prospecting** | A satellite survey helps locate safe approaches to the **Talus Belt**. Bring a Survey Instrument and portable shelter to an anchored transit point. Hand-mine exposed nickel-bearing stone or use an approved expedition profile from a supplied site. The latter draws from an enduring regional resource at a capped rate. There is no ground path or forced chunk loading. Process it in the Field Furnace to recover **Nickel Concentrate**. An Industrial Furnace combines the concentrate with Steel to make **Nickel Alloy**, a durable substitute in heavy drive housings and cold-zone machine casings. |
 | **Scheduled Freight** | Pair Supply Beacons, build a Cargo Capsule from pressure-safe framing and a cargo module, and configure cargo reserves and landing schedules. A request fills only the available receiving quota. Freight frees players to keep one base supplied while operating another. |
 | **Surface Operations** | Assemble a Cargo Rover at the Flight Hangar from a vehicle frame, Linear Actuators, Steel, and Flight Batteries. Fit Survey or Cargo Modules. A Dock charges it and gives robots a bounded extraction or stocking area. |
 | **Orbital Fabrication** | Install an Orbital Fabricator on a supplied Station Hub. Use earlier Control Modules and ceramic heat equipment to make correctly shaped lightweight frames and large station panels from transported metal or asteroid ore. An Orbital Shipyard assembles modular spacecraft from those panels, surveyed route data, hab modules, drive assemblies, and cargo frames. |
@@ -72,6 +74,8 @@ In orbit, dock a Station Hub to the registered rendezvous marker and use indepen
 The industrial expedition reuses VI precision fabrication, IV launch hardware and hangars, Flight Batteries and control electronics, III routes and actuators, and II circuits. A possible long-lived layout keeps high-volume Steel and circuits in the Overworld, builds pressure and optical products on the Moon, and adds orbital stages for heavy cargo and deep-space plans.
 
 Orbital Mobility adds the **Vector Lift** family after Nacre Alloy and a powered berth trial. Commuter, courier and survey variants use the same rechargeable flight system and original road-to-hover chassis. The craft stays useful for short work between habitats, while spacecraft handle the interplanetary leg. [Configurations and manufacturing](../catalog/07-orbital-and-planetary.md#deep-routes-and-local-mobility)
+
+An orbital outpost offers one new capability at a time: serviceable pressure volumes, low-gravity fabrication, deep-range craft and opt-in remote access to a local stock network. Register a short list of addressable facilities. Remote readouts reveal loaded state and queued orders; they do not promise a global instantaneous inventory. [Digital storage](../systems/digital-storage.md)
 
 ## Signature Orbital projects
 

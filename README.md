@@ -14,7 +14,7 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Electrical Phase F.** Buffer boiler water, place local status lights, and put Ash and Tailings to work in industrial construction. Machine panels show port roles, operating conditions and live readings. [Workshop utilities and operating tradeoffs](docs/ages/02-electrical.md#phase-f-workshop-utilities)
 
-**Design previews.** Proposed Age III turns a steel and actuator line into a factory with industrial power, typed fuels, road vehicles, specialized robots and optional field systems. Its processing and service facilities grow into Aerospace and the later ages. [Age III design](docs/ages/03-mechanized.md) · [Energy storage levels](docs/systems/energy-storage.md) · [Visual language by age](docs/systems/visual-language.md) · [Technical references](docs/TECHNICAL_REFERENCES.md)
+**Design previews.** Proposed Age III connects steel production, a petroleum refinery, car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Development
 
@@ -30,6 +30,8 @@ Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat
 GitHub Actions builds and tests the mod. The installable JAR is in build/libs. For a dedicated smoke launch, use the runServer task and review Minecraft's EULA if prompted.
 
 ## Project documents
+
+Start with the [design guide](docs/README.md) for a map of the age specs, shared systems, catalogs and development notes.
 
 - [Vision](docs/VISION.md), [decisions](docs/DECISIONS.md), and [game design](docs/GAME_DESIGN.md)
 - [Architecture](docs/ARCHITECTURE.md), [machine interactions](docs/systems/machine-interaction.md), [system specifications](docs/systems/README.md), and [dependency evaluation](docs/DEPENDENCIES.md)

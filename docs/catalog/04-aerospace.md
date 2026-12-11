@@ -1,70 +1,28 @@
 # Age IV · Aerospace content
 
-New entries are proposed. Earlier parts, machines and supplies are listed where they support the manufacturing route. Operating requirements describe actual equipment and resources.
+**Status: Proposed**, except where reusing earlier assets or processes. [Phase order](../ages/04-aerospace.md)
 
-## Materials, components, and evidence
-
-| Content | System | Status | Dependency, result, or use |
+| Phase | Build or supply | Manufacturing and service | What the player can do |
 | --- | --- | --- | --- |
-| Steel Rod, Steel Frame, and Linear Actuator | Industry | Reuse | The lathe and Assembly Bench provide mechanical parts for the hangar, airframes, equipment support, and drives. |
-| Pressed Plate and Workshop Shaft Assembly | Industry | Reuse | Panels, casings, repair supplies, and drive shafts. |
-| Fired Ceramic Tile, Basic Circuit, Copper Wire, and Insulated Cable | Materials | Reuse | Chamber liner, electronics substrates, conductors, and cable for instrument and charger construction. |
-| Resin Binder | Materials | Proposed · Path | Combine water with a slimeball or dried kelp in the Composite Layup Table. Existing Mixing Vat supports the same output in bulk. |
-| Composite Preform | Industry | Proposed · Path | Layer wool or string with Resin Binder in the Composite Layup Table. The autoclave cures the shared preform into a structural panel. |
-| Composite Panel | Materials | Proposed · Path | Cure Composite Preforms with an electric chamber heater. Use in frames, hangars, suit shells, and instrument housings. |
-| Sensor Module | Computing | Proposed · Path | Calibrated Sensor Bench job uses Glass, Redstone, Copper Wire, and Fired Ceramic Tile. Supplies aircraft, diagnostics, drones, and scientific instruments. |
-| Control Module | Computing | Proposed · Path | Assembly Bench combines a Basic Circuit, Copper Wire, and Steel Rod. Supplies aircraft, programmable equipment, and advanced instruments. |
-| Battery Cells | Energy | Reuse · II/III and proposed Level III | Existing cells serve their compatible devices. Fabricate empty Level III cores from prior contact hardware, lightweight insulation and monitored separators. [Storage ratings](../systems/energy-storage.md) |
-| Aircraft Frame | Vehicles | Proposed · Path | Assembly Bench combines Composite Panels, Steel Rods, and a Steel Frame. Shared fuselage and landing support for aircraft variants. |
-| Flight Drive | Vehicles | Proposed · Path | Assembly Bench combines an actuator, shaft assembly, Copper Wire, and Steel Frame. Reusable aircraft propulsion and later service replacement. |
-| Flight Battery | Energy | Proposed · Path | Level III application pack with matching cells, lightweight enclosure and monitored aircraft contacts. Charge at a rated Charge Bay. |
-| Service Kit | Equipment | Proposed · Support | Pressed Plate, wool, and simple tools. Clears compatible routine wear on aircraft, drones, and suit fittings. |
-| Flight Telemetry | Science | Proposed · Path | Flight and recovery readings for route planning and instrument diagnostics. |
+| IV-A | Resin Binder and Composite Preform | Layup Table combines common fiber with binder from Petrochemical Feedstock. A small water and plant/slime batch is an optional fallback. Existing Mixing Vat scales binder. | Prepare standard and heat-rated panels from a shared preform. |
+| IV-A | Composite Panel and Curing Autoclave | Electric heater, Steel Frames, Fired Ceramic Tiles, chamber controller, existing Item Ports and paid heat-cycle work. | Build light frames, suit shells and later heat-resistant assemblies. |
+| IV-A | Lightweight and heat-rated frame material | Mechanized alloys, earlier steel and Aluminum Stock refined from Bauxite. | Save mass on airframes or meet a specialized thermal profile. |
+| IV-A | Sensor Bench, Sensor Module and Control Module | Bench calibrates glass, conductors and ceramic against its reference. Assembly Bench fits circuit stock, wire and Steel Rods. | Report flight conditions and machine state. Reuse controls and sensors for scientific instruments and drones. |
+| IV-A | Flight Battery and Level III Charge Bay | Monitored cells, insulation, lightweight enclosure, keyed connector and rated FE supply. | Recharge a removable flight pack or the docked aircraft. See [storage ratings](../systems/energy-storage.md). |
+| IV-B | Aircraft Frame and Flight Drive | Shape aluminum, steel, composites, actuators and shaft stock at earlier stations. Fit a reusable propulsion module. | Assemble the Survey Plane and replace compatible drive modules. |
+| IV-B | Flight Hangar | Compact bay with controller, aircraft inventory, clear neighboring space and optional service hookups. | Assemble and park an airframe. Fly from a clear field without airport registration. |
+| IV-B | Survey Plane | Hangar fits Aircraft Frame, electric Flight Drive, controls, sensor and Flight Battery. | Fly manually, land on ordinary clear ground and explore nearby. |
+| IV-B | Survey Beacon and Flight Telemetry | Basic Circuit, glass and a Sensor Module for the optional marker. Logs contain actual sampled flight readings. | Find a return route, compare range and bring observations to a lab or terminal. |
+| IV-C/D | Fuel Finisher and rated air service | Extend the petroleum line with powered recipes and dedicated Flight Fuel and Launch Propellant ports. | Fill a named grade into a compatible tank or container. [Fuel](../systems/fuel.md) |
+| IV-C | Additional aviation | Bush propeller plane, civilian helicopter, private jet, passenger airliner and freighter reuse the Hangar and shared fitting families. | Choose a different handling model, cabin or payload rather than a speed tier. [Named fleet](vehicle-families.md#aerospace-and-orbital-fleets) |
+| IV-C | Survey Drone, Drone Dock and Flight Console | Light panels, small pack, Sensor Module and Control Module. Dock reserves an authorized loaded route and delivery space. | Survey or move a limited load, then recharge and retrieve results. |
+| IV-C | Optional range aircraft | Fictional fighter, attack helicopter and bomber with compatible game fixtures and separate range rules. | Fly elective practice and scenario events. [Range roster](vehicle-families.md#fictional-range-vehicles-and-payloads) |
+| IV-D | Survey Rocket, Starter Launch Frame and Pressurized Lander | Steel, composites, Fired Ceramic Tiles, gasket stock, life support, controls and Level III service charge. | Carry a sealed cabin and protected return reserve to the Moon. |
+| IV-D | Launch Pad, Service Port and Flight Console | Structural and control assemblies, service FE, accessible staging and typed propellant connection. | Check route, destination and suit, meter propellant, and dispatch a returnable craft. |
+| IV-D | Exploration Suit and Life Support Module | Composite shell, seals, Diagnostic Scanner or compatible utilities, charged cell and fitted protection. | Operate in vacuum with a sealed profile and air. |
+| IV-D | Suit Fitting Station, Air Service Rack and Air Cartridges | Powered bench, rated fittings, accessible breathable air and dedicated refill ports. | Fit, check and refill equipment before setting out. Optional Test Chamber shows actual warnings against a simulation. |
+| IV-D | Selenite Regolith and lunar observations | Retrieve a physical lunar sample and optionally record local conditions. | Supply later glass, optics and scientific manufacturing. |
 
-## Machines, vehicles, and infrastructure
+Support options include a reusable **Service Kit** for compatible aircraft and drone wear, a **Diagnostic Scanner** for nearby authorized machinery, a **Filter Unit** for local industrial dust, a **Fall Dampener** for a charge-funded landing assist and a **Survey Jetpack** for short construction hops. The Jetpack uses a compact pack and keeps its descent reserve legible. They do not gate the Survey Plane or rocket.
 
-| Content | System | Status | Dependency, result, or use |
-| --- | --- | --- | --- |
-| Composite Layup Table | Industry | Proposed · Path | Steel Frame, Pressed Plates, and hand tools. Mixes binder and assembles preforms without a fluid network. |
-| Curing Autoclave | Industry | Proposed · Path | Autoclave Controller, chamber blocks, insulation, ports, and low-voltage supply. Produces cured Composite Panels. |
-| Autoclave Controller and Reinforced Chamber | Industry | Proposed · Path | Basic Circuit, plate, steel, and Fired Ceramic Tiles. Define the heated multiblock. Built-in heater supports the first factory. |
-| Ceramic Insulation | Industry | Proposed · Path | Shape tiles and wool into insulation for a hot chamber. |
-| Item Port | Industry | Reuse | Adapt the former furnace port to handle preforms and finished panels. |
-| Sensor Bench | Industry | Proposed · Path | Basic Circuit, Steel Frame, Pressed Plate, and Glass. Assembles and calibrates sensors for flight and other precision uses. |
-| Charge Bay | Energy | Reuse · III with proposed Level III fitting | Retain earlier berth and service rules. Fit appropriately rated charge contacts and metered supply. |
-| Flight Hangar | Vehicles | Proposed · Path | Hangar Controller, Hangar Pad, Steel Frames, Composite Panels, assembly inputs, and electrical power. Constructs, inspects, docks, and services aircraft. |
-| Hangar Controller and Hangar Pad | Vehicles | Proposed · Path | Control Module, Sensor Module, steel, and frames. Manage assembly bays and persistent aircraft occupancy in the hangar. |
-| Survey Plane | Vehicles | Proposed · Path | Flight Hangar uses Aircraft Frame, Flight Drive, Sensor Module, Control Module, and Flight Battery. Flies surveys to marked local destinations. |
-| Survey Beacon | Aerospace | Proposed · Path | Basic Circuit, Pressed Plate, and a visible lamp. Marks trials, local survey points, and authorized approaches. |
-| Exploration Suit and Suit Fitting Station | Equipment | Proposed | Composite Panel, Steel Rod, wool, and Battery Cells. The low-voltage station installs, charges, and services the suit and supported modules. |
-| Diagnostic Scanner, Filter Unit, and Fall Dampener | Equipment | Proposed | Sensor Module and circuitry, replaceable wool filter, or powered actuator-based mobility fitting. Diagnostics, dust mitigation, and landing assistance. |
-| Survey Jetpack | Equipment | Proposed | Flight Drive, Control Module, compact battery, and Composite Panels. Supports short powered lifts and descent assistance. |
-| Survey Drone | Robotics | Proposed | Panels, actuator, Sensor Module, Control Module, and Flight Battery. Completes configured loaded survey loops and returns to dock. |
-| Drone Dock and Flight Console | Robotics | Proposed | Steel Frame, Control Module, sensor, and Charge Bay. Handle assignments, landing reservation, restocking, charge, and maintenance. |
-| Cargo Pod, Cargo Plane, and Freight Pad | Vehicles | Proposed | Structural aircraft assemblies and recognized cargo inventory. Aircraft and eligible drones reserve room at destinations before taking cargo. |
-
-[Catalog index](../CONTENT_CATALOG.md) · [Aerospace progression](../ages/04-aerospace.md)
-
-## Starter Spaceflight
-
-| Entry | Production and use |
-| --- | --- |
-| Launch Pad, Flight Console and Service Port | Steel, shafts and control parts form the serviced dispatch point with a published readiness and reserve checklist. |
-| Survey Rocket and Pressurized Lander | Steel, composites and Fired Ceramic Tiles form a Starter Launch Frame. Flight Hangar adds the battery and controls. The Lander uses composites, steel and starter gaskets. |
-| Graded processing unit, Flight Fuel, Launch Propellant | Upgrade the Mechanized Fuel Processor and fit grade-rated ports and tanks. Refine Fuel Base at an explicit FE cost. Dedicate each grade to its own service line. |
-| Launch Charge | Fill reusable casings with Launch Propellant at a rated Service Port. Reserve one allocation per leg, plus separate pad FE, onboard charge and air. |
-| Basic seal, Life Support Module and cartridge | Wool and Resin Binder make gaskets. Combine with steel, sensors and controls to prepare the Exploration Suit and refillable air supply. |
-| Air Service Rack and Life Support Test Chamber | Composite enclosure, powered tray, gaskets and sensors provide refill and optional fitted suit diagnostics. |
-| Moon, Selenite Regolith and specimen record | A surveyed beacon provides an accessible selenite deposit, mineable with iron tools. Return the stock for production. |
-
-## Vehicle families and advanced flight gear
-
-See the [vehicle catalog](vehicle-families.md#aerospace-and-orbital-fleets) for the individual builds and the [range branch](vehicle-families.md#fictional-range-vehicles-and-payloads) for player-controlled fictional payloads. [Composite Weave equipment](tool-and-armor-sets.md) and [lunar side routes](destinations.md) extend the flight program.
-
-| Family and variants | Assembly and manufacture | Work that earns their space |
-| --- | --- | --- |
-| Fixed wing · Survey Plane, cargo plane, bush plane | Flight Systems for survey, Air Freight for cargo, recovered flight for bush. Fit composites, Flight Drive, controls and battery at Flight Hangar. | Survey records and mapping, crate delivery, or low-speed rough-field service. Cargo and short-field layouts trade some range. |
-| Rotorcraft · utility helicopter, lift helicopter, rescue helicopter | Fit rotor gearbox from shafts and actuators, composite frame, controls and an electric drive or fictional cartridge engine using the Mechanized Fuel Service Port. | Hover near work, lower prefab modules at configured sites, or recover gear and players from an authorized marker. Hover has a rising energy cost with load. |
-| Jets · survey jet, cargo jet, fighter jet | High-Speed Flight after recovered trial and an autoclave heat run. Fit reinforced composites, ceramic-lined drive and fictional Flight Cartridges at the Hangar. Fill reusable Flight Cartridges with Flight Fuel at a grade-rated Fuel Service Port. | Rapid mapping, long-route freight, or elective server-controlled patrol scenarios. Fast craft need longer runways and service intervals. |
-| Rockets · survey, cargo and crew shuttle | Survey at Starter Spaceflight. Cargo and crew plans follow VII Scheduled Freight and Orbital Fabrication. Use the existing launch frame or VI Launch Assembly with interchangeable lander and payload. | Short sorties, container freight or higher passenger capacity. Payload margins and service reserves differ. |
-| Flight gear | Fit lenses, sensors, cells and composites at the Fitting Station or Sensor Bench. | Survey visor shows permitted waypoints, powered descent pack reserves charge for landing, and tether reel helps construction near authorized anchors. Gear shares limited utility slots. |
+A player needs manufacturing, compatible service supplies and a clear place to operate. No recorded survey, plane completion, private jet or combat profile is a prerequisite for the Age IV lunar sortie. Exact costs, runway clearances, fuel endurance and performance ratings await prototypes. [Equipment](../systems/equipment.md) · [Space destinations](destinations.md)

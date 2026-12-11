@@ -1,16 +1,12 @@
 # Vision
 
-Exora is an original Minecraft technology expansion about building the industrial and scientific capability to support a civilization across worlds. Players begin with a mechanical workshop and progress through electrical industry, automation, aerospace, atomic science, fusion, off-world industry, and cosmic engineering. The campaign culminates in the Exora Nexus, a player-built network for interdimensional power, transportation, computing and automated supply. Its infrastructure remains useful in the open-ended projects that follow.
+Exora is an original Minecraft technology mod about making things you want to use. A hand-built press leads to electrified tools, a steel and petroleum works, cars worth collecting, robots that take over routine work, aircraft, and experiments on worlds with materials and conditions the Overworld cannot supply. The Exora Nexus is a player-built engineering finale. It makes distant workshops useful to one another and leaves room for further projects.
 
-## Design pillars
+- **Progress by building.** Difficulty comes from obtaining useful stock and providing appropriate equipment, energy and workspace. Any player with those physical requirements can make the item. A reading explains equipment or terrain; it does not unlock crafting.
+- **Make engineering interesting to operate.** Keep enough of the real idea to explain the input, output and trade-off. Abstract the rest. Favor a new capability over higher numbers, repeated hand assembly, long waits or elaborate administration.
+- **Connect industrial and applied play.** Crude feeds energy, rubber, electronics and aviation. Robots and storage feed manufacturing. The factory builds vehicles and science equipment that provide useful work or simply fun things to drive and fly.
+- **Automate repetition and retain old tools.** Leave shops running at their appropriate scale. Keep hand tools, older power, simple buffers and conventional vehicles useful. Time, energy, stock and recovery should remain readable.
+- **Make worlds matter.** Leave the Overworld's resource list short. Give expeditions distinct terrain, hazards, visual identities and useful discoveries. Bring back a capability or a new production input alongside the experience.
+- **Keep new branches optional where possible.** Combat, premium vehicles and large construction are player choices. Civilian industry, science and exploration work in a peaceful server. NPC management, economic simulation and freight administration are outside the core game.
 
-- **Learn by building.** Materials, equipment and operating conditions give each new manufacturing process its purpose.
-- **Make each age change what players can do.** Progression moves from hand work to mechanical power, then rechargeable equipment, automated factories, flight and space exploration, industrial outposts and cosmic engineering.
-- **Connect the systems.** Manufacturing supplies laboratories, robots, vehicles, and spaceflight. Computing connects facilities. Equipment and transport make new resources accessible.
-- **Keep earlier investments useful.** Earlier tools, power sources, and machines can support backup systems, specialist processes, and remote workshops. Players can automate routine logistics and servicing as their industry grows.
-- **Allow specialization.** Eight ages describe a shared technology roadmap. Players and groups choose which production projects meet their needs.
-- **Make engineering readable.** Start with recognizable principles and introduce fictional science as the campaign advances. Favor Minecraft-friendly interaction and clear feedback over exhaustive simulation.
-
-Industrial depth, automation, computing, access control, and extraterrestrial exploration are design references. Exora will use original mechanics, presentation, progression, and assets.
-
-The technical and gameplay commitments live in [confirmed decisions](DECISIONS.md). The planned player experience and campaign dependencies are described in [game design](GAME_DESIGN.md) and [progression](PROGRESSION.md).
+[Design map](README.md) · [Confirmed decisions](DECISIONS.md) · [Gameplay and systems](GAME_DESIGN.md) · [Progression](PROGRESSION.md)

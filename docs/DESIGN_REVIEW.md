@@ -1,18 +1,22 @@
-# Gameplay design review
+# Design review and remaining decisions
 
-Each check validates a practical setup or physical constraint. The eight ages are an ordering for documentation and development. [Survival route](PROGRESSION.md) · [Roadmap](ROADMAP.md)
+**Review baseline:** `9945c7d` on `main`, including the first Age III proposal. The current code and resources implement the Workshop and Electrical Phases A–F. The design below is for later work. Existing production reservations, side-specific ports, bounded FE and fluid graphs, diagnostics, model conventions and JEI/Patchouli adapters are the basis for the next slice.
 
-| Age | Main design check |
-| --- | --- |
-| I · Workshop | A fresh player uses vanilla materials to craft and operate the press. Shared operation, power pauses, output blockage and recovery behave consistently. |
-| II · Electrical | A first powered job uses only Workshop and vanilla stock. A coal or steam branch can support repeat batches. Batteries, cables and external FE obey shared limits on a loaded segment. A charged tool survives depletion at iron performance, and a bench overhaul preserves the named equipment and stored FE. |
-| III · Mechanized and Applied Technology | Bootstrap the foundry with Electrical power. Measure a representative plant, verify a paused batch resumes once, and drive a loaded return trip on both power types. Exercise each robot's stop and recovery behavior. Check optional range operations independently. |
-| IV · Aerospace | Use the works to make an electric survey aircraft, two grade-separated launch reserves and a low-cost service point. Launch FE, propellant, air and return stock survive route recovery independently. |
-| V · Atomic | A conventional grid can run the original ceramic and suit chain. Cinder access follows actual environmental protection. Prototype the reactor independently. |
-| VI · Fusion | Precision fabrication starts on earlier power. Check a useful reactor-fed job and a deep-range refit with physical inputs. |
-| VII · Orbital and Planetary | Verify a Moon workshop and restock. Nacre and Prism use distinct protection and manufacturing chains with independent return reserves. |
-| VIII · Cosmic Engineering | Test actual transport, power, remote work and freight on one corridor. Confirm each service settles its own reserves after either site unloads. |
+| Previous weakness | Revision | Measure before expanding |
+| --- | --- | --- |
+| Age III separated factory, vehicles and fuel into weakly related branches. Biomass-to-Fuel Base did most of the work. | Crude supplies one refinery that supports road fuel, power, polymers, rubber and aerospace. Steel and earlier FE bootstrap the refinery without its own products. | First oil and steel in an existing world, actual plant power and throughput, and one closed bulk logistics loop. |
+| Claim miners physically broke ore, creating pathfinding, loaded-chunk and protection problems. | Paid dock expedition, its saved regional profile, one result and no terrain changes. Real loaded crop tasks remain useful. | Save before and after dispatch and settlement, cancellation, replacing the dock, and overdue jobs after restart. |
+| Stock control was an optional inventory index with many escalation concepts. | Make digital storage a real capacity and crafting system. Start with a powered wired network and one processing order. Wireless and larger scheduling extend it later. | One merge and split without new stock, full-drive behavior, and no duplicated result across a machine/network interruption. |
+| Short packs and early transport administration made cars and flight potential chores. | Make dependable travel, a collectible car lineup, and compact air facilities part of the fun. Start with three ground hulls and one aircraft. | Real loaded driving and flying with a reserve and a failed recovery, then tune recharge dwell and field handling. |
+| Some studies and route trials read as unlocks, and later settlement features overshadowed technology. | Discovery and measurements assist decisions. Components, facilities and environmental protection establish access. Focus later ages on unique science, exploration and engineering. | Reach the Moon on pre-Atomic stock, make the first later material without a missing station, and complete a peaceful campaign with field systems disabled. |
+| A generic visual direction did not explain how to tell ages apart. | Give every age a palette, construction language and motion signature with readable shared controls. | Compare idle/active/stalled assets and GUI in mixed-age scenes. |
 
-Tune Level II generation and storage against loaded plant and road runs before increasing capacity. Validate higher FE tiers at integer capability boundaries, and check each palette at several GUI scales. Verify a peaceful factory and launch with field systems disabled.
+## Open balance and implementation questions
 
-Validate part supply from spawn and after an update. Keep practical fallback equipment, clear UI diagnostics and recoverable transactions. Test shared access on live dedicated clients where menus, vehicles, remote requests or permissions change. Before distributing branded or third-party content, document its provenance and permissions. [Dependency evaluation](DEPENDENCIES.md)
+- Choose region size, scan range and rate bands after testing several seeds and earlier worlds. Guarantee a reachable low-rate crude option without making every site equivalent. Tune profile yields against manual mining and local needs.
+- Measure how first crude production feels on coal and steam. Tune refinery yields, gas output, renewable siting and electric/fuel endurance together. Numbers in the system specs are prototype targets.
+- Validate module counts, crafting limits and disk sizing with mixed stacks and two clients. Tune expedition duration and role overlap before adding more robot modules. Decide how much off-world remote activity to allow based on measured costs.
+- Validate vehicle interpolation and control on actual dedicated clients. Tune engine and terrain differences with a small working fleet before committing to the collection. Art approval is per original model.
+- Prototype one protected off-world encounter and one remotely linked service before adding more mobs, planets, or megaprojects. Keep optional combat, market systems, extensive rail/marine and administrative gameplay out of the core dependency path.
+
+[Roadmap](ROADMAP.md) · [Save compatibility](SAVE_COMPATIBILITY.md) · [Architecture](ARCHITECTURE.md)

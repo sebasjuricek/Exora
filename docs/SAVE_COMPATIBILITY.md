@@ -12,6 +12,12 @@ Phase B extends the Electric Press inventory with a fitting slot. Phase A input 
 
 The long-term [electrical storage hierarchy](systems/energy-storage.md) classifies the shipped devices as Level I. Later tiers are additive proposals. Keep existing IDs, charge fields, settings and limits when adding new profiles.
 
+### Future Age III additions
+
+The proposed regional index reads a world seed, dimension and stable region keys. Old chunks can expose oil and scan results without placing new ore blocks in existing terrain. Persist discovered sites and rates through profile changes. New ore blocks may generate in fresh terrain, and the [legacy bootstrap](systems/resources.md) must offer reachable Bauxite without requiring a new world.
+
+Add separate versioned records for paid robot trips, item modules and docked hulls. Simulated progress uses loaded server time as specified by the owning system. Buffered results and pending settlements load once. Test old Workshop and Phase F saves, profile changes, a dock broken mid-trip and a detached drive. These are proposed compatibility requirements. Detailed existing saves remain documented below.
+
 Phase C adds FE to rechargeable item components and saves the Battery Bank's stationary reserve, tray contents and settings on the block entity. Charging Docks save their inserted item and mode. Fuse Boxes save the cartridge, timer, settings and latched trip. Terminal orientation lives in block state. Removing a charged bank returns the tray items with their charge. The fixed reserve belongs to the placed bank. Disconnects and cables store no FE. Phase A and B saves need no migration for these additions.
 
 Phase D saves Boiler fuel, heating work and both tank volumes, Engine steam and fractional credit, Pump water and FE, and both Crusher outputs with any reserved order. The relief position is a block state. Pipes have no persistent buffers. New IDs are additive. The Dynamo's existing FE reserve and crank cooldown and the Battery Bank's FE, reserve selection and charge components keep their previous names and meanings. Removing a thermal machine returns queued fuel and item stock. Fluid reserves and the currently burning coal belong to the placed appliance.

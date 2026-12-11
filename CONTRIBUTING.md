@@ -1,4 +1,6 @@
-# Contributing to Exora
+# Contributing
+
+Start with the [design guide](docs/README.md) and the next [vertical slices](docs/ROADMAP.md). A design change should update its owning system, the affected age and inventory, and a concrete validation checkpoint. Preserve shipped Workshop and Electrical behavior. New items and interfaces need an observed user-facing purpose and JEI/Patchouli coverage when applicable. to Exora
 
 Use the Java 21 JDK, NeoForge development commands, and Gradle wrapper documented in the [README](README.md). Import the root as a Gradle project in your IDE.
 

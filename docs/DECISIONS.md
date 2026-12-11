@@ -17,10 +17,17 @@ This record reflects the master specification, the owner's scope clarification, 
 | EX-011 | Applied technologies use earlier manufacturing and expand what players can build and operate. The Exora Nexus is the campaign finale and supports continued expansion. Military-themed content and the planned Valkron collection are elective, abstract and server-configurable. |
 | EX-012 | Age III is Mechanized and Applied Technology. Its civilian industry, power and fuel chains support later aerospace. Ground combat and payloads are elective game systems under EX-011. |
 | EX-013 | Age I has no electrical storage. Ages II–VIII introduce Levels I–VII in order. Age II's implemented storage is Level I. Later ratings and compatibility details remain proposals. Each age has a distinct visual and interface identity with shared readable control conventions. |
+| EX-014 | Keep the Overworld expansion to crude petroleum and a small number of useful minerals. Seeded, persistent regional reserves supplement physical ore. Established industrial extraction is limited by rate and inputs, without mandatory relocation from depletion. |
+| EX-015 | The first petroleum plant serves fuels, industrial feedstock and later aerospace. Age III includes an original digital stock system, drones or robots for distinct jobs, and a car collection. Mining robots bring resources back from abstract paid expeditions. |
+| EX-016 | Prioritize useful machines, vehicles, exploration and playable experiments. NPC administration, economic simulation and mandatory transport bureaucracy are outside the core design. |
 
 ## Gameplay scope clarification
 
 The owner confirmed that technological ages guide discovery and development. Practical manufacturing chains, physical requirements and shared infrastructure provide survival progression. The Guidebook describes a suggested order. Third-party integrations follow EX-005.
+
+## Superseded proposals
+
+The first Age III outline's renewable Fuel Base, optional Bitumen geology and terrain-mining robot are replaced by crude refining, refinery Bitumen and dock expeditions. Digital storage is a first-class item system now. Extensive rail and marine fleets and settlement management are outside the initial scope. See the [design review](DESIGN_REVIEW.md) for consequences and remaining choices.
 
 ## Open decisions
 

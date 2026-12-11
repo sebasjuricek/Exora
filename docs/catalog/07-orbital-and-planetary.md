@@ -29,7 +29,7 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | Cargo Capsule | Proposed | Pressure-safe frame, cargo module, and scheduled booking → repeatable cargo delivery between registered Supply Beacons. |
 | Cargo Rover, Survey and Cargo Modules, and Dock | Proposed | Steel, older actuators, vehicle framing, Flight Batteries, and fitted module → bounded local extraction or freight support. A powered Dock charges and services the platform. |
 | Survey Satellite | Proposed | Lens Stacks, Control Module, batteries at the Flight Hangar → orbital route scans and asteroid survey reports. |
-| Talus Belt route | Proposed | Verified satellite survey and prior mission equipment → anchored asteroid staging and nickel-bearing deposits. |
+| Talus Belt route | Proposed | Survey instrumentation and suitable mission equipment → locate anchored asteroid staging and nickel-bearing deposits. A survey receipt is descriptive. |
 | Tessera route | Proposed | Valid cold-site survey, thermal equipment, and an authorized destination → a surveyed settlement with ice collection and climate-service challenges. |
 | Docking Collar and Station Hub | Proposed | Pressure Hull, Airlock, fitted Collar, and arrays → pressurized way station and new payload docking points. |
 | Orbital Shipyard and modular spacecraft | Proposed | Lightweight station panels, hab sections, drive assemblies, and cargo frames at the Shipyard → modular craft for specialized routes. |
@@ -56,7 +56,7 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | Field Furnace | Proposed | Steel, Field Ceramic lining, Basic Circuit, and electricity → fuse regolith into glass and process selected earlier recipes at remote sites. |
 | Selenite Glass | Proposed | Selenite Regolith and electricity in the Field Furnace → sealed windows, optical assemblies, and Age VIII field fixtures. |
 | Lens Stack | Proposed | Selenite Glass and Sensor Module → optical unit for Supply Beacons, satellite survey, and later stellar collection. |
-| Nickel-bearing stone, Nickel Concentrate, and Nickel Alloy | Proposed | Hand-mine a verified deposit or use the powered Mining Head. Field Furnace makes Nickel Concentrate. Industrial Furnace combines it with Steel → heavy drive housings and cold-zone casings. |
+| Nickel-bearing stone, Nickel Concentrate, and Nickel Alloy | Proposed | Hand-mine exposed stock or use a supported regional expedition profile from a supplied outpost. Field Furnace makes Nickel Concentrate. Industrial Furnace combines it with Steel → heavy drive housings and cold-zone casings. |
 | Mining Head | Proposed | Steel, Linear Actuator, Sensor Module, power, and an anchored ore buffer → unattended extraction at a surveyed face while local stock needs material. |
 | Orbital Fabricator and lightweight station panels | Proposed | Control Modules and ceramic heat fixtures plus metal feedstock → lightweight frames and large panels for stations and shipyards. |
 

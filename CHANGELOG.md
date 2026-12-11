@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refined the proposed eight-age design around petroleum, factory networks, abstract robot expeditions, collectible cars and accessible flight. Defined legacy-world resource behavior, linked later destinations to specific technology, and added an eight-age visual standard and design guide.
+
 - Documented the proposed Mechanized and Applied Technology phases, civilian vehicle and robot applications, optional field systems, graded fuel and launch supply, seven storage levels, and distinct age presentation. Reviewed the external vehicle and combat architecture references.
 
 - Implemented Electrical Phase F. Buffer 8,000 mB of water between the Electric Pump and Steam Boiler. Add local FE, operating-state and redstone lamps, and use Ash and Tailings in industrial construction. Workshop and Electrical panels share gauge and slot conventions, show more operating and connection details, and distinguish actual transfer from rated capacity. External FE pulls can combine multiple supplies within cable limits. Fluid pipes rotate delivery between valid destinations. Added guidebook diagrams, JEI utility information and regression coverage. [Electrical Phase F](docs/ages/02-electrical.md#phase-f-workshop-utilities)

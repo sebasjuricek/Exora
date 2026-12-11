@@ -8,6 +8,8 @@ These documents specify gameplay rules shared across ages. The age specification
 | [Energy](energy.md) | Production and transfer |
 | [Energy storage](energy-storage.md) | Levels I–VII, rated interfaces, and charge accounting |
 | [Fuel](fuel.md) | Feedstock, graded fluids, and vehicle and launch supply |
+| [Regional resources](resources.md) | Conventional ores, seed-stable reserves, scanning and extraction |
+| [Digital storage](digital-storage.md) | Real item modules, search, crafting and industrial processing requests |
 | [Materials](materials.md) | Material identities, interchange, and reusable components |
 | [Industry](industry.md) | Processing machines and production |
 | [Instrumentation](science.md) | Instrument calibration, telemetry and local diagnostics |

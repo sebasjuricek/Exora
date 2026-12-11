@@ -1,5 +1,7 @@
 # Age VI content · Fusion
 
+Fusion concentrates on precision fabrication and deep range. An optional precision expedition fitting uses the existing dock rather than requiring a terrain-mining system.
+
 New entries are proposed. Earlier parts, machines and supplies are listed where they support the manufacturing route. Operating requirements describe actual equipment and resources.
 
 | Content | Manufacturing route and use |
@@ -13,6 +15,6 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | Fusion Reactor | Controller, Field Coils, Field Ceramic, Heat-Shield Tiles and a thermal buffer with independent startup charge. Rated electrical ports feed precision fabrication and optional high-load machines. |
 | Level V electrical storage | Field-rated cells, packs and banks use precision separators and monitored contacts to buffer fabrication and launch service. [Storage levels](../systems/energy-storage.md) |
 | Launch Assembly | Heat-Shield Tiles, steel, Composite Panels, Control Modules and a Field Coil at the Assembly Bench. Service Port mounts it on the existing rocket for deep-range routes. Stage more Launch Propellant, pad FE and return stock through existing rated service. |
-| Fusion Miner and precision extraction head | Nanofabricated head, Field Coil, actuator gantry and surveyed claim. Consumes power to recover actual blocks to a finite stock buffer. |
+| Precision Expedition Module | Nanofabricated survey head and Field Coil upgrade an existing powered Robot Dock. Use eligible regional profiles and settle each paid batch once. |
 | Fusion Constructor and blueprint station | Field Coils, precision gripper, Control Modules and steel gantry. Allocate compute, electricity and staged physical stock for bounded placement. |
 | Adaptive gripper and sensor mount | Nanofabricate ceramic and composite stock, then fit parts to a compatible robot or drone at the dock. Improves handling on existing routes. |

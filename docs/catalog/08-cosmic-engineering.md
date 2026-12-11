@@ -31,11 +31,11 @@ New entries are proposed. Earlier parts, machines and supplies are listed where 
 | Stellar Relay | Proposed | Field Lattice, Field Coil, Control Module, and charged Reserve Buffer → a metered export reservation tied to one paired receiver. |
 | Grid Coupler | Proposed | Relay-capable frame, Field Coil, and Industrial Controller → receives each verified export once and supplies a standard electrical grid or measured load. |
 
-## Civilization projects
+## Optional engineering projects
 
 | Content | Status | Production chain and applications |
 | --- | --- | --- |
-| Reclamation Chamber and Matter Replicator | Proposed | Categorized salvage at the Chamber → mass feedstock. Feedstock, licensed pattern, and electricity at the Replicator → approved bulk construction material. |
+| Reclamation Chamber and Matter Replicator | Proposed | Categorized salvage at the Chamber → mass feedstock. Feedstock, supported recipe pattern, and electricity at the Replicator → approved bulk construction material. |
 | Holographic Planner | Proposed | Field Lattice, Lens Stack, power, and Quantum Compute Rack → staged build views, missing-part reports, and approved construction jobs. |
 | Habitat Ring and expanded Terraforming Array | Proposed | Multiple pressure sections, repairable service corridors, and localized environment controls → growing safe habitat or a surveyed planetary zone with managed conditions. |
 | Orbital Ring segments and docking lanes | Proposed | Install prefabricated structural segments, collectors, pressure compartments, and docking lanes from a supplied Orbital Shipyard → high-capacity export and freight staging. |
