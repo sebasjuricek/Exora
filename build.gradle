@@ -13,12 +13,23 @@ sourceSets {
 
 repositories {
     maven {
+        name = 'GeckoLib'
+        url = uri('https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/')
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+    maven {
         name = 'BlameJared'
         url = uri('https://maven.blamejared.com')
     }
 }
 
 dependencies {
+    // The animation fixture lives outside the shipped JAR. Exercise the mod in normal dev runs.
+    def gecko = "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    gameTestCompileOnly gecko
+    if (!providers.gradleProperty('withoutGeckoLib').isPresent()) {
+        runtimeOnly gecko
+    }
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
     if (providers.gradleProperty('withPatchouli').isPresent()) {
         runtimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
@@ -37,6 +48,12 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run/client')
+            if (providers.gradleProperty('animationDemo').isPresent()) {
+                if (providers.gradleProperty('withoutGeckoLib').isPresent()) {
+                    throw new GradleException('The animation demo needs GeckoLib.')
+                }
+                systemProperty 'exora.animationDemo', 'true'
+            }
         }
         gameTestServer {
             type = 'gameTestServer'
@@ -54,6 +71,17 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
             sourceSet(sourceSets.gameTest)
+        }
+    }
+}
+
+// NeoForge's development server uses offline profiles. Keep a new fixture local.
+def serverProperties = layout.projectDirectory.file('run/server/server.properties').asFile
+tasks.named('runServer') {
+    doFirst {
+        serverProperties.parentFile.mkdirs()
+        if (serverProperties.createNewFile()) {
+            serverProperties.setText("server-ip=127.0.0.1\n", 'UTF-8')
         }
     }
 }

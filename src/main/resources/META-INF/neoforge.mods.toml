@@ -26,6 +26,13 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "geckolib"
+type = "optional"
+versionRange = "[4,5)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
 modId = "jei"
 type = "optional"
 versionRange = "[${jei_version},)"
