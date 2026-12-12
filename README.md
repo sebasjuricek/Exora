@@ -23,11 +23,15 @@ Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat
 ~~~sh
 ./gradlew build
 ./gradlew runGameTestServer
+./gradlew runGameTestServer -PwithoutGeckoLib
 ./gradlew runGameTestServer -PwithPatchouli -PwithJei
 ./gradlew runClient -PwithPatchouli -PwithJei
+./gradlew runClient -PanimationDemo
 ~~~
 
-GitHub Actions builds and tests the mod. The installable JAR is in build/libs. For a dedicated smoke launch, use the runServer task and review Minecraft's EULA if prompted.
+Development runs include GeckoLib 4.9.6 by default. The [animated bench meter](docs/ASSETS.md) is a client test fixture. The release JAR still works without GeckoLib, JEI or Patchouli. See the [pre-Age III review](docs/PRE_AGE_III_REVIEW.md) for test coverage and the first industrial prerequisites.
+
+GitHub Actions builds and tests the mod. The installable JAR is in build/libs. For a dedicated smoke launch, use the runServer task and review Minecraft's EULA if prompted. New development server properties bind to `127.0.0.1`. Existing files are preserved. Check `run/server/server.properties` before reusing a development server with offline profiles.
 
 ## Project documents
 

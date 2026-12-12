@@ -18,6 +18,8 @@ A and B are the manufacturing spine. C and D can develop in parallel. E, premium
 
 **Make reusable assemblies.** A compact Power Lathe turns steel into a common Rod set and reusable motion fittings. The shared Assembly Bench combines rods and plates into Steel Frames, or combines rod, Shaft Assembly, a plate and Copper Wire into a Linear Actuator. It also fits Controls and Drivetrain Assemblies from existing circuits, coils and motors. Keep separate components when they make a meaningful substitution possible. A lathe can make a driven axle as a subassembly; wheels, robots and cranes need no individually crafted nuts or bearings. Small metalwork can remain on the Electrical Press.
 
+**Proposed bootstrap constraints.** Assemble the first lathe from plain steel and earlier parts, then the first bench from at most that stock and lathe rods. Neither needs its own output, a completed frame, an actuator or a new control assembly. Use existing pressed plates in the first frame and actuator. Run individual loads on a suitable Electrical feeder. See the [startup and reachability checks](../PRE_AGE_III_REVIEW.md) before fixing quantities.
+
 **Prove the loop by hand.** One rod, one frame, one actuator. Measure the line, interrupt a recipe, clear its output and resume. Then add a Belt Conveyor, Filter Gate and Buffer Crate if you want repeat flow. A lever or local Industrial Controller can stop a machine without losing its working stock. Conveyor motion, routing arrows, a moving lathe tool and a furnace heat band explain what the line is doing.
 
 ## B · Petroleum and Industrial Power

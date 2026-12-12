@@ -100,6 +100,12 @@ Electric Press recipes can specify an input count. The default is one. The Elect
 
 The Water Storage Tank uses separate input and output faces with one saved water balance. Pipe pushes and direct fluid handlers settle against that balance. The client receives an exact menu count and a visual gauge driven by synchronized block-entity state. The indicator uses local block state and server-side probes. Its FE mode checks simulated availability on the attached branch and never schedules a transfer.
 
+## Shared implementation boundaries
+
+Use `LoadedBlocks.loadedState` for server-side adjacency checks. Treat a missing chunk as an unavailable edge. Power and fluid routes share this lookup, with distinct capacity and scheduling rules. `MachineInventory` restores fixed item slots without letting a saved size change a live port layout. Keep the [save contract](SAVE_COMPATIBILITY.md) when adding slots.
+
+The [animation fixture](ASSETS.md) is isolated in the client test sources. Keep common gameplay state independent of visual assets. See the [pre-Age III review](PRE_AGE_III_REVIEW.md) for the remaining differences between the proposed package table and the implementation.
+
 ## Proposed Age III seams
 
 - **Worlds owns regional reserves.** Use a seeded candidate function keyed by dimension, region and profile version. Persist discovered site snapshots and stable IDs. Scanner queries and a register-on-use lookup avoid loading or rewriting chunks. A reservoir rate is shared across loaded controllers by site ID. Yield demand and per-site limits are server data, never items awarded by discovery. Keep manual bootstrap sampling bounded and separately tested on existing worlds.
