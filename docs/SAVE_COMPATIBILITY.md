@@ -46,3 +46,11 @@ Phase F adds the tank, indicator and construction IDs. The tank saves water in i
 Patchouli is optional. A guidebook uses a Patchouli-owned item and needs Patchouli on both sides of a multiplayer game.
 
 A disposable world from the old Electrical build opened with the new Workshop. The loader logged removed registry IDs and skipped the old Electrical blocks, block entities and circuit item. Keep a backup if your world uses that build. A saved legacy press job is also exercised by the server tests.
+
+## Proposed petroleum saves
+
+No ID, schema, asset or default changes in the design PR. A future B build should be additive on retained Electrical F, Mechanized A and pre-B worlds. Back up and use matching builds. No downgrade guarantee. Leave existing recipes, machine fields, legacy steam flags, old tanks, batteries, charge components and ongoing A orders readable. Create [dimension reserve data](systems/resources.md#survey-and-throughput-targets) lazily. Pin placement version and discovered snapshots. An unopened area needs no scan or terrain rewrite. No four-cut refinery ever shipped, so there is no such migration.
+
+Version controller, site, can, sealed block, order and generation credit separately. [Ownership and recovery](ARCHITECTURE.md#petroleum-ownership) defines what travels. For a proposed Level II bank require draining before normal relocation or explicitly confirming loss of remaining stationary FE, return tray items once and retain current Level I rules. For destructive removal document loss of stationary FE. Never refund a spent fuel charge.
+
+On restart reconcile loaded claims from current block identities, discard transient routes and revalidate every fitting. A normal save/reopen must restore exactly one owner. Chunk files, player inventory and dimension SavedData do not constitute one atomic disk transaction. Test forced termination separately from a clean stop. Use idempotent serials and durable receipts for any future deferred handoff. If torn saves leave inconsistent ownership, suspend the affected operation and diagnose against backup or an operator log. Do not silently replay or claim arbitrary crash rollback across foreign inventories.

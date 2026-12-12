@@ -7,13 +7,13 @@ These documents specify gameplay rules shared across ages. The age specification
 | [Core](core.md) | Lifecycle, registries, config, networking, persistence, and authorization |
 | [Energy](energy.md) | Production and transfer |
 | [Energy storage](energy-storage.md) | Levels I–VII, rated interfaces, and charge accounting |
-| [Fuel](fuel.md) | Feedstock, graded fluids, and vehicle and launch supply |
+| [Fuel](fuel.md) | [Petroleum flow diagrams and batches](fuel.md#from-a-reservoir-to-useful-stock), fuel grades, vehicle and launch supply |
 | [Regional resources](resources.md) | Conventional ores, seed-stable reserves, scanning and extraction |
 | [Digital storage](digital-storage.md) | Real item modules, search, crafting and industrial processing requests |
 | [Materials](materials.md) | Material identities, interchange, and reusable components |
 | [Industry](industry.md) | Processing machines and production |
 | [Instrumentation](science.md) | Instrument calibration, telemetry and local diagnostics |
-| [Logistics](logistics.md) | Items, fluids, storage, and transport networks |
+| [Logistics](logistics.md) | Items, [petroleum corridors](logistics.md#petroleum-corridors), storage and transport networks |
 | [Computing](computing.md) | Compute, controls, and security |
 | [Robotics](robotics.md) | Serviceable automation and mobile robots |
 | [Equipment](equipment.md) | Modular suits and personal tools |

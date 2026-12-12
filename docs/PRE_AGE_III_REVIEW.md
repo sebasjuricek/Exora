@@ -1,5 +1,7 @@
 # Pre-Age III technical review
 
+> **Historical engineering record.** The [six-build proposal](ages/03-mechanized.md#b--petroleum-and-industrial-power) replaces the B plant, bills, power budgets and next steps below. Retain the baseline measurements and shipped infrastructure findings. The four-cut calculation in [check_petroleum.py](../tools/check_petroleum.py) models the former proposal only. See the [current test plan](ROADMAP.md#mechanized-b-delivery-plan).
+
 **December 11, 2026 · [baseline 6964a90](https://github.com/sebasjuricek/Exora/tree/6964a90abb092fce8d4b5cd8378e83dcce546617)**
 
 **Ready for a small III-A foundry prototype.** Keep final costs, throughput and release balance open until a timed survival run establishes what players actually have at the end of Electrical. This review adds no Age III gameplay. It preserves existing registry names, recipes, equipment components, job records and native renderers.
