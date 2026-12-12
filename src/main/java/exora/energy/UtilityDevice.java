@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.core.LoadedBlocks;
 import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
@@ -37,7 +38,7 @@ abstract class UtilityDevice extends BlockEntity implements MenuProvider, Machin
     abstract boolean accepts(ItemStack stack);
     abstract void run(ServerLevel server);
     int signal() { return 0; }
-    final boolean paused() { return level != null && level.hasNeighborSignal(worldPosition); }
+    final boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
 
     void inventoryChanged() {
         setChanged();

@@ -13,7 +13,7 @@
 
 ## Open balance and implementation questions
 
-- Choose region size, scan range and rate bands after testing several seeds and earlier worlds. Guarantee a reachable low-rate crude option without making every site equivalent. Tune profile yields against manual mining and local needs.
+- Validate the [pre-B region, range and rate targets](systems/resources.md#survey-and-throughput-targets) on several seeds and earlier worlds. Guarantee a reachable low-rate crude option without making every site equivalent. Tune profile yields against manual mining and local needs.
 - Measure how first crude production feels on coal and steam. Tune refinery yields, gas output, renewable siting and electric/fuel endurance together. Numbers in the system specs are prototype targets.
 - Validate module counts, crafting limits and disk sizing with mixed stacks and two clients. Tune expedition duration and role overlap before adding more robot modules. Decide how much off-world remote activity to allow based on measured costs.
 - Validate vehicle interpolation and control on actual dedicated clients. Tune engine and terrain differences with a small working fleet before committing to the collection. Art approval is per original model.

@@ -1,6 +1,7 @@
 package exora.industry.client;
 
 import exora.core.MachineMenu;
+import exora.core.MenuFields;
 import exora.core.client.MachinePanel;
 import exora.industry.FoundryEntity.Status;
 import exora.industry.FoundryKind;
@@ -133,7 +134,7 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
             } else ghost(g, i == menu.layout().inputs() ? recipe.result() : recipe.secondary(), x, y);
         }
         panel(g, 82, 61, 52, 14, INK, STEEL);
-        int filled = active() ? 48 * menu.value(1) / menu.value(2) : 0;
+        int filled = MenuFields.scale(48, menu.value(1), menu.value(2));
         for (int i = 0; i < 48; i += 4)
             g.fill(84 + i, 64, 87 + i, 72, i < filled ? (i < 8 && furnace() ? SIGNAL : PAINT) : FRAME);
         g.pose().popPose();
@@ -155,8 +156,8 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         center(g, recipe == null ? text(active() ? "saved" : "no_recipe") : recipe.result().getHoverName(),
                 97, 28, 134, SIGNAL);
         int cost = active() ? menu.value(2) : recipe == null ? 0 : recipe.energy();
-        center(g, Component.literal(MachinePanel.number(cost) + " FE"), 108, 49, 60, LIGHT);
-        center(g, Component.literal((active() ? menu.value(1) * 100 / cost : 0) + "%"), 108, 79, 51, SIGNAL);
+        MachinePanel.reading(g, font, Component.literal(MachinePanel.number(cost) + " FE"), 108, 49, 60, LIGHT);
+        center(g, Component.literal((MenuFields.scale(100, menu.value(1), cost)) + "%"), 108, 79, 51, SIGNAL);
         for (int i = 0; i < menu.layout().slots(); i++) {
             var slot = menu.getSlot(i);
             String label = i < menu.layout().inputs() ? "0" + (i + 1) : i == menu.layout().inputs() ? "A" : "B";

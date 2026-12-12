@@ -11,8 +11,8 @@ Phase A is implemented. Later phases remain proposals. Local handling is availab
 | A · Local handling | Two Filter Gates | Linear Actuator, Control Assembly and two Metal Grating. A matching sample goes right. |
 | A · Local handling | Two Buffer Crates | Two chests around one Steel Frame. Optional Keep One protects part of each stack from automation. |
 | A · Local handling | Industrial Controller | Control Assembly, two Insulated Cable, Control Relay and Iron Pressed Plate. Count batches and hold adjacent equipment. |
-| B · Petroleum and Industrial Power | Geological Scanner, Crude Oil, Pumpjack, rated tanks, pipes and pumps | Survey new or existing regions. Cap flow at each persistent reservoir, pumping station and shared line. The Pumpjack starts on existing FE and early steel. |
-| B · Petroleum and Industrial Power | Petroleum Refinery, Motor Fuel, Industrial Gas, Petrochemical Feedstock, Bitumen | Split crude in one repeatable in-game batch. Distinct ports support vehicle refueling, generation, materials, road surfacing and an Aerospace finisher. |
+| B · Petroleum and Industrial Power | Geological Scanner, Sample Canister, Crude Oil, Pumpjack, rated tanks, pipes and pumps | Survey new or existing regions. Cap flow at each persistent reservoir, pumping station and shared line. The Pumpjack starts on existing FE and early steel. |
+| B · Petroleum and Industrial Power | Petroleum Refinery, Motor Fuel, Industrial Gas, Petrochemical Feedstock, Bitumen, reusable canister and Fuel Service Port | Split crude in one repeatable in-game batch. Distinct ports support vehicle refueling, generation, materials, road surfacing and an Aerospace finisher. |
 | B · Petroleum and Industrial Power | Materials Processor, Polymer, Synthetic Rubber, Bauxite and Aluminum | Convert refinery feedstock into durable electronics and chassis inputs. Bauxite is first useful for lightweight metal in IV; acquisition is possible in III. |
 | B · Petroleum and Industrial Power | Works Generator, Industrial Trunk, Industrial Meter, Level II cells, packs, banks and charging interfaces | Build from steel and existing components. First large generator uses Motor Fuel or Industrial Gas. Keep existing generation for startup and auxiliary loads. |
 | C · Road Mobility | Vehicle Works, Charge Bay, Loading Bay, Fuel Service Port | Create and service one recoverable hull from signed fitting data, stocked parts and clear space. Charge or refill in a matched port. |
@@ -21,6 +21,10 @@ Phase A is implemented. Later phases remain proposals. Local handling is availab
 | D · Factory Networks and Robotics | Workcell Arm, networked Industrial Controller | Reach awkward port arrangements and coordinate production over a data link. |
 | D · Factory Networks and Robotics | Utility Robot, Robot Dock, Expedition Module, Farm Module | One reusable robot platform. Pay FE and reserve result space for a regional expedition, or plant and harvest a bounded loaded farm. |
 | E · Field Systems | Scout Tank, range fixtures, compact handheld collection and game-only projectile and area effects | Reuse steel, motors and controls; operate under server policy using abstract stock. [Combat](../systems/combat.md) |
+
+### Phase B design targets
+
+[Construction quantities, startup and operating budgets](../PRE_PHASE_B_REVIEW.md#construction-and-first-fill) are proposals. Keep four independent outlet tanks. The first heater takes charcoal. A Materials Processor converts feedstock to insulation or seals and gives Bitumen a road outlet. The optional recovery outlet can pack Bitumen for later use. A [manual regional sample](../systems/resources.md#survey-and-throughput-targets) keeps Aluminum available on old terrain.
 
 ## Machine orders
 

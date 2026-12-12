@@ -39,6 +39,12 @@ public final class LocalPowerGrid {
     private long tick = Long.MIN_VALUE;
     private boolean routing;
 
+    /** Each block declares its own shared bidirectional budget. Zero disconnects a face or device. */
+    public interface Conductor {
+        int lineRate(BlockState state);
+        default boolean connectsPower(BlockState state, Direction face) { return true; }
+    }
+
     interface Source {
         void distribute(ServerLevel level);
         default boolean backup() { return false; }
@@ -126,11 +132,9 @@ public final class LocalPowerGrid {
 
     private static int conductorRate(BlockState state) {
         if (state == null) return 0;
-        if (state.is(ElectricalBlocks.LOCAL_CABLE.get())) return RATE;
+        if (state.getBlock() instanceof Conductor line) return line.lineRate(state);
         if (state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
             return state.getValue(UtilityBlock.OPEN) ? 0 : REINFORCED_RATE;
-        if (state.is(ElectricalBlocks.REINFORCED_CABLE.get()) || state.is(ElectricalBlocks.POWER_METER.get()))
-            return REINFORCED_RATE;
         return 0;
     }
 
@@ -141,12 +145,12 @@ public final class LocalPowerGrid {
     }
 
     private static boolean allowsFace(BlockState state, Direction face) {
-        if (state.is(ElectricalBlocks.POWER_METER.get())) return SupplyBlock.onMeterAxis(state, face);
+        if (state.getBlock() instanceof Conductor line) return line.connectsPower(state, face);
         return !(state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
                 || UtilityBlock.onAxis(state, face);
     }
 
-    static IEnergyStorage port(ServerLevel level, BlockPos pos, Direction side) {
+    public static IEnergyStorage port(ServerLevel level, BlockPos pos, Direction side) {
         return new IEnergyStorage() {
             @Override public int receiveEnergy(int amount, boolean simulate) {
                 return grid(level).route(level, pos, side, amount, simulate, true, false);
@@ -192,7 +196,7 @@ public final class LocalPowerGrid {
 
     /** Report the meter's local conductor rating even when no energy is flowing. */
     static int meterLineRate(ServerLevel level, BlockPos pos, Direction dial) {
-        int rate = REINFORCED_RATE;
+        int rate = conductorRate(loadedState(level, pos));
         Direction face = dial.getClockWise();
         for (Direction side : List.of(face, face.getOpposite())) {
             BlockState neighbor = loadedState(level, pos.relative(side));
@@ -233,8 +237,8 @@ public final class LocalPowerGrid {
         IEnergyStorage port = endpoint(level, pos, side);
         if (port == null) return null;
         return Component.translatable("utility.exora.probe.device", port.getEnergyStored(), port.getMaxEnergyStored(),
-                port.canReceive() ? port.receiveEnergy(REINFORCED_RATE, true) : 0,
-                port.canExtract() ? port.extractEnergy(REINFORCED_RATE, true) : 0);
+                port.canReceive() ? port.receiveEnergy(Integer.MAX_VALUE, true) : 0,
+                port.canExtract() ? port.extractEnergy(Integer.MAX_VALUE, true) : 0);
     }
 
     static int branchDemand(ServerLevel level, BlockPos fuse, Direction side, int stopAt) {
@@ -293,7 +297,7 @@ public final class LocalPowerGrid {
             for (Direction direction : DIRECTIONS) {
                 if (!allowsFace(state, direction)) continue;
                 BlockPos neighbor = pos.relative(direction);
-                if (neighbor.equals(excluded)) continue;
+                if (neighbor.equals(excluded) || nodes.containsKey(neighbor)) continue;
                 BlockState neighborState = loadedState(level, neighbor);
                 if (neighborState == null || neighborState.isAir()) continue;
                 int rate = conductorRate(level, neighbor, neighborState);
@@ -302,7 +306,7 @@ public final class LocalPowerGrid {
                     boundaries.add(new Boundary(pos, neighbor, face));
                     continue;
                 }
-                if (nodes.containsKey(neighbor) || !allowsFace(neighborState, face)
+                if (!allowsFace(neighborState, face)
                         || throughput.getOrDefault(neighbor, 0) >= rate) continue;
                 nodes.put(neighbor, new Node(pos, rate));
                 if (nodes.size() > LIMIT) return null;
@@ -329,7 +333,7 @@ public final class LocalPowerGrid {
             BlockPos caller = root.relative(side);
             List<Connection> connections = new ArrayList<>();
             for (Boundary boundary : segment.boundaries) {
-                if (boundary.device.equals(caller)
+                if (boundary.device.equals(caller) || loadedState(level, boundary.device) == null
                         || (externalOnly && level.getBlockEntity(boundary.device) instanceof Source)) continue;
                 IEnergyStorage device = endpoint(level, boundary.device, boundary.face);
                 if (device != null && (push ? device.canReceive() : device.canExtract()))

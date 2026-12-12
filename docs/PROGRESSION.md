@@ -13,6 +13,8 @@ The ages identify new capabilities and an order that works from fresh survival. 
 | VII · Orbital and Planetary · proposed | Work from a supplied outpost, construct an orbital facility and explore Nacre and Prism. | Orbital fabrication and logistics, Level VI storage, cold-rated alloy and optical field material. |
 | VIII · Cosmic Engineering · proposed | Manipulate fields and matter, then operate a two-site Exora Nexus. | Level VII reserves, phase travel, metered cross-world power, industrial remote work and large optional engineering experiments. |
 
+The [pre-B review](PRE_PHASE_B_REVIEW.md#construction-and-first-fill) expands actual part recipes into construction budgets. The first refinery targets a staged Level I bank run with at least 8,000 FE left even at a low-flow site. Grade affects throughput. Access to the site and the finished stock is physical.
+
 ## Capability chain
 
 1. **I → II:** vanilla iron, copper, wood, and fuel → Workshop plates and shaft assemblies → Dynamo and electric forming → Electrical circuits, motors and useful tools.

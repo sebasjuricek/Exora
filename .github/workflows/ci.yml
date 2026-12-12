@@ -20,6 +20,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
       - run: python3 tools/check_progression.py
+      - run: python3 -B tools/check_petroleum.py
       - run: python3 art/test_meter/generate.py --check
       - run: ./gradlew --no-daemon build
       - run: ./gradlew --no-daemon runGameTestServer -PwithoutGeckoLib

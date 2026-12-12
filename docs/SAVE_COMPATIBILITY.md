@@ -1,5 +1,12 @@
 # Existing saves
 
+### Mechanized B preparation
+
+No new registry entries, world data, required packs or inventory layouts. Existing water and steam pipe IDs, face properties, fixed tank amount keys, charges, reserve indices, meter records and saved order field names stay in place. The pipe definition codec accepts the former steam flag. Loaded routes and per-tick allowances remain transient. Do not assign new meaning to stored amounts when adding typed products later.
+
+Use matching builds on both ends of a multiplayer connection. Menus now transport all logical integers as pairs of words. Existing default recipes are unchanged. A pack using costs above 32,767 must stay on the widened build until all such work finishes. Earlier builds can reject the definitions and discard unsupported in-flight orders on downgrade. Back up before changing versions. [Validation](PRE_PHASE_B_REVIEW.md#verification-and-remaining-work)
+
+
 Make a backup before replacing a build that contained the old Electrical starter grid or research blocks. Existing Workshop IDs are retained, including the hammer, blanks, crank, press, plates and shaft assembly.
 
 Presses keep their inventories, recipe snapshot, reserved blank, operator and work count. The old eligibility field is ignored when reading a job. The operator UUID still limits cancellation of a reserved blank. Anyone can craft Workshop recipes, use the machine or collect finished output.

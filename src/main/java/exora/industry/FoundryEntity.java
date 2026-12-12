@@ -1,7 +1,7 @@
 package exora.industry;
 
-import exora.core.MachineInventory;
 import exora.core.LoadedBlocks;
+import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
@@ -163,12 +163,6 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         return -1;
     }
 
-    private boolean room(int index, ItemStack stack) {
-        ItemStack tray = slots.getStackInSlot(index);
-        return (tray.isEmpty() || ItemStack.isSameItemSameComponents(tray, stack))
-                && tray.getCount() + stack.getCount() <= Math.min(stack.getMaxStackSize(), slots.getSlotLimit(index));
-    }
-
     private Status blocker(FoundryRecipe recipe) {
         int fault = fault();
         if (fault == FurnaceStructure.CONFLICT) return Status.CONFLICT;
@@ -183,11 +177,11 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
                 return signal() > 0 && slots.getStackInSlot(0).isEmpty() ? Status.COMPLETE : Status.INPUT;
             }
         }
-        if (!room(output, job == null ? recipe.result() : job.output())) return Status.OUTPUT;
+        if (!BatchStock.fits(slots, output, job == null ? recipe.result() : job.output())) return Status.OUTPUT;
         if (structure != null) {
             if (job != null && !job.slag().isEmpty() && !structure.recovery()) return Status.REFIT;
             var slag = job == null ? recipe.secondary() : job.slag();
-            if (structure.recovery() && !slag.isEmpty() && !room(output + 1, slag)) return Status.SLAG;
+            if (structure.recovery() && !slag.isEmpty() && !BatchStock.fits(slots, output + 1, slag)) return Status.SLAG;
         }
         return null;
     }
@@ -229,7 +223,10 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             if (supply > 0) power.receiveEnergy(supply, false);
         }
         if (power.getEnergyStored() <= 0 && wanted > 0) return;
-        if (job == null) reserve(recipe);
+        if (job == null) {
+            if (!live() || blocker(recipe) != null) return;
+            reserve(recipe);
+        }
         rate = power.spend(wanted);
         spent += rate;
         if (spent >= job.energy()) {
@@ -240,8 +237,8 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             // Publish comparator changes only after both trays have committed.
             loading = true;
             try {
-                merge(output, finished.output());
-                if (!finished.slag().isEmpty()) merge(output + 1, finished.slag());
+                BatchStock.merge(slots, output, finished.output());
+                if (!finished.slag().isEmpty()) BatchStock.merge(slots, output + 1, finished.slag());
             } finally {
                 loading = false;
             }
@@ -259,10 +256,6 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         }
     }
 
-    private void merge(int index, ItemStack result) {
-        slots.setStackInSlot(index, result.copyWithCount(result.getCount() + slots.getStackInSlot(index).getCount()));
-    }
-
     int signal() {
         int signal = 0;
         for (int i = output; i < slots.getSlots(); i++) {
@@ -276,7 +269,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         Status blocker = blocker(job == null ? selected() : null);
         if (blocker != null) return blocker;
         if (job == null || rate == 0) return power.getEnergyStored() == 0 ? Status.NO_POWER : Status.READY;
-        if (structure != null && spent * 5 < job.energy()) return Status.HEATING;
+        if (structure != null && spent * 5L < job.energy()) return Status.HEATING;
         return rate < kind.rate() ? Status.LIMITED : Status.WORKING;
     }
 

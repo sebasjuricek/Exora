@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.core.LoadedBlocks;
 import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
@@ -40,7 +41,7 @@ public abstract class SteamMachineEntity extends BlockEntity implements MenuProv
 
     final Direction front() { return getBlockState().getValue(SteamMachineBlock.FACING); }
     final void markDirty() { if (level != null) level.blockEntityChanged(worldPosition); }
-    final boolean paused() { return level.hasNeighborSignal(worldPosition); }
+    final boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
     abstract Status work(ServerLevel server);
     abstract int signal();
 

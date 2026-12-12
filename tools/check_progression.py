@@ -64,7 +64,33 @@ def reachable(rules, exclude):
             return known
 
 
-def check():
+def require(rules, targets, excluded=frozenset(), label="default survival route"):
+    """Facts can include stations, #tags and distinct resources such as fluid:mod:name or heat:source."""
+    known = reachable(rules, excluded)
+    missing = set(targets) - known
+    if not missing:
+        return known
+    # Trace an example obstruction after the fixed point. Alternatives that work are already resolved.
+    trail = []
+    fact = min(missing)
+    while fact not in trail:
+        trail.append(fact)
+        if fact in excluded:
+            reason = "excluded"
+            break
+        producers = [inputs - known for inputs, outputs in rules if fact in outputs]
+        if not producers:
+            reason = "no source"
+            break
+        pending = min(producers, key=lambda deps: (len(deps), sorted(deps)))
+        fact = min(pending)
+    else:
+        reason = "cycle"
+        trail.append(fact)
+    raise SystemExit(f"Unreachable in {label} ({reason}): {' needs '.join(trail)}. Missing: {', '.join(sorted(missing))}")
+
+
+def default_rules():
     rules = [
         ({"exora:dynamo", "exora:hand_crank", "exora:local_cable"}, {"FE"}),
         ({"exora:coal_generator"}, {"exora:ash"}),
@@ -84,17 +110,18 @@ def check():
         outputs = {recipe[key]["id"] for key in ("result", "secondary") if key in recipe}
         rules.append((requirements(recipe), outputs))
 
-    manual = reachable(rules, {"exora:" + item for item in OPTIONAL})
-    missing = {"exora:" + item for item in HAND_FED} - manual
-    if missing:
-        raise SystemExit("Unreachable without handling or slag: " + ", ".join(sorted(missing)))
-    known = reachable(rules, set())
-    missing = {"exora:" + item for item in HANDOFF} - known
+    return rules, len(rules) - builtins
+
+
+def check():
+    rules, count = default_rules()
+    require(rules, {"exora:" + item for item in HAND_FED}, {"exora:" + item for item in OPTIONAL},
+            "hand-fed route without handling or slag")
+    targets = {"exora:" + item for item in HANDOFF}
     for inputs, outputs in rules:
-        missing.update((inputs | outputs) - known)
-    if missing:
-        raise SystemExit("Unreachable in the default survival route: " + ", ".join(sorted(missing)))
-    print(f"Reachable: {len(rules) - builtins} recipes and {len(HANDOFF)} industrial prerequisites")
+        targets.update(inputs | outputs)
+    require(rules, targets)
+    print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 
 if __name__ == "__main__":

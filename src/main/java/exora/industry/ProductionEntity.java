@@ -1,10 +1,11 @@
 package exora.industry;
 
+import exora.core.LoadedBlocks;
 import exora.core.MachineInventory;
 import exora.core.MachineMenu;
-import exora.equipment.EngineerEquipment;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
+import exora.equipment.EngineerEquipment;
 import exora.industry.ElectricPressEntity.Condition;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +56,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     };
     private final IEnergyStorage rearPort = new IEnergyStorage() {
         @Override public int receiveEnergy(int amount, boolean simulate) {
-            return energy.receiveEnergy(Math.min(amount, demand()), simulate);
+            return isRemoved() ? 0 : energy.receiveEnergy(Math.min(amount, demand()), simulate);
         }
         @Override public int extractEnergy(int amount, boolean simulate) { return 0; }
         @Override public int getEnergyStored() { return energy.getEnergyStored(); }
@@ -104,7 +105,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     private Direction rear() { return getBlockState().getValue(ProductionBlock.FACING).getOpposite(); }
     IEnergyStorage energyPort(Direction side) { return side == rear() ? rearPort : null; }
     IItemHandler itemPort(Direction side) { return side == Direction.UP ? feedPort : side == Direction.DOWN ? outputPort : null; }
-    private boolean paused() { return level != null && level.hasNeighborSignal(worldPosition); }
+    private boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
 
     private boolean accepts(int slot, ItemStack stack) {
         if (slot >= output || stack.isEmpty() || level == null) return false;
@@ -146,13 +147,8 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     }
 
     private boolean room(Order order) {
-        return room(output, order.result) && (kind != ProductionBlock.Kind.CRUSHER || room(output + 1, order.secondary));
-    }
-
-    private boolean room(int slot, ItemStack result) {
-        ItemStack existing = slots.getStackInSlot(slot);
-        return !result.isEmpty() && (existing.isEmpty() || ItemStack.isSameItemSameComponents(existing, result))
-                && existing.getCount() + result.getCount() <= Math.min(slots.getSlotLimit(slot), result.getMaxStackSize());
+        return BatchStock.fits(slots, output, order.result)
+                && (kind != ProductionBlock.Kind.CRUSHER || BatchStock.fits(slots, output + 1, order.secondary));
     }
 
     private int demand() {
@@ -176,26 +172,29 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         if (receivable > 0)
             energy.receiveEnergy(LocalPowerGrid.pullExternal(server, worldPosition, rear(), receivable), false);
         if (job == null) {
-            if (energy.getEnergyStored() <= 0) return;
+            if (energy.getEnergyStored() <= 0 || isRemoved() || paused() || !room(order)
+                    || !BatchStock.reserve(slots, order.inputs)) return;
             job = order;
             if (kind == ProductionBlock.Kind.BENCH) selection = order.id;
-            for (int i = 0; i < order.inputs.size(); i++) slots.extractItem(i, order.inputs.get(i).getCount(), false);
         }
         int requested = Math.min(kind.rate(), job.energy - spent);
         runningRate = energy.spend(requested);
         limited = runningRate < requested;
         spent += runningRate;
         if (spent >= job.energy) {
-            putResult(output, job.result);
-            if (kind == ProductionBlock.Kind.CRUSHER) putResult(output + 1, job.secondary);
+            // Finish the entire order before comparators or other observers can see either tray.
+            Order finished = job;
             job = null;
             spent = 0;
+            loading = true;
+            try {
+                BatchStock.merge(slots, output, finished.result);
+                if (kind == ProductionBlock.Kind.CRUSHER) BatchStock.merge(slots, output + 1, finished.secondary);
+            } finally {
+                loading = false;
+            }
+            setChanged();
         }
-    }
-
-    private void putResult(int slot, ItemStack result) {
-        int count = slots.getStackInSlot(slot).getCount() + result.getCount();
-        slots.setStackInSlot(slot, result.copyWithCount(count));
     }
 
     public int spent() { return spent; }

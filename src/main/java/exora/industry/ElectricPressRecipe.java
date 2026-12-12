@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 
 public record ElectricPressRecipe(Ingredient ingredient, Ingredient fitting, ItemStack result, int energy, int inputCount)
         implements Recipe<ElectricPressRecipe.Input> {
-    static final int MAX_ENERGY = 32767; // Vanilla menu properties are synchronized as shorts.
+    static final int MAX_ENERGY = Integer.MAX_VALUE;
 
     public record Input(ItemStack blank, ItemStack fitting) implements RecipeInput {
         @Override public ItemStack getItem(int index) {

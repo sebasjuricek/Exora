@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -49,7 +48,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     private final View source;
     private final ContainerLevelAccess access;
     private static final int VIEW_FIELDS = 8;
-    private final SimpleContainerData data;
+    private final MenuFields data;
 
     public MachineMenu(MenuType<?> type, int id, Inventory inventory, Layout layout) {
         this(type, id, inventory, layout, null, new ItemStackHandler(layout.slots()), null);
@@ -59,7 +58,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             BlockEntity device, ItemStackHandler handler, View source) {
         super(type, id);
         this.layout = layout;
-        data = new SimpleContainerData(layout == Layout.BANK ? 2 * VIEW_FIELDS : VIEW_FIELDS);
+        data = new MenuFields(VIEW_FIELDS);
         this.device = device;
         this.source = source;
         this.access = device == null ? ContainerLevelAccess.NULL
@@ -74,25 +73,21 @@ public final class MachineMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 16 + col * 18, 121 + row * 18));
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 16 + col * 18, 179));
-        addDataSlots(data);
+        addDataSlots(data.words());
         refresh();
     }
 
     private void refresh() {
         if (source == null) return;
         for (int index = 0; index < VIEW_FIELDS; index++) {
-            int value = source.read(index);
-            data.set(index, layout == Layout.BANK ? (short) value : value);
-            // Vanilla synchronizes signed shorts. Only the bank uses wide fields.
-            if (layout == Layout.BANK) data.set(index + VIEW_FIELDS, value >>> 16);
+            data.set(index, source.read(index));
         }
     }
 
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
     public Layout layout() { return layout; }
     public int value(int index) {
-        int value = data.get(index);
-        return layout == Layout.BANK ? (value & 0xffff) | (data.get(index + VIEW_FIELDS) << 16) : value;
+        return data.get(index);
     }
 
     @Override public boolean clickMenuButton(Player player, int id) {

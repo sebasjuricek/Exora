@@ -32,10 +32,10 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 
 ### Recommended Age III implementation order
 
-Use the [technical review and startup checks](PRE_AGE_III_REVIEW.md) with this sequence. The proposal is acyclic under the stated starter recipes and staged power assumptions. Test these against actual recipe data as each phase arrives.
+Use the [pre-B review and validation](PRE_PHASE_B_REVIEW.md) for current construction, startup, survey and performance targets. The [pre-A review](PRE_AGE_III_REVIEW.md) records the earlier assumptions. Recheck each proposal against actual recipes as it arrives.
 
 1. Retain the Electrical fixture and [Phase A validation](#mechanized-phase-a-validation). Time a survival run to the first frame, actuator and sorter before locking balance.
-2. Implement the region record and scanner on both old and new saves. Add a Pumpjack, typed tanks and one refinery. Use earlier power for first crude, then meter a useful load on gas.
+2. Implement the region record and scanner on both old and new saves. Verify a manual Bauxite sample. Then add a Pumpjack, typed tanks and one refinery. Use the 22,400 FE low-site test with earlier power and charcoal. Meter a sustained 152 FE/t line on gas before tuning Level II storage.
 3. After A and B, develop C and D in parallel: one road hull plus recovery, and one Network Controller plus real drive storage. Finish one physical transfer and one network-requested machine batch before scaling patterns.
 4. Add the powered dock and its saved expedition transaction, then farming and further cars. Tune endurance, wait time, facility size and practical yield in a fresh survival run.
 5. Add elective field systems, construction or renewable variants when the core is robust. Keep an early route to IV open through steel, petroleum, light stock and an attainable launch plant.

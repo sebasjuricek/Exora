@@ -1,21 +1,28 @@
 package exora.energy;
 
 import exora.core.Exora;
+import exora.core.LoadedBlocks;
 import exora.core.MachineMenu;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -39,9 +46,9 @@ public final class SteamWorks {
             FLUIDS.register("flowing_steam", () -> new BaseFlowingFluid.Flowing(steamProperties()));
 
     public static final DeferredBlock<FluidPipeBlock> WATER_PIPE = BLOCKS.register("water_pipe",
-            () -> new FluidPipeBlock(false, pipeProperties()));
+            () -> new FluidPipeBlock(() -> Fluids.WATER, FluidRoutes.RATE, pipeProperties()));
     public static final DeferredBlock<FluidPipeBlock> STEAM_PIPE = BLOCKS.register("steam_pipe",
-            () -> new FluidPipeBlock(true, pipeProperties()));
+            () -> new FluidPipeBlock(STEAM, FluidRoutes.RATE, pipeProperties()));
     public static final DeferredBlock<SteamMachineBlock> BOILER = machine(SteamMachineBlock.Kind.BOILER);
     public static final DeferredBlock<SteamMachineBlock> ENGINE = machine(SteamMachineBlock.Kind.ENGINE);
     public static final DeferredBlock<SteamMachineBlock> PUMP = machine(SteamMachineBlock.Kind.PUMP);
@@ -115,11 +122,30 @@ public final class SteamWorks {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER_ENTITY.get(), BoilerEntity::itemPort);
             event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) ->
                     side != null && level instanceof ServerLevel server
-                            ? FluidRoutes.pipePort(server, pos, side, ((FluidPipeBlock) state.getBlock()).steam()) : null,
+                            ? FluidRoutes.pipePort(server, pos, side, (FluidPipeBlock) state.getBlock()) : null,
                     WATER_PIPE.get(), STEAM_PIPE.get());
             event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) ->
                     side == state.getValue(SteamMachineBlock.FACING).getOpposite() && level instanceof ServerLevel server
-                            ? FluidRoutes.valvePort(server, pos) : null, RELIEF_VALVE.get());
+                            ? valvePort(server, pos, side) : null, RELIEF_VALVE.get());
         });
+    }
+
+    private static IFluidHandler valvePort(ServerLevel level, BlockPos pos, Direction side) {
+        return new FluidRoutes.InputPort(STEAM.get(), FluidRoutes.RATE) {
+            @Override public int fill(FluidStack fluid, FluidAction action) {
+                var state = LoadedBlocks.loadedState(level, pos);
+                if (fluid.isEmpty() || !isFluidValid(0, fluid) || state == null || !state.is(SteamWorks.RELIEF_VALVE.get())
+                        || !state.getValue(SteamMachineBlock.OPEN) || side != state.getValue(SteamMachineBlock.FACING).getOpposite()
+                        || LoadedBlocks.hasNeighborSignal(level, pos)) return 0;
+                int amount = FluidRoutes.acceptOverflow(level, pos, fluid.getAmount(), FluidRoutes.RATE, action);
+                if (action.execute() && amount > 0) {
+                    if (!state.getValue(SteamMachineBlock.LIT)) {
+                        level.setBlock(pos, state.setValue(SteamMachineBlock.LIT, true), Block.UPDATE_CLIENTS);
+                        level.scheduleTick(pos, state.getBlock(), 7);
+                    }
+                }
+                return amount;
+            }
+        };
     }
 }

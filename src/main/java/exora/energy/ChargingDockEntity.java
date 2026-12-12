@@ -9,6 +9,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -17,6 +18,8 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public final class ChargingDockEntity extends UtilityDevice implements LocalPowerGrid.Source {
     public static final int RATE = 32;
+    private final int chargeRate;
+    private final int supplyRate;
     private boolean supply;
     private boolean partialExport;
     private long transferTick = Long.MIN_VALUE;
@@ -48,7 +51,17 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
         @Override public boolean canExtract() { return supply; }
     };
 
-    public ChargingDockEntity(BlockPos pos, BlockState state) { super(UtilityBlocks.DOCK_ENTITY.get(), pos, state, 1); }
+    public ChargingDockEntity(BlockPos pos, BlockState state) {
+        this(UtilityBlocks.DOCK_ENTITY.get(), pos, state, RATE, BatteryBankEntity.PACK_OUTPUT_RATE);
+    }
+
+    ChargingDockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state,
+            int chargeRate, int supplyRate) {
+        super(type, pos, state, 1);
+        if (chargeRate <= 0 || supplyRate <= 0) throw new IllegalArgumentException("Invalid dock rates");
+        this.chargeRate = chargeRate;
+        this.supplyRate = supplyRate;
+    }
     private IEnergyStorage item() { return slots.getStackInSlot(0).getCapability(Capabilities.EnergyStorage.ITEM); }
     private Direction rear() { return getBlockState().getValue(UtilityBlock.FACING).getOpposite(); }
     IEnergyStorage port(Direction side) { return side == rear() ? terminal : null; }
@@ -60,12 +73,12 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     }
 
     private int transact(int amount, boolean simulate, boolean charging) {
-        if (paused() || level == null) return 0;
+        if (isRemoved() || paused() || level == null) return 0;
         var storage = item();
         if (storage == null || !(charging ? storage.canReceive() : storage.canExtract())) return 0;
         long tick = level.getGameTime();
         int spent = tick == transferTick ? transferred : 0;
-        int limit = charging ? RATE : BatteryBankEntity.PACK_OUTPUT_RATE;
+        int limit = charging ? chargeRate : supplyRate;
         int request = Math.clamp(amount, 0, Math.max(0, limit - spent));
         int moved = charging ? storage.receiveEnergy(request, simulate) : storage.extractEnergy(request, simulate);
         if (!simulate && moved > 0) {
@@ -80,7 +93,7 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
         if (supply) {
             if (terminal.extractEnergy(1, true) > 0) LocalPowerGrid.scheduleSource(server, worldPosition);
         } else {
-            int room = terminal.receiveEnergy(RATE, true);
+            int room = terminal.receiveEnergy(chargeRate, true);
             if (room > 0) terminal.receiveEnergy(LocalPowerGrid.pullExternal(server, worldPosition, rear(), room), false);
         }
         BlockState state = getBlockState();
@@ -93,7 +106,7 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
 
     @Override public void distribute(ServerLevel server) {
         Direction side = rear();
-        LocalPowerGrid.deliver(terminal, LocalPowerGrid.endpoint(server, worldPosition.relative(side), side.getOpposite()), RATE);
+        LocalPowerGrid.deliver(terminal, LocalPowerGrid.endpoint(server, worldPosition.relative(side), side.getOpposite()), supplyRate);
     }
 
     public ItemStack displayedItem() { return displayed; }
@@ -158,6 +171,7 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
             case 1 -> partialExport ? 1 : 0;
             case 2 -> paused() ? 1 : 0;
             case 3 -> recentTransfer();
+            case 5 -> supply ? supplyRate : chargeRate;
             case 4 -> storage != null && storage.canExtract() ? 1 : 0;
             default -> 0;
         };

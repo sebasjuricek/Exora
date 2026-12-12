@@ -1,5 +1,6 @@
 package exora.industry;
 
+import exora.core.LoadedBlocks;
 import exora.core.MachineInventory;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
@@ -8,16 +9,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
@@ -44,7 +45,7 @@ public final class ElectricPressEntity extends BlockEntity {
             () -> level == null ? 0L : level.getGameTime(), this::markProgressChanged);
     private final IEnergyStorage rearPort = new IEnergyStorage() {
         @Override public int receiveEnergy(int amount, boolean simulate) {
-            return energy.receiveEnergy(Math.min(amount, demand()), simulate);
+            return isRemoved() ? 0 : energy.receiveEnergy(Math.min(amount, demand()), simulate);
         }
         @Override public int extractEnergy(int amount, boolean simulate) { return 0; }
         @Override public int getEnergyStored() { return stored(); }
@@ -147,12 +148,10 @@ public final class ElectricPressEntity extends BlockEntity {
         return Condition.NO_POWER;
     }
 
-    private boolean paused() { return level != null && level.hasNeighborSignal(worldPosition); }
+    private boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
 
     private boolean hasRoom(ItemStack result) {
-        ItemStack out = slots.getStackInSlot(OUTPUT);
-        return (out.isEmpty() || ItemStack.isSameItemSameComponents(out, result))
-                && out.getCount() + result.getCount() <= Math.min(slots.getSlotLimit(OUTPUT), result.getMaxStackSize());
+        return BatchStock.fits(slots, OUTPUT, result);
     }
 
     void run(ServerLevel server, BlockState state) {
@@ -170,7 +169,9 @@ public final class ElectricPressEntity extends BlockEntity {
             var recipe = recipe();
             if (recipe == null || !hasRoom(recipe.value().result())) return;
             pullIfNeeded(server);
-            if (energy.getEnergyStored() == 0) return;
+            if (energy.getEnergyStored() == 0 || isRemoved() || paused() || !hasRoom(recipe.value().result())) return;
+            input = slots.getStackInSlot(INPUT);
+            if (!recipe.value().matches(new ElectricPressRecipe.Input(input, slots.getStackInSlot(FITTING)), server)) return;
             ItemStack fitting = recipe.value().fitting().isEmpty() ? ItemStack.EMPTY : slots.getStackInSlot(FITTING).copyWithCount(1);
             job = new Job(input.copyWithCount(recipe.value().inputCount()), fitting, recipe.value().result().copy(), recipe.value().energy(), recipe.id());
             if (!fitting.isEmpty()) slots.extractItem(FITTING, 1, false);
@@ -186,10 +187,10 @@ public final class ElectricPressEntity extends BlockEntity {
         limited = runningRate < requested;
         spent += runningRate;
         if (spent != job.needed) return;
-        ItemStack out = slots.getStackInSlot(OUTPUT);
-        slots.setStackInSlot(OUTPUT, job.result.copyWithCount(out.getCount() + job.result.getCount()));
+        ItemStack product = job.result;
         job = null;
         spent = 0;
+        BatchStock.merge(slots, OUTPUT, product);
         publishStock();
     }
 

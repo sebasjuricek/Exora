@@ -1,0 +1,183 @@
+"""Design calculations only. No proposed content is loaded by Minecraft or the default recipe check."""
+from collections import Counter
+import json
+from math import ceil, hypot
+from random import Random
+from statistics import median
+
+from check_progression import OPTIONAL, RECIPES, default_rules, require
+
+# All quantities below are existing stock. Each line covers the whole named installation.
+SCANNER = Counter(battery_cell=1, basic_circuit=1, copper_wire=2, glass=1)
+PUMP = Counter(steel_frame=1, linear_actuator=1, control_assembly=1, drivetrain_assembly=1, iron_pressed_plate=2)
+REFINERY = Counter(steel_frame=2, control_assembly=1, electric_motor=1, ceramic_insulator=4,
+                   brick=4, iron_pressed_plate=4)
+FITTINGS = Counter(steel_rod=2, glass=2, iron_pressed_plate=2)
+GENERATOR = Counter(steel_frame=1, electric_motor=1, wound_coil=2, basic_circuit=1, iron_pressed_plate=2)
+PROCESSOR = Counter(steel_frame=1, basic_circuit=1, electric_motor=1, iron_pressed_plate=2)
+FIRST = SCANNER + PUMP + REFINERY + FITTINGS
+WORKS = FIRST + GENERATOR + PROCESSOR
+CUTS = {"motor": 350, "gas": 250, "feed": 300, "bitumen": 100}
+GRADES = [(2, 16), (4, 20), (6, 24)]
+
+
+def stock_cost(bill):
+    """Prefer powered plates and wire. Pool leftovers and round each real recipe up to whole batches."""
+    recipes = {}
+    for path in sorted(RECIPES.rglob("*.json")):
+        recipe = json.loads(path.read_bytes())
+        item = recipe["result"]["id"].removeprefix("exora:")
+        if not recipe.get("service") and (item not in recipes or "energy" in recipe):
+            recipes[item] = recipe
+    left, raw, orders = Counter(), Counter(), Counter()
+    tags = {"c:rods/steel": "steel_rod", "c:ingots/steel": "steel_ingot", "c:ingots/iron": "iron_ingot",
+            "c:ingots/copper": "copper_ingot", "c:nuggets/iron": "iron_nugget", "c:rods/wooden": "stick",
+            "minecraft:coals": "coal"}
+
+    def make(item, amount, path=()):
+        if item in path:
+            raise ValueError(f"Cycle {path} -> {item}")
+        if item == "workshop_hammer" or item not in recipes:
+            raw[item] += amount
+            return
+        needed = amount - left[item]
+        if needed <= 0:
+            left[item] -= amount
+            return
+        recipe = recipes[item]
+        count = recipe["result"].get("count", 1)
+        runs = ceil(needed / count)
+        orders[item] += runs
+        left[item] = runs * count - needed
+        parts = [(recipe["key"][key], 1) for key in "".join(recipe.get("pattern", [])) if key != " "]
+        parts.extend((entry, 1) for entry in recipe.get("ingredients", []))
+        parts.extend((part["ingredient"], part["count"]) for part in recipe.get("parts", []))
+        if "ingredient" in recipe:
+            parts.append((recipe["ingredient"], recipe.get("input_count", 1)))
+        if "fitting" in recipe:
+            parts.append((recipe["fitting"], 1))
+        for entry, qty in parts:
+            name = tags[entry["tag"]] if "tag" in entry else entry["item"].split(":")[1]
+            make(name, runs * qty, path + (item,))
+
+    for key, qty in bill.items():
+        make(key, qty)
+    costs = Counter()
+    for key, count in orders.items():
+        recipe = recipes[key]
+        costs[recipe["type"]] += count * recipe.get("energy", 0)
+    return raw, +costs
+
+
+def bootstrap():
+    # Prospective rules are isolated from the proof of what's playable. Heat and fluids have separate keys.
+    rules, _ = default_rules()
+    stock = {"exora:" + name for name in WORKS if name not in {"glass", "brick"}}
+    exclude = {"exora:" + item for item in OPTIONAL}
+    require(rules, stock, exclude, "construction stock")
+    products = {"fluid:" + name for name in CUTS}
+    rules.extend([(set(), {"heat:charcoal"}), ({"fluid:gas"}, {"heat:gas"}),
+                  ({"fluid:gas"}, {"power:industrial"}), ({"fluid:feed", "FE"}, {"polymer", "rubber"})])
+    rules.append((stock | {"FE"}, {"fluid:crude"}))
+    rules.append(({"fluid:crude", "FE", "heat:charcoal"}, products))
+    forbidden = exclude | {"heat:gas", "power:industrial", "polymer", "rubber", "aluminum"}
+    require(rules, products, forbidden, "first four cuts")
+    for extra in ("heat:gas", "power:industrial", "rubber", "polymer", "aluminum"):
+        broken = rules[:-2] + [(rules[-2][0] | {extra}, {"fluid:crude"}), rules[-1]]
+        try:
+            require(broken, {"fluid:crude"}, label="deliberate cycle")
+        except SystemExit as error:
+            expected = "no source" if extra == "aluminum" else "cycle"
+            if expected not in str(error):
+                raise
+        else:
+            raise ValueError(f"Failed to reject {extra} in first pump")
+
+
+def distances():
+    # Offline layout experiment, no game RNG or world data. One guaranteed cell per 512-block square.
+    distances = []
+    for seed in range(16):
+        rng = Random(seed)
+        sites = []
+        for x in range(-3, 3):
+            for z in range(-3, 3):
+                fixed = rng.randrange(4)
+                for cell in range(4):
+                    if cell == fixed or rng.randrange(4) == 0:
+                        sites.append((512*x + 256*(cell % 2) + 128 + rng.randint(-24, 24),
+                                      512*z + 256*(cell // 2) + 128 + rng.randint(-24, 24)))
+        for _ in range(256):
+            px, pz = rng.randrange(-512, 512), rng.randrange(-512, 512)
+            d = min(hypot(px-x, pz-z) for x, z in sites)
+            assert d <= 608
+            distances.append(d)
+    distances.sort()
+    print("Nearest planar oil distance (median, p95, max)",
+          round(median(distances)), round(distances[ceil(.95*len(distances))-1]), round(max(distances)))
+
+
+def check_dispatch(pump_ticks, draw, expected_cost):
+    """Test the recurring five-station duty cycle after the first charcoal batch, with free outlets."""
+    credit = peak = 0
+    period, cycles = 580, 100
+    assert pump_ticks <= period
+    for _ in range(cycles):
+        # Earmark 25 mB for heat. Keep the current cycle's gas unavailable until the next.
+        gas = CUTS["gas"] - 25
+        used = 0
+        for tick in range(period):
+            demand = 152
+            if tick < pump_ticks:
+                demand += draw
+            if tick < 300:
+                demand += 48 + 4
+            if tick < 140:
+                demand += 16
+            peak = max(peak, demand)
+            assert demand <= 256
+            if credit < demand:
+                assert gas > 0
+                gas -= 1
+                credit += 512
+            credit -= demand
+            used += demand
+        assert used == 152 * period + expected_cost
+        # Transfer unspent whole mB into independent storage. Only fractionally paid FE carries over.
+    print("100 cycles at 152 FE/t, peak", peak, "FE/t, headroom per batch", 225 * 512 - used, "FE")
+
+
+def check():
+    bootstrap()
+    distances()
+    assert sum(CUTS.values()) == 1000
+    shop = Counter(furnace_controller=1, fuel_hatch=1, refractory_casing=9, item_port=1,
+                   power_lathe=1, assembly_bench=1, steel_frame=1, linear_actuator=1)
+    for name, bill, expected in [("Phase A shop", shop, 46_400), ("First batch", FIRST, 95_200),
+                                 ("Working line", WORKS, 129_120)]:
+        raw, costs = stock_cost(bill)
+        assert costs.total() == expected, f"{name} component costs changed. Recheck the construction budget."
+        print(name, raw, costs, costs.total(), "FE")
+    investment = costs.total()
+    gas = CUTS["gas"] - 25
+    fuel = CUTS["motor"]
+    process = 3 * 40 * 16 + 20 * 16
+    for rate, draw in GRADES:
+        ticks = ceil(1000 / rate)
+        startup = ticks * draw + 300 * 48
+        assert startup <= 24_000 and draw <= 24
+        cost = startup + 300 * 4 + process
+        check_dispatch(ticks, draw, cost)
+        net = gas * 512 - cost
+        assert net > 0
+        gas_period = max(ticks, 300, 2 * gas)
+        mixed_period = max(ticks, 300, 2 * (gas + fuel))
+        print(rate, "mB/t", startup, "first FE", cost, "total FE", net, "gas net",
+              "gas-only average", round(net / gas_period, 2),
+              "dual-fuel average", round((net + fuel * 384) / mixed_period, 2),
+              "FE payback batches", ceil(investment / net))
+    print("First cuts reachable. Five invalid startup dependencies rejected.")
+
+
+if __name__ == "__main__":
+    check()

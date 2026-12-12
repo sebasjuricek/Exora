@@ -28,9 +28,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class SupplyBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public final class SupplyBlock extends HorizontalDirectionalBlock implements EntityBlock, LocalPowerGrid.Conductor {
     private static final MapCodec<SupplyBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             com.mojang.serialization.Codec.BOOL.fieldOf("meter").forGetter(block -> block.meter),
+            com.mojang.serialization.Codec.intRange(1, Integer.MAX_VALUE)
+                    .optionalFieldOf("rate", LocalPowerGrid.REINFORCED_RATE).forGetter(block -> block.rate),
             propertiesCodec()).apply(instance, SupplyBlock::new));
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final VoxelShape METER_X = Shapes.or(box(0, 0, 2, 16, 3, 14), box(1, 3, 4, 15, 12, 12));
@@ -38,9 +40,19 @@ public final class SupplyBlock extends HorizontalDirectionalBlock implements Ent
     private static final VoxelShape GENERATOR = Shapes.or(box(0, 0, 0, 16, 3, 16), box(1, 3, 0, 15, 15, 16));
 
     private final boolean meter;
+    private final int rate;
+
+    @Override public int lineRate(BlockState state) { return meter ? rate : 0; }
+    @Override public boolean connectsPower(BlockState state, Direction side) { return meter && onMeterAxis(state, side); }
 
     SupplyBlock(boolean meter, Properties properties) {
+        this(meter, LocalPowerGrid.REINFORCED_RATE, properties);
+    }
+
+    SupplyBlock(boolean meter, int rate, Properties properties) {
         super(properties);
+        if (rate <= 0) throw new IllegalArgumentException("Invalid meter rate");
+        this.rate = rate;
         this.meter = meter;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }

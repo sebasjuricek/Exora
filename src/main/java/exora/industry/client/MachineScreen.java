@@ -2,10 +2,9 @@ package exora.industry.client;
 
 import exora.core.Exora;
 import exora.core.MachineMenu;
-import exora.core.client.MachinePanel;
 import exora.core.client.MachinePanel.Role;
+import exora.core.client.MachinePanel;
 import exora.energy.CoalGeneratorEntity;
-import exora.energy.LocalPowerGrid;
 import exora.industry.ElectricPressEntity;
 import exora.industry.ProductionRecipe;
 import java.util.List;
@@ -123,7 +122,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int ty = y + (int) Math.round(30 * Math.sin(theta));
             graphics.fill(tx, ty, tx + (i % 4 == 0 ? 2 : 1), ty + (i % 4 == 0 ? 3 : 2), i % 4 == 0 ? LINEN : 0xffaea287);
         }
-        double angle = Math.PI + Math.PI * menu.value(0) / LocalPowerGrid.REINFORCED_RATE;
+        double angle = Math.PI + Math.PI * Math.min(1.0, (double) menu.value(0) / Math.max(1, menu.value(5)));
         for (int i = 0; i < 30; i++) {
             int tx = x + (int) Math.round(i * Math.cos(angle));
             int ty = y + (int) Math.round(i * 0.88 * Math.sin(angle));
@@ -170,7 +169,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             else if (menu.value(2) > 0) {
                 int x = menu.layout() == MachineMenu.Layout.BENCH ? 64 : 96;
                 int y = menu.layout() == MachineMenu.Layout.BENCH || menu.layout() == MachineMenu.Layout.CRUSHER ? 73 : 39;
-                centered(graphics, MachinePanel.energy(menu.value(1), menu.value(2)), x, y, INK);
+                MachinePanel.reading(graphics, font, MachinePanel.energy(menu.value(1), menu.value(2)), x, y, 96, INK);
             }
             graphics.drawString(font, MachinePanel.energy(menu.value(3), menu.value(4)), 19, 84, LINEN, false);
             Component rate = menu.layout() == MachineMenu.Layout.GENERATOR

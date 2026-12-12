@@ -22,8 +22,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class MechanicalPressEntity extends BlockEntity implements WorldlyContainer, CrankReceiver {
@@ -250,7 +250,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
             job = new Job(ResourceLocation.parse(active.getString("Recipe")), active.getUUID("Operator"),
                     ItemStack.parseOptional(registries, active.getCompound("Blank")),
                     ItemStack.parseOptional(registries, active.getCompound("Result")), active.getInt("Required"));
-            progress = active.getInt("Progress");
+            progress = Math.clamp(active.getInt("Progress"), 0, Math.max(0, job.required()));
         }
     }
 

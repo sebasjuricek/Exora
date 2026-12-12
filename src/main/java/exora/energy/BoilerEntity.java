@@ -25,6 +25,9 @@ public final class BoilerEntity extends SteamMachineEntity {
     private static final int BUCKET = 1000;
     private final MachineTank water = new MachineTank(() -> Fluids.WATER, CAPACITY, this::markDirty);
     private final MachineTank steam = new MachineTank(SteamWorks.STEAM, CAPACITY, this::markDirty);
+    private final MachineTank.Change[] conversion = {
+            new MachineTank.Change(water, -WATER_RATE), new MachineTank.Change(steam, STEAM_RATE)
+    };
     private final IFluidHandler inlet = water.port(true, this::isLive);
     private final IFluidHandler outlet = steam.port(false, this::canExport);
     private final IItemHandler fuelPort = new RangedWrapper(slots, 0, 1) {
@@ -66,9 +69,8 @@ public final class BoilerEntity extends SteamMachineEntity {
             slots.extractItem(0, 1, false);
             burn = BURN_TICKS;
         }
+        if (!MachineTank.exchange(IFluidHandler.FluidAction.EXECUTE, conversion)) return Status.STEAM_FULL;
         burn--;
-        water.move(-WATER_RATE);
-        steam.move(STEAM_RATE);
         return Status.WORKING;
     }
 

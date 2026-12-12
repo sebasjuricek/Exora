@@ -1,7 +1,7 @@
 package exora.industry.client;
 
-import exora.core.client.MachinePanel;
 import exora.core.client.MachinePanel.Role;
+import exora.core.client.MachinePanel;
 import exora.industry.ElectricPressEntity;
 import exora.industry.ElectricPressMenu;
 import java.util.Locale;
@@ -48,7 +48,7 @@ public final class ElectricPressScreen extends AbstractContainerScreen<ElectricP
         center(graphics, Component.translatable("machine.exora.slot.fitting"), 53, 41, ink);
         center(graphics, Component.translatable("press.exora.output"), 154, 41, ink);
         if (menu.needed() > 0)
-            center(graphics, MachinePanel.energy(menu.spent(), menu.needed()), 96, 70, ink);
+            MachinePanel.reading(graphics, font, MachinePanel.energy(menu.spent(), menu.needed()), 96, 70, 96, ink);
         graphics.drawString(font, MachinePanel.energy(menu.stored(), ElectricPressEntity.CAPACITY),
                 19, 84, MachinePanel.CREAM, false);
         Component rate = MachinePanel.rate(menu.runningRate(), ElectricPressEntity.RATE);
