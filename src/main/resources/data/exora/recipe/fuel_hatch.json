@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BPB",
+    " G "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "G": {
+      "item": "exora:metal_grating"
+    }
+  },
+  "result": {
+    "id": "exora:fuel_hatch",
+    "count": 1
+  }
+}

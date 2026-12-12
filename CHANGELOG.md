@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Implemented [Mechanized Phase A](docs/ages/03-mechanized.md#a--materials-and-foundry). Build a brick Industrial Furnace on Electrical power, recover optional slag, turn rods and axles, and assemble frames, actuators, controls and drivetrains. Belts, exact-match gates, crates with a reserve setting and local redstone controllers connect the stations. Added a live layout diagram, animated machinery, JEI categories, Patchouli instructions, saved orders and [validation results](docs/ROADMAP.md#mechanized-phase-a-validation).
+
 - Prepared for Age III without adding gameplay. Fixed a reload crash when stored slot counts disagree with a machine layout. Shared the loaded-chunk lookup and defaulted new development servers to loopback. Added a [GeckoLib bench meter and editor workflow](docs/ASSETS.md), automated recipe and export checks, and a [technical review](docs/PRE_AGE_III_REVIEW.md).
 
 - Refined the proposed eight-age design around petroleum, factory networks, abstract robot expeditions, collectible cars and accessible flight. Defined legacy-world resource behavior, linked later destinations to specific technology, and added an eight-age visual standard and design guide.

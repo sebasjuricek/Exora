@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "GCG"
+  ],
+  "key": {
+    "A": {
+      "item": "exora:linear_actuator"
+    },
+    "G": {
+      "item": "exora:metal_grating"
+    },
+    "C": {
+      "item": "exora:control_assembly"
+    }
+  },
+  "result": {
+    "id": "exora:filter_gate",
+    "count": 2
+  }
+}

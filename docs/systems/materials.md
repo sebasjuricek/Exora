@@ -1,6 +1,6 @@
 # Materials
 
-**Status** — Workshop blanks, plates and shafts, plus Electrical material and component lines through Phase F, are implemented. Industrial refining, new Overworld resources and later material families remain proposed. Recipe costs and alternate yields are for playtesting. [Workshop catalog](../catalog/01-workshop.md) · [Electrical catalog](../catalog/02-electrical.md)
+**Status** — Workshop blanks, plates and shafts, Electrical parts through Phase F and [Mechanized steel and assemblies](../catalog/03-mechanized.md) are implemented. Industrial refining, new Overworld resources and later material families remain proposed. Recipe costs and alternate yields are for playtesting. [Workshop catalog](../catalog/01-workshop.md) · [Electrical catalog](../catalog/02-electrical.md)
 
 ## Natural stock and manufactured goods
 
@@ -36,7 +36,7 @@ Every new family needs an obtainable input path and a consumer worth building. A
 
 ## Secondary stock and recovery
 
-- Use the existing Electrical examples as a baseline: Ash and Tailings become recognizable construction materials with a clear outlet. Steel Slag and refinery Bitumen can join construction through a shared processing recipe. Quality, transfer and recovery choices should explain why the stock is worth saving.
+- Use the existing Electrical examples as a baseline: Ash and Tailings become recognizable construction materials with a clear outlet. Furnace Slag makes Industrial Flooring with gravel and a pressed plate. Refinery Bitumen is a proposed future construction material. Quality, transfer and recovery choices should explain why the stock is worth saving.
 - Collect and reuse secondary outputs only where the process declares a use. A blocked mandatory output pauses and reports the exact slot or tank. Show what can be recovered on cancellation and after work has committed. Reprocessing consumes declared time, power or feed so a closed loop cannot invent inventory.
 - Terrestrial ores are small and can be mined by hand. Persistent regional profiles and abstract expeditions give industrial-scale access to selected mineral families without replacing vanilla gathering. Old chunks get the reserve route without terrain replacement.
 - Validate practical sources for all first recipes, especially steel and refinery bootstrap before polymer, standard robots before recovered aluminum, and the first Aircraft Frame before returning from space. Review every major material for a distinct use, recognizable source and manufacturing path. [Progression](../PROGRESSION.md)

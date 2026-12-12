@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SPS",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gravel"
+    },
+    "S": {
+      "item": "exora:furnace_slag"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:industrial_flooring",
+    "count": 4
+  }
+}

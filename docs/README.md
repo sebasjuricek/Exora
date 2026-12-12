@@ -1,6 +1,6 @@
 # Exora design guide
 
-**Playable:** the Workshop and Electrical Phases A–F. **Proposed:** Ages III–VIII. The [changelog](../CHANGELOG.md) records shipped changes. The [roadmap](ROADMAP.md) separates implementation priorities from the larger design.
+Workshop, Electrical A–F and Mechanized A are playable. Mechanized B–E and Ages IV–VIII are proposed. The [changelog](../CHANGELOG.md) records shipped changes. The [roadmap](ROADMAP.md) separates implementation priorities from the larger design.
 
 | If you want to… | Start here |
 | --- | --- |

@@ -1,6 +1,6 @@
 {
   "name": "III · Mechanized",
-  "description": "Planned. Steel, controllers and linked manufacturing.",
-  "icon": "minecraft:piston",
+  "description": "Make steel, turn rods and assemble a working production line. Start with your existing generators and tools.",
+  "icon": "exora:steel_ingot",
   "sortnum": 2
 }

@@ -1,0 +1,56 @@
+{
+  "category": "exora:mechanized",
+  "name": "Turning and assembly",
+  "icon": "exora:power_lathe",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:power_lathe",
+      "text": "Choose the cut with the arrows before loading the lathe. Empty the trays between cuts. Hover over Ports for routing hints."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:assembly_bench",
+      "text": "Load trays in order. Feed either machine from the top, front or sides. Extract below or behind. Supply FE on any face."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:steel_rod",
+      "text": "Turn one Steel Ingot into two rods for 1,920 FE. At 48 FE/t the cut takes two seconds. Make four cuts for your first bench, frame and actuator."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:driven_axle",
+      "text": "Load one Steel Ingot and one Workshop Shaft Assembly into the lathe. This cut costs 2,880 FE. Take the finished axle to the bench for a drivetrain."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:steel_frame",
+      "text": "Fit four Steel Rods and two Iron Pressed Plates at the bench for 2,880 FE. Use the frame to build a belt run or a pair of Buffer Crates."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:linear_actuator",
+      "text": "Load one rod, one Workshop Shaft Assembly, one Iron Pressed Plate and two Copper Wire at the bench. Spend 3,840 FE to make the sliding mechanism for a pair of Filter Gates."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:control_assembly",
+      "text": "Fit a Basic Circuit, a Control Relay, two Copper Wire and a Steel Ingot at the bench for 2,880 FE. Use one assembly to direct a pair of gates or build a local controller."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:drivetrain_assembly",
+      "text": "Load a Driven Axle, an Electric Motor, a Wound Coil and a Steel Rod at the bench. This drive costs 4,800 FE. One drive makes a run of six belts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Pause the shop$()$(br2)Apply redstone to the lathe, bench or Furnace Controller to stop work. A power cut also preserves progress. Restore supply, clear the output and remove the signal to continue.$(br2)Wait for completion before changing a shared order."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Recover a job$()$(br2)To cancel, break the machine or Furnace Controller with an iron pickaxe or better. Collect the queued stock, reserved ingredients and finished products. Spent FE and fuel stay spent.$(br2)Removing only a hatch or casing pauses a furnace job."
+    }
+  ]
+}

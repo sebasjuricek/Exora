@@ -2,7 +2,7 @@
 
 ## Repository scaffold
 
-Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point registers the Workshop and Electrical blocks, machinery, materials and equipment on the mod event bus. The remaining package directories reserve ownership for planned modules.
+Gradle builds a single Java 21 JAR. ModDevGradle supplies the NeoForge compile environment and client and server development tasks. Mod metadata is expanded during resource processing. The entry point registers the Workshop, Electrical and Mechanized blocks, machinery, materials and equipment on the mod event bus. The remaining package directories reserve ownership for planned modules.
 
 ## Package ownership
 
@@ -105,6 +105,14 @@ The Water Storage Tank uses separate input and output faces with one saved water
 Use `LoadedBlocks.loadedState` for server-side adjacency checks. Treat a missing chunk as an unavailable edge. Power and fluid routes share this lookup, with distinct capacity and scheduling rules. `MachineInventory` restores fixed item slots without letting a saved size change a live port layout. Keep the [save contract](SAVE_COMPATIBILITY.md) when adding slots.
 
 The [animation fixture](ASSETS.md) is isolated in the client test sources. Keep common gameplay state independent of visual assets. See the [pre-Age III review](PRE_AGE_III_REVIEW.md) for the remaining differences between the proposed package table and the implementation.
+
+## Mechanized Phase A
+
+[FoundryEntity](../src/main/java/exora/industry/FoundryEntity.java) owns five fixed slots, a shared one-tick FE buffer, one saved order and a completed batch counter. Recipes use the Electrical counted part codec. The furnace requires three inputs and a secondary result. A lathe or bench can use one to four inputs. Costs range from 1 to 32,767 FE. The new menu layouts reuse MachineMenu validation and signed-short fields. A selection button carries the expected sorted index plus one, reserving zero for a missing recipe after reload. The table is sorted by recipe ID. A running order retains the original product and cost across data changes.
+
+The [furnace structure](../src/main/java/exora/industry/FurnaceStructure.java) checks a 12-cell footprint. A revision per level invalidates the cached result after a fitting, casing, controller or chunk change. Only on revalidation does it check for complete overlapping furnaces within two horizontal blocks and one vertical block. The hatch and ports are stateless, sided capability views. Access resolves the loaded controller again, including when another mod keeps the same view after a repair. Only the controller owns the fuel, carbon, steel, optional slag and progress.
+
+[ConveyorEntity](../src/main/java/exora/logistics/ConveyorEntity.java) stages at most eight items. After a simulated offer the source keeps the actual insertion remainder. Each endpoint attempt checks up to 27 slots and continues from the in-memory cursor on the next attempt. Empty belts probe every eight ticks. Stopped loads retry every four. A deck never pulls from another deck. Stock and route updates go to tracking clients on transitions and the renderer interpolates travel. Gate samples are configuration. The crate uses a vanilla menu over its own 18 slots. Keep One applies only to automatic extraction.
 
 ## Proposed Age III seams
 

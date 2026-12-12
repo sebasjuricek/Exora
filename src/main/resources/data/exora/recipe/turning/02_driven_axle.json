@@ -1,0 +1,22 @@
+{
+  "type": "exora:turning",
+  "parts": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:workshop_shaft_assembly"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:driven_axle",
+    "count": 1
+  },
+  "energy": 2880
+}

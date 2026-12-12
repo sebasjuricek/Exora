@@ -5,6 +5,7 @@ import static exora.core.LoadedBlocks.loadedState;
 import com.mojang.serialization.MapCodec;
 import exora.industry.ElectricPressBlock;
 import exora.industry.ProductionBlock;
+import exora.industry.FoundryBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -141,6 +142,7 @@ public final class StatusIndicatorBlock extends HorizontalDirectionalBlock {
             case SteamMachineBlock machine -> machine.kind() != SteamMachineBlock.Kind.VALVE && input.getValue(LIT);
             case ElectricPressBlock ignored -> input.getValue(LIT);
             case ProductionBlock ignored -> input.getValue(LIT);
+            case FoundryBlock ignored -> input.getValue(LIT);
             case SupplyBlock ignored -> input.getValue(LIT);
             default -> false;
         };

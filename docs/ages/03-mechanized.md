@@ -1,6 +1,6 @@
 # Age III · Mechanized and Applied Technology
 
-**Status: Proposed.** Age II is playable. Age III changes the player’s scale of work: build one steel shop, tap a permanent oil site, then use the output to make cars, supply machines from one terminal, and send a robot out for materials. The physical requirements below define access. Any part can be supplied by another player or made earlier if the station and ingredients are available.
+**Phase A is implemented.** Phases B–E remain proposed. Age III changes the player’s scale of work: build one steel shop, tap a permanent oil site, then use the output to make cars, supply machines from one terminal, and send a robot out for materials. The physical requirements below define access. Any part can be supplied by another player or made earlier if the station and ingredients are available.
 
 | Phase | First useful result | What lets it start |
 | --- | --- | --- |
@@ -14,13 +14,44 @@ A and B are the manufacturing spine. C and D can develop in parallel. E, premium
 
 ## A · Materials and Foundry
 
-**Build the first steel shop.** Form a small Industrial Furnace around a controller, brick Refractory Casings, Fuel Hatch and Item Port. The first footprint uses vanilla iron, fired brick, Workshop plates and earlier Electrical parts. Coal or charcoal provides process heat. An existing generator or steam line supplies a proposed 12–24 FE/t for control. Stage iron and carbon stock to make Steel Ingots. Recover Furnace Slag in a separate output when that option is fitted. A full port explains its own stall and retains the reserved batch.
+### Form the Industrial Furnace
 
-**Make reusable assemblies.** A compact Power Lathe turns steel into a common Rod set and reusable motion fittings. The shared Assembly Bench combines rods and plates into Steel Frames, or combines rod, Shaft Assembly, a plate and Copper Wire into a Linear Actuator. It also fits Controls and Drivetrain Assemblies from existing circuits, coils and motors. Keep separate components when they make a meaningful substitution possible. A lathe can make a driven axle as a subassembly; wheels, robots and cranes need no individually crafted nuts or bearings. Small metalwork can remain on the Electrical Press.
+Stand facing a space three wide, two high and two deep. Place every fitting facing you. Use an iron pickaxe or better to recover the blocks. The controller's **Ports** diagram numbers the cells from your viewpoint and highlights a missing or misaligned block.
 
-**Proposed bootstrap constraints.** Assemble the first lathe from plain steel and earlier parts, then the first bench from at most that stock and lathe rods. Neither needs its own output, a completed frame, an actuator or a new control assembly. Use existing pressed plates in the first frame and actuator. Run individual loads on a suitable Electrical feeder. See the [startup and reachability checks](../PRE_AGE_III_REVIEW.md) before fixing quantities.
+| Layer | Left | Center | Right |
+| --- | --- | --- | --- |
+| Front upper | 4 · casing | 5 · casing | 6 · casing or extra Item Port |
+| Front lower | 1 · Fuel Hatch | 2 · Furnace Controller | 3 · Item Port |
+| Back upper | 10 · casing | 11 · casing | 12 · casing |
+| Back lower | 7 · casing | 8 · casing | 9 · casing |
 
-**Prove the loop by hand.** One rod, one frame, one actuator. Measure the line, interrupt a recipe, clear its output and resume. Then add a Belt Conveyor, Filter Gate and Buffer Crate if you want repeat flow. A lever or local Industrial Controller can stop a machine without losing its working stock. Conveyor motion, routing arrows, a moving lathe tool and a furnace heat band explain what the line is doing.
+Use nine Refractory Casings for a basic shop. Three crafts take 12 bricks and three Iron Pressed Plates. Give each furnace its own wall. Connect the controller to a Coal Generator through a Power Meter and Local Cable. Use the underside or the front for wiring. The controller accepts FE on any face.
+
+Open the controller. Load four iron ingots into 01. Split two coal or charcoal between 02 for carbon and 03 for heat. The first fifth of the job heats the chamber. At 24 FE/t, four Steel Ingots settle in A in ten seconds. For slag, replace cell 6 with another Item Port before the first FE arrives. Tray B then collects one Furnace Slag per batch. Two slag, two gravel and an Iron Pressed Plate make four Industrial Flooring.
+
+For automation, feed iron and carbon into the lower Item Port and extract steel there. The Fuel Hatch takes heat fuel only. The upper port exports slag. Each works from any side. The comparator on the controller reports the fuller output.
+
+### Turn and assemble
+
+Make two heats. Spend two of the eight ingots on the Power Lathe. Turn four ingots into eight rods. Craft the Assembly Bench with the two remaining ingots and two rods. Use four rods for a frame and one for an actuator. Keep the spare rod as a Filter Gate sample. [Parts and costs](../catalog/03-mechanized.md#machine-orders)
+
+The two heats, four cuts, frame and actuator total **24,000 FE** with earlier parts in hand. A full Level I bank with an 8,000 FE reserve can cover this work alone. Run one station at a time on a metered feeder. The lathe and bench take up to 48 FE/t each, so use a reinforced line and bank or steam Dynamo for full speed. A Coal Generator works at half speed for these two machines.
+
+Choose an order with the arrows before loading. Faded stacks show quantities for the next batch. The menu reads actual and rated FE/t, progress and the first blocker. Click the progress bar to open JEI. Feed from the top, front or sides. Collect at the back or below. Supply power from any side.
+
+### Run a local line
+
+Place a belt behind a west-facing lathe and a gate one step farther east. Look east to place both. Put a crate east of the gate and an Assembly Bench to its south, facing west. Use a rod on the empty gate. Exact matches turn right into the bench. Other cargo, including axles, goes straight. Select frames and load plates. A belt pulls up to eight items from the rear and carries them one block in ten ticks. The line waits at a full destination. No handling device draws FE.
+
+- Use a held stack to load a belt. Empty-hand use reports status. Sneak-use with both hands empty to retrieve cargo, then repeat on an empty gate to forget its sample. A hopper underneath can take stopped cargo.
+- The 18-slot Buffer Crate serves every face. Sneak-use it empty-handed to toggle **Keep One**. Automatic extraction then leaves one of each stack as a place marker. Players may take the last item.
+- Use an Industrial Controller for totals from immediately adjacent machines and crates. Sneak-use with empty hands to toggle a redstone hold on all sides. A lever also pauses work. Comparators read crate fullness and belt occupancy.
+
+### Recover a stopped batch
+
+A power cut, redstone hold, full tray or broken structure preserves progress. Clear the obstruction and restore the original footprint. A job started with recovery needs its upper port back. Removing the controller, lathe or bench ends that job. Pick up queued stock, reserved ingredients and completed products. Burned heat fuel and spent energy stay spent. The controller owns the furnace's contents, so a detached hatch drops no second inventory.
+
+![Controller panel during a heat](../images/mechanized-panel.png)
 
 ## B · Petroleum and Industrial Power
 
@@ -28,7 +59,7 @@ A and B are the manufacturing spine. C and D can develop in parallel. E, premium
 2. **Extract.** Place a Pumpjack with a steel frame, motion assembly, controls and an output tank at a valid reservoir site. Run its first stroke from prior-generation FE. Supply a typed crude line to a storage tank and the Petroleum Refinery. Start with a local tank or manually move a rated container. Separate ports let the pump pause without losing already collected crude. The beam's visible strokes match accepted batches.
 3. **Refine.** Connect a powered refinery controller, processing section, and labeled output ports. The first recipe yields Motor Fuel, Industrial Gas, Petrochemical Feedstock and Bitumen in calibrated fixed game quantities. There is no separate natural gas ore or alternate renewable refinery. Enable a recoverable overflow option only where there is an explicit output rule. Typed pipes and rated containers preserve each fluid's identity. The important controls are batch, flow, full output and the current blocker.
 4. **Use the cuts.** Fill vehicle tanks at the Fuel Service Port. Keep existing solid-fuel backup or feed Industrial Gas to a Works Generator. Use an FE-powered compact Materials Processor and separate recipes to make Polymer and Synthetic Rubber from Petrochemical Feedstock. Polymer insulates electronics and protects cases. Rubber makes wheels, seals and dampers. Bitumen is optional road stock; ordinary routes still work. Bauxite can be acquired in III and yields lightweight Aluminum Stock for IV. The steel pump, first generator and refinery require no new resin, rubber, or aluminum.
-5. **Size an industrial bus.** Supply a metered Industrial Trunk from a Works Generator and a Level II bank. Test about 192 FE/t on Motor Fuel or 256 FE/t on Industrial Gas, with a 256 FE/t shared trunk section. A prototype cell combines 24 FE/t controls, 48 lathe, 48 bench and 32 handling, around 152 FE/t total; schedule pumps, refining and charging or use a second metered segment when the observed demand rises. Keep the old Coal Generator and 64 FE/t steam-driven Dynamo as low-cost starter and restart power. Initial startup and first fill must work before gas is available. Later solar, wind and hydro add site-dependent alternatives, with ordinary storage smoothing supply. [Resources](../systems/resources.md) · [Petroleum and fuel](../systems/fuel.md) · [Energy](../systems/energy.md) · [Storage levels](../systems/energy-storage.md)
+5. **Size an industrial bus.** Supply a metered Industrial Trunk from a Works Generator and a Level II bank. Test about 192 FE/t on Motor Fuel or 256 FE/t on Industrial Gas, with a 256 FE/t shared trunk section. The three Phase A stations together draw up to 120 FE/t. Allowing 32 FE/t for a future powered handler brings this example to 152 FE/t; schedule pumps, refining and charging or use a second metered segment when the observed demand rises. Keep the old Coal Generator and 64 FE/t steam-driven Dynamo as low-cost starter and restart power. Initial startup and first fill must work before gas is available. Later solar, wind and hydro add site-dependent alternatives, with ordinary storage smoothing supply. [Resources](../systems/resources.md) · [Petroleum and fuel](../systems/fuel.md) · [Energy](../systems/energy.md) · [Storage levels](../systems/energy-storage.md)
 
 ## C · Road Mobility
 

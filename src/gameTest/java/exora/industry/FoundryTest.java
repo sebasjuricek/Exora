@@ -1,0 +1,324 @@
+package exora.industry;
+
+import static exora.industry.FoundryMachines.*;
+import static exora.materials.FoundryMaterials.*;
+import static net.minecraft.core.Direction.*;
+
+import com.mojang.authlib.GameProfile;
+import exora.core.Exora;
+import exora.core.LoadedBlocks;
+import exora.core.MachineMenu;
+import exora.energy.ElectricalBlocks;
+import exora.energy.PowerMeterEntity;
+import exora.industry.FoundryEntity.Status;
+import exora.materials.ElectricalMaterials;
+import exora.materials.WorkshopMaterials;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+
+@GameTestHolder(Exora.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class FoundryTest {
+    @GameTest(template = "empty")
+    public static void unloadedPortDoesNotRequestChunk(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var start = helper.absolutePos(new BlockPos(1, 1, 1));
+        var edge = start.east(15 - (start.getX() & 15));
+        for (int i = 0; i < 128 && LoadedBlocks.loadedState(level, edge.east()) != null; i++)
+            edge = edge.east(16);
+        // Use a virtual footprint. No blocks are placed outside the fixture.
+        helper.assertTrue(LoadedBlocks.loadedState(level, edge) != null
+                && LoadedBlocks.loadedState(level, edge.east()) == null, "No chunk boundary in test area");
+        var footprint = new FurnaceStructure(edge);
+        helper.assertTrue(footprint.check(level, NORTH) == FurnaceStructure.UNLOADED + FurnaceStructure.HATCH,
+                "Cold edge was not reported as an unloaded fitting");
+        LoadedBlocks.hasNeighborSignal(level, edge);
+        helper.assertTrue(LoadedBlocks.loadedState(level, edge.east()) == null, "Probe loaded the missing chunk");
+        helper.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 470)
+    public static void twoHeatsOnOneMeteredBurn(GameTestHelper helper) {
+        var rig = new Works(helper);
+        rig.build(rig.pos, NORTH, false);
+        rig.place(rig.pos.north(), ElectricalBlocks.POWER_METER.get(), EAST);
+        rig.place(rig.pos.north(2), ElectricalBlocks.COAL_GENERATOR.get(), NORTH);
+        rig.feed(2);
+        rig.put(rig.pos.north(2), 0, Items.COAL, 1);
+        helper.startSequence().thenExecuteAfter(40, () -> {
+            var meter = (PowerMeterEntity) rig.level.getBlockEntity(rig.pos.north());
+            helper.assertTrue(meter.measured() == 24 && rig.machine().read(1) > 0, "No metered control feed");
+        }).thenExecuteAfter(380, () -> {
+            rig.take(rig.pos.west(), 2, STEEL_INGOT.get(), 8);
+            helper.assertTrue(rig.machine().completedBatches() == 2 && rig.machine().read(6) == 0
+                    && rig.menu().getSlot(4).getItem().isEmpty(), "Unexpected heat, FE or unfitted slag");
+            rig.reload();
+            helper.assertTrue(rig.machine().completedBatches() == 2 && rig.menu().getSlot(3).getItem().isEmpty(),
+                    "Batch counter or settled output lost through reload");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 300)
+    public static void interruptionAndSlagBackpressure(GameTestHelper helper) {
+        var rig = new Works(helper);
+        rig.build(rig.pos, NORTH, true);
+        var materials = rig.port(rig.pos.west(), UP);
+        var slag = rig.port(rig.pos.west().above(), WEST);
+        var hatch = rig.port(rig.pos.east(), EAST);
+        helper.assertTrue(rig.port(rig.pos, UP) == null && !hatch.isItemValid(0, new ItemStack(Items.IRON_INGOT))
+                && !materials.isItemValid(0, new ItemStack(Items.COAL)) && !slag.isItemValid(0, FURNACE_SLAG.toStack()),
+                "Misrouted a furnace port");
+        rig.put(rig.pos.west(), 0, Items.IRON_INGOT, 4);
+        rig.put(rig.pos.west(), 1, Items.COAL, 1);
+        helper.assertTrue(rig.machine().status() == Status.FUEL && rig.power().receiveEnergy(24, false) == 0,
+                "Carbon alone satisfied heat");
+        rig.put(rig.pos.east(), 0, Items.CHARCOAL, 1);
+        var stale = rig.menu();
+        stale.getSlot(4).set(new ItemStack(FURNACE_SLAG.get(), 64));
+        helper.assertTrue(rig.machine().status() == Status.SLAG && rig.power().receiveEnergy(24, false) == 0,
+                "Accepted work without slag space");
+        helper.assertTrue(slag.extractItem(0, 64, false).getCount() == 64, "Wrong recovery output");
+        helper.assertTrue(rig.power().receiveEnergy(100, true) == 24 && rig.power().receiveEnergy(100, false) == 24
+                && rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, rig.pos, DOWN).receiveEnergy(1, false) == 0,
+                "FE allowance shared incorrectly");
+        helper.startSequence().thenExecuteAfter(5, () -> {
+            helper.assertTrue(rig.machine().read(1) == 24 && materials.getStackInSlot(0).isEmpty()
+                    && hatch.getStackInSlot(0).isEmpty(), "First FE did not reserve one batch");
+            rig.set(rig.pos.south().above(), Blocks.AIR);
+            helper.assertTrue(rig.machine().read(3) == 11 && rig.power().receiveEnergy(24, false) == 0
+                    && !materials.insertItem(0, new ItemStack(Items.IRON_INGOT), false).isEmpty(), "Missing wall ignored");
+            rig.set(rig.pos.south().above(), REFRACTORY_CASING.get());
+            rig.set(rig.pos.west().above(), REFRACTORY_CASING.get());
+            helper.assertTrue(rig.machine().status() == Status.REFIT, "Changed the reserved slag after removing outlet");
+            rig.place(rig.pos.west().above(), ITEM_PORT.get(), NORTH);
+            rig.set(rig.pos.north(), Blocks.REDSTONE_BLOCK);
+            rig.reload();
+            helper.assertTrue(!stale.stillValid(rig.player) && rig.machine().status() == Status.PAUSED
+                    && rig.power().receiveEnergy(1, false) == 0, "Reload lost hold or kept stale menu");
+            rig.set(rig.pos.north(), Blocks.AIR);
+            rig.menu().getSlot(4).set(new ItemStack(FURNACE_SLAG.get(), 64));
+            helper.assertTrue(rig.power().receiveEnergy(24, false) == 0 && rig.machine().status() == Status.SLAG,
+                    "Resumed blocked heat");
+        }).thenExecuteAfter(9, () -> {
+            helper.assertTrue(rig.machine().read(1) == 24 && slag.extractItem(0, 64, false).getCount() == 64,
+                    "Lost progress or port did not rebind");
+            rig.supply(210, 24);
+        }).thenExecuteAfter(219, () -> {
+            helper.assertTrue(rig.machine().completedBatches() == 1 && rig.accepted == 4776, "Wrong resumed FE cost");
+            rig.take(rig.pos.west(), 2, STEEL_INGOT.get(), 4);
+            rig.take(rig.pos.west().above(), 0, FURNACE_SLAG.get(), 1);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void rotatedFurnaceAndSharedWall(GameTestHelper helper) {
+        var rig = new Works(helper);
+        for (var front : new Direction[]{NORTH, SOUTH, EAST, WEST}) {
+            rig.build(rig.pos, front, true);
+            helper.assertTrue(rig.machine().formed(), "Could not form facing " + front);
+            rig.place(rig.pos.relative(front.getClockWise()), FUEL_HATCH.get(), front.getOpposite());
+            helper.assertTrue(rig.machine().read(3) == 1, "Backwards hatch accepted");
+        }
+        var second = rig.pos.east(2);
+        rig.build(rig.pos, WEST, false);
+        rig.build(second, EAST, false);
+        helper.assertTrue(rig.machine().status() == Status.CONFLICT
+                && ((FoundryEntity) rig.level.getBlockEntity(second)).status() == Status.CONFLICT, "Shared chamber wall");
+        rig.set(second, Blocks.AIR);
+        helper.assertTrue(rig.machine().formed(), "Controller claim persisted after removal");
+        helper.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void dismantleReturnsEscrowOnce(GameTestHelper helper) {
+        var rig = new Works(helper);
+        rig.build(rig.pos, NORTH, true);
+        ItemStack iron = new ItemStack(Items.IRON_INGOT, 5);
+        iron.set(DataComponents.CUSTOM_NAME, Component.literal("Lot D"));
+        var port = rig.port(rig.pos.west(), UP);
+        helper.assertTrue(port.insertItem(0, iron.copy(), false).isEmpty(), "Named input rejected");
+        rig.put(rig.pos.west(), 1, Items.COAL, 1);
+        rig.put(rig.pos.east(), 0, Items.CHARCOAL, 1);
+        rig.power().receiveEnergy(12, false);
+        helper.startSequence().thenExecuteAfter(4, () -> {
+            rig.reload();
+            rig.level.destroyBlock(rig.pos, false);
+            var drops = rig.level.getEntitiesOfClass(ItemEntity.class, new AABB(rig.pos).inflate(1)).stream()
+                    .map(ItemEntity::getItem).toList();
+            helper.assertTrue(drops.stream().filter(s -> ItemStack.isSameItemSameComponents(s, iron))
+                    .mapToInt(ItemStack::getCount).sum() == 5 && drops.stream().mapToInt(ItemStack::getCount).sum() == 6
+                    && drops.stream().anyMatch(s -> s.is(Items.COAL)), "Escrow lost or heat refunded " + drops);
+            helper.assertTrue(port.extractItem(2, 4, false).isEmpty() && !port.insertItem(0, iron, false).isEmpty(),
+                    "Orphan port accessed stock");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 420)
+    public static void latheAndAllAssemblies(GameTestHelper helper) {
+        var rig = new Works(helper);
+        rig.place(rig.pos, POWER_LATHE.get(), NORTH);
+        rig.put(rig.pos, 0, STEEL_INGOT.get(), 1);
+        rig.supply(85, 24);
+        helper.startSequence().thenExecuteAfter(12, () -> {
+            helper.assertTrue(rig.machine().status() == Status.LIMITED && !rig.menu().clickMenuButton(rig.player, 3),
+                    "Underfed lathe lost lock");
+        }).thenExecuteAfter(76, () -> {
+            rig.take(rig.pos, 0, STEEL_ROD.get(), 2);
+            helper.assertTrue(rig.accepted == 1920, "Rod cost");
+            rig.next();
+            rig.put(rig.pos, 0, STEEL_INGOT.get(), 1);
+            rig.put(rig.pos, 1, WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get(), 1);
+            rig.supply(62, 48);
+        }).thenExecuteAfter(66, () -> {
+            rig.take(rig.pos, 0, DRIVEN_AXLE.get(), 1);
+            rig.place(rig.pos, ASSEMBLY_BENCH.get(), NORTH);
+            rig.put(rig.pos, 0, STEEL_ROD.get(), 4);
+            rig.put(rig.pos, 1, WorkshopMaterials.IRON_PRESSED_PLATE.get(), 2);
+            rig.supply(62, 48);
+        }).thenExecuteAfter(65, () -> {
+            rig.take(rig.pos, 0, STEEL_FRAME.get(), 1);
+            var other = rig.operator();
+            var peer = rig.machine().createMenu(2, other.getInventory(), other);
+            rig.next();
+            helper.assertFalse(peer.clickMenuButton(other, 3), "Stale selection advanced a second recipe");
+            rig.put(rig.pos, 0, STEEL_ROD.get(), 1);
+            rig.put(rig.pos, 1, WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get(), 1);
+            rig.put(rig.pos, 2, WorkshopMaterials.IRON_PRESSED_PLATE.get(), 1);
+            rig.put(rig.pos, 3, ElectricalMaterials.COPPER_WIRE.get(), 2);
+            rig.supply(82, 48);
+        }).thenExecuteAfter(86, () -> {
+            var other = rig.operator();
+            var peer = rig.machine().createMenu(2, other.getInventory(), other);
+            helper.assertTrue(rig.menu().quickMoveStack(rig.player, 4).is(LINEAR_ACTUATOR.get())
+                    && peer.quickMoveStack(other, 4).isEmpty(), "Duplicate collection or missing actuator");
+            rig.next();
+            rig.put(rig.pos, 0, ElectricalMaterials.BASIC_CIRCUIT.get(), 1);
+            rig.put(rig.pos, 1, ElectricalMaterials.CONTROL_RELAY.get(), 1);
+            rig.put(rig.pos, 2, ElectricalMaterials.COPPER_WIRE.get(), 2);
+            rig.put(rig.pos, 3, STEEL_INGOT.get(), 1);
+            rig.supply(62, 48);
+        }).thenExecuteAfter(67, () -> {
+            rig.take(rig.pos, 0, CONTROL_ASSEMBLY.get(), 1);
+            helper.assertTrue(rig.accepted == 14400, "Wrong total FE cost " + rig.accepted);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 155)
+    public static void drivetrainWaitsForOutput(GameTestHelper helper) {
+        var rig = new Works(helper);
+        rig.place(rig.pos, ASSEMBLY_BENCH.get(), SOUTH);
+        helper.assertTrue(rig.menu().clickMenuButton(rig.player, 2), "Reverse selector");
+        rig.put(rig.pos, 0, DRIVEN_AXLE.get(), 1);
+        rig.put(rig.pos, 1, ElectricalMaterials.ELECTRIC_MOTOR.get(), 1);
+        rig.put(rig.pos, 2, ElectricalMaterials.WOUND_COIL.get(), 1);
+        rig.put(rig.pos, 3, STEEL_ROD.get(), 1);
+        rig.supply(20, 48);
+        helper.startSequence().thenExecuteAfter(25, () -> {
+            rig.reload();
+            rig.menu().getSlot(4).set(new ItemStack(Items.DIRT));
+            helper.assertTrue(rig.machine().status() == Status.OUTPUT && rig.power().receiveEnergy(48, true) == 0,
+                    "Output obstruction ignored");
+            helper.assertTrue(rig.port(rig.pos, NORTH).extractItem(0, 1, false).is(Items.DIRT), "Rear extraction");
+            rig.supply(85, 48);
+        }).thenExecuteAfter(90, () -> {
+            rig.take(rig.pos, 0, DRIVETRAIN_ASSEMBLY.get(), 1);
+            helper.assertTrue(rig.accepted == 4800, "Wrong drivetrain cost");
+        }).thenSucceed();
+    }
+
+    private static final class Works {
+        final GameTestHelper helper;
+        final ServerLevel level;
+        final BlockPos pos;
+        final FakePlayer player;
+        int accepted;
+
+        Works(GameTestHelper helper) {
+            this.helper = helper;
+            level = helper.getLevel();
+            pos = helper.absolutePos(new BlockPos(3, 2, 3));
+            player = operator();
+        }
+
+        FakePlayer operator() {
+            var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "Smith"));
+            player.setPos(Vec3.atCenterOf(pos));
+            return player;
+        }
+
+        void build(BlockPos base, Direction front, boolean capture) {
+            var left = base.relative(front.getClockWise());
+            var right = base.relative(front.getCounterClockWise());
+            place(base, FURNACE_CONTROLLER.get(), front);
+            place(left, FUEL_HATCH.get(), front);
+            place(right, ITEM_PORT.get(), front);
+            for (var p : new BlockPos[]{left, base, right}) {
+                set(p.above(), REFRACTORY_CASING.get());
+                set(p.relative(front.getOpposite()), REFRACTORY_CASING.get());
+                set(p.relative(front.getOpposite()).above(), REFRACTORY_CASING.get());
+            }
+            if (capture) place(right.above(), ITEM_PORT.get(), front);
+        }
+
+        void feed(int count) {
+            put(pos.west(), 0, Items.IRON_INGOT, count * 4);
+            put(pos.west(), 1, Items.CHARCOAL, count);
+            put(pos.east(), 0, Items.COAL, count);
+        }
+
+        void set(BlockPos spot, Block block) { level.setBlockAndUpdate(spot, block.defaultBlockState()); }
+        void place(BlockPos spot, Block block, Direction front) {
+            level.setBlockAndUpdate(spot, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front));
+        }
+        IItemHandler port(BlockPos spot, Direction side) { return level.getCapability(Capabilities.ItemHandler.BLOCK, spot, side); }
+        IEnergyStorage power() { return level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, UP); }
+        FoundryEntity machine() { return (FoundryEntity) level.getBlockEntity(pos); }
+        MachineMenu menu() { return machine().createMenu(1, player.getInventory(), player); }
+        void next() {
+            var menu = menu();
+            helper.assertTrue(menu.clickMenuButton(player, 2 * (menu.value(5) + 1) + 1), "Selection rejected");
+        }
+        void put(BlockPos spot, int slot, ItemLike item, int n) {
+            var port = port(spot, UP);
+            helper.assertTrue(port.insertItem(slot, new ItemStack(item, n), false).isEmpty()
+                    && port.extractItem(slot, 1, true).isEmpty(), "Wrong feed for " + item);
+        }
+        void take(BlockPos spot, int slot, ItemLike item, int n) {
+            var port = port(spot, DOWN);
+            var result = port.extractItem(slot, 64, false);
+            helper.assertTrue(ItemStack.matches(result, new ItemStack(item, n))
+                    && port.extractItem(slot, 1, false).isEmpty(), "Wrong settlement for " + item + " got " + result);
+        }
+        void supply(int ticks, int amount) {
+            for (int i = 1; i <= ticks; i++)
+                helper.runAfterDelay(i, () -> accepted += power().receiveEnergy(amount, false));
+        }
+        void reload() {
+            var tag = machine().saveWithFullMetadata(level.registryAccess());
+            level.removeBlockEntity(pos);
+            level.setBlockEntity(BlockEntity.loadStatic(pos, level.getBlockState(pos), tag, level.registryAccess()));
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "exora:block/buffer_crate",
+  "textures": {
+    "lamp": "exora:block/foundry/alarm"
+  }
+}

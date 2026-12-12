@@ -18,14 +18,18 @@ public final class MachineMenu extends AbstractContainerMenu {
         GENERATOR(30, 53, 146, 53), METER(),
         FURNACE(30, 53, 146, 53), MILL(30, 53, 146, 53),
         CRUSHER(30, 53, 132, 53, 157, 53), BOILER(27, 54), ENGINE(), PUMP(), WATER_TANK(),
-        BENCH(22, 53, 44, 53, 66, 53, 88, 53, 146, 53), BANK(26, 58, 48, 58), DOCK(26, 55), FUSE(26, 57);
+        BENCH(22, 53, 44, 53, 66, 53, 88, 53, 146, 53), BANK(26, 58, 48, 58), DOCK(26, 55), FUSE(26, 57),
+        STEELWORKS(11, 60, 34, 60, 57, 60, 146, 60, 170, 60),
+        LATHE(11, 48, 46, 48, 11, 72, 46, 72, 158, 60),
+        ASSEMBLY(11, 48, 46, 48, 11, 72, 46, 72, 158, 60);
 
         final int[] coordinates;
         Layout(int... coordinates) { this.coordinates = coordinates; }
         public int inputs() {
             return switch (this) {
                 case CRUSHER -> 1;
-                case GENERATOR, FURNACE, MILL, BENCH -> slots() - 1;
+                case STEELWORKS -> 3;
+                case GENERATOR, FURNACE, MILL, BENCH, LATHE, ASSEMBLY -> slots() - 1;
                 default -> slots();
             };
         }
@@ -94,7 +98,10 @@ public final class MachineMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player, int id) {
         // Include the selected index in the client action so a stale viewer cannot skip a peer's selection.
         if (source == null || id < 0 || !stillValid(player)) return false;
-        boolean changed = layout == Layout.BENCH ? source.stepRecipe((id & 1) == 0 ? -1 : 1, id >>> 1) : source.control(id);
+        boolean changed = switch (layout) {
+            case BENCH, STEELWORKS, LATHE, ASSEMBLY -> source.stepRecipe((id & 1) == 0 ? -1 : 1, id >>> 1);
+            default -> source.control(id);
+        };
         if (changed) broadcastChanges();
         return changed;
     }

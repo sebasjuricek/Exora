@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "P P",
+    " B "
+  ],
+  "key": {
+    "G": {
+      "item": "exora:metal_grating"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "B": {
+      "item": "minecraft:brick"
+    }
+  },
+  "result": {
+    "id": "exora:item_port",
+    "count": 1
+  }
+}

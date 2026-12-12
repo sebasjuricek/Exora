@@ -4,7 +4,7 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Playable now.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/ages/01-workshop.md) · [Workshop recipes](docs/catalog/01-workshop.md)
 
-**In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. The age chapters show illustrated Workshop and Electrical setups. JEI shows crafting, pressing, wire drawing, electronics assembly, smelting, ore crushing and the steam plant exchanges. Both integrations are optional. If recipe shortcuts inside the book do nothing, search the item directly in JEI. [Dependency versions](docs/DEPENDENCIES.md)
+**In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. The age chapters show illustrated Workshop, Electrical and Mechanized setups. JEI shows crafting, pressing, wire drawing, electronics assembly, smelting, ore crushing, steam plant exchanges, steelmaking, turning and mechanized assembly. Both integrations are optional. If recipe shortcuts inside the book do nothing, search the item directly in JEI. [Dependency versions](docs/DEPENDENCIES.md)
 
 **Electrical Phases A–C.** Use Workshop plates, shaft assemblies and tools to build a hand-cranked Dynamo, Local Cable and Electric Press. Use Forge Energy to press plates, then add coal generation, repeat production, electronics and rechargeable storage. [Electrical specification](docs/ages/02-electrical.md) · [Eight-age route](docs/PROGRESSION.md)
 
@@ -14,7 +14,11 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Electrical Phase F.** Buffer boiler water, place local status lights, and put Ash and Tailings to work in industrial construction. Machine panels show port roles, operating conditions and live readings. [Workshop utilities and operating tradeoffs](docs/ages/02-electrical.md#phase-f-workshop-utilities)
 
-**Design previews.** Proposed Age III connects steel production, a petroleum refinery, car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
+**Mechanized Phase A.** Use an Electrical generator and a brick Industrial Furnace to produce steel. Turn rods and axles at the Power Lathe. Fit frames, actuators, controls and drives at the Assembly Bench. A local controller, belts, filter gates and buffer crates can keep the line supplied. [Build the first foundry](docs/ages/03-mechanized.md#a--materials-and-foundry) · [Recipes](docs/catalog/03-mechanized.md)
+
+![The first steel shop at work](docs/images/mechanized-foundry.png)
+
+**Design previews.** Later phases of Age III propose a petroleum refinery, car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Development
 
@@ -29,7 +33,7 @@ Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat
 ./gradlew runClient -PanimationDemo
 ~~~
 
-Development runs include GeckoLib 4.9.6 by default. The [animated bench meter](docs/ASSETS.md) is a client test fixture. The release JAR still works without GeckoLib, JEI or Patchouli. See the [pre-Age III review](docs/PRE_AGE_III_REVIEW.md) for test coverage and the first industrial prerequisites.
+Development runs include GeckoLib 4.9.6 by default for the linked Power Lathe animation. Clients without that version use a native moving mechanism. The [animated bench meter](docs/ASSETS.md) is a client test fixture. The release JAR still works without GeckoLib, JEI or Patchouli. See the [pre-Age III review](docs/PRE_AGE_III_REVIEW.md) for test coverage and the first industrial prerequisites.
 
 GitHub Actions builds and tests the mod. The installable JAR is in build/libs. For a dedicated smoke launch, use the runServer task and review Minecraft's EULA if prompted. New development server properties bind to `127.0.0.1`. Existing files are preserved. Check `run/server/server.properties` before reusing a development server with offline profiles.
 

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SHS",
+    "MCH",
+    "PIP"
+  ],
+  "key": {
+    "H": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "M": {
+      "item": "exora:electric_motor"
+    },
+    "C": {
+      "item": "exora:basic_circuit"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "I": {
+      "item": "exora:insulated_cable"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:power_lathe",
+    "count": 1
+  }
+}

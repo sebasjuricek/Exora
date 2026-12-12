@@ -1,0 +1,71 @@
+{
+  "category": "exora:mechanized",
+  "name": "Sort a production line",
+  "icon": "exora:filter_gate",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:belt_conveyor",
+      "text": "Look along the route to place. A belt pulls up to eight items from behind and moves them one block in ten ticks."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:filter_gate",
+      "text": "Use a sample on an empty gate. Exact matches turn right. Other items go straight. An unset gate waits."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:buffer_crate",
+      "text": "Automate all 18 slots from any side. Sneak and use with both hands empty to toggle Keep One."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:industrial_controller",
+      "text": "Read batches and used crate slots next door. Sneak and use with empty hands to hold all sides with redstone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Load and sort$()$(br2)Use a held stack to load a belt directly. Automation can feed it from above or either side.$(br2)Setting a gate keeps your sample in hand. Names and other item data must match too. To change the pattern, empty the gate first."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Hold a place$()$(br2)Keep One leaves one item per stack when a belt or hopper draws from the crate. Try it with rods and plates to keep room for both. You can still take the last item by hand.$(br2)Put a controller between two machines to stop both at once."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "A rod line",
+      "enable_visualize": false,
+      "text": "Aim the belt and gate east. Set a rod sample. Axles go to the crate.",
+      "multiblock": {
+        "pattern": [
+          [
+            "L ",
+            "B ",
+            "0A",
+            "C "
+          ]
+        ],
+        "mapping": {
+          "L": "exora:power_lathe[facing=west]",
+          "B": "exora:belt_conveyor[facing=east]",
+          "0": "exora:filter_gate[facing=east]",
+          "C": "exora:buffer_crate[facing=west]",
+          "A": "exora:assembly_bench[facing=west]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place a belt at the rear of a west-facing lathe. Set the gate one block farther east and a crate beyond it. Place a west-facing bench on the south side of the gate.$(br2)Select frames and load plates at the bench. Turn rods. Each pair should turn right and enter the bench."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Test the stop$()$(br2)Fill the frame output or stop the bench. Its rod tray will fill, then the gate and belt will hold their loads. The gate never sends blocked rods to the axle crate.$(br2)Use a belt with an empty hand to inspect it. Apply redstone to pause travel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Clear the route$()$(br2)Take stopped cargo with a hopper below. Or sneak and use an occupied belt or gate with both hands empty. Repeat on an empty gate to clear its sample.$(br2)Comparators read crate fill and belt occupancy. Handling devices need no FE connection."
+    }
+  ]
+}

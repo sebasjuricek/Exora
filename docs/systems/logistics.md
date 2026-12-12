@@ -1,6 +1,6 @@
 # Logistics
 
-Hoppers, chests and the sided inventories of shipped Workshop and Electrical machines are implemented. Everything else below is proposed. The goal is to spend less time carrying repeated materials and more time operating the shop, vehicles and exploration equipment.
+Workshop and Electrical sided inventories, hoppers and chests work with the [Mechanized Phase A handling line](../ages/03-mechanized.md#run-a-local-line). Belts, gates, crates and local controls are implemented. Digital stock, advanced fluids and remote operations remain proposed. The goal is to spend less time carrying repeated materials and more time operating the shop, vehicles and exploration equipment.
 
 ## Physical paths and digital convenience
 

@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "gun": "exora:block/foundry/gun",
+    "brick": "exora:block/foundry/brick",
+    "alloy": "exora:block/foundry/alloy"
+  },
+  "elements": [
+    {"from":[0,0,0],"to":[16,1,16],"faces":{"west":{"texture":"#gun","cullface":"west"},"east":{"texture":"#gun","cullface":"east"},"down":{"texture":"#gun","cullface":"down"},"up":{"texture":"#gun"},"north":{"texture":"#gun","cullface":"north"},"south":{"texture":"#gun","cullface":"south"}}},
+    {"from":[0,15,0],"to":[16,16,16],"faces":{"west":{"texture":"#gun","cullface":"west"},"east":{"texture":"#gun","cullface":"east"},"down":{"texture":"#gun"},"up":{"texture":"#gun","cullface":"up"},"north":{"texture":"#gun","cullface":"north"},"south":{"texture":"#gun","cullface":"south"}}},
+    {"from":[0,1,1],"to":[1,15,15],"faces":{"west":{"texture":"#brick","cullface":"west"},"east":{"texture":"#brick"}}},
+    {"from":[1,1,0],"to":[15,15,1],"faces":{"north":{"texture":"#brick","cullface":"north"},"south":{"texture":"#brick"}}},
+    {"from":[0,1,0],"to":[1,15,1],"faces":{"west":{"texture":"#alloy","cullface":"west"},"north":{"texture":"#alloy","cullface":"north"}}},
+    {"from":[0,1,15],"to":[1,15,16],"faces":{"west":{"texture":"#alloy","cullface":"west"},"south":{"texture":"#alloy","cullface":"south"}}},
+    {"from":[15,1,1],"to":[16,15,15],"faces":{"west":{"texture":"#brick"},"east":{"texture":"#brick","cullface":"east"}}},
+    {"from":[1,1,15],"to":[15,15,16],"faces":{"north":{"texture":"#brick"},"south":{"texture":"#brick","cullface":"south"}}},
+    {"from":[15,1,0],"to":[16,15,1],"faces":{"east":{"texture":"#alloy","cullface":"east"},"north":{"texture":"#alloy","cullface":"north"}}},
+    {"from":[15,1,15],"to":[16,15,16],"faces":{"east":{"texture":"#alloy","cullface":"east"},"south":{"texture":"#alloy","cullface":"south"}}}
+  ]
+}

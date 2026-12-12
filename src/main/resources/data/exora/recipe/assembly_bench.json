@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RTR",
+    "SCS",
+    "PIP"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "item": "exora:basic_circuit"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "I": {
+      "item": "exora:insulated_cable"
+    }
+  },
+  "result": {
+    "id": "exora:assembly_bench",
+    "count": 1
+  }
+}

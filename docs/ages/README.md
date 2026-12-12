@@ -1,6 +1,6 @@
 # Technological ages
 
-The ages describe a survival build order. The specification explains gameplay and physical dependencies; the catalog records content. Workshop and Electrical are playable. All higher ages are proposed.
+The ages describe a survival build order. The specification explains gameplay and physical dependencies; the catalog records content. Workshop, Electrical and Mechanized Phase A are playable. Later phases and ages are proposed.
 
 | Age | Specification | First new capability | Catalog |
 | --- | --- | --- | --- |

@@ -26,11 +26,11 @@ public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, Item
     public static final int MAX_ENERGY = 32767;
 
     public record Part(Ingredient ingredient, int count) {
-        private static final Codec<Part> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        static final Codec<Part> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(Part::ingredient),
                 Codec.intRange(1, 64).fieldOf("count").forGetter(Part::count)
         ).apply(instance, Part::new));
-        private static final StreamCodec<RegistryFriendlyByteBuf, Part> STREAM = StreamCodec.composite(
+        static final StreamCodec<RegistryFriendlyByteBuf, Part> STREAM = StreamCodec.composite(
                 Ingredient.CONTENTS_STREAM_CODEC, Part::ingredient, ByteBufCodecs.VAR_INT, Part::count, Part::new);
         public boolean matches(ItemStack stack) { return stack.getCount() >= count && ingredient.test(stack); }
         public List<ItemStack> examples() {

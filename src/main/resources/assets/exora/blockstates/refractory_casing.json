@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "model": "exora:block/refractory_casing",
+      "y": 0
+    }
+  }
+}

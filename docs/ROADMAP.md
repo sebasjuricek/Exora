@@ -6,20 +6,20 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | --- | --- | --- |
 | Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
 | Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
-| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop and Electrical Phases A–F with recipes and illustrated setups. |
+| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop, Electrical A–F and Mechanized A with recipes and illustrated setups. |
 | Electrical A · First Local Circuit | Implemented | Drive the Dynamo by hand, route FE and finish an iron or copper plate. Verify transfer accounting and saved job recovery. |
 | Electrical B · Repeat Production | Implemented | Run a coal-powered press, furnace, wire mill and electronics bench. Meter mixed-tier branches and verify sided ports, conservation and save recovery. |
 | Electrical C · Local utility and storage | Implemented | Charge and carry packs, run a load from saved energy, isolate and reset a branch, and use rechargeable field tools. |
 | Electrical D · Mechanical alternative and ore line | Implemented | Use a water-fed Boiler and Engine to drive the Dynamo, then feed a Crusher and recover both outputs. Check fluid accounting, blocked-output recovery, and a full burn on the dedicated GameTest server. |
 | Electrical E · Engineer equipment and servicing | Implemented | Manufacture all nine pieces, recharge them, work down their capacity and overhaul the original item. Exercise charged and depleted ratings, enchantments and shared dock access. |
 | Electrical F · Workshop utilities and Mechanized handoff | Implemented · playtesting pending | Buffer water between a Pump and Boiler, diagnose a branch with an Indicator, use Ash and Tailings in construction, and exercise the Workshop and Electrical panels. Validate the full survival route before tuning the foundry supply assumptions. |
+| III-A · Materials and Foundry | Implemented · balance playtesting pending | [Make steel, motion parts and assemblies](ages/03-mechanized.md#a--materials-and-foundry) and feed a sorted workshop. Verify interruption and recovery with the original Electrical supply. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
 
 | Age | First prototype and acceptance |
 | --- | --- |
-| III-A · Materials and Foundry | From Electrical stock, hand-feed steel, rods, frame and actuator. Verify heat, FE, port roles, blocked byproduct and one settlement. |
 | III-B · Petroleum and Industrial Power | Find and pump crude in an existing world, then refine a typed batch using only A and prior power. Close one gas-to-works loop and deliver Polymer and Synthetic Rubber. |
 | III-C · Road Mobility | Drive, park, store, refuel or recharge, and recover one road hull. Follow with the Facet and Relay after server and range tests. Expand the collection only after the reusable chassis is good. |
 | III-D · Factory Networks and Robotics | Ship a powered terminal and real storage modules first, then import, export, an arm and one processing request. Prove one paid expedition and a loaded farm task before adding repeated requests and higher throughput. |
@@ -34,7 +34,7 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 
 Use the [technical review and startup checks](PRE_AGE_III_REVIEW.md) with this sequence. The proposal is acyclic under the stated starter recipes and staged power assumptions. Test these against actual recipe data as each phase arrives.
 
-1. Keep the shipped Electrical fixture as a baseline. Implement one furnace footprint, then a lathe and assembly job. Get actual measurements before choosing final recipes.
+1. Retain the Electrical fixture and [Phase A validation](#mechanized-phase-a-validation). Time a survival run to the first frame, actuator and sorter before locking balance.
 2. Implement the region record and scanner on both old and new saves. Add a Pumpjack, typed tanks and one refinery. Use earlier power for first crude, then meter a useful load on gas.
 3. After A and B, develop C and D in parallel: one road hull plus recovery, and one Network Controller plus real drive storage. Finish one physical transfer and one network-requested machine batch before scaling patterns.
 4. Add the powered dock and its saved expedition transaction, then farming and further cars. Tune endurance, wait time, facility size and practical yield in a fresh survival run.
@@ -58,7 +58,19 @@ Phase F passed all 53 required dedicated-server GameTests with and without JEI a
 
 A development client loaded a copy of the Phase D fixture and rendered the Phase F blocks, the 5,500 mB tank readout, the JEI item list and the new Patchouli tank recipe and installation diagram. [Workshop fixture](images/electrical-phase-f-workshop.png) · [Tank panel](images/electrical-phase-f-tank-panel.png)
 
-Phase F release validation still needs a timed survival playthrough from spawn, sustained multiplayer play with two dedicated clients, a Workshop-only world check and profiling near the 256-conductor cap. Check panel and equipment readability at different GUI scales and the value of servicing versus crafting a spare during the survival run.
+### Mechanized Phase A validation
+
+On Java 21, NeoForge 21.1.268 and Minecraft 1.21.1 the clean build and 66 dedicated-server GameTests passed. Tested without optional mods, GeckoLib alone, GeckoLib with JEI, GeckoLib with Patchouli and all three together. The 12 new tests cover every crafting pattern and machine order, rotated chambers, unloaded edges, shared walls, slag backpressure, reformation, exact FE cost, save and recovery, conflicting menu actions, transport, filtering, Keep One and controller holds. One Coal Generator burn delivered two steel batches through a Power Meter. [Machine tests](../src/gameTest/java/exora/industry/FoundryTest.java) · [Crafting tests](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [Handling tests](../src/gameTest/java/exora/logistics/HandlingTest.java)
+
+The [reachability check](../tools/check_progression.py) found 89 recipes and 37 prerequisites. It separately solves the bootstrap without slag or handling. Disposable edits requiring steel for a controller, rods for a lathe, or a frame or slag for a bench all failed. Both art export checks passed. The release archive contains neither test drivers nor shaded integrations.
+
+Development clients opened copies of an Electrical Phase E world. Observed the three machine panels and JEI categories, the Patchouli furnace and sorting diagrams, resource reload and both rendering paths. Two clients on a loopback integrated server both attempted to shift-click one frame. Both saw the tray empty and the server counted one frame across both players. A restart with a test pack changing steel from four ingots at 4,800 FE to three at 2,400 FE finished the saved order at the original terms, then the next order at the new terms. Two old preview functions in the copied world referenced the optional Patchouli book and failed to parse without it. Neither is shipped. The [existing Patchouli shortcut warning](DEPENDENCIES.md) remains.
+
+A short client check placed 0, 1, 16 and 64 working Power Lathes in view, in that order, with GeckoLib and direct FE supply. Four late samples per stage showed 59–60 FPS at a 60 FPS cap. The integrated server's rolling average ranged from 2.17–2.55, 1.69–1.93, 1.56–1.59 and 1.53–1.57 ms/tick respectively. Warm-up and the frame cap limit comparisons. This check excludes grid distribution and sustained dedicated-server load.
+
+**Next checks.** Time a fresh survival route, compare service and replacement costs, exercise sustained two-client dedicated play with repeated chunk turnover and confirm a retained Electrical Phase F world. Verify book shortcuts in a packaged client. Phase B remains a separate proposal.
+
+### Release checklist
 
 - Reproduce the production loop from a fresh save and an earlier supported save. Record fixtures and remaining playtests.
 - Verify interruptions, persistent reservations, authorized actions and output commitment with GameTests. Exercise the normal client interactions and a shared dedicated-server fixture when those paths change.

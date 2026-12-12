@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "IRI",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "exora:control_assembly"
+    },
+    "I": {
+      "item": "exora:insulated_cable"
+    },
+    "R": {
+      "item": "exora:control_relay"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:industrial_controller",
+    "count": 1
+  }
+}
