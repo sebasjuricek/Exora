@@ -1,5 +1,7 @@
 # Before Mechanized B · Petroleum and Industrial Power
 
+> **Historical engineering record.** The [six-build proposal](ages/03-mechanized.md#b--petroleum-and-industrial-power) replaces the B plant, bills, power budgets and next steps below. Retain the baseline measurements and shipped infrastructure findings. The four-cut calculation in [check_petroleum.py](../tools/check_petroleum.py) models the former proposal only. See the [current test plan](ROADMAP.md#mechanized-b-delivery-plan).
+
 **Recommendation** — prototype a survey and one hand-fed refinery next. Keep the first plant small enough to run beside a Phase A shop. Spend the early construction budget on motion, metering and independent product storage. Give the player a reason to build a distribution system when demand grows.
 
 This review starts at [Phase A on main](https://github.com/sebasjuricek/Exora/commit/a3d08c1). It supersedes the provisional B calculations in the [pre-A review](PRE_AGE_III_REVIEW.md). No B content is registered. The following targets are proposals for Minecraft gameplay, subject to survival testing. [Confirmed decisions](DECISIONS.md) EX-003, EX-013–016 stand.

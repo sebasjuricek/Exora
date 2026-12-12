@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expanded the [Mechanized B proposal](docs/ages/03-mechanized.md#b--petroleum-and-industrial-power) into six survival projects, with [plant plans](docs/catalog/petroleum.md), processing and power budgets, asset direction and a [future test plan](docs/ROADMAP.md#mechanized-b-delivery-plan). Documentation only. No gameplay, assets or save changes.
+
 - Prepared [Mechanized Phase B](docs/PRE_PHASE_B_REVIEW.md) without adding gameplay content. Existing pipes and conductors now use rated connections, tank exchanges and machine trays publish complete conversions, and large work costs and gauges retain their values. Keep clients and servers on matching builds. Added network measurements, save and menu regression tests, and reproducible petroleum design calculations.
 
 - Implemented [Mechanized Phase A](docs/ages/03-mechanized.md#a--materials-and-foundry). Build a brick Industrial Furnace on Electrical power, recover optional slag, turn rods and axles, and assemble frames, actuators, controls and drivetrains. Belts, exact-match gates, crates with a reserve setting and local redstone controllers connect the stations. Added a live layout diagram, animated machinery, JEI categories, Patchouli instructions, saved orders and [validation results](docs/ROADMAP.md#mechanized-phase-a-validation).

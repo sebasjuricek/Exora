@@ -11,10 +11,9 @@ Phase A is implemented. Later phases remain proposals. Local handling is availab
 | A · Local handling | Two Filter Gates | Linear Actuator, Control Assembly and two Metal Grating. A matching sample goes right. |
 | A · Local handling | Two Buffer Crates | Two chests around one Steel Frame. Optional Keep One protects part of each stack from automation. |
 | A · Local handling | Industrial Controller | Control Assembly, two Insulated Cable, Control Relay and Iron Pressed Plate. Count batches and hold adjacent equipment. |
-| B · Petroleum and Industrial Power | Geological Scanner, Sample Canister, Crude Oil, Pumpjack, rated tanks, pipes and pumps | Survey new or existing regions. Cap flow at each persistent reservoir, pumping station and shared line. The Pumpjack starts on existing FE and early steel. |
-| B · Petroleum and Industrial Power | Petroleum Refinery, Motor Fuel, Industrial Gas, Petrochemical Feedstock, Bitumen, reusable canister and Fuel Service Port | Split crude in one repeatable in-game batch. Distinct ports support vehicle refueling, generation, materials, road surfacing and an Aerospace finisher. |
-| B · Petroleum and Industrial Power | Materials Processor, Polymer, Synthetic Rubber, Bauxite and Aluminum | Convert refinery feedstock into durable electronics and chassis inputs. Bauxite is first useful for lightweight metal in IV; acquisition is possible in III. |
-| B · Petroleum and Industrial Power | Works Generator, Industrial Trunk, Industrial Meter, Level II cells, packs, banks and charging interfaces | Build from steel and existing components. First large generator uses Motor Fuel or Industrial Gas. Keep existing generation for startup and auxiliary loads. |
+| B1–2 · Field and lines | Scanner, Pumpjack, Field Still, Field Engine, Grease Mill, tanks, bearings and transfer gear | Start on A's grid. First oil enables a distributed yard. |
+| B3–4 · Gas and tower | Separator, Gas Dresser, Gas Engine, Blend Drum, Materials Processor, Fractionating Tower, Motor Generator and Fuel Service Port | Recover gas and condensate. Mold Polymer and Synthetic Rubber, seal the tower, blend Motor Fuel and supply Level II equipment. |
+| B5–6 · Conversion and power | Residue Converter, bulk blending, Station Diesel, Gas Turbine Hall and distribution | Convert surplus for power or service. Split and meter industrial feeders. |
 | C · Road Mobility | Vehicle Works, Charge Bay, Loading Bay, Fuel Service Port | Create and service one recoverable hull from signed fitting data, stocked parts and clear space. Charge or refill in a matched port. |
 | C · Road Mobility | Juniper Hatchback, Facet electric pickup, Relay Cabover; sports, luxury, SUVs and high-performance models; small work fleet | One system for body, drive and fittings. Match each model to a physical infrastructure or collectibility payoff. [Vehicle inventory](vehicle-families.md#mechanized-fleets) |
 | D · Factory Networks and Robotics | Network Controller, Storage Drive, Storage Module, Data Cable, Access and Crafting Terminals, configurable interfaces | Powered connected storage with real capacity, search, crafting and a starter patterned processing batch. [Digital storage](../systems/digital-storage.md) |
@@ -24,7 +23,7 @@ Phase A is implemented. Later phases remain proposals. Local handling is availab
 
 ### Phase B design targets
 
-[Construction quantities, startup and operating budgets](../PRE_PHASE_B_REVIEW.md#construction-and-first-fill) are proposals. Keep four independent outlet tanks. The first heater takes charcoal. A Materials Processor converts feedstock to insulation or seals and gives Bitumen a road outlet. The optional recovery outlet can pack Bitumen for later use. A [manual regional sample](../systems/resources.md#survey-and-throughput-targets) keeps Aluminum available on old terrain.
+[Complete works inventory and structure plans](petroleum.md) · [Process orders](../systems/fuel.md#order-sheet) · [Startup and industrial power](../systems/energy.md#petroleum-power-budgets). A [manual regional sample](../systems/resources.md#survey-and-throughput-targets) keeps Aluminum available on old terrain.
 
 ## Machine orders
 
@@ -42,4 +41,4 @@ Two Furnace Slag, two gravel and one Iron Pressed Plate make four Industrial Flo
 
 ## Applied vehicles and worksites
 
-An off-road build, recovery fitting or small tracked excavator supports a particular task. The second commercial truck earns its place by moving a distinctly larger or different load. Premium cars are collectible independent of industrial utility. An arm, farm module or expedition can be installed without a transport project. Decor, extensive rail and marine fleets, service-rover variants and generic construction catalogs are deferred to keep the core factories and vehicles polished. [Industrial products](industrial-products.md) · [Road Mobility](../ages/03-mechanized.md#c--road-mobility) · [Aerospace inventory](04-aerospace.md)
+An off-road build, recovery fitting or small tracked excavator supports a particular task. The second commercial truck earns its place by moving a distinctly larger or different load. Premium cars are collectible independent of industrial utility. An arm, farm module or expedition can be installed without a transport project. Beyond the [optional petroleum building set](petroleum.md#optional-building-set), extensive rail and marine fleets, service-rover variants and generic construction catalogs are deferred to keep the core factories and vehicles polished. [Industrial products](industrial-products.md) · [Road Mobility](../ages/03-mechanized.md#c--road-mobility) · [Aerospace inventory](04-aerospace.md)

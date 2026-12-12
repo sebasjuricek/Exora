@@ -18,7 +18,7 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 ![The first steel shop at work](docs/images/mechanized-foundry.png)
 
-**Design previews.** Later phases of Age III propose a petroleum refinery, car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
+**Design previews.** Later phases of Age III propose [a petroleum and power district](docs/ages/03-mechanized.md#b--petroleum-and-industrial-power), car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Development
 

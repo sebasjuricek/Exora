@@ -7,7 +7,7 @@
 | Age | Build or manufacture | Use |
 | --- | --- | --- |
 | II · Electrical (implemented) | Battery Cell, Portable Battery, Battery Bank and Charging Dock | Serve a small circuit or recharge Engineer gear and field tools. Level I is the stable baseline. |
-| III B · Petroleum and Industrial Power | Industrial Trunk, Industrial Meter, Level II Battery Bank and an Industrial Gas-compatible generator | Power a lathe, Assembly Bench and refinery without rows of tiny generators. A bank fills at the actual surplus; the meter shows generator, trunk and charge demand. |
+| III B · Petroleum and Industrial Power | Industrial Trunk, Industrial Meter, Level II Battery Bank and [dedicated engines, governor and turbine](../systems/energy.md#petroleum-power-budgets) | Power a lathe, Assembly Bench and refinery without rows of tiny generators. A bank fills at the actual surplus; the meter shows generator, trunk and charge demand. |
 | IV · Aviation and spaceflight | A powered refining upgrade, typed aircraft and launch tanks, and grade-specific service ports | Refine, meter and reserve Flight Fuel or spacecraft consumables. Use separate FE for servicing, instrumentation and electronics. |
 | V · Atomic | Compact or heat-service reactor and shielded power interface from controls, ceramics and fitting families | Supply sustained equipment demand, recover useful heat into an isolated loop and keep local safeguards. |
 | VI · Fusion | Field Coils, surge dampers and regulated high-load interconnects | Isolate short peaks from precision fabrication or spacecraft on their own working branch. |
@@ -19,7 +19,7 @@
 
 | Age | Build or manufacture | Use |
 | --- | --- | --- |
-| III B · Petroleum and Industrial Power | Steel case, Basic Circuit, simple control board and Data Cable make an Industrial Controller and local I/O | Monitor a powered line or run a short configured batch. Show a useful on-machine or controller fault reason. |
+| III A · Local handling (implemented) | Industrial Controller, local counts and hold | Add [meters and valves](petroleum.md#field-pipe-and-station-fittings) in B. Networked control stays in D. |
 | III D · Factory Networks and Robotics | Network Controller, data cable, Storage Drive, Storage Modules and Access Terminal use existing circuits, manufactured boards, steel and polymer housings | Consolidate real items into accessible module stock, browse item counts and hide needless address bookkeeping. Fill screens and drives are an industrial consumer of petroleum products. |
 | III D · Factory Networks and Robotics | Import and Export Interfaces; Crafting Terminal and later Processing Interface mode | Keep a machine supplied or collect products automatically. Attach to a dock result buffer. Request one configured batch and watch the manufactured output return. |
 | IV · Aerospace | Powered access point, Wireless Access Terminal and Flight Console from flight electronics and efficient power parts | Access nearby warehouse stock, schedule repeat part batches and see a real flight or survey result. |
@@ -33,7 +33,7 @@ The first local program can keep a machine stocked, submit one batch or show a s
 | Build or stock | What it does | Reused products |
 | --- | --- | --- |
 | Geological Scanner and Pumpjack | Identify a regional reservoir and extract crude into a compatible buffer. Adjust throughput with power, rated ports and supply. | Basic Circuits, steel, actuators, fittings, tanks and pumps. |
-| Refinery multiblock | Separate delivered Crude Oil into Motor Fuel, Industrial Gas, Petrochemical Feedstock and optional road-building Bitumen. Reserve enough output space for actual products. | Typed pipe, steel framing, pumps, controllable ports and FE. |
+| [Refinery works](petroleum.md) | A still supplies Field Oil and grease stock. Separate gas, dress it, fractionate settled oil and blend for service or power. Recover residue in a mill or converter. | Typed pipe, steel framing, bearings, seals, heat and FE. |
 | Polymer and Synthetic Rubber | Use Petrochemical Feedstock in Materials Processor recipes to make plastic housing stock and rubber fittings. | Module and controller cases, insulation, seals, wheels, drive work and aerospace intermediates. |
 | Aluminum and composites | Use Bauxite and powered smelting for aluminum parts, then manufacture aerospace-grade laminates using petroleum-derived binders and other supported stock. | Aircraft frames, instruments, panels, engineered hulls and later tools. |
 

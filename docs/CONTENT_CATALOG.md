@@ -6,7 +6,7 @@ The eight age inventories are the detailed catalog. Each lists planned blocks, m
 | --- | --- | --- |
 | I · Workshop | [Workshop inventory](catalog/01-workshop.md) | Workshop Hammer and Metal Blank bootstrapped with vanilla materials. Hand Crank and Mechanical Press make Pressed Plates for reusable shaft assemblies. |
 | II · Electrical | [Electrical inventory](catalog/02-electrical.md) | The first local circuit, coal-driven batches, local storage, branch protection, rechargeable service equipment, steam drive and the ore line are implemented. Engineer’s tools and armor use the same grid for charging and the Electronics Workbench for overhaul. |
-| III · Mechanized and Applied Technology | [Mechanized inventory](catalog/03-mechanized.md) | Steel works, petroleum and manufactured polymers, Level II storage, automobiles, digital manufacturing, expedition robotics and elective field equipment. |
+| III · Mechanized and Applied Technology | [Mechanized inventory](catalog/03-mechanized.md) · [Petroleum works](catalog/petroleum.md) | Steel works, petroleum and manufactured polymers, Level II storage, automobiles, digital manufacturing, expedition robotics and elective field equipment. |
 | IV · Aerospace | [Aerospace inventory](catalog/04-aerospace.md) | Composites, flight instruments, aircraft families and first lunar spaceflight. |
 | V · Atomic | [Atomic inventory](catalog/05-atomic.md) | Field Ceramic, modular Atomic Reactor, three powersuit plans and Cinder access. |
 | VI · Fusion | [Fusion inventory](catalog/06-fusion.md) | Precision manufacture, productive reactor, deep-range refits, precision expeditions, and optional blueprint construction. |
