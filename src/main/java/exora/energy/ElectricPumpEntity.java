@@ -1,5 +1,7 @@
 package exora.energy;
 
+import static exora.core.LoadedBlocks.loadedState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -36,7 +38,7 @@ public final class ElectricPumpEntity extends SteamMachineEntity {
         }
         if (!FluidRoutes.onBatch(server, worldPosition)) return status;
         drawn = 0;
-        var intake = FluidRoutes.loaded(server, worldPosition.below());
+        var intake = loadedState(server, worldPosition.below());
         boolean source = intake != null && intake.getFluidState().isSource() && intake.getFluidState().is(Fluids.WATER);
         if (source && water.space() >= WATER_BATCH) {
             int missing = POWER_BATCH - energy.getEnergyStored();

@@ -4,7 +4,7 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Playable now.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/ages/01-workshop.md) · [Workshop recipes](docs/catalog/01-workshop.md)
 
-**In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. The age chapters show illustrated Workshop and Electrical setups. JEI shows crafting, pressing, wire drawing, electronics assembly, smelting, ore crushing and the steam plant exchanges. Both integrations are optional. [Dependency versions](docs/DEPENDENCIES.md)
+**In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. The age chapters show illustrated Workshop and Electrical setups. JEI shows crafting, pressing, wire drawing, electronics assembly, smelting, ore crushing and the steam plant exchanges. Both integrations are optional. If recipe shortcuts inside the book do nothing, search the item directly in JEI. [Dependency versions](docs/DEPENDENCIES.md)
 
 **Electrical Phases A–C.** Use Workshop plates, shaft assemblies and tools to build a hand-cranked Dynamo, Local Cable and Electric Press. Use Forge Energy to press plates, then add coal generation, repeat production, electronics and rechargeable storage. [Electrical specification](docs/ages/02-electrical.md) · [Eight-age route](docs/PROGRESSION.md)
 
@@ -23,11 +23,15 @@ Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat
 ~~~sh
 ./gradlew build
 ./gradlew runGameTestServer
+./gradlew runGameTestServer -PwithoutGeckoLib
 ./gradlew runGameTestServer -PwithPatchouli -PwithJei
 ./gradlew runClient -PwithPatchouli -PwithJei
+./gradlew runClient -PanimationDemo
 ~~~
 
-GitHub Actions builds and tests the mod. The installable JAR is in build/libs. For a dedicated smoke launch, use the runServer task and review Minecraft's EULA if prompted.
+Development runs include GeckoLib 4.9.6 by default. The [animated bench meter](docs/ASSETS.md) is a client test fixture. The release JAR still works without GeckoLib, JEI or Patchouli. See the [pre-Age III review](docs/PRE_AGE_III_REVIEW.md) for test coverage and the first industrial prerequisites.
+
+GitHub Actions builds and tests the mod. The installable JAR is in build/libs. For a dedicated smoke launch, use the runServer task and review Minecraft's EULA if prompted. New development server properties bind to `127.0.0.1`. Existing files are preserved. Check `run/server/server.properties` before reusing a development server with offline profiles.
 
 ## Project documents
 

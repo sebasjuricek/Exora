@@ -356,6 +356,27 @@ public final class RepeatProductionTest {
         }).thenSucceed();
     }
 
+    @GameTest(template = "empty")
+    public static void savedSizeCannotResizeMachinePorts(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.north, ProductionMachines.WIRE_MILL.get(), Direction.NORTH);
+        var plate = WorkshopMaterials.COPPER_PRESSED_PLATE.get();
+        rig.insert(rig.north, 0, plate, 2);
+        var registries = rig.level.registryAccess();
+        var tag = rig.production(rig.north).saveWithFullMetadata(registries);
+        for (int size : new int[] {1, -1, 64}) {
+            tag.getCompound("Inventory").putInt("Size", size);
+            rig.production(rig.north).loadWithComponents(tag, registries);
+            var saved = rig.production(rig.north).saveWithFullMetadata(registries);
+            helper.assertTrue(saved.getCompound("Inventory").getInt("Size") == 2, "Saved size changed mill layout");
+            var feed = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.UP);
+            var output = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.DOWN);
+            helper.assertTrue(ItemStack.matches(feed.getStackInSlot(0), new ItemStack(plate, 2))
+                    && output.getStackInSlot(0).isEmpty(), "Stock moved or output disappeared on reload");
+        }
+        helper.succeed();
+    }
+
     private static final class Rig {
         final GameTestHelper helper;
         final ServerLevel level;

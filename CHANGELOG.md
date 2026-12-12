@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prepared for Age III without adding gameplay. Fixed a reload crash when stored slot counts disagree with a machine layout. Shared the loaded-chunk lookup and defaulted new development servers to loopback. Added a [GeckoLib bench meter and editor workflow](docs/ASSETS.md), automated recipe and export checks, and a [technical review](docs/PRE_AGE_III_REVIEW.md).
+
 - Refined the proposed eight-age design around petroleum, factory networks, abstract robot expeditions, collectible cars and accessible flight. Defined legacy-world resource behavior, linked later destinations to specific technology, and added an eight-age visual standard and design guide.
 
 - Documented the proposed Mechanized and Applied Technology phases, civilian vehicle and robot applications, optional field systems, graded fuel and launch supply, seven storage levels, and distinct age presentation. Reviewed the external vehicle and combat architecture references.

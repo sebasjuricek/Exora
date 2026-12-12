@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import exora.materials.ElectricalMaterials;
 import net.minecraft.core.BlockPos;
@@ -49,7 +50,7 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
         @Override public boolean canReceive() { return false; }
         @Override public boolean canExtract() { return true; }
     };
-    private final ItemStackHandler slots = new ItemStackHandler(2) {
+    private final ItemStackHandler slots = new MachineInventory(2) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
             return slot == FUEL && (stack.is(Items.COAL) || stack.is(Items.CHARCOAL));
         }

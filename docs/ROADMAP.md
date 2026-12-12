@@ -32,6 +32,8 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 
 ### Recommended Age III implementation order
 
+Use the [technical review and startup checks](PRE_AGE_III_REVIEW.md) with this sequence. The proposal is acyclic under the stated starter recipes and staged power assumptions. Test these against actual recipe data as each phase arrives.
+
 1. Keep the shipped Electrical fixture as a baseline. Implement one furnace footprint, then a lathe and assembly job. Get actual measurements before choosing final recipes.
 2. Implement the region record and scanner on both old and new saves. Add a Pumpjack, typed tanks and one refinery. Use earlier power for first crude, then meter a useful load on gas.
 3. After A and B, develop C and D in parallel: one road hull plus recovery, and one Network Controller plus real drive storage. Finish one physical transfer and one network-requested machine batch before scaling patterns.

@@ -1,5 +1,7 @@
 package exora.energy;
 
+import static exora.core.LoadedBlocks.loadedState;
+
 import com.mojang.serialization.MapCodec;
 import exora.industry.ElectricPressBlock;
 import exora.industry.ProductionBlock;
@@ -122,7 +124,7 @@ public final class StatusIndicatorBlock extends HorizontalDirectionalBlock {
     private static BlockState sample(ServerLevel level, BlockPos pos, BlockState state) {
         Direction rear = state.getValue(FACING).getOpposite();
         BlockPos target = pos.relative(rear);
-        BlockState input = LocalPowerGrid.loadedState(level, target);
+        BlockState input = loadedState(level, target);
         boolean lit = input != null && switch (state.getValue(MODE)) {
             case POWER -> LocalPowerGrid.hasSupply(level, pos, rear);
             case MACHINE -> machineRunning(level, target, input);

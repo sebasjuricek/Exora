@@ -1,5 +1,7 @@
 package exora.energy;
 
+import static exora.core.LoadedBlocks.loadedState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -37,7 +39,7 @@ public final class SteamEngineEntity extends SteamMachineEntity {
         if (paused()) return Status.PAUSED;
         Direction shaft = front();
         BlockPos next = worldPosition.relative(shaft);
-        var state = FluidRoutes.loaded(server, next);
+        var state = loadedState(server, next);
         if (state == null || !state.is(ElectricalBlocks.DYNAMO.get()) || state.getValue(DynamoBlock.FACING) != shaft.getOpposite()
                 || !(server.getBlockEntity(next) instanceof DynamoEntity dynamo)) return Status.NO_COUPLING;
         int available = Math.min(POWER, (steam.amount() * STEAM_SCALE + credit) / STEAM_PER_FE);

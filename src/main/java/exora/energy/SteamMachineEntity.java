@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +25,7 @@ public abstract class SteamMachineEntity extends BlockEntity implements MenuProv
     SteamMachineEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slotCount) {
         super(type, pos, state);
         this.kind = ((SteamMachineBlock) state.getBlock()).kind();
-        slots = new ItemStackHandler(slotCount) {
+        slots = new MachineInventory(slotCount) {
             @Override public boolean isItemValid(int slot, ItemStack stack) { return acceptsStock(stack); }
             @Override protected void onContentsChanged(int slot) {
                 markDirty();
