@@ -1,5 +1,6 @@
 package exora.industry;
 
+import exora.core.MachineInventory;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
 import net.minecraft.core.BlockPos;
@@ -51,7 +52,7 @@ public final class ElectricPressEntity extends BlockEntity {
         @Override public boolean canExtract() { return false; }
         @Override public boolean canReceive() { return true; }
     };
-    private final ItemStackHandler slots = new ItemStackHandler(3) {
+    private final ItemStackHandler slots = new MachineInventory(3) {
         @Override public boolean isItemValid(int slot, ItemStack stack) { return accepts(slot, stack); }
         @Override protected void onContentsChanged(int slot) { inventoryChanged(slot); }
     };
@@ -260,11 +261,7 @@ public final class ElectricPressEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         loading = true;
-        try {
-            CompoundTag inventory = tag.getCompound("Inventory").copy();
-            inventory.putInt("Size", slots.getSlots()); // Phase A inventories contain only the original two slots.
-            slots.deserializeNBT(registries, inventory);
-        }
+        try { slots.deserializeNBT(registries, tag.getCompound("Inventory")); }
         finally { loading = false; }
         energy.restore(tag.getInt("Energy"));
         CompoundTag active = tag.getCompound("Job");

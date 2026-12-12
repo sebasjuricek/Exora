@@ -12,11 +12,15 @@ Phase B extends the Electric Press inventory with a fitting slot. Phase A input 
 
 The long-term [electrical storage hierarchy](systems/energy-storage.md) classifies the shipped devices as Level I. Later tiers are additive proposals. Keep existing IDs, charge fields, settings and limits when adding new profiles.
 
+### Fixed machine inventories
+
+The Electric Press, production machines, Coal Generator, Boiler and utility devices restore the slot count declared by their current layout. An older or inconsistent `Size` cannot shrink or enlarge a port. Existing in-range slot IDs keep their stacks. New slots start empty. Unknown out-of-range slots are skipped by the handler, so a future removal or reordering needs an explicit migration first. No IDs, item components or job fields changed in the pre-Age III review. The development meter contributes no save data.
+
 ### Future Age III additions
 
 The proposed regional index reads a world seed, dimension and stable region keys. Old chunks can expose oil and scan results without placing new ore blocks in existing terrain. Persist discovered sites and rates through profile changes. New ore blocks may generate in fresh terrain, and the [legacy bootstrap](systems/resources.md) must offer reachable Bauxite without requiring a new world.
 
-Add separate versioned records for paid robot trips, item modules and docked hulls. Simulated progress uses loaded server time as specified by the owning system. Buffered results and pending settlements load once. Test old Workshop and Phase F saves, profile changes, a dock broken mid-trip and a detached drive. These are proposed compatibility requirements. Detailed existing saves remain documented below.
+Add separate versioned records for paid robot trips, item modules and docked hulls. A paid expedition advances on server running time while its dock is unloaded. No new trip starts there and server downtime earns no progress. Reconcile the result once on return or reload. Buffered results and pending settlements load once. Test old Workshop and Phase F saves, profile changes, a dock broken mid-trip and a detached drive. These are proposed compatibility requirements. Detailed existing saves remain documented below.
 
 Phase C adds FE to rechargeable item components and saves the Battery Bank's stationary reserve, tray contents and settings on the block entity. Charging Docks save their inserted item and mode. Fuse Boxes save the cartridge, timer, settings and latched trip. Terminal orientation lives in block state. Removing a charged bank returns the tray items with their charge. The fixed reserve belongs to the placed bank. Disconnects and cables store no FE. Phase A and B saves need no migration for these additions.
 

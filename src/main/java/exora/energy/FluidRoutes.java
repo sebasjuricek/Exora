@@ -1,5 +1,7 @@
 package exora.energy;
 
+import static exora.core.LoadedBlocks.loadedState;
+
 import exora.core.Exora;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -9,7 +11,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,23 +62,17 @@ public final class FluidRoutes {
         if (event.getLevel() instanceof ServerLevel server) invalidate(server);
     }
 
-    static BlockState loaded(ServerLevel level, BlockPos pos) {
-        var chunk = level.getChunkSource().getChunkNow(
-                SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
-        return chunk == null ? null : chunk.getBlockState(pos);
-    }
-
     static boolean onBatch(ServerLevel server, BlockPos pos) {
         return Math.floorMod(server.getGameTime() + pos.hashCode(), BATCH_TICKS) == 0;
     }
 
     static IFluidHandler endpoint(ServerLevel level, BlockPos pos, Direction side) {
-        var state = loaded(level, pos);
+        var state = loadedState(level, pos);
         return state == null || state.isAir() ? null : level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
     }
 
     static boolean terminal(ServerLevel level, BlockPos pos, Direction side, FluidPipeBlock pipe) {
-        var state = loaded(level, pos);
+        var state = loadedState(level, pos);
         if (state == null || state.isAir()) return false;
         if (state.getBlock() instanceof FluidPipeBlock other) return other == pipe;
         if (state.getBlock() instanceof SteamMachineBlock machine) return machine.connects(state, side, pipe.steam());
@@ -92,7 +87,7 @@ public final class FluidRoutes {
     static IFluidHandler pipePort(ServerLevel level, BlockPos pos, Direction side, boolean steam) {
         return new InputPort(steam ? SteamWorks.STEAM.get() : Fluids.WATER) {
             @Override public int fill(FluidStack fluid, FluidAction action) {
-                var state = loaded(level, pos);
+                var state = loadedState(level, pos);
                 if (fluid.isEmpty() || !isFluidValid(0, fluid) || state == null
                         || !(state.getBlock() instanceof FluidPipeBlock pipe) || pipe.steam() != steam) return 0;
                 return of(level).route(level, pos, side, pipe, fluid, action);
@@ -103,7 +98,7 @@ public final class FluidRoutes {
     static IFluidHandler valvePort(ServerLevel level, BlockPos pos) {
         return new InputPort(SteamWorks.STEAM.get()) {
             @Override public int fill(FluidStack fluid, FluidAction action) {
-                var state = loaded(level, pos);
+                var state = loadedState(level, pos);
                 if (fluid.isEmpty() || !isFluidValid(0, fluid) || state == null || !state.is(SteamWorks.RELIEF_VALVE.get())
                         || !state.getValue(SteamMachineBlock.OPEN) || level.hasNeighborSignal(pos)) return 0;
                 var grid = of(level);
@@ -181,7 +176,7 @@ public final class FluidRoutes {
             for (Direction side : DIRECTIONS) {
                 BlockPos neighbor = pos.relative(side);
                 if (parent.containsKey(neighbor)) continue;
-                var state = loaded(level, neighbor);
+                var state = loadedState(level, neighbor);
                 if (state == null || state.isAir()) continue;
                 if (state.is(pipe)) {
                     if (parent.size() == LIMIT) return null;

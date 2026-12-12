@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -26,7 +27,7 @@ abstract class UtilityDevice extends BlockEntity implements MenuProvider, Machin
     UtilityDevice(BlockEntityType<?> type, BlockPos pos, BlockState state, int slotLimit) {
         super(type, pos, state);
         kind = ((UtilityBlock) state.getBlock()).kind();
-        slots = new ItemStackHandler(kind.layout().slots()) {
+        slots = new MachineInventory(kind.layout().slots()) {
             @Override public boolean isItemValid(int slot, ItemStack stack) { return accepts(stack); }
             @Override public int getSlotLimit(int slot) { return slotLimit; }
             @Override protected void onContentsChanged(int slot) { if (!loading) inventoryChanged(); }

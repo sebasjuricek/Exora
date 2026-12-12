@@ -1,5 +1,7 @@
 package exora.energy;
 
+import static exora.core.LoadedBlocks.loadedState;
+
 import exora.core.Exora;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -11,7 +13,6 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +29,7 @@ public final class LocalPowerGrid {
     public static final int RATE = 32;
     public static final int REINFORCED_RATE = 128;
     public static final int LIMIT = 256;
+    private static final Direction[] DIRECTIONS = Direction.values();
     private static final Map<ServerLevel, LocalPowerGrid> LEVELS = new WeakHashMap<>();
 
     private Map<BlockPos, Integer> used = new HashMap<>();
@@ -142,12 +144,6 @@ public final class LocalPowerGrid {
         if (state.is(ElectricalBlocks.POWER_METER.get())) return SupplyBlock.onMeterAxis(state, face);
         return !(state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
                 || UtilityBlock.onAxis(state, face);
-    }
-
-    static BlockState loadedState(ServerLevel level, BlockPos pos) {
-        var chunk = level.getChunkSource().getChunkNow(
-                SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
-        return chunk == null ? null : chunk.getBlockState(pos);
     }
 
     static IEnergyStorage port(ServerLevel level, BlockPos pos, Direction side) {
@@ -294,7 +290,7 @@ public final class LocalPowerGrid {
         while (!pending.isEmpty()) {
             BlockPos pos = pending.removeFirst();
             BlockState state = loadedState(level, pos);
-            for (Direction direction : Direction.values()) {
+            for (Direction direction : DIRECTIONS) {
                 if (!allowsFace(state, direction)) continue;
                 BlockPos neighbor = pos.relative(direction);
                 if (neighbor.equals(excluded)) continue;

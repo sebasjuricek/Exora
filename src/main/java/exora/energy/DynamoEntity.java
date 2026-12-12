@@ -1,5 +1,7 @@
 package exora.energy;
 
+import static exora.core.LoadedBlocks.loadedState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -76,7 +78,7 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
         if (!(level instanceof ServerLevel server)) return RATE;
         Direction socket = front();
         BlockPos adjacent = worldPosition.relative(socket);
-        return FluidRoutes.loaded(server, adjacent) != null
+        return loadedState(server, adjacent) != null
                 && server.getBlockEntity(adjacent) instanceof SteamEngineEntity engine
                 && engine.drives(worldPosition, socket) ? SteamEngineEntity.POWER : RATE;
     }

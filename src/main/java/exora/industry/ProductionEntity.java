@@ -1,5 +1,6 @@
 package exora.industry;
 
+import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import exora.equipment.EngineerEquipment;
 import exora.energy.LocalPowerGrid;
@@ -83,7 +84,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             default -> null;
         };
         batch = batchType == null ? null : RecipeManager.createCheck(batchType);
-        slots = new ItemStackHandler(kind.layout().slots()) {
+        slots = new MachineInventory(kind.layout().slots()) {
             @Override public boolean isItemValid(int slot, ItemStack stack) { return accepts(slot, stack); }
             @Override protected void onContentsChanged(int slot) {
                 if (!loading) {
