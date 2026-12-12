@@ -10,6 +10,9 @@ import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
 import exora.industry.ProductionMachines;
+import exora.industry.FoundryMachines;
+import exora.materials.FoundryMaterials;
+import exora.logistics.Handling;
 import exora.materials.ElectricalMaterials;
 import exora.materials.IndustrialBlocks;
 import exora.materials.WorkshopMaterials;
@@ -34,6 +37,9 @@ public final class Exora {
         SteamWorks.register(modBus);
         OreMaterials.register(modBus);
         IndustrialBlocks.register(modBus);
+        FoundryMaterials.register(modBus);
+        FoundryMachines.register(modBus);
+        Handling.register(modBus);
         ExoraCreativeTab.register(modBus);
     }
 }

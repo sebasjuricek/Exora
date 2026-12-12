@@ -20,6 +20,8 @@ import exora.energy.client.DynamoRenderer;
 import exora.energy.client.DynamoScreen;
 import exora.industry.ElectricalMachines;
 import exora.industry.ProductionMachines;
+import exora.industry.FoundryMachines;
+import exora.industry.client.FoundryScreen;
 import exora.industry.client.MachineScreen;
 import exora.industry.client.MachineMotionRenderer;
 import exora.industry.WorkshopMachines;
@@ -77,6 +79,7 @@ public final class ExoraClient {
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
+        FoundryMachines.MENUS.values().forEach(type -> event.register(type.get(), FoundryScreen::new));
         event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
         event.register(ElectricalBlocks.DYNAMO_MENU.get(), DynamoScreen::new);
         event.register(ElectricalMachines.PRESS_MENU.get(), ElectricPressScreen::new);

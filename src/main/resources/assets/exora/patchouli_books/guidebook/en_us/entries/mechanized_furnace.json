@@ -1,0 +1,93 @@
+{
+  "category": "exora:mechanized",
+  "name": "Industrial Furnace",
+  "icon": "exora:furnace_controller",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:furnace_controller",
+      "recipe2": "exora:refractory_casing"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:fuel_hatch",
+      "recipe2": "exora:item_port"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Industrial Furnace",
+      "enable_visualize": true,
+      "text": "Face all three lower fittings out. Put six casings behind them.",
+      "multiblock": {
+        "pattern": [
+          [
+            "CCC",
+            "CCC"
+          ],
+          [
+            "CCC",
+            "P0H"
+          ]
+        ],
+        "mapping": {
+          "C": "exora:refractory_casing",
+          "H": "exora:fuel_hatch[facing=east]",
+          "0": "exora:furnace_controller[facing=east]",
+          "P": "exora:item_port[facing=east]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Stand in front of a space three blocks wide, two deep and two tall. Place the Fuel Hatch on your left, the Furnace Controller in the middle and the Item Port on your right. Fill every other space with Refractory Casings.$(br2)Connect FE to the controller. Open its panel with an empty hand."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:steel_ingot",
+      "text": "Put four iron ingots in 01. Split two coal or charcoal between 02 for carbon and 03 for heat. The first fifth heats the furnace. Collect four steel after 4,800 FE at 24 FE/t, ten seconds at full supply."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Separate the feeds$()$(br2)Feed the Fuel Hatch with heat stock only. Insert iron and carbon through the lower Item Port and extract steel there. All sides of each port work.$(br2)The controller owns the trays. A comparator reads the fullest output."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Slag recovery",
+      "enable_visualize": true,
+      "text": "Swap the casing over the port for a second Item Port.",
+      "multiblock": {
+        "pattern": [
+          [
+            "CCC",
+            "PCC"
+          ],
+          [
+            "CCC",
+            "P0H"
+          ]
+        ],
+        "mapping": {
+          "C": "exora:refractory_casing",
+          "H": "exora:fuel_hatch[facing=east]",
+          "0": "exora:furnace_controller[facing=east]",
+          "P": "exora:item_port[facing=east]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:furnace_slag",
+      "text": "Fit the upper port before a heat starts to recover one slag. Extract from the upper port. If you remove that port during recovery, replace it to finish the batch. Clear both output trays when full."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:slag_flooring",
+      "text": "Mix two batches of slag with gravel and a pressed plate. Lay the flooring under your next machine."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Find a missing block$()$(br2)Read across each row from your left. The lower front row is 1 to 3. Above it are 4 to 6. Behind those rows are 7 to 9 below and 10 to 12 above.$(br2)Check the facing, keep all parts loaded and give each furnace its own walls. Repair the footprint to resume."
+    }
+  ]
+}

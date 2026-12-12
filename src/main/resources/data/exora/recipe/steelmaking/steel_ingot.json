@@ -1,0 +1,32 @@
+{
+  "type": "exora:steelmaking",
+  "parts": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:steel_ingot",
+    "count": 4
+  },
+  "energy": 4800,
+  "secondary": {
+    "id": "exora:furnace_slag",
+    "count": 1
+  }
+}

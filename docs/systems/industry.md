@@ -1,6 +1,6 @@
 # Industry
 
-**Status** — Workshop pressing and the Electrical Press, Furnace, Wire Mill, Electronics Workbench and Ore Crusher are playable. Each machine owns its saved work and exposes its inventory through physical ports. Later machines, industrial processes and integration are proposed. [Machine interaction standard](machine-interaction.md)
+**Status** — Workshop pressing and the Electrical Press, Furnace, Wire Mill, Electronics Workbench and Ore Crusher are playable. [Mechanized Phase A](../ages/03-mechanized.md#a--materials-and-foundry) adds the Industrial Furnace, Power Lathe and Assembly Bench. Each machine owns its saved work and exposes its inventory through physical ports. Later machines, industrial processes and integration are proposed. [Machine interaction standard](machine-interaction.md)
 
 Factories grow from making one part by hand to running connected lines and constructing facilities that need multiple services at once. Each step gives the player a different way to organize work. Workshop machines retain value in a field kit, Electrical machines remain inexpensive service equipment, and a Mechanized actuator line keeps supplying advanced factories.
 

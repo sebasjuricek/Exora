@@ -1,6 +1,11 @@
 package exora.compat.jei;
 
 import exora.core.Exora;
+import exora.industry.FoundryKind;
+import exora.industry.FoundryMachines;
+import exora.industry.FoundryRecipe;
+import exora.industry.client.FoundryScreen;
+import exora.logistics.Handling;
 import exora.industry.ProductionBlock.Kind;
 import exora.industry.ProductionEntity;
 import exora.industry.ProductionRecipe;
@@ -65,6 +70,7 @@ public final class ExoraJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new PressingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         var gui = registration.getJeiHelpers().getGuiHelper();
+        for (var kind : FoundryKind.values()) registration.addRecipeCategories(new FoundryRecipeCategory(gui, kind));
         registration.addRecipeCategories(new ElectricPressRecipeCategory(gui),
                 new PoweredRecipeCategory<>(gui, WIRE_DRAWING, ProductionMachines.WIRE_MILL.get(), Kind.MILL.rate(),
                         ProductionRecipe::parts, ProductionRecipe::energy),
@@ -85,6 +91,17 @@ public final class ExoraJeiPlugin implements IModPlugin {
         Level level = Minecraft.getInstance().level;
         if (level == null) return;
         var manager = level.getRecipeManager();
+        for (var kind : FoundryKind.values()) {
+            registration.addRecipes(FoundryRecipeCategory.type(kind), FoundryRecipe.choices(manager, kind));
+            utilityInfo(registration, kind.block(), kind.getSerializedName());
+        }
+        utilityInfo(registration, FoundryMachines.REFRACTORY_CASING.get(), "refractory_casing");
+        utilityInfo(registration, FoundryMachines.FUEL_HATCH.get(), "fuel_hatch");
+        utilityInfo(registration, FoundryMachines.ITEM_PORT.get(), "item_port");
+        utilityInfo(registration, Handling.BELT_CONVEYOR.get(), "belt_conveyor");
+        utilityInfo(registration, Handling.FILTER_GATE.get(), "filter_gate");
+        utilityInfo(registration, Handling.BUFFER_CRATE.get(), "buffer_crate");
+        utilityInfo(registration, Handling.INDUSTRIAL_CONTROLLER.get(), "industrial_controller");
         registration.addRecipes(WIRE_DRAWING, manager.getAllRecipesFor(ProductionMachines.DRAWING.get()));
         for (Process process : Process.values()) registration.addRecipes(process.type, List.of(process));
         registration.addRecipes(CRUSHING, manager.getAllRecipesFor(ProductionMachines.CRUSHING.get()));
@@ -131,6 +148,12 @@ public final class ExoraJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        for (var kind : FoundryKind.values())
+            registration.addRecipeCatalyst(new ItemStack(kind.block()), FoundryRecipeCategory.type(kind));
+        var steelmaking = FoundryRecipeCategory.type(FoundryKind.FURNACE);
+        registration.addRecipeCatalyst(new ItemStack(FoundryMachines.REFRACTORY_CASING.get()), steelmaking);
+        registration.addRecipeCatalyst(new ItemStack(FoundryMachines.FUEL_HATCH.get()), steelmaking);
+        registration.addRecipeCatalyst(new ItemStack(FoundryMachines.ITEM_PORT.get()), steelmaking);
         for (Process process : Process.values()) registration.addRecipeCatalyst(process.machine(), process.type);
         registration.addRecipeCatalyst(new ItemStack(ElectricalBlocks.DYNAMO.get()), Process.ENGINE.type);
         registration.addRecipeCatalyst(new ItemStack(ProductionMachines.ORE_CRUSHER.get()), CRUSHING);
@@ -144,6 +167,11 @@ public final class ExoraJeiPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(FoundryScreen.class, new IGuiContainerHandler<>() {
+            @Override public List<IGuiClickableArea> getGuiClickableAreas(FoundryScreen screen, double x, double y) {
+                return List.of(IGuiClickableArea.createBasic(82, 61, 52, 14, FoundryRecipeCategory.type(screen.kind())));
+            }
+        });
         registration.addRecipeClickArea(MechanicalPressScreen.class, 66, 55, 60, 15, PRESSING);
         registration.addRecipeClickArea(ElectricPressScreen.class, 67, 57, 58, 11, ELECTRIC_PRESSING);
         registration.addGuiContainerHandler(SteamScreen.class, new IGuiContainerHandler<>() {

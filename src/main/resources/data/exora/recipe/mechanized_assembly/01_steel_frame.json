@@ -1,0 +1,22 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "tag": "c:rods/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "exora:iron_pressed_plate"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "exora:steel_frame",
+    "count": 1
+  },
+  "energy": 2880
+}

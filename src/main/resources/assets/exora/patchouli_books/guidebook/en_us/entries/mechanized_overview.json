@@ -1,12 +1,24 @@
 {
   "category": "exora:mechanized",
-  "name": "Link the production floor",
-  "icon": "minecraft:piston",
+  "name": "Two heats of steel",
+  "icon": "exora:steel_ingot",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(bold)Planned$() $(br2)Use Electrical parts, motors and steel to link machines with conveyors, buffers and controllers. A Mechanized line moves stock between stages and recovers from full outputs."
+      "text": "Use your Workshop and Electrical machines to make plates, shafts, wire, circuits and a motor.$(br2)Build the $(l:mechanized_furnace)Industrial Furnace$(). For two runs bring eight iron ingots and four pieces of coal or charcoal, plus power for the controls."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Spend two steel ingots on a $(l:mechanized_machining)Power Lathe$(). Turn four ingots into eight rods. Spend the last two ingots and two rods on the Assembly Bench.$(br2)Four rods go into a frame, one into an actuator. Keep the last rod. You can do all of this by hand before adding $(l:mechanized_handling)handling equipment$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Meter the load$()$(br2)Run the furnace alone on a 24 FE/t Coal Generator and Local Cable. For full speed at the lathe or bench, run one at a time on Reinforced Cable with a steam Dynamo or a charged Battery Bank. Keep the Power Meter in line to check delivery."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Two heats, four rod cuts, a frame and an actuator cost 24,000 FE plus the earlier parts. A full Level I bank with an 8,000 FE reserve can cover that work if no other load draws on it.$(br2)Click a machine's progress bar with JEI installed to see the current recipe list."
     }
   ]
 }

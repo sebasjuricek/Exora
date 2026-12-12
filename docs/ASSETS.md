@@ -2,6 +2,20 @@
 
 Keep the Workshop and Electrical block models, baked parts and native block entity renderers. A static prop, a tank gauge or a single rotating shaft rarely needs a skeleton. Use GeckoLib 4 for linked mechanisms, articulated bodies, layered motion or equipment that follows a pose. Exora owns the state that drives them.
 
+## Mechanized steel shop
+
+The original [foundry master](../art/foundry/generate.py), [pixel art](../art/foundry/paint.py) and [motion tracks](../art/foundry/rig.py) generate 91 runtime exports. They include the ten block designs, eight item icons, active states, native moving pieces and the GeckoLib lathe. Run in an isolated Python 3.13 environment with Pillow 13.0.0. Add bpy 5.2.5 for the optional Blender study. The scripts below assume the build directory exists.
+
+~~~sh
+python -B art/foundry/generate.py --check
+python -B art/foundry/generate.py --check --blockbench build/power_lathe.bbmodel
+python -B art/foundry/generate.py --check --blend build/power_lathe.blend
+~~~
+
+Omit `--check` to regenerate. The Blockbench project embeds its atlas. The Blender scene verifies the tool withdrawal at frame 73. Both derive from the same cuboids and pivots at 16 pixels per block, front toward negative Z. Edit the masters to preserve changes. Generated editor files stay outside the JAR.
+
+The two-second `animation.power_lathe.turn` clip drives the spindle, carriage, tool post and handwheel. GeckoLib 4.9.6 clients share the visual cycle. A native renderer follows the same feed, withdrawal and return without GeckoLib. The bench moves its head vertically. Idle mechanisms use baked models. The furnace lights the heat band during accepted work. Belts move staged goods and a cleat together, with a sample on the gate. Set Screen Effects to zero for fixed poses. Minecraft block sounds and particles mark work and completion.
+
 ## Reproduce the bench meter
 
 The [generator](../art/test_meter/generate.py) is the editable master of this test fixture. It produces three views of the same cuboids and pivots. The Blender scene is a scale and motion study, the Blockbench project is an editable rig and the checked-in GeckoLib export is the client input. Editor changes do not automatically flow back into the script.

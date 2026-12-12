@@ -1,0 +1,16 @@
+{
+  "type": "exora:turning",
+  "parts": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/steel"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:steel_rod",
+    "count": 2
+  },
+  "energy": 1920
+}

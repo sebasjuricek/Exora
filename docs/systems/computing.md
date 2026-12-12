@@ -1,10 +1,10 @@
 # Computing
 
-**Status: Proposed.** Use computing to see what machines are doing, keep materials available, request manufacturing and later reach separate sites. Start with an Industrial Controller and a powered [factory network](digital-storage.md). All basic functions are reachable with ordinary buttons and familiar inventory controls.
+**Local controls implemented.** In Phase A, use the Industrial Controller to read adjacent machine batch totals and occupied crate slots. Sneak-use it with empty hands to toggle a redstone hold. Networked monitoring and the templates below remain proposed. Use computing to see what machines are doing, keep materials available, request manufacturing and later reach separate sites. Start with an Industrial Controller and a powered [factory network](digital-storage.md). All basic functions are reachable with ordinary buttons and familiar inventory controls.
 
 ## First factory
 
-The Industrial Controller joins nearby compatible devices over Data Cable. It shows which recipe is selected, completion, FE draw, blocked outputs and missing stock. Its local control page adds a small set of useful templates. A controller and an active widget may issue a bounded request but the actual machine, pump, network or dock owns and performs the change.
+The proposed networked Industrial Controller joins nearby compatible devices over Data Cable. It shows which recipe is selected, completion, FE draw, blocked outputs and missing stock. Its local control page adds a small set of useful templates. A controller and an active widget may issue a bounded request but the actual machine, pump, network or dock owns and performs the change.
 
 | Template | Configuration | Effect |
 | --- | --- | --- |

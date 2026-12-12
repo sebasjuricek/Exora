@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "RDR",
+    " F "
+  ],
+  "key": {
+    "G": {
+      "item": "exora:metal_grating"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "D": {
+      "item": "exora:drivetrain_assembly"
+    },
+    "F": {
+      "item": "exora:steel_frame"
+    }
+  },
+  "result": {
+    "id": "exora:belt_conveyor",
+    "count": 6
+  }
+}

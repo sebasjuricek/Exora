@@ -1,4 +1,4 @@
-"""Smoke-test default Workshop and Electrical reachability. No proposed recipes or runtime rules."""
+"""Smoke-test the default manufacturing route through the hand-fed foundry and local handling."""
 import json
 from pathlib import Path
 
@@ -13,13 +13,22 @@ STATIONS = {
     "exora:wire_drawing": {"exora:wire_mill", "FE"},
     "exora:electronics_assembly": {"exora:electronics_workbench", "FE"},
     "exora:ore_crushing": {"exora:ore_crusher", "FE"},
+    "exora:steelmaking": {"exora:furnace_controller", "exora:refractory_casing", "exora:fuel_hatch",
+                          "exora:item_port", "FE"},
+    "exora:turning": {"exora:power_lathe", "FE"},
+    "exora:mechanized_assembly": {"exora:assembly_bench", "FE"},
 }
-VANILLA_TAGS = {"minecraft:planks", "c:rods/wooden", "c:cobblestones", "c:nuggets/iron",
+VANILLA_TAGS = {"minecraft:planks", "minecraft:coals", "c:rods/wooden", "c:cobblestones", "c:nuggets/iron",
                 "c:ingots/iron", "c:ingots/copper"}
+STEEL_TAGS = {"c:ingots/steel", "c:rods/steel"}
+HAND_FED = {"furnace_controller", "refractory_casing", "fuel_hatch", "item_port", "power_lathe",
+            "assembly_bench", "steel_ingot", "steel_rod", "steel_frame", "linear_actuator",
+            "driven_axle", "control_assembly", "drivetrain_assembly"}
+OPTIONAL = {"furnace_slag", "belt_conveyor", "filter_gate", "buffer_crate", "industrial_controller"}
 HANDOFF = {"basic_circuit", "battery_cell", "control_relay", "electric_motor", "wound_coil",
            "workshop_shaft_assembly", "copper_wire", "iron_pressed_plate", "copper_pressed_plate",
            "electric_press", "coal_generator", "power_meter", "battery_bank", "reinforced_cable",
-           "electric_pump", "water_pipe", "steam_boiler", "steam_pipe", "steam_engine"}
+           "electric_pump", "water_pipe", "steam_boiler", "steam_pipe", "steam_engine"} | HAND_FED | OPTIONAL
 
 
 def requirements(recipe):
@@ -29,6 +38,9 @@ def requirements(recipe):
     inputs.extend(part["ingredient"] for part in recipe.get("parts", []))
     for ingredient in inputs:
         if "tag" in ingredient and ingredient["tag"] in VANILLA_TAGS:
+            continue
+        if ingredient.get("tag") in STEEL_TAGS:
+            needed.add("#" + ingredient["tag"])
             continue
         if ingredient.get("type") == "neoforge:components" and ingredient["components"] == {"exora:charge": 0}:
             item = ingredient["items"]  # New cells and packs are empty.
@@ -41,11 +53,29 @@ def requirements(recipe):
     return needed
 
 
+def reachable(rules, exclude):
+    known = set()
+    while True:
+        before = len(known)
+        for inputs, outputs in rules:
+            if inputs <= known:
+                known.update(outputs - exclude)
+        if len(known) == before:
+            return known
+
+
 def check():
     rules = [
         ({"exora:dynamo", "exora:hand_crank", "exora:local_cable"}, {"FE"}),
         ({"exora:coal_generator"}, {"exora:ash"}),
     ]
+    # Common steel tags have no vanilla source. Prove the mod can fill each one on its own.
+    for tag in STEEL_TAGS:
+        namespace, name = tag.split(":")
+        path = RECIPES.parents[1] / namespace / "tags/item" / (name + ".json")
+        for item in json.loads(path.read_bytes())["values"]:
+            rules.append(({item}, {"#" + tag}))
+    builtins = len(rules)
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
         # A service returns the supplied item. The optional guide cannot unlock a machine.
@@ -54,21 +84,17 @@ def check():
         outputs = {recipe[key]["id"] for key in ("result", "secondary") if key in recipe}
         rules.append((requirements(recipe), outputs))
 
-    known = set()
-    while True:
-        before = len(known)
-        for inputs, outputs in rules:
-            if inputs <= known:
-                known.update(outputs)
-        if len(known) == before:
-            break
-
+    manual = reachable(rules, {"exora:" + item for item in OPTIONAL})
+    missing = {"exora:" + item for item in HAND_FED} - manual
+    if missing:
+        raise SystemExit("Unreachable without handling or slag: " + ", ".join(sorted(missing)))
+    known = reachable(rules, set())
     missing = {"exora:" + item for item in HANDOFF} - known
     for inputs, outputs in rules:
         missing.update((inputs | outputs) - known)
     if missing:
         raise SystemExit("Unreachable in the default survival route: " + ", ".join(sorted(missing)))
-    print(f"Reachable: {len(rules) - 2} recipes and {len(HANDOFF)} industrial prerequisites")
+    print(f"Reachable: {len(rules) - builtins} recipes and {len(HANDOFF)} industrial prerequisites")
 
 
 if __name__ == "__main__":

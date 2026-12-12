@@ -5,6 +5,16 @@
     "exora:steam_engine",
     "exora:electric_pump",
     "exora:water_storage_tank",
-    "exora:ore_crusher"
+    "exora:ore_crusher",
+    "exora:furnace_controller",
+    "exora:refractory_casing",
+    "exora:fuel_hatch",
+    "exora:item_port",
+    "exora:power_lathe",
+    "exora:assembly_bench",
+    "exora:belt_conveyor",
+    "exora:filter_gate",
+    "exora:buffer_crate",
+    "exora:industrial_controller"
   ]
 }

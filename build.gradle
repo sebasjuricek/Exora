@@ -24,8 +24,9 @@ repositories {
 }
 
 dependencies {
-    // The animation fixture lives outside the shipped JAR. Exercise the mod in normal dev runs.
+    // Only the optional client lathe adapter and development fixture link GeckoLib.
     def gecko = "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    compileOnly gecko
     gameTestCompileOnly gecko
     if (!providers.gradleProperty('withoutGeckoLib').isPresent()) {
         runtimeOnly gecko

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exora:block/item_port",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "exora:block/item_port",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exora:block/item_port",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exora:block/item_port",
+      "y": 270
+    }
+  }
+}

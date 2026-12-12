@@ -1,6 +1,6 @@
 # Visual language by age
 
-**Status:** Ages I and II describe the direction of the current assets. The palette values are art references for new work. Ages III–VIII are proposed. The same slot positions, machine states, control vocabulary and accessibility conventions carry between ages.
+**Status:** Ages I, II and III-A describe the current assets. Later phases and ages are proposed. The same slot positions, machine states, control vocabulary and accessibility conventions carry between ages.
 
 ## Palettes and signatures
 

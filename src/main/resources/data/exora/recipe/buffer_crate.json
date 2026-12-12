@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BFB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:chest"
+    },
+    "F": {
+      "item": "exora:steel_frame"
+    }
+  },
+  "result": {
+    "id": "exora:buffer_crate",
+    "count": 2
+  }
+}

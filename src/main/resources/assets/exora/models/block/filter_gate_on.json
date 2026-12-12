@@ -1,0 +1,7 @@
+{
+  "parent": "exora:block/filter_gate",
+  "textures": {
+    "lamp": "exora:block/foundry/signal",
+    "route": "exora:block/foundry/divert"
+  }
+}

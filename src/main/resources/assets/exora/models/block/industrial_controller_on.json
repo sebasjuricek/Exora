@@ -1,0 +1,7 @@
+{
+  "parent": "exora:block/industrial_controller",
+  "textures": {
+    "lamp": "exora:block/foundry/alarm",
+    "meter": "exora:block/foundry/dial"
+  }
+}

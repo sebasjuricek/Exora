@@ -16,6 +16,12 @@ The long-term [electrical storage hierarchy](systems/energy-storage.md) classifi
 
 The Electric Press, production machines, Coal Generator, Boiler and utility devices restore the slot count declared by their current layout. An older or inconsistent `Size` cannot shrink or enlarge a port. Existing in-range slot IDs keep their stacks. New slots start empty. Unknown out-of-range slots are skipped by the handler, so a future removal or reordering needs an explicit migration first. No IDs, item components or job fields changed in the pre-Age III review. The development meter contributes no save data.
 
+### Mechanized Phase A
+
+All IDs are additive. No terrain changes, generator replacement, world flags or player migration are needed. Keep matching Exora builds on both sides. The Furnace Controller stores iron, carbon and fuel in slots 0–2, steel in 3 and slag in 4. The lathe and bench store feeds in 0–3 and product in 4. Selection, buffer FE and batch count belong to the machine. A version 1 Job stores the recipe ID, exact refundable stacks, output, optional slag, cost and spent FE. Starting a heat consumes the heat fuel. Replacing a casing or hatch retains work. Dismantling the owner drops the remaining physical stock and ends the job.
+
+A conveyor or gate saves cargo, entry side and travel. A gate also saves its comparison sample. Only cargo drops. A crate stores its stacks and Keep One preference. The Industrial Controller hold is a block state. Movement and computation stop outside loaded chunks. The client does not settle orders. Back up saves before upgrading. Opening a Phase A world with an older build can discard new blocks and their inventories.
+
 ### Future Age III additions
 
 The proposed regional index reads a world seed, dimension and stable region keys. Old chunks can expose oil and scan results without placing new ore blocks in existing terrain. Persist discovered sites and rates through profile changes. New ore blocks may generate in fresh terrain, and the [legacy bootstrap](systems/resources.md) must offer reachable Bauxite without requiring a new world.

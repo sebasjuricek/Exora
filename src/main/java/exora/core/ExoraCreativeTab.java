@@ -10,6 +10,9 @@ import exora.equipment.WorkshopEquipment;
 import exora.industry.WorkshopMachines;
 import exora.industry.ElectricalMachines;
 import exora.industry.ProductionMachines;
+import exora.industry.FoundryMachines;
+import exora.materials.FoundryMaterials;
+import exora.logistics.Handling;
 import exora.materials.ElectricalMaterials;
 import exora.materials.IndustrialBlocks;
 import exora.materials.WorkshopMaterials;
@@ -90,6 +93,9 @@ public final class ExoraCreativeTab {
                         output.accept(EngineerEquipment.PANEL.get());
                         output.accept(EngineerEquipment.DRIVE.get());
                         EngineerEquipment.PIECES.forEach(piece -> output.accept(piece.get()));
+                        FoundryMachines.display(output);
+                        FoundryMaterials.display(output);
+                        Handling.display(output);
                     })
                     .build());
 
