@@ -1,5 +1,9 @@
 package exora.energy;
 
+import exora.energy.FluidPipeBlock.Connection;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import exora.core.MachineMenu;
@@ -39,7 +43,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class SteamMachineBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public final class SteamMachineBlock extends HorizontalDirectionalBlock implements EntityBlock, FluidPipeBlock.Terminal {
     enum Kind implements StringRepresentable {
         BOILER("steam_boiler", MachineMenu.Layout.BOILER), ENGINE("steam_engine", MachineMenu.Layout.ENGINE),
         PUMP("electric_pump", MachineMenu.Layout.PUMP),
@@ -87,22 +91,18 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
     }
 
-    boolean connects(BlockState state, Direction face, boolean steam) {
-        return receivesPipedFluid(state, face, steam) || switch (kind) {
-            case BOILER -> steam && face == Direction.UP;
-            case PUMP -> !steam && face == Direction.UP;
-            case WATER_TANK -> !steam && face == Direction.DOWN;
-            case ENGINE, VALVE -> false;
-        };
-    }
-
-    boolean receivesPipedFluid(BlockState state, Direction face, boolean steam) {
-        return switch (kind) {
-            case BOILER, WATER_TANK -> !steam && face == state.getValue(FACING).getOpposite();
-            case ENGINE -> steam && face == Direction.UP;
-            case PUMP -> false;
-            case VALVE -> steam && face == state.getValue(FACING).getOpposite();
-        };
+    @Override public Connection connection(BlockState state, Direction face, Fluid fluid) {
+        boolean rear = face == state.getValue(FACING).getOpposite();
+        if (fluid == Fluids.WATER) {
+            if (rear && (kind == Kind.BOILER || kind == Kind.WATER_TANK)) return Connection.INPUT;
+            if ((kind == Kind.PUMP && face == Direction.UP) || (kind == Kind.WATER_TANK && face == Direction.DOWN))
+                return Connection.OUTPUT;
+        } else if (fluid == SteamWorks.STEAM.get()) {
+            if (kind == Kind.BOILER && face == Direction.UP) return Connection.OUTPUT;
+            if (kind == Kind.ENGINE && face == Direction.UP) return Connection.INPUT;
+            if (kind == Kind.VALVE && rear) return Connection.OVERFLOW;
+        }
+        return Connection.NONE;
     }
 
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -1,5 +1,6 @@
 package exora.industry;
 
+import exora.core.MenuFields;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -7,7 +8,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,7 +18,7 @@ public final class MechanicalPressMenu extends AbstractContainerMenu {
     private static final int PLAYER_END = HOTBAR_START + 9;
     private static final int CONDITION = 0, PROGRESS = 1, REQUIRED = 2, CAN_CANCEL = 3;
 
-    private final SimpleContainerData view = new SimpleContainerData(4);
+    private final MenuFields view = new MenuFields(4);
     private final ContainerLevelAccess access;
     private final MechanicalPressEntity press;
     private final Player viewer;
@@ -51,7 +51,7 @@ public final class MechanicalPressMenu extends AbstractContainerMenu {
             }
         }
         for (int column = 0; column < 9; column++) addSlot(new Slot(inventory, column, 16 + column * 18, 178));
-        addDataSlots(view);
+        addDataSlots(view.words());
         refresh();
     }
 

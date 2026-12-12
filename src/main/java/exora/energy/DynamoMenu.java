@@ -1,14 +1,14 @@
 package exora.energy;
 
+import exora.core.MenuFields;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
 public final class DynamoMenu extends AbstractContainerMenu {
-    private final SimpleContainerData view = new SimpleContainerData(4);
+    private final MenuFields view = new MenuFields(4);
     private final DynamoEntity dynamo;
     private final ContainerLevelAccess access;
 
@@ -18,7 +18,7 @@ public final class DynamoMenu extends AbstractContainerMenu {
         super(ElectricalBlocks.DYNAMO_MENU.get(), id);
         this.dynamo = dynamo;
         this.access = access;
-        addDataSlots(view);
+        addDataSlots(view.words());
         refresh();
     }
 

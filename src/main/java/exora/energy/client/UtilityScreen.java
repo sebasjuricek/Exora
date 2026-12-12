@@ -2,10 +2,8 @@ package exora.energy.client;
 
 import exora.core.Exora;
 import exora.core.MachineMenu;
-import exora.core.client.MachinePanel;
 import exora.core.client.MachinePanel.Role;
-import exora.energy.BatteryBankEntity;
-import exora.energy.ChargingDockEntity;
+import exora.core.client.MachinePanel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -115,7 +113,7 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
                 gauge = MachinePanel.energy(storage == null ? 0 : storage.getEnergyStored(),
                         storage == null ? 0 : storage.getMaxEnergyStored());
                 centered(graphics, label("dock.cradle"), 34, 78, INK);
-                int limit = menu.value(0) == 0 ? ChargingDockEntity.RATE : BatteryBankEntity.PACK_OUTPUT_RATE;
+                int limit = menu.value(5);
                 centered(graphics, MachinePanel.rate(menu.value(3), limit), 118, 97, INK);
             }
             case FUSE -> {
@@ -126,7 +124,7 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
             }
             default -> { return; }
         }
-        centered(graphics, gauge, 96, 36, CREAM);
+        MachinePanel.reading(graphics, font, gauge, 96, 36, 154, CREAM);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, INK, false);
     }
 

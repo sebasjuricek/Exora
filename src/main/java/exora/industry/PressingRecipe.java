@@ -62,7 +62,7 @@ public record PressingRecipe(Ingredient ingredient, ItemStack result, int work) 
         private static final MapCodec<PressingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(PressingRecipe::ingredient),
                 ItemStack.STRICT_CODEC.fieldOf("result").forGetter(PressingRecipe::result),
-                Codec.intRange(1, 32767).fieldOf("work").forGetter(PressingRecipe::work)
+                Codec.intRange(1, Integer.MAX_VALUE).fieldOf("work").forGetter(PressingRecipe::work)
         ).apply(instance, PressingRecipe::new));
         private static final StreamCodec<RegistryFriendlyByteBuf, PressingRecipe> STREAM_CODEC = StreamCodec.composite(
                 Ingredient.CONTENTS_STREAM_CODEC, PressingRecipe::ingredient,

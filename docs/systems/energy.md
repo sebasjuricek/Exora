@@ -24,7 +24,7 @@ Power starts with visible motion and develops into systems that can serve differ
 
 ## Industrial grids and local conversion
 
-Phase A runs on Electrical supply. The Furnace Controller draws up to 24 FE/t plus separate heat fuel. The Power Lathe and Assembly Bench draw up to 48 FE/t each. A smaller delivery advances the same job more slowly. Local item handling is passive. The following larger generators and trunk are proposed. Test a shared 256 FE/t Industrial Trunk against 128–192 FE/t works demand and brief overlapping starts. One Works Generator can cover that representative load with fuel available. A Level II Battery Bank buffers a surge or a stoppage. A Level I branch can remain useful for controls and diagnostics. [Age III projects](../ages/03-mechanized.md)
+Phase A runs on Electrical supply. The Furnace Controller draws up to 24 FE/t plus separate heat fuel. The Power Lathe and Assembly Bench draw up to 48 FE/t each. A smaller delivery advances the same job more slowly. Local item handling is passive. The following larger generators and trunk are proposed. Test a shared 256 FE/t Industrial Trunk against 128–192 FE/t works demand and brief overlapping starts. The [operating model](../PRE_PHASE_B_REVIEW.md#sustained-output) estimates 178.72–207.45 FE/t net with gas heat, one gas generator and stored Motor Fuel. A low site cannot sustain the upper load on gas alone. A Level II Battery Bank buffers a surge or a stoppage. A Level I branch can remain useful for controls and diagnostics. [Age III projects](../ages/03-mechanized.md)
 
 | Age III supply | Provisional output | Reasons to build it | Service and balance |
 | --- | ---: | --- | --- |

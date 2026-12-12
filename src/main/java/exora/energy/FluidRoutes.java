@@ -3,6 +3,7 @@ package exora.energy;
 import static exora.core.LoadedBlocks.loadedState;
 
 import exora.core.Exora;
+import exora.energy.FluidPipeBlock.Connection;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,10 +13,7 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -25,7 +23,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 @EventBusSubscriber(modid = Exora.MOD_ID)
 public final class FluidRoutes {
-    static final int BATCH_TICKS = 4;
+    public static final int BATCH_TICKS = 4;
+    // Default for existing water and steam runs. Each node owns its actual limit.
     static final int RATE = 100;
     static final int LIMIT = 128;
     private static final int MAX_CACHED_ROOTS = 256;
@@ -33,7 +32,8 @@ public final class FluidRoutes {
     private static final Map<ServerLevel, FluidRoutes> LEVELS = new WeakHashMap<>();
 
     private record Boundary(BlockPos device, Direction face, BlockPos pipe) {}
-    private record Segment(Map<BlockPos, BlockPos> parent, List<Boundary> loads, List<Boundary> valves) {}
+    private record Node(BlockPos parent, int rate) {}
+    private record Segment(Map<BlockPos, Node> nodes, List<Boundary> loads, List<Boundary> valves) {}
 
     private final Map<BlockPos, Segment> routes = new HashMap<>();
     private final Map<BlockPos, Integer> used = new HashMap<>();
@@ -49,7 +49,7 @@ public final class FluidRoutes {
         return grid;
     }
 
-    static void invalidate(ServerLevel level) {
+    public static void invalidate(ServerLevel level) {
         var grid = LEVELS.get(level);
         if (grid != null) grid.routes.clear();
     }
@@ -62,7 +62,7 @@ public final class FluidRoutes {
         if (event.getLevel() instanceof ServerLevel server) invalidate(server);
     }
 
-    static boolean onBatch(ServerLevel server, BlockPos pos) {
+    public static boolean onBatch(ServerLevel server, BlockPos pos) {
         return Math.floorMod(server.getGameTime() + pos.hashCode(), BATCH_TICKS) == 0;
     }
 
@@ -74,8 +74,9 @@ public final class FluidRoutes {
     static boolean terminal(ServerLevel level, BlockPos pos, Direction side, FluidPipeBlock pipe) {
         var state = loadedState(level, pos);
         if (state == null || state.isAir()) return false;
-        if (state.getBlock() instanceof FluidPipeBlock other) return other == pipe;
-        if (state.getBlock() instanceof SteamMachineBlock machine) return machine.connects(state, side, pipe.steam());
+        if (state.getBlock() instanceof FluidPipeBlock other) return other.medium() == pipe.medium();
+        if (state.getBlock() instanceof FluidPipeBlock.Terminal machine)
+            return machine.connection(state, side, pipe.medium()) != Connection.NONE;
         return endpoint(level, pos, side) != null;
     }
 
@@ -84,40 +85,28 @@ public final class FluidRoutes {
         return target == null ? 0 : Math.clamp(target.fill(new FluidStack(fluid, quantity), action), 0, quantity);
     }
 
-    static IFluidHandler pipePort(ServerLevel level, BlockPos pos, Direction side, boolean steam) {
-        return new InputPort(steam ? SteamWorks.STEAM.get() : Fluids.WATER) {
+    public static IFluidHandler pipePort(ServerLevel level, BlockPos pos, Direction side, FluidPipeBlock pipe) {
+        if (side == null) return null;
+        return new InputPort(pipe.medium(), pipe.rate()) {
             @Override public int fill(FluidStack fluid, FluidAction action) {
                 var state = loadedState(level, pos);
                 if (fluid.isEmpty() || !isFluidValid(0, fluid) || state == null
-                        || !(state.getBlock() instanceof FluidPipeBlock pipe) || pipe.steam() != steam) return 0;
+                        || !state.is(pipe)) return 0;
                 return of(level).route(level, pos, side, pipe, fluid, action);
             }
         };
     }
 
-    static IFluidHandler valvePort(ServerLevel level, BlockPos pos) {
-        return new InputPort(SteamWorks.STEAM.get()) {
-            @Override public int fill(FluidStack fluid, FluidAction action) {
-                var state = loadedState(level, pos);
-                if (fluid.isEmpty() || !isFluidValid(0, fluid) || state == null || !state.is(SteamWorks.RELIEF_VALVE.get())
-                        || !state.getValue(SteamMachineBlock.OPEN) || level.hasNeighborSignal(pos)) return 0;
-                var grid = of(level);
-                int amount = Math.min(fluid.getAmount(), RATE - grid.used.getOrDefault(pos, 0));
-                if (action.execute() && amount > 0) {
-                    grid.used.merge(pos, amount, Integer::sum);
-                    if (!state.getValue(SteamMachineBlock.LIT)) {
-                        level.setBlock(pos, state.setValue(SteamMachineBlock.LIT, true), Block.UPDATE_CLIENTS);
-                        level.scheduleTick(pos, state.getBlock(), 7);
-                    }
-                }
-                return amount;
-            }
-        };
+    static int acceptOverflow(ServerLevel level, BlockPos pos, int quantity, int rate, IFluidHandler.FluidAction action) {
+        var grid = of(level);
+        int amount = Math.clamp(quantity, 0, Math.max(0, rate - grid.used.getOrDefault(pos, 0)));
+        if (action.execute() && amount > 0) grid.used.merge(pos, amount, Integer::sum);
+        return amount;
     }
 
     private int route(ServerLevel level, BlockPos root, Direction origin, FluidPipeBlock pipe,
             FluidStack fluid, IFluidHandler.FluidAction action) {
-        if (routing || used.getOrDefault(root, 0) >= RATE) return 0;
+        if (routing || used.getOrDefault(root, 0) >= pipe.rate()) return 0;
         if (!routes.containsKey(root) && routes.size() >= MAX_CACHED_ROOTS) routes.clear();
         if (!routes.containsKey(root)) routes.put(root, discover(level, root, pipe));
         Segment segment = routes.get(root);
@@ -125,7 +114,7 @@ public final class FluidRoutes {
         routing = true;
         try {
             BlockPos source = root.relative(origin);
-            int remaining = Math.min(fluid.getAmount(), RATE - used.getOrDefault(root, 0));
+            int remaining = Math.min(fluid.getAmount(), pipe.rate() - used.getOrDefault(root, 0));
             // Simulation tracks hypothetical shared pipe usage without reserving live capacity.
             var budget = action.execute() ? used : new HashMap<BlockPos, Integer>();
             int accepted = fill(level, source, segment, segment.loads, fluid, remaining, action, budget);
@@ -148,9 +137,9 @@ public final class FluidRoutes {
         for (int index = 0; index < count && total < limit; index++) {
             var target = destinations.get((first + index) % count);
             int offer = limit - total;
-            for (BlockPos path = target.pipe; path != null; path = segment.parent.get(path)) {
+            for (BlockPos path = target.pipe; path != null; path = segment.nodes.get(path).parent) {
                 int usedHere = used.getOrDefault(path, 0) + (action.simulate() ? budget.getOrDefault(path, 0) : 0);
-                offer = Math.min(offer, RATE - usedHere);
+                offer = Math.min(offer, segment.nodes.get(path).rate - usedHere);
             }
             if (offer <= 0) continue;
             var handler = endpoint(level, target.device, target.face);
@@ -158,7 +147,7 @@ public final class FluidRoutes {
             int amount = Math.clamp(handler.fill(fluid.copyWithAmount(offer), action), 0, offer);
             if (amount <= 0) continue;
             total += amount;
-            for (BlockPos path = target.pipe; path != null; path = segment.parent.get(path))
+            for (BlockPos path = target.pipe; path != null; path = segment.nodes.get(path).parent)
                 budget.merge(path, amount, Integer::sum);
         }
         return total;
@@ -166,43 +155,45 @@ public final class FluidRoutes {
 
     private static Segment discover(ServerLevel level, BlockPos root, FluidPipeBlock pipe) {
         var pending = new ArrayDeque<BlockPos>();
-        var parent = new HashMap<BlockPos, BlockPos>();
+        var nodes = new HashMap<BlockPos, Node>();
         var loads = new ArrayList<Boundary>();
         var valves = new ArrayList<Boundary>();
         pending.add(root);
-        parent.put(root, null);
+        nodes.put(root, new Node(null, pipe.rate()));
         while (!pending.isEmpty()) {
             BlockPos pos = pending.removeFirst();
             for (Direction side : DIRECTIONS) {
                 BlockPos neighbor = pos.relative(side);
-                if (parent.containsKey(neighbor)) continue;
+                if (nodes.containsKey(neighbor)) continue;
                 var state = loadedState(level, neighbor);
                 if (state == null || state.isAir()) continue;
-                if (state.is(pipe)) {
-                    if (parent.size() == LIMIT) return null;
-                    parent.put(neighbor, pos);
+                if (state.getBlock() instanceof FluidPipeBlock next) {
+                    if (next.medium() != pipe.medium()) continue;
+                    if (nodes.size() == LIMIT) return null;
+                    nodes.put(neighbor, new Node(pos, next.rate()));
                     pending.add(neighbor);
                 } else {
                     Direction face = side.getOpposite();
-                    // An outlet joins the visible pipe without taking a turn as a destination.
-                    boolean receives = state.getBlock() instanceof SteamMachineBlock machine
-                            ? machine.receivesPipedFluid(state, face, pipe.steam()) : terminal(level, neighbor, face, pipe);
-                    if (receives) {
-                        var list = state.is(SteamWorks.RELIEF_VALVE.get()) ? valves : loads;
+                    var connection = state.getBlock() instanceof FluidPipeBlock.Terminal terminal
+                            ? terminal.connection(state, face, pipe.medium())
+                            : endpoint(level, neighbor, face) == null ? Connection.NONE : Connection.INPUT;
+                    if (connection == Connection.INPUT || connection == Connection.OVERFLOW) {
+                        var list = connection == Connection.OVERFLOW ? valves : loads;
                         list.add(new Boundary(neighbor, face, pos));
                     }
                 }
             }
         }
-        return new Segment(parent, loads, valves);
+        return new Segment(nodes, loads, valves);
     }
 
-    private abstract static class InputPort implements IFluidHandler {
+    abstract static class InputPort implements IFluidHandler {
         private final Fluid expected;
-        InputPort(Fluid expected) { this.expected = expected; }
+        private final int rate;
+        InputPort(Fluid expected, int rate) { this.expected = expected; this.rate = rate; }
         @Override public int getTanks() { return 1; }
         @Override public FluidStack getFluidInTank(int tank) { return FluidStack.EMPTY; }
-        @Override public int getTankCapacity(int tank) { return RATE; }
+        @Override public int getTankCapacity(int tank) { return rate; }
         @Override public boolean isFluidValid(int tank, FluidStack stack) {
             return stack.getFluid() == expected && stack.getComponentsPatch().isEmpty();
         }

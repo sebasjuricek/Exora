@@ -3,9 +3,9 @@ package exora.energy;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -49,6 +49,10 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
         level.blockEntityChanged(worldPosition);
     }
 
+    private int rating() {
+        return ((LocalPowerGrid.Conductor) getBlockState().getBlock()).lineRate(getBlockState());
+    }
+
     public int measured() {
         if (level == null) return 0;
         long previous = level.getGameTime() - 1;
@@ -62,11 +66,11 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
 
     public int averageTenths() {
         if (level == null) return 0;
-        int total = 0;
+        long total = 0;
         long now = level.getGameTime();
         for (int i = 0; i < WINDOW; i++)
             if (times[i] < now && times[i] >= now - WINDOW) total += amounts[i];
-        return total * 10 / WINDOW;
+        return Math.clamp(total * 10 / WINDOW, 0, Integer.MAX_VALUE);
     }
 
     public int lastReading() { return lastReading; }
@@ -88,7 +92,7 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
                     case 4 -> peak;
                     case 5 -> level instanceof ServerLevel server
                             ? LocalPowerGrid.meterLineRate(server, worldPosition, getBlockState().getValue(SupplyBlock.FACING))
-                            : LocalPowerGrid.REINFORCED_RATE;
+                            : rating();
                     case 6 -> level instanceof ServerLevel server
                             && LocalPowerGrid.exceedsLimit(server, worldPosition) ? 1 : 0;
                     case 7 -> activeDirection();
@@ -105,8 +109,8 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        lastReading = Math.clamp(tag.getInt("LastReading"), 0, LocalPowerGrid.REINFORCED_RATE);
-        peak = Math.clamp(tag.getInt("Peak"), lastReading, LocalPowerGrid.REINFORCED_RATE);
+        lastReading = Math.clamp(tag.getInt("LastReading"), 0, rating());
+        peak = Math.clamp(tag.getInt("Peak"), lastReading, rating());
         lastDirection = Integer.compare(tag.getInt("LastDirection"), 0);
     }
 }

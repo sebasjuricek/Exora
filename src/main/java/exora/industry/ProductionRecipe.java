@@ -1,9 +1,9 @@
 package exora.industry;
 
 import com.mojang.serialization.Codec;
-import exora.equipment.EngineerEquipment;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import exora.equipment.EngineerEquipment;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 
 public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, ItemStack result, int energy, ItemStack secondary, boolean service)
         implements Recipe<RecipeInput> {
-    public static final int MAX_ENERGY = 32767;
+    public static final int MAX_ENERGY = Integer.MAX_VALUE;
 
     public record Part(Ingredient ingredient, int count) {
         static final Codec<Part> CODEC = RecordCodecBuilder.create(instance -> instance.group(

@@ -76,6 +76,7 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     }
 
     private int transfer(int amount, boolean simulate, boolean charge) {
+        if (isRemoved()) return 0;
         int moved = charge ? reserve.receiveEnergy(amount, simulate) : reserve.extractEnergy(amount, simulate);
         if (moved > 0 && !simulate && level != null) {
             long tick = level.getGameTime();

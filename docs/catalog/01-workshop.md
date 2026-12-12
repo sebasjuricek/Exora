@@ -14,6 +14,6 @@ All entries in the main table are implemented. Workshop introduces no electrical
 
 ## Data packs and balancing
 
-Shaping uses the common iron, copper and wooden-rod tags. Press recipes use exora:pressing and define an ingredient, result stack and work count between 1 and 32767. Base IDs are exora:pressing/copper_plate and exora:pressing/iron_plate. Active jobs retain their snapshot when definitions change. Use #exora:metal_blanks and #exora:pressed_plates where a recipe accepts either metal.
+Shaping uses the common iron, copper and wooden-rod tags. Press recipes use exora:pressing and define an ingredient, result stack and work count between 1 and 2,147,483,647. Base IDs are exora:pressing/copper_plate and exora:pressing/iron_plate. Active jobs retain their snapshot when definitions change. Use #exora:metal_blanks and #exora:pressed_plates where a recipe accepts either metal.
 
 The Workshop forms early plates by hand and supports hopper-assisted stocking and collection. Proposed forming, material recovery and other expansion ideas can be revisited when they have a distinct use alongside the new Electrical machinery. [Electrical catalog](02-electrical.md)

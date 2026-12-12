@@ -1,5 +1,7 @@
 package exora.core.client;
 
+import static exora.core.MenuFields.scale;
+
 import java.text.NumberFormat;
 import java.util.Locale;
 import net.minecraft.client.gui.Font;
@@ -53,8 +55,19 @@ public final class MachinePanel {
         graphics.fill(marker, y + 1, marker + 1, y + height - 1, CREAM);
     }
 
-    private static int scale(int width, int amount, int capacity) {
-        return capacity <= 0 ? 0 : (int) (Math.clamp((long) amount, 0, capacity) * width / capacity);
+    /** Preserve every digit of a large value without overrunning neighboring controls. */
+    public static void reading(GuiGraphics graphics, Font font, Component value, int x, int y, int width, int color) {
+        int length = font.width(value);
+        if (length <= width) {
+            graphics.drawString(font, value, x - length / 2, y, color, false);
+            return;
+        }
+        float factor = (float) width / length;
+        graphics.pose().pushPose();
+        graphics.pose().translate(x - width / 2.0F, y + (1 - factor) * 4, 0);
+        graphics.pose().scale(factor, factor, 1);
+        graphics.drawString(font, value, 0, 0, color, false);
+        graphics.pose().popPose();
     }
 
     public static void status(GuiGraphics graphics, Font font, Component status, int y, int color) {

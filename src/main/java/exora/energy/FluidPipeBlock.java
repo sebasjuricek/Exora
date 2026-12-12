@@ -1,10 +1,13 @@
 package exora.energy;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -15,21 +18,39 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 
 public final class FluidPipeBlock extends PipeBlock {
     private static final MapCodec<FluidPipeBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Codec.BOOL.fieldOf("steam").forGetter(FluidPipeBlock::steam), propertiesCodec()).apply(instance, FluidPipeBlock::new));
-    private final boolean steam;
+            Codec.mapEither(BuiltInRegistries.FLUID.byNameCodec().fieldOf("fluid"), Codec.BOOL.fieldOf("steam"))
+                    .<Supplier<? extends Fluid>>xmap(key -> key.map(value -> () -> value,
+                            steam -> steam ? SteamWorks.STEAM : () -> Fluids.WATER), supplier -> Either.left(supplier.get()))
+                    .forGetter(pipe -> pipe.medium),
+            Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("rate", FluidRoutes.RATE).forGetter(FluidPipeBlock::rate),
+            propertiesCodec()).apply(instance, FluidPipeBlock::new));
 
-    FluidPipeBlock(boolean steam, Properties properties) {
+    /** A machine can show output fittings without becoming a destination. */
+    public enum Connection { NONE, INPUT, OUTPUT, OVERFLOW }
+    public interface Terminal {
+        Connection connection(BlockState state, Direction face, Fluid fluid);
+    }
+
+    private final Supplier<? extends Fluid> medium;
+    private final int rate;
+
+    public FluidPipeBlock(Supplier<? extends Fluid> medium, int rate, Properties properties) {
         super(0.1875F, properties);
-        this.steam = steam;
+        if (rate <= 0) throw new IllegalArgumentException("Invalid pipe rate");
+        this.medium = medium;
+        this.rate = rate;
         BlockState state = stateDefinition.any();
         for (var property : PROPERTY_BY_DIRECTION.values()) state = state.setValue(property, false);
         registerDefaultState(state);
     }
 
-    boolean steam() { return steam; }
+    Fluid medium() { return medium.get(); }
+    int rate() { return rate; }
     @Override protected MapCodec<FluidPipeBlock> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         PROPERTY_BY_DIRECTION.values().forEach(builder::add);

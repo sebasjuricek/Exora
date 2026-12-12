@@ -1,7 +1,7 @@
 package exora.industry.client;
 
-import exora.core.client.MachinePanel;
 import exora.core.client.MachinePanel.Role;
+import exora.core.client.MachinePanel;
 import exora.industry.MechanicalPressMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -69,8 +69,8 @@ public final class MechanicalPressScreen extends AbstractContainerScreen<Mechani
         center(graphics, Component.translatable("press.exora.input"), 37, 42, ink);
         center(graphics, Component.translatable("press.exora.output"), 155, 42, ink);
         if (menu.required() > 0) {
-            center(graphics, Component.translatable("press.exora.turn_count",
-                    MachinePanel.number(menu.progress()), MachinePanel.number(menu.required())), 96, 43, ink);
+            MachinePanel.reading(graphics, font, Component.translatable("press.exora.turn_count",
+                    MachinePanel.number(menu.progress()), MachinePanel.number(menu.required())), 96, 43, 74, ink);
         }
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, ink, false);
     }

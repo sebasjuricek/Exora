@@ -1,5 +1,6 @@
 package exora.energy;
 
+import exora.core.LoadedBlocks;
 import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import exora.materials.ElectricalMaterials;
@@ -70,7 +71,7 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
     private Direction rear() { return getBlockState().getValue(SupplyBlock.FACING).getOpposite(); }
     IEnergyStorage port(Direction side) { return side == rear() ? output : null; }
     IItemHandler items(Direction side) { return side == Direction.UP ? feed : side == Direction.DOWN ? ash : null; }
-    private boolean paused() { return level != null && level.hasNeighborSignal(worldPosition); }
+    private boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
 
     private boolean ashRoom() {
         ItemStack stack = slots.getStackInSlot(ASH);

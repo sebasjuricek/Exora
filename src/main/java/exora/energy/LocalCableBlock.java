@@ -10,8 +10,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class LocalCableBlock extends Block {
+public final class LocalCableBlock extends Block implements LocalPowerGrid.Conductor {
     private static final Map<Direction, BooleanProperty> CONNECTIONS = Map.of(
             Direction.DOWN, BlockStateProperties.DOWN, Direction.UP, BlockStateProperties.UP,
             Direction.NORTH, BlockStateProperties.NORTH, Direction.SOUTH, BlockStateProperties.SOUTH,
@@ -37,11 +37,20 @@ public final class LocalCableBlock extends Block {
     }
 
     private final boolean reinforced;
+    private final int rate;
+
+    @Override public int lineRate(BlockState state) { return rate; }
 
     public LocalCableBlock(Properties properties) { this(properties, false); }
 
     public LocalCableBlock(Properties properties, boolean reinforced) {
+        this(properties, reinforced, reinforced ? LocalPowerGrid.REINFORCED_RATE : LocalPowerGrid.RATE);
+    }
+
+    public LocalCableBlock(Properties properties, boolean reinforced, int rate) {
         super(properties);
+        if (rate <= 0) throw new IllegalArgumentException("Invalid cable rate");
+        this.rate = rate;
         this.reinforced = reinforced;
         BlockState state = stateDefinition.any();
         for (var property : CONNECTIONS.values()) state = state.setValue(property, false);

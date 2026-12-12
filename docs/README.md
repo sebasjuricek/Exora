@@ -6,7 +6,7 @@ Workshop, Electrical A–F and Mechanized A are playable. Mechanized B–E and A
 | --- | --- |
 | Understand what the game is about | [Vision](VISION.md), then [game design](GAME_DESIGN.md) and [confirmed decisions](DECISIONS.md) |
 | Follow survival and see what each age adds | [Survival progression](PROGRESSION.md) and the [eight age specifications](ages/README.md) |
-| Work on the next release | [Pre-Age III review](PRE_AGE_III_REVIEW.md), [Age III](ages/03-mechanized.md), its [inventory](catalog/03-mechanized.md), the [roadmap](ROADMAP.md), and the [design review](DESIGN_REVIEW.md) |
+| Work on the next release | [Before Phase B](PRE_PHASE_B_REVIEW.md), [pre-A review](PRE_AGE_III_REVIEW.md), [Age III](ages/03-mechanized.md), its [inventory](catalog/03-mechanized.md), the [roadmap](ROADMAP.md), and the [design review](DESIGN_REVIEW.md) |
 | Design a system used by several ages | [System specifications](systems/README.md). The resource, petroleum, energy, storage, robotics and vehicle pages own their shared rules |
 | Look up parts, vehicles, or destinations | [Content catalog](CONTENT_CATALOG.md) and its cross-age product catalogs |
 | Implement or test a system | [Architecture](ARCHITECTURE.md), [save compatibility](SAVE_COMPATIBILITY.md), [dependencies](DEPENDENCIES.md), [contributor guide](../CONTRIBUTING.md) and [technical references](TECHNICAL_REFERENCES.md) |

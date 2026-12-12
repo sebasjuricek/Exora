@@ -1,10 +1,10 @@
 package exora.industry;
 
+import exora.core.MenuFields;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -15,7 +15,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
     private static final int HOTBAR_START = PLAYER_START + 27;
     private static final int PLAYER_END = HOTBAR_START + 9;
 
-    private final SimpleContainerData view = new SimpleContainerData(5);
+    private final MenuFields view = new MenuFields(5);
     private final ElectricPressEntity press;
     private final ContainerLevelAccess access;
 
@@ -41,7 +41,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
         addSlot(new SlotItemHandler(handler, ElectricPressEntity.FITTING, 45, 55) {
             @Override public void setChanged() { if (press != null) press.inventoryChanged(ElectricPressEntity.FITTING); }
         });
-        addDataSlots(view);
+        addDataSlots(view.words());
         refresh();
     }
 

@@ -18,6 +18,7 @@ public final class PowerBuffer extends EnergyStorage {
 
     public PowerBuffer(int capacity, int receive, int extract, boolean sharedRate, LongSupplier clock, Runnable onChange) {
         super(capacity, receive, extract);
+        if (capacity <= 0 || receive < 0 || extract < 0) throw new IllegalArgumentException("Invalid buffer rating");
         this.sharedRate = sharedRate;
         this.clock = clock;
         this.onChange = onChange;
@@ -50,7 +51,7 @@ public final class PowerBuffer extends EnergyStorage {
 
     int extractEnergy(int amount, boolean simulate, int limit) {
         refreshRate();
-        int allowance = Math.min(limit, maxExtract) - extracted - (sharedRate ? received : 0);
+        int allowance = Math.clamp(limit, 0, maxExtract) - extracted - (sharedRate ? received : 0);
         int moved = super.extractEnergy(Math.max(0, Math.min(amount, allowance)), simulate);
         if (!simulate && moved > 0) {
             extracted += moved;
@@ -69,7 +70,7 @@ public final class PowerBuffer extends EnergyStorage {
     }
 
     public int spend(int demand) {
-        int used = Math.min(energy, demand);
+        int used = Math.clamp(demand, 0, energy);
         if (used > 0) {
             energy -= used;
             onChange.run();
