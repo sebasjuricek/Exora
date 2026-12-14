@@ -1,0 +1,101 @@
+{
+  "parent": "exora:block/field/scanner_0",
+  "overrides": [
+    {
+      "predicate": {
+        "exora:bearing": 0.0625
+      },
+      "model": "exora:block/field/scanner_1"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.125
+      },
+      "model": "exora:block/field/scanner_2"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.1875
+      },
+      "model": "exora:block/field/scanner_3"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.25
+      },
+      "model": "exora:block/field/scanner_4"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.3125
+      },
+      "model": "exora:block/field/scanner_5"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.375
+      },
+      "model": "exora:block/field/scanner_6"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.4375
+      },
+      "model": "exora:block/field/scanner_7"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.5
+      },
+      "model": "exora:block/field/scanner_8"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.5625
+      },
+      "model": "exora:block/field/scanner_9"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.625
+      },
+      "model": "exora:block/field/scanner_10"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.6875
+      },
+      "model": "exora:block/field/scanner_11"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.75
+      },
+      "model": "exora:block/field/scanner_12"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.8125
+      },
+      "model": "exora:block/field/scanner_13"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.875
+      },
+      "model": "exora:block/field/scanner_14"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 0.9375
+      },
+      "model": "exora:block/field/scanner_15"
+    },
+    {
+      "predicate": {
+        "exora:bearing": 1.0
+      },
+      "model": "exora:block/field/scanner_16"
+    }
+  ]
+}

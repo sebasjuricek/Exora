@@ -1,0 +1,139 @@
+package exora.industry.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import exora.core.Exora;
+import exora.industry.*;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.model.data.ModelData;
+
+@EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
+public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
+    private static final Map<String, ModelResourceLocation> PARTS = new HashMap<>();
+
+    @SubscribeEvent
+    public static void models(ModelEvent.RegisterAdditional e) {
+        for (String name : List.of("wheel", "piston", "flag", "float", "valve", "beam", "head", "shaft", "linkage",
+                     "counter", "alarm_bolt", "alarm_burner", "alarm_out_a", "alarm_out_b", "alarm_inlet",
+                     "alarm_field_oil", "brace", "live", "dark", "fault", "stopped", "token", "catch", "shutter")) {
+            var part = ModelResourceLocation.standalone(
+                    ResourceLocation.fromNamespaceAndPath("exora", "block/field/" + name));
+            PARTS.put(name, part);
+            e.register(part);
+        }
+    }
+    @SubscribeEvent
+    public static void register(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerBlockEntityRenderer(FieldWorks.ENTITY.get(), ctx -> new FieldRenderer());
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(FieldUnit u) {
+        return new AABB(u.getBlockPos()).inflate(2.1, 2.1, 2.1);
+    }
+    @Override
+    public void render(FieldUnit u, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (u.getLevel() == null) return;
+        var client = Minecraft.getInstance();
+        boolean animate = client.options.screenEffectScale().get() > 0;
+        float phase = animate ? u.motion(partial) : 0;
+        pose.pushPose();
+        pose.translate(.5, 0, .5);
+        pose.mulPose(Axis.YP.rotationDegrees(180 - u.getBlockState().getValue(FieldBlock.FACING).toYRot()));
+        pose.translate(-.5, 0, -.5);
+        var rig = new Rig(u, pose, buffers, light, overlay);
+        String lamp = switch (u.status()) {
+            case RUN -> "live";
+            case HELD, ISOLATED -> "stopped";
+            case NO_FE -> "alarm_bolt";
+            case NO_FUEL -> "alarm_field_oil";
+            case NO_CRUDE -> "alarm_inlet";
+            case NO_HEAT -> "alarm_burner";
+            case FULL_A, FULL -> "alarm_out_a";
+            case FULL_B -> "alarm_out_b";
+            case IDLE -> "dark";
+            default -> "fault";
+        };
+        if (u.kind != FieldBlock.Kind.TANK) rig.part(lamp, 0, 0, -.15);
+        if (u.assembled()) switch (u.kind) {
+                case PUMP -> rig.beam(phase * Math.PI / 60);
+                case ENGINE -> {
+                    double t = phase * Math.PI / 800;
+                    rig.turn("wheel", 6, 8, 1, t, .73, .73, 1);
+                    rig.part("piston", Math.cos(t) * 1.4, Math.sin(t) * 1.4, 1.7);
+                    if (u.status() == FieldUnit.State.HELD) rig.part("flag", 0, 2, 0);
+                }
+                case STILL -> {
+                    if (u.status() == FieldUnit.State.RUN) rig.part("shutter", -16, -1, -.1);
+                    if (((int) u.motion(0) & 1) != 0) rig.part("token", 0, 0, -.1);
+                    double fall = animate ? Math.clamp(1 - u.settlementAge(partial) / 6, 0f, 1f) : 0;
+                    for (int x : new int[] {-16, 16}) rig.part("catch", x, -fall * 2, 31.1);
+                }
+                case TANK -> {
+                    rig.part("float", 0, u.stock() * .5, -.3);
+                    rig.turn("valve", 13, 7.5, -.4, u.status() == FieldUnit.State.ISOLATED ? Math.PI / 2 : 0, 1, 1, 1,
+                            13, 7.5);
+                }
+            }
+        pose.popPose();
+    }
+
+    /** All pivots in model pixels. The pitman is the intersection of two circles, not a stretched crank. */
+    private record Rig(FieldUnit unit, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        void beam(double t) {
+            // Pivot (8,40), 30 px rear arm, 19 px link, 4.25 px eccentric.
+            double x = -22 + 4.25 * Math.cos(t), y = 21 + 4.25 * Math.sin(t);
+            double d = Math.hypot(x - 8, y - 40);
+            double a = Math.atan2(y - 40, x - 8) - Math.acos((d * d + 900 - 361) / (60 * d)) + Math.PI;
+            double px = 8 - 30 * Math.cos(a), py = 40 - 30 * Math.sin(a);
+            turn("counter", 38, 21, 0, Math.PI / 2 - t, .92, .85, 1);
+            strut("linkage", 16 - x, y, 16 - px, py, 0);
+            strut("brace", -9, 7, 8, 38, 0);
+            strut("brace", 25, 7, 8, 38, 0);
+            for (int i = 0; i < 4; i++) {
+                int r = -24 + 16 * i;
+                turn("beam", 8 - r * Math.cos(a), 40 + r * Math.sin(a), 0, -a, 1, .8, 1);
+            }
+            turn("head", 8 - 31 * Math.cos(a), 40 + 31 * Math.sin(a), 0, -a, 1, 1, 1);
+            double top = 40 + 32 * Math.sin(a);
+            strut("shaft", -24, 14, -24, top, 0);
+        }
+        void strut(String name, double x, double y, double endX, double endY, double z) {
+            turn(name, (x + endX) / 2, (y + endY) / 2, z, Math.atan2(x - endX, endY - y), 1,
+                    Math.hypot(endX - x, endY - y) / 16, 1);
+        }
+        void turn(String name, double x, double y, double z, double angle, double sx, double sy, double sz) {
+            turn(name, x, y, z, angle, sx, sy, sz, 8, 8);
+        }
+        void turn(String name, double x, double y, double z, double angle, double sx, double sy, double sz, double cx,
+                double cy) {
+            pose.pushPose();
+            pose.translate(x / 16, y / 16, z / 16);
+            pose.mulPose(Axis.ZP.rotation((float) angle));
+            pose.scale((float) sx, (float) sy, (float) sz);
+            part(name, -cx, -cy, 0);
+            pose.popPose();
+        }
+        void part(String name, double x, double y, double z) {
+            pose.pushPose();
+            pose.translate(x / 16, y / 16, z / 16);
+            var mc = Minecraft.getInstance();
+            var layer = RenderType.solid();
+            mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
+                    unit.getBlockState(), mc.getModelManager().getModel(PARTS.get(name)), 1, 1, 1,
+                    name.equals("live") || name.equals("shutter") ? LightTexture.FULL_BRIGHT : light, overlay,
+                    ModelData.EMPTY, layer);
+            pose.popPose();
+        }
+    }
+}

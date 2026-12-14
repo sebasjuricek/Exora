@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exora:block/field/field_engine",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "exora:block/field/field_engine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exora:block/field/field_engine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exora:block/field/field_engine",
+      "y": 270
+    }
+  }
+}

@@ -40,6 +40,9 @@ public final class Exora {
         FoundryMaterials.register(modBus);
         FoundryMachines.register(modBus);
         Handling.register(modBus);
+        exora.equipment.SurveyKit.register(modBus);
+        exora.materials.Petroleum.register(modBus);
+        exora.industry.FieldWorks.register(modBus);
         ExoraCreativeTab.register(modBus);
     }
 }

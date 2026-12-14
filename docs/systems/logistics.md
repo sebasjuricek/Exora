@@ -35,7 +35,7 @@ Large rail networks and marine freight are deferred. Road vehicles, fixed pipes,
 
 ## Petroleum corridors
 
-**Proposed for III-B.** [Inventory and fittings](../catalog/petroleum.md#field-pipe-and-station-fittings) · [Regional siting](resources.md#survey-and-throughput-targets) · [Conservation](../ARCHITECTURE.md#petroleum-ownership). Build a useful line by connecting a source arrow to a matching intake. No pressure model, incline penalty, pipe inventory, leaky joints, rhythmic clicking or upkeep. Stake the bends first. A player can recover and reroute every dry pipe.
+**[B1](../FIRST_OIL.md) ships Service Cans, Storage Tanks and the first three fixed lines.** Other fittings remain proposed. [Inventory and fittings](../catalog/petroleum.md#field-pipe-and-station-fittings) · [Regional siting](resources.md#survey-and-throughput-targets) · [Conservation](../ARCHITECTURE.md#petroleum-ownership). Build a useful line by connecting a source arrow to a matching intake. No pressure model, incline penalty, pipe inventory, leaky joints, rhythmic clicking or upkeep. Stake the bends first. A player can recover and reroute every dry pipe.
 
 ### Local service
 

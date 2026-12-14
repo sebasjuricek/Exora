@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "brick": "exora:block/foundry/brick",
+    "gun": "exora:block/foundry/gun",
+    "rim": "exora:block/foundry/rim",
+    "alloy": "exora:block/foundry/alloy",
+    "steel": "exora:block/foundry/steel"
+  },
+  "elements": [
+    {"from":[0,0,2],"to":[16,5,16],"faces":{"west":{"texture":"#brick"},"east":{"texture":"#brick"},"down":{"texture":"#brick"},"up":{"texture":"#brick"},"north":{"texture":"#brick"},"south":{"texture":"#brick"}}},
+    {"from":[1,5,3],"to":[15,7,15],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[3,7,9],"to":[8,15,14],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}},
+    {"from":[2,14,8],"to":[9,16,15],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[11,6,5],"to":[16,9,8],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}}
+  ]
+}

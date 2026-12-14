@@ -229,7 +229,13 @@ public final class FoundryTest {
     public static void drivetrainWaitsForOutput(GameTestHelper helper) {
         var rig = new Works(helper);
         rig.place(rig.pos, ASSEMBLY_BENCH.get(), SOUTH);
-        helper.assertTrue(rig.menu().clickMenuButton(rig.player, 2), "Reverse selector");
+        var choices = FoundryRecipe.choices(rig.level.getRecipeManager(), FoundryKind.BENCH);
+        var selector = rig.menu();
+        for (int i = 0; i < choices.size(); i++) {
+            int index = selector.value(5);
+            if (choices.get(index).value().result().is(DRIVETRAIN_ASSEMBLY.get())) break;
+            helper.assertTrue(selector.clickMenuButton(rig.player, (index + 1) * 2), "Reverse selector");
+        }
         rig.put(rig.pos, 0, DRIVEN_AXLE.get(), 1);
         rig.put(rig.pos, 1, ElectricalMaterials.ELECTRIC_MOTOR.get(), 1);
         rig.put(rig.pos, 2, ElectricalMaterials.WOUND_COIL.get(), 1);

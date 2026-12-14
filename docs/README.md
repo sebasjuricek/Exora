@@ -1,6 +1,6 @@
 # Exora design guide
 
-Workshop, Electrical A–F and Mechanized A are playable. Mechanized B–E and Ages IV–VIII are proposed. The [changelog](../CHANGELOG.md) records shipped changes. The [roadmap](ROADMAP.md) separates implementation priorities from the larger design.
+Playable content spans Workshop, Electrical A–F, Mechanized A and [First oil](FIRST_OIL.md). The rest of Mechanized and Ages IV–VIII remain proposals. The [changelog](../CHANGELOG.md) records shipped changes. The [roadmap](ROADMAP.md) separates implementation priorities from the larger design.
 
 | If you want to… | Start here |
 | --- | --- |

@@ -24,7 +24,7 @@ Power starts with visible motion and develops into systems that can serve differ
 
 ## Industrial grids and local conversion
 
-Phase A runs on Electrical supply. The Furnace Controller draws up to 24 FE/t plus separate heat fuel. The Power Lathe and Assembly Bench draw up to 48 FE/t each. A smaller delivery advances the same job more slowly. Local handling is passive. The following sources are **proposed**. Build each for a distinct available stream, load and location. [Machine bills](../catalog/petroleum.md#machine-bills-and-connections)
+Phase A runs on Electrical supply. The Furnace Controller draws up to 24 FE/t plus separate heat fuel. The Power Lathe and Assembly Bench draw up to 48 FE/t each. A smaller delivery advances the same job more slowly. Local handling is passive. The [Field Engine](../FIRST_OIL.md) is implemented. The other sources below are proposed. Build each for a distinct available stream, load and location. [Machine bills](../catalog/petroleum.md#machine-bills-and-connections)
 
 | Age III supply | Provisional output | Reasons to build it | Service and balance |
 | --- | ---: | --- | --- |
@@ -47,7 +47,7 @@ Field power grows into a dispatchable industrial plant. Add renewables as electi
 
 ### Petroleum power budgets
 
-All examples are **design calculations**, with nominal 20 TPS and loaded machinery. No running plant has been measured. These replace the [historical model](../PRE_PHASE_B_REVIEW.md#petroleum-operating-budget). Count **gross accepted FE**, subtract the work to make it and separately test the rate at every terminal. A full bank can cover a demand spike by discharging. Leave room when measuring a surplus.
+All examples are **design calculations**, with nominal 20 TPS and loaded machinery. The [B1 bank test](../FIRST_OIL.md#verification) covers the low well and raw still. These replace the [historical model](../PRE_PHASE_B_REVIEW.md#petroleum-operating-budget). Count **gross accepted FE**, subtract the work to make it and separately test the rate at every terminal. A full bank can cover a demand spike by discharging. Leave room when measuring a surplus.
 
 **Start from cold.** Precharge the scanner separately. On a full 32,000 FE Level I bank protect 8,000, isolate other loads, pump exactly 1,000 mB and stop. Transfer by can or direct push. Start the raw Field Still with one charcoal. All stages fit the 64 FE/t bank and a 32 FE/t local line individually. A lone 24 FE/t Coal Generator can instead run them sequentially. Allow one-tick intake and transport delays independently of work.
 

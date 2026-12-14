@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    " R "
+  ],
+  "key": {
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "exora:steel_rod"
+    }
+  },
+  "result": {
+    "id": "exora:storage_tank",
+    "count": 1
+  }
+}

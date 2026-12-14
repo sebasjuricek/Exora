@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "R": {
+      "item": "exora:steel_rod"
+    }
+  },
+  "result": {
+    "id": "exora:line_pipe",
+    "count": 16
+  }
+}

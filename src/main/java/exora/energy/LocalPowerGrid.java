@@ -45,7 +45,7 @@ public final class LocalPowerGrid {
         default boolean connectsPower(BlockState state, Direction face) { return true; }
     }
 
-    interface Source {
+    public interface Source {
         void distribute(ServerLevel level);
         default boolean backup() { return false; }
     }
@@ -66,7 +66,7 @@ public final class LocalPowerGrid {
         return grid;
     }
 
-    static void scheduleSource(ServerLevel level, BlockPos pos) {
+    public static void scheduleSource(ServerLevel level, BlockPos pos) {
         grid(level).sources.add(pos);
     }
 

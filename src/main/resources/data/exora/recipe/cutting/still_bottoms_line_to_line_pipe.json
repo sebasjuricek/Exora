@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exora:still_bottoms_line"
+  },
+  "result": {
+    "id": "exora:line_pipe",
+    "count": 1
+  }
+}

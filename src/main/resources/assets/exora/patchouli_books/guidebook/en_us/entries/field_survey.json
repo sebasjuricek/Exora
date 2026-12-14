@@ -1,0 +1,48 @@
+{
+  "category": "exora:mechanized",
+  "name": "Survey the field",
+  "icon": "exora:geological_scanner",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:geological_scanner",
+      "text": "Use an empty cell. Charge at a Dock. Sneak-use air to change modes. Scan for 40 FE. Inside 48 blocks, scan again to pin coordinates."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read a bearing",
+      "text": "Start in the Overworld. Check the band and walk toward the compass bearing. Scans reach 608 blocks. After a pin, try Paired pocket for the other head 96 blocks away. Each has its own grade. Use Next for a blocked site."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:survey_stake",
+      "text": "Place with a pinned scanner in your inventory. Read the arrow from above. Use the stake for the site ID and distance."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:sample_canister",
+      "text": "At a Bauxite pin, sneak-use your scanner on the exact column with a Workshop Hammer and this canister. Each sample costs 160 FE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bauxite_sample",
+      "text": "Use the sealed sample with room for four Bauxite. The shell returns to your hand. Wait 200 ticks before taking another sample here."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bauxite_ore",
+      "text": "Look for oxide clusters in Overworld stone between Y 16 and 88. Mine with a stone pickaxe or better."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bauxite",
+      "text": "Smelt one piece into one Aluminum Stock. Find nodules in new terrain or sample an existing region."
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "exora:aluminum_stock",
+      "text": "Smelt Bauxite from nodules or samples. Keep the light stock for later fabrication."
+    }
+  ]
+}

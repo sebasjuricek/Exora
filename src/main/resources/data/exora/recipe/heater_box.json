@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "BPB",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "item": "exora:ceramic_insulator"
+    },
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    }
+  },
+  "result": {
+    "id": "exora:heater_box",
+    "count": 1
+  }
+}

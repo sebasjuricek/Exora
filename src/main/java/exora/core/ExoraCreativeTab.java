@@ -95,6 +95,8 @@ public final class ExoraCreativeTab {
                         EngineerEquipment.PIECES.forEach(piece -> output.accept(piece.get()));
                         FoundryMachines.display(output);
                         FoundryMaterials.display(output);
+                        exora.equipment.SurveyKit.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                        exora.industry.FieldWorks.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                         Handling.display(output);
                     })
                     .build());

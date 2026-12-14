@@ -37,6 +37,16 @@
     "exora:belt_conveyor",
     "exora:filter_gate",
     "exora:buffer_crate",
-    "exora:industrial_controller"
+    "exora:industrial_controller",
+    "exora:crude_oil_line",
+    "exora:field_oil_line",
+    "exora:still_bottoms_line",
+    "exora:pumpjack",
+    "exora:field_still",
+    "exora:field_engine",
+    "exora:works_section",
+    "exora:heater_box",
+    "exora:storage_tank",
+    "exora:bauxite_ore"
   ]
 }

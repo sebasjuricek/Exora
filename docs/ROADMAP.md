@@ -14,13 +14,14 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | Electrical E · Engineer equipment and servicing | Implemented | Manufacture all nine pieces, recharge them, work down their capacity and overhaul the original item. Exercise charged and depleted ratings, enchantments and shared dock access. |
 | Electrical F · Workshop utilities and Mechanized handoff | Implemented · playtesting pending | Buffer water between a Pump and Boiler, diagnose a branch with an Indicator, use Ash and Tailings in construction, and exercise the Workshop and Electrical panels. Validate the full survival route before tuning the foundry supply assumptions. |
 | III-A · Materials and Foundry | Implemented · balance playtesting pending | [Make steel, motion parts and assemblies](ages/03-mechanized.md#a--materials-and-foundry) and feed a sorted workshop. Verify interruption and recovery with the original Electrical supply. |
+| III-B1 · First oil | Implemented · wider playtesting pending | [Survey, lift one can, heat and power the yard](FIRST_OIL.md). Keep old terrain viable and test one-bank supply. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
 
 | Age | First prototype and acceptance |
 | --- | --- |
-| III-B · Petroleum and Industrial Power | [Develop six projects](ages/03-mechanized.md#six-builds-in-survival) from an early well to matched fuels and independent feeders. [Delivery plan](#mechanized-b-delivery-plan) |
+| III-B · Petroleum and Industrial Power | Follow [First oil](FIRST_OIL.md) with [five more projects](ages/03-mechanized.md#six-builds-in-survival) through matched fuels and independent feeders. [Delivery plan](#mechanized-b-delivery-plan) |
 | III-C · Road Mobility | Drive, park, store, refuel or recharge, and recover one road hull. Follow with the Facet and Relay after server and range tests. Expand the collection only after the reusable chassis is good. |
 | III-D · Factory Networks and Robotics | Ship a powered terminal and real storage modules first, then import, export, an arm and one processing request. Prove one paid expedition and a loaded farm task before adding repeated requests and higher throughput. |
 | III-E · Field Systems (elective) | Validate a driven tracked hull, one authorized payload and cleanup. Then expand optional roles. Complete civilian III and IV supply with effects disabled. |
@@ -42,9 +43,9 @@ Keep the [pre-B engineering evidence](PRE_PHASE_B_REVIEW.md) as a historical bas
 
 ## Mechanized B delivery plan
 
-**Design review only.** The next development task after approval is slice 1. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
+**[B1](FIRST_OIL.md) covers slices 1–3 and the first three dry Line Pipes.** See [test results](FIRST_OIL.md#verification) for scope. Next implement B2 gathering lines, starting with the Grease Mill and Journal Bearings in slice 4. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
 
-| Slice | Depends on | Future deliverable and exit check |
+| Slice | Depends on | Deliverable and exit check |
 | --- | --- | --- |
 | 1 · Survey an old world | Retained A and Electrical F fixtures | Pin paired coordinates, place a stake and obtain four Bauxite by hand. Repeat with no new terrain. Reject a duplicate sample. Check independent pocket keys and fallback behavior before freezing placement. |
 | 2 · Fill one can | 1 | First Works Sections and Pumpjack, local storage and direct controlled transfer. Enforce grade even across two claimants. From an empty buffer measure 1,000 mB in 500/250/167 paid ticks at the three grades. Reload, move the machine and try an obsolete claim. |

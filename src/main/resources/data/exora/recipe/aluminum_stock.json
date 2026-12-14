@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "exora:bauxite"
+  },
+  "result": {
+    "id": "exora:aluminum_stock"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}
