@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "alloy": "exora:block/foundry/alloy",
+    "steel": "exora:block/foundry/steel",
+    "oxide": "exora:block/foundry/oxide"
+  },
+  "elements": [
+    {"from":[5.5,5.5,10],"to":[10.5,10.5,13.98],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"}}},
+    {"from":[5.0,5.0,14],"to":[11.0,11.0,16],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[5.0,5.0,13],"to":[11.0,11.0,14],"faces":{"west":{"texture":"#oxide"},"east":{"texture":"#oxide"},"down":{"texture":"#oxide"},"up":{"texture":"#oxide"},"north":{"texture":"#oxide"}}}
+  ]
+}

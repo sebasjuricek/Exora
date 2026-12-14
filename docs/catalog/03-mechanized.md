@@ -1,6 +1,6 @@
 # Age III · Mechanized and Applied Technology inventory
 
-Phase A is implemented. Later phases remain proposals. Local handling is available in A, while the Workcell Arm and networked controller features belong to D. This page records content and dependencies. Operating details and provisional acceptance are in the [age specification](../ages/03-mechanized.md).
+Phase A and [B1](../FIRST_OIL.md) are implemented. Later phases remain proposals. Local handling is available in A, while the Workcell Arm and networked controller features belong to D. This page records content and dependencies. Operating details and provisional acceptance are in the [age specification](../ages/03-mechanized.md).
 
 | Phase | Equipment and results | Physical dependencies and use |
 | --- | --- | --- |
@@ -11,7 +11,8 @@ Phase A is implemented. Later phases remain proposals. Local handling is availab
 | A · Local handling | Two Filter Gates | Linear Actuator, Control Assembly and two Metal Grating. A matching sample goes right. |
 | A · Local handling | Two Buffer Crates | Two chests around one Steel Frame. Optional Keep One protects part of each stack from automation. |
 | A · Local handling | Industrial Controller | Control Assembly, two Insulated Cable, Control Relay and Iron Pressed Plate. Count batches and hold adjacent equipment. |
-| B1–2 · Field and lines | Scanner, Pumpjack, Field Still, Field Engine, Grease Mill, tanks, bearings and transfer gear | Start on A's grid. First oil enables a distributed yard. |
+| B1 · First oil | Survey kit, Bauxite and Aluminum Stock, Pumpjack, Field Still, Field Engine, Service Can, Storage Tank and Line Pipe | [Bills and plans](petroleum.md). Supply power from below, heat with charcoal and store each cut separately. |
+| B2 · Gathering lines | Grease Mill, bearings and transfer gear | Start on A's grid. First oil enables a distributed yard. |
 | B3–4 · Gas and tower | Separator, Gas Dresser, Gas Engine, Blend Drum, Materials Processor, Fractionating Tower, Motor Generator and Fuel Service Port | Recover gas and condensate. Mold Polymer and Synthetic Rubber, seal the tower, blend Motor Fuel and supply Level II equipment. |
 | B5–6 · Conversion and power | Residue Converter, bulk blending, Station Diesel, Gas Turbine Hall and distribution | Convert surplus for power or service. Split and meter industrial feeders. |
 | C · Road Mobility | Vehicle Works, Charge Bay, Loading Bay, Fuel Service Port | Create and service one recoverable hull from signed fitting data, stocked parts and clear space. Charge or refill in a matched port. |

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "ceramic": "exora:block/field/ceramic"
+  },
+  "elements": [
+    {"from":[1,3,0],"to":[5,4,1],"faces":{"west":{"texture":"#ceramic"},"east":{"texture":"#ceramic"},"down":{"texture":"#ceramic"},"up":{"texture":"#ceramic"},"north":{"texture":"#ceramic"},"south":{"texture":"#ceramic"}}}
+  ]
+}

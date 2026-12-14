@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "bearing=0": {
+      "model": "exora:block/field/stake",
+      "y": 0
+    },
+    "bearing=1": {
+      "model": "exora:block/field/stake_diag",
+      "y": 0
+    },
+    "bearing=2": {
+      "model": "exora:block/field/stake",
+      "y": 90
+    },
+    "bearing=3": {
+      "model": "exora:block/field/stake_diag",
+      "y": 90
+    },
+    "bearing=4": {
+      "model": "exora:block/field/stake",
+      "y": 180
+    },
+    "bearing=5": {
+      "model": "exora:block/field/stake_diag",
+      "y": 180
+    },
+    "bearing=6": {
+      "model": "exora:block/field/stake",
+      "y": 270
+    },
+    "bearing=7": {
+      "model": "exora:block/field/stake_diag",
+      "y": 270
+    }
+  }
+}

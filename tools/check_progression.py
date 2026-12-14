@@ -1,4 +1,4 @@
-"""Smoke-test the default manufacturing route through the hand-fed foundry and local handling."""
+"""Smoke-test the default manufacturing route through the hand-fed foundry, local handling and first oil."""
 import json
 from pathlib import Path
 
@@ -8,6 +8,7 @@ STATIONS = {
     "minecraft:crafting_shapeless": set(),
     "minecraft:crafting_shaped": set(),
     "minecraft:smelting": set(),
+    "minecraft:stonecutting": set(),
     "exora:pressing": {"exora:mechanical_press", "exora:hand_crank"},
     "exora:electric_pressing": {"exora:electric_press", "FE"},
     "exora:wire_drawing": {"exora:wire_mill", "FE"},
@@ -92,6 +93,12 @@ def require(rules, targets, excluded=frozenset(), label="default survival route"
 
 def default_rules():
     rules = [
+        ({"exora:charging_dock", "FE", "exora:geological_scanner"}, {"survey"}),
+        ({"survey", "exora:sample_canister", "exora:workshop_hammer"}, {"exora:bauxite_sample"}),
+        ({"exora:bauxite_sample"}, {"exora:bauxite"}),
+        ({"survey", "FE", "exora:works_section", "exora:pumpjack"}, {"fluid:crude_oil"}),
+        ({"exora:heater_box"}, {"heat:charcoal"}),
+        ({"exora:field_engine", "fluid:field_oil"}, {"field power"}),
         ({"exora:dynamo", "exora:hand_crank", "exora:local_cable"}, {"FE"}),
         ({"exora:coal_generator"}, {"exora:ash"}),
     ]
@@ -104,6 +111,13 @@ def default_rules():
     builtins = len(rules)
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
+        if recipe["type"] == "exora:field_distillation":
+            assert recipe["field_oil"] + recipe["still_bottoms"] == recipe["crude_oil"] <= 2000
+            assert recipe["rate"] <= 24
+            assert min(recipe[k] for k in ("energy", "rate", "field_oil", "still_bottoms")) > 0
+            rules.append(({"fluid:crude_oil", "exora:service_can", "heat:charcoal", "FE",
+                           "exora:field_still", "exora:works_section"}, {"fluid:field_oil", "fluid:still_bottoms"}))
+            continue
         # A service returns the supplied item. The optional guide cannot unlock a machine.
         if recipe.get("service") or recipe["result"]["id"] == "patchouli:guide_book":
             continue
@@ -121,6 +135,14 @@ def check():
     for inputs, outputs in rules:
         targets.update(inputs | outputs)
     require(rules, targets)
+    field = {"field power", "fluid:still_bottoms", "exora:aluminum_stock", "exora:storage_tank"}
+    require(rules, field, {"exora:line_pipe"}, "manual first oil")
+    for gate in ("heat:charcoal", "survey", "exora:linear_actuator", "exora:service_can"):
+        assert not field <= reachable(rules, {gate}), gate
+    # Guard both ways of silently moving B1 behind a later build.
+    for output, extra in (("fluid:crude_oil", "level_ii"), ("heat:charcoal", "industrial_gas")):
+        gated = [(inputs | {extra} if output in products else inputs, products) for inputs, products in rules]
+        assert not field <= reachable(gated, set()), extra
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

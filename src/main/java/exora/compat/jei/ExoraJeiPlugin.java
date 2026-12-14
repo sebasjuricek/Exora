@@ -1,6 +1,10 @@
 package exora.compat.jei;
 
 import exora.core.Exora;
+import exora.industry.FieldWorks;
+import exora.industry.client.FieldScreen;
+import exora.equipment.SurveyKit;
+import exora.compat.jei.FieldCategory.Group;
 import exora.industry.FoundryKind;
 import exora.industry.FoundryMachines;
 import exora.industry.FoundryRecipe;
@@ -70,6 +74,7 @@ public final class ExoraJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new PressingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         var gui = registration.getJeiHelpers().getGuiHelper();
+        for (var group : Group.values()) registration.addRecipeCategories(new FieldCategory(gui,group));
         for (var kind : FoundryKind.values()) registration.addRecipeCategories(new FoundryRecipeCategory(gui, kind));
         registration.addRecipeCategories(new ElectricPressRecipeCategory(gui),
                 new PoweredRecipeCategory<>(gui, WIRE_DRAWING, ProductionMachines.WIRE_MILL.get(), Kind.MILL.rate(),
@@ -91,6 +96,9 @@ public final class ExoraJeiPlugin implements IModPlugin {
         Level level = Minecraft.getInstance().level;
         if (level == null) return;
         var manager = level.getRecipeManager();
+        for (var group : Group.values()) registration.addRecipes(group.type, FieldCategory.steps(group,manager));
+        for (var items : List.of(FieldWorks.ITEMS,SurveyKit.ITEMS))
+            for (var entry : items.getEntries()) utilityInfo(registration,entry.get(),entry.getId().getPath());
         for (var kind : FoundryKind.values()) {
             registration.addRecipes(FoundryRecipeCategory.type(kind), FoundryRecipe.choices(manager, kind));
             utilityInfo(registration, kind.block(), kind.getSerializedName());
@@ -148,6 +156,11 @@ public final class ExoraJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        for (var group : Group.values()) registration.addRecipeCatalyst(group.icon(), group.type);
+        registration.addRecipeCatalyst(new ItemStack(SurveyKit.SCANNER.get()), Group.PUMP.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.CAN.get()), Group.PUMP.type,Group.STILL.type,Group.ENGINE.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.HEATER.get()), Group.STILL.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.SECTION.get()), Group.STILL.type, Group.PUMP.type);
         for (var kind : FoundryKind.values())
             registration.addRecipeCatalyst(new ItemStack(kind.block()), FoundryRecipeCategory.type(kind));
         var steelmaking = FoundryRecipeCategory.type(FoundryKind.FURNACE);
@@ -167,6 +180,14 @@ public final class ExoraJeiPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(FieldScreen.class, new IGuiContainerHandler<>() {
+            @Override public List<IGuiClickableArea> getGuiClickableAreas(FieldScreen screen, double x, double y) {
+                if (screen.showingPlan()) return List.of();
+                for (var group : Group.values())
+                    if (group.kind == screen.kind()) return List.of(IGuiClickableArea.createBasic(58,79,124,15,group.type));
+                return List.of();
+            }
+        });
         registration.addGuiContainerHandler(FoundryScreen.class, new IGuiContainerHandler<>() {
             @Override public List<IGuiClickableArea> getGuiClickableAreas(FoundryScreen screen, double x, double y) {
                 return List.of(IGuiClickableArea.createBasic(82, 61, 52, 14, FoundryRecipeCategory.type(screen.kind())));

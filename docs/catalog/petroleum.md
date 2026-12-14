@@ -1,6 +1,6 @@
 # Age III B · Petroleum works inventory
 
-**Proposed in full.** Counts below are tuning targets for survival, including the first models to evaluate. Items and blocks here have no registrations. [Age III inventory](03-mechanized.md) · [Build sequence](../ages/03-mechanized.md#six-builds-in-survival) · [Fluid recipes and products](../systems/fuel.md#order-sheet) · [Art direction](../systems/visual-language.md#the-petroleum-works)
+**[Build 1 is implemented](../FIRST_OIL.md)** with Crude Oil, Field Oil and Still Bottoms. Only raw distillation and charcoal heat are available. The other grades, gas fittings, optional building kits and builds 2–6 are proposals. [Age III inventory](03-mechanized.md) · [Build sequence](../ages/03-mechanized.md#six-builds-in-survival) · [Fluid recipes and products](../systems/fuel.md#order-sheet) · [Art direction](../systems/visual-language.md#the-petroleum-works)
 
 ## Fabrication stock
 

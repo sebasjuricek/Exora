@@ -1,5 +1,11 @@
 package exora.core;
 
+import exora.equipment.ScannerItem;
+import net.minecraft.client.Minecraft;
+import exora.equipment.SurveyKit;
+import exora.industry.FieldWorks;
+import exora.industry.client.FieldScreen;
+import exora.materials.Petroleum;
 import exora.energy.client.HandCrankRenderer;
 import exora.energy.ElectricalBlocks;
 import exora.energy.UtilityBlocks;
@@ -43,6 +49,20 @@ public final class ExoraClient {
     @SubscribeEvent
     public static void itemProperties(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            ItemProperties.register(SurveyKit.SCANNER.get(), ResourceLocation.fromNamespaceAndPath("exora","bearing"),
+                    (stack, level, entity, seed) -> {
+                        var n = ScannerItem.data(stack);
+                        if (!n.contains("reading")) return 0;
+                        int bearing = n.getInt("reading");
+                        int step = Math.floorMod(bearing - n.getInt("previous") + 4, 8) - 4;
+                        long age = level == null || Minecraft.getInstance().options.screenEffectScale().get() == 0
+                                ? 10 : level.getGameTime() - n.getLong("scanned");
+                        if (age >= 0 && age < 8) {
+                            float remaining = 1-age/8f;
+                            bearing = Math.floorMod(bearing - Math.round(step*remaining*remaining),8);
+                        }
+                        return (1+bearing+(n.getBoolean("sight") && age >= 4 ? 8 : 0))/16f;
+                    });
             var id = ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "charge");
             for (var piece : EngineerEquipment.PIECES)
                 ItemProperties.register(piece.get(), id, (stack, level, entity, seed) ->
@@ -55,6 +75,11 @@ public final class ExoraClient {
 
     @SubscribeEvent
     public static void fluidAppearance(RegisterClientExtensionsEvent event) {
+        for (var oil : Petroleum.values()) event.registerFluidType(new IClientFluidTypeExtensions() {
+            private final ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath("exora","block/"+oil.id);
+            @Override public ResourceLocation getStillTexture() { return sprite; }
+            @Override public ResourceLocation getFlowingTexture() { return sprite; }
+        },oil.type.get());
         event.registerFluidType(new IClientFluidTypeExtensions() {
             private final ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/steam_vapor");
             @Override public ResourceLocation getStillTexture() { return sprite; }
@@ -79,6 +104,7 @@ public final class ExoraClient {
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
+        FieldWorks.PANELS.forEach((k,type) -> event.<MachineMenu, FieldScreen>register(type.get(), (m,i,t) -> new FieldScreen(m,i,t,k)));
         FoundryMachines.MENUS.values().forEach(type -> event.register(type.get(), FoundryScreen::new));
         event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
         event.register(ElectricalBlocks.DYNAMO_MENU.get(), DynamoScreen::new);

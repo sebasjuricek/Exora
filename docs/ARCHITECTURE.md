@@ -134,7 +134,7 @@ Before extracting general interfaces, demonstrate a basic steel batch, typed ref
 
 ## Petroleum ownership
 
-**III-B proposal, no runtime changes.** Keep the existing [preparation](PRE_PHASE_B_REVIEW.md#technical-findings-and-changes), replace its four-output assumption with small, independent orders. [Process data](systems/fuel.md#order-sheet) · [Plans](catalog/petroleum.md#fixed-plans) · [Acceptance](ROADMAP.md#mechanized-b-delivery-plan)
+**[B1 implementation boundaries](FIRST_OIL.md#ownership-and-packs).** The remaining builds and generalizations below are proposed. Keep the existing [preparation](PRE_PHASE_B_REVIEW.md#technical-findings-and-changes), replace its four-output assumption with small, independent orders. [Process data](systems/fuel.md#order-sheet) · [Plans](catalog/petroleum.md#fixed-plans) · [Acceptance](ROADMAP.md#mechanized-b-delivery-plan)
 
 ### Boundaries and definitions
 

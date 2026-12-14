@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "WCW",
+    " B "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "C": {
+      "item": "exora:basic_circuit"
+    },
+    "B": {
+      "type": "neoforge:components",
+      "items": "exora:battery_cell",
+      "components": {
+        "exora:charge": 0
+      }
+    }
+  },
+  "result": {
+    "id": "exora:geological_scanner",
+    "count": 1
+  }
+}

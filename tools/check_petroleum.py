@@ -1,4 +1,4 @@
-"""Design calculations only. No proposed content is loaded by Minecraft or the default recipe check."""
+"""Check the live B1 construction bill, then replay the historical pre-B design study."""
 from collections import Counter
 import json
 from math import ceil, hypot
@@ -26,6 +26,9 @@ def stock_cost(bill):
     recipes = {}
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
+        if recipe["type"] == "exora:field_distillation" or (recipe["type"] == "minecraft:stonecutting"
+                                                         and recipe["result"]["id"] == "exora:line_pipe"):
+            continue  # fluid-only order and reverse cuts have no construction cost
         item = recipe["result"]["id"].removeprefix("exora:")
         if not recipe.get("service") and (item not in recipes or "energy" in recipe):
             recipes[item] = recipe
@@ -57,7 +60,7 @@ def stock_cost(bill):
         if "fitting" in recipe:
             parts.append((recipe["fitting"], 1))
         for entry, qty in parts:
-            name = tags[entry["tag"]] if "tag" in entry else entry["item"].split(":")[1]
+            name = tags[entry["tag"]] if "tag" in entry else (entry.get("item") or entry["items"]).split(":")[1]
             make(name, runs * qty, path + (item,))
 
     for key, qty in bill.items():
@@ -148,6 +151,14 @@ def check_dispatch(pump_ticks, draw, expected_cost):
 
 
 def check():
+    kit = Counter(geological_scanner=1, pumpjack=1, works_section=22, heater_box=1, field_still=1, service_can=1)
+    raw, costs = stock_cost(kit)
+    assert costs.total() == 104_160, (raw, costs)
+    order = json.loads((RECIPES / "raw_field_oil.json").read_bytes())
+    assert (order["crude_oil"], order["field_oil"], order["still_bottoms"]) == (1000, 400, 600)
+    assert [ceil(1000 / rate) * fe + order["energy"] for rate, fe in GRADES] == [13760, 10760, 9768]
+    print("First oil", raw, costs, costs.total(), "FE")
+    print("Historical pre-B comparison follows")
     bootstrap()
     distances()
     assert sum(CUTS.values()) == 1000

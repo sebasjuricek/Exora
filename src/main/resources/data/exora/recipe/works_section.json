@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    " R "
+  ],
+  "key": {
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "R": {
+      "item": "exora:steel_rod"
+    }
+  },
+  "result": {
+    "id": "exora:works_section",
+    "count": 12
+  }
+}

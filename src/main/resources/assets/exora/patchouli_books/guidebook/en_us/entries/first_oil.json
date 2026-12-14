@@ -1,0 +1,68 @@
+{
+  "category": "exora:mechanized",
+  "name": "Lift the first can",
+  "icon": "exora:pumpjack",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:works_section",
+      "text": "Make two batches for a Pumpjack and still. Face each notch toward the operator. Check Ports for the missing cell. Break a section to pause work."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:service_can",
+      "text": "Carry 1,000 mB of one grade. Use the marked face for one transfer or set the can tray to Deposit or Fill. Empty completely before switching."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:pumpjack",
+      "text": "Build 12 sections around the controller. Support the right foot within 24 blocks of a pinned oil point in its cell. Connect FE below. Collect crude on the left."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "At the bench",
+      "text": "Each field machine costs 2,880 FE at the Assembly Bench. For the pump load a Steel Frame, Linear Actuator, Control Assembly and Drivetrain Assembly in order. Bring a bank, cables and spare blocks for a level platform."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "From the front",
+      "text": "Build five wide. Place the controller in the middle of a solid row. Above it add a section at either end and one in the center. Finish with a solid row of five sections. All faces point toward you. Check Ports for the highlighted cell."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "One can",
+      "text": "Feed FE below the center. Select One can and Fill A, then insert an empty can. Low, standard and rich wells take 500, 250 and 167 strokes. Two pumps on the same pocket share the rate. Use Again for another can."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:line_pipe",
+      "text": "Cut a blank at the stonecutter to set a grade. Cut a detached pipe back to a blank. The pipe itself stores no fluid."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:storage_tank",
+      "text": "Choose a grade while empty. Rear in, front out. Passive allows withdrawals. Send pushes downstream. Hold isolates the tank."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:crude_oil_line",
+      "text": "Only carries Crude Oil. Share 32 mB per tick across the junction. Keep the whole run loaded and at most 128 pipes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:field_oil_line",
+      "text": "Only carries Field Oil. Share 32 mB per tick across the junction. Keep the whole run loaded and at most 128 pipes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:still_bottoms_line",
+      "text": "Only carries Still Bottoms. Share 32 mB per tick across the junction. Keep the whole run loaded and at most 128 pipes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Stake a crossing",
+      "text": "Place markers on both banks. Check each distance and walk the route. Aim for a short, loaded run. A single automatic sender tries every four ticks, up to 32 mB per push through line pipe. A missing or unloaded middle stops delivery."
+    }
+  ]
+}

@@ -20,6 +20,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         BENCH(22, 53, 44, 53, 66, 53, 88, 53, 146, 53), BANK(26, 58, 48, 58), DOCK(26, 55), FUSE(26, 57),
         STEELWORKS(11, 60, 34, 60, 57, 60, 146, 60, 170, 60),
         LATHE(11, 48, 46, 48, 11, 72, 46, 72, 158, 60),
+        FIELD(12, 59), STILL(12, 59, 36, 59),
         ASSEMBLY(11, 48, 46, 48, 11, 72, 46, 72, 158, 60);
 
         final int[] coordinates;
@@ -40,6 +41,8 @@ public final class MachineMenu extends AbstractContainerMenu {
     public interface View {
         int read(int index);
         default boolean stepRecipe(int direction, int expected) { return false; }
+        default boolean accessible(Player player) { return true; }
+        default boolean control(Player player, int id) { return control(id); }
         default boolean control(int id) { return false; }
     }
 
@@ -47,7 +50,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     private final BlockEntity device;
     private final View source;
     private final ContainerLevelAccess access;
-    private static final int VIEW_FIELDS = 8;
+    private final int fields;
     private final MenuFields data;
 
     public MachineMenu(MenuType<?> type, int id, Inventory inventory, Layout layout) {
@@ -58,7 +61,8 @@ public final class MachineMenu extends AbstractContainerMenu {
             BlockEntity device, ItemStackHandler handler, View source) {
         super(type, id);
         this.layout = layout;
-        data = new MenuFields(VIEW_FIELDS);
+        fields = layout == Layout.FIELD || layout == Layout.STILL ? 28 : 8;
+        data = new MenuFields(fields);
         this.device = device;
         this.source = source;
         this.access = device == null ? ContainerLevelAccess.NULL
@@ -79,7 +83,7 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     private void refresh() {
         if (source == null) return;
-        for (int index = 0; index < VIEW_FIELDS; index++) {
+        for (int index = 0; index < fields; index++) {
             data.set(index, source.read(index));
         }
     }
@@ -95,7 +99,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         if (source == null || id < 0 || !stillValid(player)) return false;
         boolean changed = switch (layout) {
             case BENCH, STEELWORKS, LATHE, ASSEMBLY -> source.stepRecipe((id & 1) == 0 ? -1 : 1, id >>> 1);
-            default -> source.control(id);
+            default -> source.control(player, id);
         };
         if (changed) broadcastChanges();
         return changed;
@@ -103,7 +107,7 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     @Override public boolean stillValid(Player player) {
         return !player.isSpectator() && (device == null
-                || (stillValid(access, player, device.getBlockState().getBlock())
+                || (source.accessible(player) && stillValid(access, player, device.getBlockState().getBlock())
                 && access.evaluate((level, pos) -> level.getBlockEntity(pos) == device, false)));
     }
 

@@ -1,0 +1,53 @@
+{
+  "category": "exora:mechanized",
+  "name": "Distill and restart",
+  "icon": "exora:field_still",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:heater_box",
+      "text": "Fit at the front right of a Field Still. Insert charcoal from the front or in Heat. Each order spends one on its first paid tick."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:field_still",
+      "text": "Fit ten sections and a Heater Box. Feed 01 at front left. Field Oil exits rear A and Still Bottoms exit rear B. Connect FE below."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Build the still",
+      "text": "At the bench load 2 Steel Frames, a Control Assembly, an Electric Motor and 3 Iron Pressed Plates. Stand in front. Make a row of section, controller, heater. Place three sections behind them. Cover both rows with six more sections."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The first heat",
+      "text": "Select Deposit and insert your crude can. Add one charcoal. At 24 FE/t the 1,000 mB heat costs 5,760 FE in 240 ticks. Together with a low well this takes 13,760 FE from a full bank with an 8,000 FE reserve. Disconnect other loads first."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two catches",
+      "text": "Use Fill A to collect 400 mB of Field Oil. Empty the can into the engine. Use Fill B for 600 mB of Still Bottoms. Store it separately for the next stage. Both outputs need room before the next order."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:field_engine",
+      "text": "Supply Field Oil on the left. Connect FE below. A reinforced line carries the full 80 FE/t. The engine keeps the unused part of each mB as credit."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The field circuit",
+      "text": "At the bench load a Steel Frame, Electric Motor, 2 Wound Coils and a Basic Circuit. A 400 mB run supplies 32,000 FE on default settings. Check the lever and redstone if a connected machine draws nothing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Recover a job",
+      "text": "Repair missing parts to resume. For cancellation press Hold, then Return. Collect the reserved feed in Recover mode. Drain empties a held inlet. Paid FE and heat stay spent. An occupied controller drops sealed. Place it, inspect and press Run."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Share the works",
+      "text": "Anyone with local permission may use the trays. The placer or a server operator sets controls. Both wells can work together. Keep the heads and all pipes in ticking chunks. A loaded tank makes a useful handoff between distant yards."
+    }
+  ]
+}

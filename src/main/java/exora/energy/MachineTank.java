@@ -23,6 +23,14 @@ public final class MachineTank {
     private final LongSupplier clock;
     private long transferTick = Long.MIN_VALUE;
     private int transferred;
+    private int currentWindow, lastWindow;
+    private long window = Long.MIN_VALUE;
+
+    public int lastSecond() {
+        if (clock == null) return 0;
+        long now = clock.getAsLong() / 20;
+        return now == window ? lastWindow : now == window + 1 ? currentWindow : 0;
+    }
 
     public MachineTank(Supplier<? extends Fluid> fluid, int capacity, Runnable changed) {
         this(fluid, capacity, Integer.MAX_VALUE, null, changed);
@@ -50,7 +58,16 @@ public final class MachineTank {
     }
 
     private void transfer(int delta) {
-        if (clock != null) transferred += Math.abs(delta);
+        if (clock != null) {
+            transferred += Math.abs(delta);
+            long now = clock.getAsLong() / 20;
+            if (window != now) {
+                lastWindow = now == window + 1 ? currentWindow : 0;
+                currentWindow = 0;
+                window = now;
+            }
+            currentWindow += Math.abs(delta);
+        }
         move(delta);
     }
 
