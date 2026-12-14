@@ -6,7 +6,7 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | --- | --- | --- |
 | Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
 | Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
-| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop, Electrical A–F and Mechanized A with recipes and illustrated setups. |
+| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop, Electrical A–F and Mechanized through B2 with recipes and illustrated setups. |
 | Electrical A · First Local Circuit | Implemented | Drive the Dynamo by hand, route FE and finish an iron or copper plate. Verify transfer accounting and saved job recovery. |
 | Electrical B · Repeat Production | Implemented | Run a coal-powered press, furnace, wire mill and electronics bench. Meter mixed-tier branches and verify sided ports, conservation and save recovery. |
 | Electrical C · Local utility and storage | Implemented | Charge and carry packs, run a load from saved energy, isolate and reset a branch, and use rechargeable field tools. |
@@ -15,13 +15,14 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | Electrical F · Workshop utilities and Mechanized handoff | Implemented · playtesting pending | Buffer water between a Pump and Boiler, diagnose a branch with an Indicator, use Ash and Tailings in construction, and exercise the Workshop and Electrical panels. Validate the full survival route before tuning the foundry supply assumptions. |
 | III-A · Materials and Foundry | Implemented · balance playtesting pending | [Make steel, motion parts and assemblies](ages/03-mechanized.md#a--materials-and-foundry) and feed a sorted workshop. Verify interruption and recovery with the original Electrical supply. |
 | III-B1 · First oil | Implemented · wider playtesting pending | [Survey, lift one can, heat and power the yard](FIRST_OIL.md). Keep old terrain viable and test one-bank supply. |
+| III-B2 · Gathering lines | Implemented | [Run the mill and span a valley](GATHERING_LINES.md). Check the 128-node limit, free and powered transfer, isolation and live unload recovery. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
 
 | Age | First prototype and acceptance |
 | --- | --- |
-| III-B · Petroleum and Industrial Power | Follow [First oil](FIRST_OIL.md) with [five more projects](ages/03-mechanized.md#six-builds-in-survival) through matched fuels and independent feeders. [Delivery plan](#mechanized-b-delivery-plan) |
+| III-B · Petroleum and Industrial Power | Follow [Gathering lines](GATHERING_LINES.md) with [four more projects](ages/03-mechanized.md#six-builds-in-survival) through matched fuels and independent feeders. [Delivery plan](#mechanized-b-delivery-plan) |
 | III-C · Road Mobility | Drive, park, store, refuel or recharge, and recover one road hull. Follow with the Facet and Relay after server and range tests. Expand the collection only after the reusable chassis is good. |
 | III-D · Factory Networks and Robotics | Ship a powered terminal and real storage modules first, then import, export, an arm and one processing request. Prove one paid expedition and a loaded farm task before adding repeated requests and higher throughput. |
 | III-E · Field Systems (elective) | Validate a driven tracked hull, one authorized payload and cleanup. Then expand optional roles. Complete civilian III and IV supply with effects disabled. |
@@ -43,14 +44,14 @@ Keep the [pre-B engineering evidence](PRE_PHASE_B_REVIEW.md) as a historical bas
 
 ## Mechanized B delivery plan
 
-**[B1](FIRST_OIL.md) covers slices 1–3 and the first three dry Line Pipes.** See [test results](FIRST_OIL.md#verification) for scope. Next implement B2 gathering lines, starting with the Grease Mill and Journal Bearings in slice 4. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
+**[B1](FIRST_OIL.md) covers slices 1–3 and the first three dry Line Pipes.** See [test results](FIRST_OIL.md#verification) for scope. **[B2](GATHERING_LINES.md#verification) completes slice 4.** Next is B3, slice 5, beginning with separation and gas capture. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
 
 | Slice | Depends on | Deliverable and exit check |
 | --- | --- | --- |
 | 1 · Survey an old world | Retained A and Electrical F fixtures | Pin paired coordinates, place a stake and obtain four Bauxite by hand. Repeat with no new terrain. Reject a duplicate sample. Check independent pocket keys and fallback behavior before freezing placement. |
 | 2 · Fill one can | 1 | First Works Sections and Pumpjack, local storage and direct controlled transfer. Enforce grade even across two claimants. From an empty buffer measure 1,000 mB in 500/250/167 paid ticks at the three grades. Reload, move the machine and try an obsolete claim. |
 | 3 · First heater and engine | 2 | Prove a raw still with one charcoal, the two exact products, Field Engine credit and recovery. Isolated low-site pump and run spend 13,760 FE with no other supply. Block each outlet. Finish the saved job once after repair. |
-| 4 · Span a valley | 3 | Grease, bearing, packing and asphalt jobs. Add rated pipe, break tanks, Transfer Station and valves. Demonstrate 128 versus 129 nodes, two spans and one real loaded-edge pause. Compare an unpowered break tank to a paid pull. |
+| [4 · Span a valley](GATHERING_LINES.md) · implemented | 3 | Grease, bearing, packing and asphalt jobs. Add rated pipe, break tanks, Transfer Station and valves. Demonstrate 128 versus 129 nodes, two spans and one real loaded-edge pause. Compare an unpowered break tank to a paid pull. |
 | 5 · Capture gas | 4 | Separate, dress, heat the same still from gas, supply the Gas Engine and mold both materials. Verify the [first-seals balance](systems/fuel.md#four-useful-settings-for-the-same-yard), wrong grade, no vent, one gas debit per use. |
 | 6 · Build the tower | 5 | Validate the fixed tower from every facing, each tray, downpipes and upper-port reach. Make a depot fill and a material run. Recover an isolated order. Test Motor Generator on earlier wiring and stop at the selected floor. |
 | 7 · Distribute the load | 5 for molded stock, 6 for test load | Meter 192 on a full trunk and 128 behind the old meter. Store and restore a Level II reserve, charge a pack and serve a Level I device within its own limit. Include larger buffers, headers and service indications. |

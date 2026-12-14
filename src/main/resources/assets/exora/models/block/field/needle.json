@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "signal": "exora:block/foundry/signal",
+    "steel": "exora:block/foundry/steel"
+  },
+  "elements": [
+    {"from":[7.7,10,5.5],"to":[8.3,14.5,5.855],"faces":{"west":{"texture":"#signal"},"east":{"texture":"#signal"},"up":{"texture":"#signal"},"north":{"texture":"#signal"},"south":{"texture":"#signal"}}},
+    {"from":[7.25,9.5,5.25],"to":[8.75,11.0,5.875],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "exora:grease_milling",
+  "order": "road",
+  "energy": 320,
+  "rate": 16
+}

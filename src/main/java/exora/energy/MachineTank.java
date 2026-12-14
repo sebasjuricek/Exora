@@ -3,6 +3,8 @@ package exora.energy;
 import java.util.function.BooleanSupplier;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
+import java.util.function.IntSupplier;
+import java.util.function.IntConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +20,12 @@ public final class MachineTank {
     private final Runnable changed;
     private int amount;
     private boolean pushing;
+    private IntConsumer discharge;
+    private long receivedAt = Long.MIN_VALUE;
+
+    /** Only successful external movements count. Conversion and simulation never pulse a meter. */
+    public void onDischarge(IntConsumer listener) { discharge = listener; }
+    public boolean receivedSince(long tick) { return receivedAt >= tick; }
 
     private final int transferRate;
     private final LongSupplier clock;
@@ -59,6 +67,7 @@ public final class MachineTank {
 
     private void transfer(int delta) {
         if (clock != null) {
+            if (delta > 0) receivedAt = clock.getAsLong();
             transferred += Math.abs(delta);
             long now = clock.getAsLong() / 20;
             if (window != now) {
@@ -69,6 +78,7 @@ public final class MachineTank {
             currentWindow += Math.abs(delta);
         }
         move(delta);
+        if (delta < 0 && discharge != null) discharge.accept(-delta);
     }
 
     public int amount() { return amount; }
@@ -102,7 +112,10 @@ public final class MachineTank {
         if (maximum <= 0 || amount == 0 || pushing) return 0;
         pushing = true;
         try {
-            int moved = FluidRoutes.accept(server, pos, side, fluid.get(), Math.min(maximum, amount), FluidAction.EXECUTE);
+            int offer = Math.min(maximum, amount);
+            if (clock != null) offer = FluidRoutes.accept(server, pos, side, fluid.get(), offer, FluidAction.SIMULATE);
+            if (offer <= 0) return 0;
+            int moved = FluidRoutes.accept(server, pos, side, fluid.get(), offer, FluidAction.EXECUTE);
             transfer(-moved);
             return moved;
         } finally {
@@ -110,13 +123,40 @@ public final class MachineTank {
         }
     }
 
-    public IFluidHandler port(boolean inlet, BooleanSupplier enabled) { return new Port(inlet, enabled); }
+    /** Reserve the inlet while calling an adjacent provider. Return any anomalous receipt to the owner intact. */
+    public FluidStack pull(IFluidHandler source, int maximum, BooleanSupplier valid) {
+        int bound = Math.min(Math.min(space(), available()), maximum);
+        if (bound <= 0 || pushing || source == null) return FluidStack.EMPTY;
+        pushing = true;
+        try {
+            var request = new FluidStack(fluid.get(), bound);
+            var expected = source.drain(request.copy(), FluidAction.SIMULATE);
+            if (!FluidStack.isSameFluidSameComponents(request, expected) || expected.isEmpty() || !valid.getAsBoolean())
+                return FluidStack.EMPTY;
+            int offer = Math.min(bound, expected.getAmount());
+            var actual = source.drain(request.copyWithAmount(offer), FluidAction.EXECUTE);
+            if (actual.isEmpty()) return FluidStack.EMPTY;
+            if (!FluidStack.isSameFluidSameComponents(request, actual) || actual.getAmount() > offer)
+                return actual.copy();
+            transfer(actual.getAmount());
+            return FluidStack.EMPTY;
+        } finally {
+            pushing = false;
+        }
+    }
+
+    public IFluidHandler port(boolean inlet, BooleanSupplier enabled) { return port(inlet, enabled, () -> 0); }
+    public IFluidHandler port(boolean inlet, BooleanSupplier enabled, IntSupplier floor) {
+        return new Port(inlet, enabled, floor);
+    }
 
     private final class Port implements IFluidHandler {
         private final boolean inlet;
         private final BooleanSupplier enabled;
 
-        private Port(boolean inlet, BooleanSupplier enabled) {
+        private final IntSupplier floor;
+        private Port(boolean inlet, BooleanSupplier enabled, IntSupplier floor) {
+            this.floor = floor;
             this.inlet = inlet;
             this.enabled = enabled;
         }
@@ -138,7 +178,7 @@ public final class MachineTank {
         }
         @Override public FluidStack drain(int maximum, FluidAction action) {
             if (inlet || pushing || !enabled.getAsBoolean() || maximum <= 0 || amount == 0) return FluidStack.EMPTY;
-            int drained = Math.min(maximum, Math.min(available(), amount));
+            int drained = Math.min(maximum, Math.min(available(), Math.max(0, amount - floor.getAsInt())));
             if (drained == 0) return FluidStack.EMPTY;
             if (action.execute()) transfer(-drained);
             return new FluidStack(fluid.get(), drained);

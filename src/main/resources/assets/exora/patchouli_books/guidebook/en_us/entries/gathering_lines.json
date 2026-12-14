@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Span a valley",
+  "icon": "exora:transfer_station",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:storage_tank",
+      "text": "Face the arrow downstream. Feed the back. Send pushes out the front without FE. Passive lets a neighboring Transfer Station collect on demand. Hold to close both ends."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A 176-pipe crossing",
+      "text": "Mark eleven batches of sixteen Line Pipes for Crude Oil at the cutter. Run 96 pipes from the well to the back of a sending tank. Run 80 more from its front to the receiving tank. Every bend, rise and branch counts. Keep the spans apart."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:transfer_station",
+      "text": "At the bench fit a Journal Bearing, Electric Motor, Basic Circuit and two Iron Pressed Plates for 2,880 FE. Set the break tank to Passive. Put the station directly against its front and wire below."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Meter a parcel",
+      "text": "Select 1,000 or 4,000 mB or run continuously. The station takes pushes first. It lifts up to 16 mB per tick at 1 FE per mB. Paid delivery keeps leaving during a hold. A full delivery side stops the bill. Select Again for another parcel."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:flow_meter",
+      "text": "Read actual discharge over 20 and 200 ticks. Compare a zero with the inlet gauge. Check the first boundary offset in X, Y, Z."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Follow the float",
+      "text": "Standard wells lift 4 mB/t. One pipe accepts 32 per tick but one sender pushes only once in four ticks. A 16,000 mB tank gives you 200 seconds at 4 mB/t. Split before pipe 129. Load the entire route to resume after a gap."
+    }
+  ]
+}

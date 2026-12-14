@@ -1,0 +1,6 @@
+{
+  "type": "exora:grease_milling",
+  "order": "bearings",
+  "energy": 640,
+  "rate": 16
+}

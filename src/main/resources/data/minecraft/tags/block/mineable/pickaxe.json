@@ -47,6 +47,16 @@
     "exora:works_section",
     "exora:heater_box",
     "exora:storage_tank",
-    "exora:bauxite_ore"
+    "exora:bauxite_ore",
+    "exora:stop_valve",
+    "exora:check_valve",
+    "exora:priority_valve",
+    "exora:flow_meter",
+    "exora:tank_switch",
+    "exora:line_crossing",
+    "exora:grease_mill",
+    "exora:transfer_station",
+    "exora:asphalt",
+    "exora:bitumen_line"
   ]
 }

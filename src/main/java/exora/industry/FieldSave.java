@@ -29,6 +29,7 @@ final class FieldSave {
         n.putInt("phase", u.phase);
         n.putInt("lifted", u.lifted);
         n.putInt("recovery", sealed && u.job != null ? u.job.crude() : u.recovery.amount());
+        if (u.line != null) u.line.save(n, registry, sealed);
         if (!sealed && u.job != null) {
             var order = (CompoundTag) StillRecipe.CODEC.codec().encodeStart(NbtOps.INSTANCE, u.job).getOrThrow();
             order.putInt("schema", 1);
@@ -39,21 +40,23 @@ final class FieldSave {
         }
         for (int i = 0; i < u.tanks.length; i++) n.putInt("tank" + i, u.tanks[i].amount());
         for (int i = 0; i < u.slots.getSlots(); i++) {
-            var stack = u.slots.getStackInSlot(i);
+            var stack = sealed && u.kind == Kind.MILL && i == 3 && u.line.running() ? u.line.mill.selected.input()
+                                                                                    : u.slots.getStackInSlot(i);
             if (!stack.isEmpty()) n.put("slot" + i, stack.save(registry));
         }
         return n;
     }
 
-    private static int value(CompoundTag n, String key, int max) {
+    static int value(CompoundTag n, String key, int max) {
         int v = n.getInt(key);
         if (!n.contains(key, Tag.TAG_INT) || v < 0 || v > max) throw new IllegalArgumentException(key);
         return v;
     }
 
-    static Petroleum grade(CompoundTag n) {
+    static Petroleum grade(CompoundTag n) { return grade(n, "grade"); }
+    static Petroleum grade(CompoundTag n, String key) {
         for (var grade : Petroleum.values())
-            if (grade.id.equals(n.getString("grade"))) return grade;
+            if (grade.id.equals(n.getString(key))) return grade;
         throw new IllegalArgumentException("unknown medium");
     }
 
@@ -66,21 +69,27 @@ final class FieldSave {
             u.id = n.getUUID("id");
             u.owner = n.hasUUID("owner") ? n.getUUID("owner") : null;
             u.serial = n.getLong("serial");
-            u.mode = value(n, "mode", u.kind == Kind.ENGINE || u.kind == Kind.TANK ? 1 : 2);
+            if (u.serial < 0) throw new IllegalArgumentException("serial");
+            u.mode = value(n, "mode", switch (u.kind) {
+                case ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
+                case STOP, CHECK, METER -> 0;
+                default -> 2;
+            });
             u.review = n.getBoolean("review");
             u.held = u.review || n.getBoolean("held");
             u.service = value(n, "service", 5);
             if (!u.validService(u.service)) throw new IllegalArgumentException("service");
             var medium = grade(n);
-            if ((!placing || u.kind != Kind.TANK) && medium != u.getBlockState().getValue(MEDIUM))
+            if ((!placing || u.kind != Kind.TANK && u.line == null) && medium != u.getBlockState().getValue(MEDIUM))
                 throw new IllegalArgumentException("medium does not match placed unit");
-            u.power.restore(value(n, "energy", u.kind == Kind.STILL || u.kind == Kind.PUMP ? 24 : 0));
+            u.power.restore(value(n, "energy", u.kind.powered() ? u.power.getMaxEnergyStored() : 0));
             u.engine.restore(value(n, "credit", u.kind == Kind.ENGINE ? 9999 : 0), value(n, "shaft", 1599));
             u.phase = value(n, "phase", u.kind == Kind.PUMP ? 119 : 999);
             u.lifted = value(n, "lifted", u.kind == Kind.PUMP && u.mode == 0 ? 1000 : Integer.MAX_VALUE);
-            u.recovery.restore(value(n, "recovery", u.kind == Kind.STILL ? 2000 : 0));
+            u.recovery.restore(value(n, "recovery", u.kind == Kind.STILL || u.kind == Kind.MILL ? 2000 : 0));
             u.job = null;
             u.progress = 0;
+            if (u.line != null) u.line.load(n, registry, placing);
             if (n.contains("order")) {
                 var order = n.getCompound("order");
                 if (u.kind != Kind.STILL || u.recovery.amount() != 0 || order.getInt("schema") != 1
@@ -98,7 +107,8 @@ final class FieldSave {
                     u.slots.setStackInSlot(i, ItemStack.EMPTY);
                 else {
                     var s = ItemStack.parse(registry, n.get(key)).orElseThrow();
-                    if (!u.slots.isItemValid(i, s) || s.getCount() > s.getMaxStackSize())
+                    if (!(u.kind == Kind.MILL && i != 0 ? u.line.mill.validSaved(i, s) : u.slots.isItemValid(i, s))
+                            || s.getCount() > s.getMaxStackSize())
                         throw new IllegalArgumentException(key);
                     u.slots.setStackInSlot(i, s);
                 }

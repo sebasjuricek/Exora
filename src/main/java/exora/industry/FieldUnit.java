@@ -52,7 +52,23 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         FULL,
         WAIT,
         ISOLATED,
-        CONFLICT
+        CONFLICT,
+        BITUMEN_FULL,
+        CHUTE_FULL,
+        NEED_FEED,
+        NEED_ITEM,
+        DELIVERY_FULL,
+        COMPLETE,
+        DISCONNECTED,
+        CALL,
+        REJECT,
+        OVERSIZE,
+        EDGE,
+        NO_ROUTE,
+        STALLED,
+        FLOW,
+        CHAMBER_FULL,
+        EMPTY
     }
     public static final ResourceLocation RAW = ResourceLocation.fromNamespaceAndPath("exora", "raw_field_oil");
     public final Kind kind;
@@ -60,7 +76,8 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     final MachineTank recovery;
     final MachineInventory slots;
     final FieldPower engine;
-    final PowerBuffer power = new PowerBuffer(24, 24, 0, this::now, this::dirty);
+    final PowerBuffer power;
+    final Gathering line;
     FieldPlan plan;
     UUID id = UUID.randomUUID(), owner;
     long serial;
@@ -69,8 +86,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     StillRecipe job;
     CompoundTag quarantine;
     private boolean changed, taking;
-    private int revision = java.util.concurrent.ThreadLocalRandom.current().nextInt(1 << 23), grant, signal,
-                priorPhase = -1;
+    int revision = java.util.concurrent.ThreadLocalRandom.current().nextInt(1 << 23), grant, signal, priorPhase = -1;
     private State state = State.IDLE, sent;
     private Reserves.Site site;
     private StillRecipe recipe;
@@ -83,10 +99,14 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         super(FieldWorks.ENTITY.get(), pos, state);
         kind = ((FieldBlock) state.getBlock()).kind;
         plan = new FieldPlan(kind, pos, state.getValue(FACING));
+        line = kind.gathering() ? new Gathering(this) : null;
+        int limit = line == null ? 24 : 16;
+        power = new PowerBuffer(limit, limit, 0, this::now, this::dirty);
         slots = new MachineInventory(kind.layout().slots()) {
             @Override
             public boolean isItemValid(int slot, ItemStack s) {
                 if (quarantine != null) return false;
+                if (kind == Kind.MILL && slot != 0) return slot == 1 && line.mill.accepts(s);
                 if (slot == 1) return ItemStack.isSameItemSameComponents(s, new ItemStack(Items.CHARCOAL));
                 var stock = ServiceCan.read(s);
                 if (stock == null) return false;
@@ -99,35 +119,46 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
                 dirty();
             }
         };
-        tanks = new MachineTank[kind == Kind.STILL ? 3 : 1];
+        tanks = new MachineTank[kind == Kind.STILL                                        ? 3
+                        : kind == Kind.MILL || kind == Kind.STATION || kind == Kind.CROSS ? 2
+                                                                                          : 1];
         for (int i = 0; i < tanks.length; i++) {
             int index = i;
             tanks[i] =
                     new MachineTank(() -> medium(index).fluid(), capacity(kind, i), rating(), this::now, this::dirty);
         }
-        recovery = new MachineTank(Petroleum.CRUDE::fluid, 2000, 64, this::now, this::dirty);
+        if (line != null) line.listen();
+        recovery = new MachineTank(()
+                                           -> kind == Kind.MILL ? medium(0).fluid() : Petroleum.CRUDE.fluid(),
+                2000, 64, this::now, this::dirty);
         engine = new FieldPower(
                 tanks[0], this::now, () -> usable() && !paused(), () -> ReserveProfile.current().fuel(), this::dirty);
     }
 
-    private long now() { return level == null ? 0 : level.getGameTime(); }
-    private void dirty() {
+    long now() { return level == null ? 0 : level.getGameTime(); }
+    void dirty() {
         changed = true;
         // External pushes can arrive after the controller tick, immediately before a save.
         if (level != null && !level.isClientSide) level.blockEntityChanged(worldPosition);
     }
-    private ServerLevel server() { return (ServerLevel) level; }
+    ServerLevel server() { return (ServerLevel) level; }
     public static int capacity(Kind k, int i) {
         return switch (k) {
             case TANK -> 16000;
+            case STATION -> 2000;
+            case STOP, CHECK, CROSS, PRIORITY, METER -> 250;
+            case SWITCH -> 1;
             case ENGINE -> 4000;
             default -> i == 0 ? 2000 : 4000;
         };
     }
-    private int rating() { return kind == Kind.PUMP || kind == Kind.ENGINE ? 32 : 64; }
-    private Petroleum medium(int i) {
+    private int rating() { return kind.inline() ? 128 : kind == Kind.PUMP || kind == Kind.ENGINE ? 32 : 64; }
+    Petroleum medium(int i) {
         return switch (kind) {
-            case TANK -> getBlockState().getValue(MEDIUM);
+            case TANK, STATION, STOP, CHECK, METER, PRIORITY -> getBlockState().getValue(MEDIUM);
+            case CROSS -> getBlockState().getValue(i == 0 ? MEDIUM : SECOND);
+            case MILL -> i == 0 ? getBlockState().getValue(MEDIUM) : Petroleum.BITUMEN;
+            case SWITCH -> Petroleum.CRUDE;
             case ENGINE -> Petroleum.FIELD;
             default -> Petroleum.values()[i];
         };
@@ -135,7 +166,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     boolean owns(Role role, Direction f) {
         return plan.facing == f && (role.pump() ? kind == Kind.PUMP : kind == Kind.STILL);
     }
-    private boolean usable() {
+    boolean usable() {
         return !isRemoved() && quarantine == null && level instanceof ServerLevel l
                 && LoadedBlocks.loadedState(l, worldPosition) != null && l.getBlockEntity(worldPosition) == this
                 && plan.facing == getBlockState().getValue(FACING) && plan.intact(l);
@@ -144,7 +175,8 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         return owner == null || owner.equals(player.getUUID()) || player.hasPermissions(2);
     }
 
-    private boolean paused() {
+    boolean paused() {
+        if (kind == Kind.SWITCH) return held;
         boolean signal = LoadedBlocks.hasNeighborSignal(server(), worldPosition);
         return held || (kind == Kind.ENGINE && mode == 1 ? !signal : signal);
     }
@@ -176,15 +208,18 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
                     : null;
             if (site != null && !Reserves.of(l).claim(site, worldPosition, head, id)) site = null;
         }
+        if (line != null) line.before(l);
         if (state == State.WAIT) sync();
         grant = 0;
         if (plan.formed && !review) {
-            var can = slots.getStackInSlot(0);
+            var can = slots.getSlots() == 0 ? ItemStack.EMPTY : slots.getStackInSlot(0);
             if (service != 0 && !can.isEmpty()) {
                 var copy = can.copy();
                 if (service(copy) > 0) slots.setStackInSlot(0, copy);
             }
-            if (FluidRoutes.onBatch(l, worldPosition)) {
+            if (line != null)
+                line.dispatch(l, FluidRoutes.onBatch(l, worldPosition));
+            else if (FluidRoutes.onBatch(l, worldPosition)) {
                 if (kind == Kind.PUMP) push(Role.OUT);
                 if (kind == Kind.STILL) {
                     push(Role.A);
@@ -194,7 +229,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
             }
         }
         state = condition();
-        if (state == State.RUN && (kind == Kind.PUMP || kind == Kind.STILL)) {
+        if (state == State.RUN && kind.powered()) {
             int requested = input.receiveEnergy(24, true);
             if (requested > 0) {
                 taking = true;
@@ -214,6 +249,11 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
                         state = State.WAIT;
                         Reserves.of(l).request(site, worldPosition, id, this::stroke);
                     }
+                } else if (line != null) {
+                    if (power.getEnergyStored() > 0 || line.demand() == 0)
+                        line.work();
+                    else
+                        state = State.NO_FE;
                 } else if (power.getEnergyStored() > 0 || progress == terms().energy())
                     distill(l);
                 else
@@ -231,7 +271,9 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         if (quarantine != null) return State.QUARANTINE;
         if (plan.conflict()) return State.CONFLICT;
         if (!plan.formed) return State.INCOMPLETE;
-        if (paused()) return kind == Kind.TANK ? State.ISOLATED : State.HELD;
+        if (line != null && line.hasUnexpected() && !review) return State.REJECT;
+        if (paused()) return kind == Kind.TANK || kind.inline() ? State.ISOLATED : State.HELD;
+        if (line != null) return line.condition();
         if (kind == Kind.ENGINE) return engine.getEnergyStored() == 0 ? State.NO_FUEL : State.IDLE;
         if (kind == Kind.TANK) return State.IDLE;
         if (kind == Kind.PUMP) {
@@ -311,7 +353,9 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         @Override
         public int receiveEnergy(int max, boolean simulate) {
             if (taking || !usable() || condition() != State.RUN) return 0;
-            int limit = kind == Kind.PUMP ? site.price() : Math.min(terms().rate(), terms().energy() - progress);
+            int limit = line != null    ? line.demand()
+                    : kind == Kind.PUMP ? site.price()
+                                        : Math.min(terms().rate(), terms().energy() - progress);
             return power.receiveEnergy(Math.min(max, limit - power.getEnergyStored()), simulate);
         }
         @Override
@@ -324,7 +368,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         }
         @Override
         public int getMaxEnergyStored() {
-            return 24;
+            return power.getMaxEnergyStored();
         }
         @Override
         public boolean canExtract() {
@@ -337,7 +381,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     };
 
     IEnergyStorage energy(Direction face) {
-        if (face != Direction.DOWN || kind == Kind.TANK) return null;
+        if (face != Direction.DOWN || !kind.powered() && kind != Kind.ENGINE) return null;
         return kind == Kind.ENGINE ? engine : input;
     }
     @Override
@@ -352,7 +396,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         }
         sync();
     }
-    private void sound(SoundEvent event, float pitch) {
+    void sound(SoundEvent event, float pitch) {
         level.playSound(null, worldPosition, event, SoundSource.BLOCKS, .28f, pitch);
     }
 
@@ -365,6 +409,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         return tanks[r.tank()].port(r == Role.IN, () -> !review && plan.facing == facing && usable());
     }
     IFluidHandler port(Direction face) {
+        if (line != null) return line.port(face);
         if (face == null || kind != Kind.ENGINE && kind != Kind.TANK) return null;
         var f = plan.facing;
         boolean inlet = face == (kind == Kind.ENGINE ? f.getClockWise() : f.getOpposite());
@@ -393,6 +438,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         if (service == 0) return 0;
         // 1 = deposit, 2/3 = collect A/B, 4 = drain inlet, 5 = recovery
         if (service == 4 && !paused()) return 0;
+        if (line != null) return line.trayAllowed() ? transfer(can, line.trayIndex(service), service == 1) : 0;
         return transfer(can,
                 service == 5                                                   ? -1
                         : kind == Kind.STILL && (service == 2 || service == 3) ? service - 1
@@ -402,7 +448,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     private int transfer(ItemStack can, int index, boolean inlet) {
         var stock = ServiceCan.read(can);
         if (review || stock == null || engine.busy() || !usable()) return 0;
-        var medium = index < 0 ? Petroleum.CRUDE : medium(index);
+        var medium = index < 0 && kind != Kind.MILL ? Petroleum.CRUDE : medium(Math.max(0, index));
         if (stock.amount() > 0 && stock.grade() != medium) return 0;
         var port = (index < 0 ? recovery : tanks[index]).port(inlet, () -> true);
         int n = inlet ? port.fill(new FluidStack(medium.fluid(), stock.amount()), EXECUTE)
@@ -413,6 +459,19 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
 
     void direct(Player p, ItemStack can, Role role, Direction side) {
         if (!accessible(p) || !usable() || ServiceCan.read(can) == null) return;
+        if (line != null) {
+            int socket = Gathering.socket(kind, plan.facing, side);
+            var port = port(side);
+            var stock = ServiceCan.read(can);
+            if (socket == 0 || port == null || review) return;
+            var grade = medium(Math.abs(socket) - 1);
+            if (stock.amount() > 0 && stock.grade() != grade) return;
+            int n = socket > 0 ? port.fill(new FluidStack(grade.fluid(), stock.amount()), EXECUTE)
+                               : port.drain(1000 - stock.amount(), EXECUTE).getAmount();
+            if (n > 0) ServiceCan.write(can, grade, stock.amount() + (socket > 0 ? -n : n));
+            p.displayClientMessage(Component.translatable("field.exora.moved", n, ServiceCan.read(can).amount()), true);
+            return;
+        }
         boolean inlet;
         if (role == null) {
             if (port(side) == null || kind == Kind.TANK && paused()) return;
@@ -467,54 +526,60 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
         if (quarantine != null || !accessible(player) || (action >>> 3) != revision || !usable() || !permitted(player)
                 || review && (action & 7) != 0)
             return false;
-        switch (action & 7) {
-            case 0 -> {
-                held = !held;
-                review = false;
-            }
-            case 1 -> {
-                if (kind == Kind.PUMP) {
-                    mode = (mode + 1) % 3;
-                    lifted = 0;
-                } else if (kind == Kind.STILL)
-                    mode = (mode + 1) % 3;
-                else
-                    mode = 1 - mode;
-            }
-            case 2 -> {
-                do {
-                    service = (service + 1) % 6;
-                } while (!validService(service));
-            }
-            case 3 -> {
-                if (kind == Kind.PUMP && mode == 0 && lifted == 1000)
-                    lifted = 0;
-                else if (kind == Kind.STILL && mode == 2 && job == null)
-                    mode = 0;
-                else if (kind == Kind.TANK && tanks[0].amount() == 0) {
-                    var next = Petroleum.values()[(medium(0).ordinal() + 1) % 3];
-                    level.setBlockAndUpdate(worldPosition, getBlockState().setValue(MEDIUM, next));
-                    WorksSection.changed(level, worldPosition);
-                } else
+        if (line != null && line.busy()) return false;
+        if (line != null && (action & 7) != 0 && (action & 7) != 2) {
+            if (!line.command(action & 7)) return false;
+        } else
+            switch (action & 7) {
+                case 0 -> {
+                    held = !held;
+                    review = false;
+                }
+                case 1 -> {
+                    if (kind == Kind.PUMP) {
+                        mode = (mode + 1) % 3;
+                        lifted = 0;
+                    } else if (kind == Kind.STILL)
+                        mode = (mode + 1) % 3;
+                    else
+                        mode = 1 - mode;
+                }
+                case 2 -> {
+                    do {
+                        service = (service + 1) % 6;
+                    } while (!validService(service));
+                }
+                case 3 -> {
+                    if (kind == Kind.PUMP && mode == 0 && lifted == 1000)
+                        lifted = 0;
+                    else if (kind == Kind.STILL && mode == 2 && job == null)
+                        mode = 0;
+                    else if (kind == Kind.TANK && tanks[0].amount() == 0) {
+                        var next = Petroleum.values()[(medium(0).ordinal() + 1) % Petroleum.values().length];
+                        level.setBlockAndUpdate(worldPosition, getBlockState().setValue(MEDIUM, next));
+                        WorksSection.changed(level, worldPosition);
+                    } else
+                        return false;
+                }
+                case 4 -> {
+                    if (job == null || !held || recovery.amount() > 0) return false;
+                    recovery.restore(job.crude());
+                    job = null;
+                    progress = 0;
+                    service = 5;
+                }
+                default -> {
                     return false;
+                }
             }
-            case 4 -> {
-                if (job == null || !held || recovery.amount() > 0) return false;
-                recovery.restore(job.crude());
-                job = null;
-                progress = 0;
-                service = 5;
-            }
-            default -> {
-                return false;
-            }
-        }
+        if (line != null) line.notifySwitch();
         revision = (revision + 1) & 0xffffff;
         setChanged();
         return true;
     }
 
     boolean validService(int s) {
+        if (line != null) return line.validService(s);
         return switch (s) {
             case 0 -> true;
             case 1, 4 -> kind != Kind.PUMP;
@@ -526,6 +591,7 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
 
     @Override
     public int read(int i) {
+        if (line != null && (i == 12 || i == 13 || i == 19 || i == 23 || i >= 28)) return line.read(i);
         var r = terms();
         return switch (i) {
             case 0 -> kind.ordinal();
@@ -570,9 +636,10 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
             held = true;
             review = true;
             service = 0;
-            if (quarantine == null && kind == Kind.TANK) {
+            if (quarantine == null && (kind == Kind.TANK || line != null)) {
                 var oil = FieldSave.grade(n);
                 level.setBlockAndUpdate(worldPosition, getBlockState().setValue(MEDIUM, oil));
+                if (line != null) line.restoreAcross();
                 WorksSection.changed(level, worldPosition);
             }
         }
@@ -580,8 +647,8 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     }
     ItemStack recoveryDrop() {
         var stack = new ItemStack(getBlockState().getBlock());
-        boolean stock = quarantine != null || job != null || power.getEnergyStored() > 0 || engine.credit() > 0
-                || recovery.amount() > 0;
+        boolean stock = quarantine != null || line != null && (line.running() || line.hasUnexpected()) || job != null
+                || power.getEnergyStored() > 0 || engine.credit() > 0 || recovery.amount() > 0;
         for (var tank : tanks) stock |= tank.amount() > 0;
         for (int i = 0; i < slots.getSlots(); i++) stock |= !slots.getStackInSlot(i).isEmpty();
         if (stock) {
@@ -619,6 +686,8 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
             // Only a newly observed completion moves the catches. First tracking and reopening are silent.
             if (kind == Kind.STILL && incarnation.equals(id) && n.getInt("phase") / 2 != visualPhase / 2)
                 settledAt = n.getLong("tick");
+            if (kind == Kind.MILL && incarnation.equals(id) && n.getInt("stock") != visualStock)
+                settledAt = n.getLong("tick");
             id = incarnation;
             sequence = seq;
             visualPhase = n.getInt("phase");
@@ -640,8 +709,14 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
                 level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
             }
         }
-        int pos = kind == Kind.ENGINE ? engine.phase() : kind == Kind.STILL ? phase * 2 + (job != null ? 1 : 0) : phase;
-        int stock = kind == Kind.TANK ? tanks[0].amount() / 1000 : mode;
+        int pos = kind == Kind.MILL   ? progress
+                : kind == Kind.ENGINE ? engine.phase()
+                : kind == Kind.STILL  ? phase * 2 + (job != null ? 1 : 0)
+                                      : phase;
+        int stock = kind == Kind.TANK                       ? tanks[0].amount() / 1000
+                : kind == Kind.MILL                         ? phase
+                : kind == Kind.METER && state == State.FLOW ? 1
+                                                            : mode;
         if (sent == state && assembled == plan.formed && stock == visualStock
                 && (pos == priorPhase || kind != Kind.STILL && now() - visualTick < 5))
             return;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Implemented [Mechanized B2 · Gathering lines](docs/GATHERING_LINES.md). Added five Grease Mill jobs, Journal Bearings, Bitumen Lines and Bales, Asphalt, Transfer Stations, three valves, Line Crossings, Flow Meters and Tank Switches. Sending Storage Tanks can split long runs for free. Fixed cached pipe routes continuing across a chunk that had lost server access. Added in-game instructions, original models, operating panels and recovery tests. Back up existing worlds and update both sides together.
+
 - Implemented [Mechanized B1 · First oil](docs/FIRST_OIL.md). Survey paired oil pockets in existing chunks, sample and smelt Bauxite, and assemble a Pumpjack and charcoal Field Still on earlier power. Transfer three grades with cans, lines and tanks. Supply up to 80 FE/t from Field Oil. Added original machinery, service panels, sealed recovery, JEI and guide entries, and dedicated tests. Use matching builds and back up a world before upgrading.
 
 - Expanded the [Mechanized B proposal](docs/ages/03-mechanized.md#b--petroleum-and-industrial-power) into six survival projects, with [plant plans](docs/catalog/petroleum.md), processing and power budgets, asset direction and a [future test plan](docs/ROADMAP.md#mechanized-b-delivery-plan). Documentation only. No gameplay, assets or save changes.

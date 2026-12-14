@@ -26,7 +26,7 @@ def stock_cost(bill):
     recipes = {}
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
-        if recipe["type"] == "exora:field_distillation" or (recipe["type"] == "minecraft:stonecutting"
+        if recipe["type"] in {"exora:field_distillation", "exora:grease_milling"} or (recipe["type"] == "minecraft:stonecutting"
                                                          and recipe["result"]["id"] == "exora:line_pipe"):
             continue  # fluid-only order and reverse cuts have no construction cost
         item = recipe["result"]["id"].removeprefix("exora:")
@@ -158,6 +158,11 @@ def check():
     assert (order["crude_oil"], order["field_oil"], order["still_bottoms"]) == (1000, 400, 600)
     assert [ceil(1000 / rate) * fe + order["energy"] for rate, fe in GRADES] == [13760, 10760, 9768]
     print("First oil", raw, costs, costs.total(), "FE")
+    expansion = kit + Counter(field_engine=1, grease_mill=1, journal_bearing=5,
+                              line_pipe=96, storage_tank=1, transfer_station=1)
+    supplies, power = stock_cost(expansion)
+    assert supplies["bearing_grease"] == 6 and power.total() == 193_920, (supplies, power)
+    print("Gathering lines including first oil", supplies, power.total(), "FE")
     print("Historical pre-B comparison follows")
     bootstrap()
     distances()

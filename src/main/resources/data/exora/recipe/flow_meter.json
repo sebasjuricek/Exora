@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "EPB"
+  ],
+  "key": {
+    "P": {
+      "item": "exora:line_pipe"
+    },
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "B": {
+      "item": "exora:basic_circuit"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "exora:flow_meter",
+    "count": 1
+  }
+}

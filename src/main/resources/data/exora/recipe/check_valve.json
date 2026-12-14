@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "exora:line_pipe"
+    },
+    "W": {
+      "item": "exora:copper_wire"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "exora:check_valve",
+    "count": 2
+  }
+}

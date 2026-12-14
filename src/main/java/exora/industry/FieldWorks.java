@@ -38,6 +38,20 @@ public final class FieldWorks {
             });
     public static final DeferredHolder<RecipeSerializer<?>, StillRecipe.Serializer> SERIALIZER =
             SERIALIZERS.register("field_distillation", StillRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MillRecipe>> MILLING =
+            TYPES.register("grease_milling", () -> new RecipeType<MillRecipe>() {
+                public String toString() {
+                    return "exora:grease_milling";
+                }
+            });
+    public static final DeferredHolder<RecipeSerializer<?>, MillRecipe.Serializer> MILL_SERIALIZER =
+            SERIALIZERS.register("grease_milling", MillRecipe.Serializer::new);
+    public static final DeferredItem<Item> GREASE = ITEMS.registerSimpleItem("bearing_grease");
+    public static final DeferredItem<Item> BEARING = ITEMS.registerSimpleItem("journal_bearing");
+    public static final DeferredItem<Item> BALE =
+            ITEMS.registerSimpleItem("bitumen_bale", new Item.Properties().stacksTo(16));
+    public static final DeferredBlock<Block> ASPHALT = BLOCKS.registerSimpleBlock(
+            "asphalt", BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE));
     public static final DeferredItem<ServiceCan> CAN = ITEMS.register("service_can", ServiceCan::new);
     public static final DeferredItem<Item> BLANK = ITEMS.registerSimpleItem("line_pipe");
     public static final DeferredBlock<WorksSection> SECTION =
@@ -65,10 +79,11 @@ public final class FieldWorks {
     }
 
     public static void register(IEventBus bus) {
+        ITEMS.registerSimpleBlockItem(ASPHALT);
         ITEMS.registerSimpleBlockItem(SECTION);
         ITEMS.registerSimpleBlockItem(HEATER);
         for (var k : FieldBlock.Kind.values()) {
-            var unit = BLOCKS.register(k.id, () -> new FieldBlock(k, properties()));
+            var unit = BLOCKS.register(k.id, () -> FieldBlock.make(k, properties()));
             UNITS.put(k, unit);
             ITEMS.register(k.id, () -> new BlockItem(unit.get(), new Item.Properties()) {
                 @Override
@@ -100,6 +115,8 @@ public final class FieldWorks {
         bus.addListener((RegisterCapabilitiesEvent event) -> {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), FieldUnit::energy);
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENTITY.get(), FieldUnit::port);
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(),
+                    (u, face) -> u.line == null ? null : u.line.items(face));
             event.registerBlock(Capabilities.FluidHandler.BLOCK,
                     (l, p, s, e, face)
                             -> l instanceof ServerLevel server && face != null

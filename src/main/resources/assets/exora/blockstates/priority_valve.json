@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exora:block/field/priority_valve",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "exora:block/field/priority_valve",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exora:block/field/priority_valve",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exora:block/field/priority_valve",
+      "y": 270
+    }
+  }
+}

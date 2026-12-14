@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exora:bitumen_line"
+  },
+  "result": {
+    "id": "exora:line_pipe",
+    "count": 1
+  }
+}

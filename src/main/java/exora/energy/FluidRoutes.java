@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.ChunkPos;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -33,7 +34,51 @@ public final class FluidRoutes {
 
     private record Boundary(BlockPos device, Direction face, BlockPos pipe) {}
     private record Node(BlockPos parent, int rate) {}
-    private record Segment(Map<BlockPos, Node> nodes, List<Boundary> loads, List<Boundary> valves) {}
+    private record Segment(Map<BlockPos, Node> nodes, List<Boundary> loads, List<Boundary> valves, BlockPos edge,
+            BlockPos overflow, Map<ChunkPos, Boolean> availability) {
+        // FULL access may disappear before ChunkEvent.Unload, or return without a new event.
+        // Check one bit per touched chunk, including the frontier, before reusing a discovery.
+        boolean current(ServerLevel level) {
+            for (var entry : availability.entrySet()) {
+                var pos = entry.getKey();
+                if ((level.getChunkSource().getChunkNow(pos.x, pos.z) != null) != entry.getValue()) return false;
+            }
+            return true;
+        }
+    }
+
+    public record Inspection(int nodes, BlockPos boundary, boolean edge, boolean oversized) {}
+
+    /** Inspect only the known span. An unavailable continuation is not evidence of a remote tank. */
+    public static Inspection inspect(ServerLevel level, BlockPos source, Direction side, Fluid grade) {
+        var root = source.relative(side);
+        var state = loadedState(level, root);
+        if (state == null) return new Inspection(0, root, true, false);
+        if (!(state.getBlock() instanceof FluidPipeBlock pipe) || pipe.medium() != grade)
+            return new Inspection(0, terminalAt(level, root, side.getOpposite(), grade) ? root : null, false, false);
+        var segment = of(level).segment(level, root, pipe);
+        if (segment.overflow != null) return new Inspection(LIMIT + 1, segment.overflow, false, true);
+        var target = segment.loads.stream().filter(t -> !t.device.equals(source)).findFirst();
+        return new Inspection(segment.nodes.size(), target.map(Boundary::device).orElse(segment.edge),
+                target.isEmpty() && segment.edge != null, false);
+    }
+
+    private static boolean terminalAt(ServerLevel l, BlockPos p, Direction side, Fluid fluid) {
+        var state = loadedState(l, p);
+        if (state == null || state.isAir() || state.getBlock() instanceof FluidPipeBlock) return false;
+        return state.getBlock() instanceof FluidPipeBlock.Terminal t
+                ? t.connection(state, side, fluid) == Connection.INPUT
+                : endpoint(l, p, side) != null;
+    }
+
+    private Segment segment(ServerLevel level, BlockPos root, FluidPipeBlock pipe) {
+        var cached = routes.get(root);
+        if (cached != null && cached.current(level)) return cached;
+        if (cached == null && routes.size() >= MAX_CACHED_ROOTS) routes.clear();
+        var found = discover(level, root, pipe);
+        routes.put(root, found);
+        return found;
+    }
 
     private final Map<BlockPos, Segment> routes = new HashMap<>();
     private final Map<BlockPos, Integer> used = new HashMap<>();
@@ -107,10 +152,8 @@ public final class FluidRoutes {
     private int route(ServerLevel level, BlockPos root, Direction origin, FluidPipeBlock pipe,
             FluidStack fluid, IFluidHandler.FluidAction action) {
         if (routing || used.getOrDefault(root, 0) >= pipe.rate()) return 0;
-        if (!routes.containsKey(root) && routes.size() >= MAX_CACHED_ROOTS) routes.clear();
-        if (!routes.containsKey(root)) routes.put(root, discover(level, root, pipe));
-        Segment segment = routes.get(root);
-        if (segment == null) return 0;
+        Segment segment = segment(level, root, pipe);
+        if (segment.overflow != null) return 0;
         routing = true;
         try {
             BlockPos source = root.relative(origin);
@@ -158,6 +201,9 @@ public final class FluidRoutes {
         var nodes = new HashMap<BlockPos, Node>();
         var loads = new ArrayList<Boundary>();
         var valves = new ArrayList<Boundary>();
+        var availability = new HashMap<ChunkPos, Boolean>();
+        availability.put(new ChunkPos(root), true);
+        BlockPos edge = null;
         pending.add(root);
         nodes.put(root, new Node(null, pipe.rate()));
         while (!pending.isEmpty()) {
@@ -166,17 +212,31 @@ public final class FluidRoutes {
                 BlockPos neighbor = pos.relative(side);
                 if (nodes.containsKey(neighbor)) continue;
                 var state = loadedState(level, neighbor);
-                if (state == null || state.isAir()) continue;
+                availability.putIfAbsent(new ChunkPos(neighbor), state != null);
+                if (state == null) {
+                    if (edge == null
+                            && (nodes.get(pos).parent == null
+                                    || pos.relative(side.getOpposite()).equals(nodes.get(pos).parent)
+                                    || loadedState(level, pos)
+                                            .getValue(
+                                                    net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(
+                                                            side))))
+                        edge = neighbor;
+                    continue;
+                }
+                if (state.isAir()) continue;
                 if (state.getBlock() instanceof FluidPipeBlock next) {
                     if (next.medium() != pipe.medium()) continue;
-                    if (nodes.size() == LIMIT) return null;
+                    if (nodes.size() == LIMIT)
+                        return new Segment(Map.of(), List.of(), List.of(), null, neighbor, availability);
                     nodes.put(neighbor, new Node(pos, next.rate()));
                     pending.add(neighbor);
                 } else {
                     Direction face = side.getOpposite();
                     var connection = state.getBlock() instanceof FluidPipeBlock.Terminal terminal
                             ? terminal.connection(state, face, pipe.medium())
-                            : endpoint(level, neighbor, face) == null ? Connection.NONE : Connection.INPUT;
+                            : endpoint(level, neighbor, face) == null ? Connection.NONE
+                                                                      : Connection.INPUT;
                     if (connection == Connection.INPUT || connection == Connection.OVERFLOW) {
                         var list = connection == Connection.OVERFLOW ? valves : loads;
                         list.add(new Boundary(neighbor, face, pos));
@@ -184,7 +244,7 @@ public final class FluidRoutes {
                 }
             }
         }
-        return new Segment(nodes, loads, valves);
+        return new Segment(nodes, loads, valves, edge, null, availability);
     }
 
     abstract static class InputPort implements IFluidHandler {
