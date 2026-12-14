@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "PDP"
+  ],
+  "key": {
+    "P": {
+      "item": "exora:line_pipe"
+    },
+    "R": {
+      "item": "exora:steel_rod"
+    },
+    "D": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "exora:stop_valve",
+    "count": 2
+  }
+}

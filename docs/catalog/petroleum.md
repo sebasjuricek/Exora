@@ -1,12 +1,12 @@
 # Age III B · Petroleum works inventory
 
-**[Build 1 is implemented](../FIRST_OIL.md)** with Crude Oil, Field Oil and Still Bottoms. Only raw distillation and charcoal heat are available. The other grades, gas fittings, optional building kits and builds 2–6 are proposals. [Age III inventory](03-mechanized.md) · [Build sequence](../ages/03-mechanized.md#six-builds-in-survival) · [Fluid recipes and products](../systems/fuel.md#order-sheet) · [Art direction](../systems/visual-language.md#the-petroleum-works)
+**[First oil](../FIRST_OIL.md) and [Gathering lines](../GATHERING_LINES.md) are implemented.** Crude Oil, Field Oil, Still Bottoms and Bitumen are available. The other grades, gas fittings, optional building kits and builds 3–6 are proposals. [Age III inventory](03-mechanized.md) · [Build sequence](../ages/03-mechanized.md#six-builds-in-survival) · [Fluid recipes and products](../systems/fuel.md#order-sheet) · [Art direction](../systems/visual-language.md#the-petroleum-works)
 
 ## Fabrication stock
 
 Use existing [A orders](03-mechanized.md#machine-orders). Below, plate means Iron Pressed Plate, rod means Steel Rod, frame means Steel Frame, control means Control Assembly, drive means Drivetrain Assembly, motor means Electric Motor and circuit means Basic Circuit. Costs are **per craft**, yield one unless marked. A table craft fits nine individual items. Bench rows use at most four counted ingredients, with the listed FE in addition to part costs. Reserve uncharged components only where electrical stock is consumed. Show counts and any returned tools in JEI and the guide.
 
-| Build | What to make | Proposed bill and station | First job |
+| Build | What to make | Bill and station | First job |
 | --- | --- | --- | --- |
 | 1 | Geological Scanner | Empty Level I Battery Cell, circuit, 2 Copper Wire, glass at table | Recharge the integral Level I store at a dock. Pin a head or mineral sample. |
 | 1 | 4 Survey Stakes | 2 sticks, Copper Wire, paper at table | Copy one pinned reading to a visible, labeled arrow. Remove to clear. No site claim. |

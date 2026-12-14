@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Valves and crossings",
+  "icon": "exora:stop_valve",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:stop_valve",
+      "text": "Point the arrow downstream. Use with an empty hand to close or reopen. Redstone also closes it. Sneak-use for settings."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:check_valve",
+      "text": "Only the tail takes fluid. Each valve holds 250 mB. Change grade only when empty. Hold and use Drain to collect trapped fluid."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:priority_valve",
+      "text": "Build with two empty valves. Rear in, left first. Swap hands at the panel. Keep 0, 25 or 100 mB back from the secondary."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:line_crossing",
+      "text": "Rear to front and right to left run independently. Choose Front or Across before changing grade or using the can tray."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:tank_switch",
+      "text": "Place against a Storage Tank facing out. Call low emits at a quarter full and stops at three quarters. Call high reverses it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Test the bypass",
+      "text": "Close the secondary outlet. Watch the main receiver rise. Reopen the branch and hold the primary tank. Surplus now crosses the valve. The reserve stays available to the primary. No tank behind a switch means no signal, even inverted."
+    }
+  ]
+}

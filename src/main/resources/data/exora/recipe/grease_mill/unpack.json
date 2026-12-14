@@ -1,0 +1,6 @@
+{
+  "type": "exora:grease_milling",
+  "order": "unpack",
+  "energy": 320,
+  "rate": 16
+}

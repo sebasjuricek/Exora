@@ -27,7 +27,7 @@
     {
       "type": "patchouli:text",
       "title": "Two catches",
-      "text": "Use Fill A to collect 400 mB of Field Oil. Empty the can into the engine. Use Fill B for 600 mB of Still Bottoms. Store it separately for the next stage. Both outputs need room before the next order."
+      "text": "Use Fill A to collect 400 mB of Field Oil. Empty the can into the engine. Use Fill B for 600 mB of Still Bottoms. Deposit it in the Grease Mill. Both outputs need room before the next order."
     },
     {
       "type": "patchouli:spotlight",

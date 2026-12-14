@@ -1,0 +1,48 @@
+{
+  "category": "exora:mechanized",
+  "name": "Grease and paving",
+  "icon": "exora:grease_mill",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:grease_mill",
+      "text": "At the Assembly Bench combine a Steel Frame, an Electric Motor, two Iron Pressed Plates and a Basic Circuit. Supply 2,880 FE. Place the mill over a cable."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Catch the Bottoms",
+      "text": "Deposit the first 600 mB of Still Bottoms from the still’s B outlet. Select Bearings and Repeat. Each 640 FE run takes 200 mB and returns two tins of grease and 100 mB Bitumen. Allow 40 ticks at 16 FE/t."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bearing_grease",
+      "text": "The lower left chute takes the grease. Extract it from the right side. Use Fill A for Bitumen or pipe it from the back. Clear both outputs to keep rolling."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:journal_bearing",
+      "text": "Take two grease, two Steel Rods and a Formed Case to the Assembly Bench. Pay 1,920 FE for two bearings. The first three runs supply six bearings and 300 mB of paving stock."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Change jobs",
+      "text": "One stops after a single job. Cycle back to One to restart. Choose the order above the gauges. Empty incompatible feed first. Hold and Drain recovers the inlet. Hold and Return puts a paid job’s items at lower right and fluid in Recover. Spent FE stays spent."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:asphalt",
+      "text": "Paving converts 100 mB Bottoms to 100 mB Bitumen. Loop that product back to the left inlet for Road. Feed two gravel from above per 100 mB for four Asphalt. Each job takes 320 FE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bitumen_bale",
+      "text": "Pack 1,000 mB Bitumen for 320 FE. Carry up to sixteen bales per stack. Unpack one through the top slot for another 320 FE. Leave 1,000 mB free at A."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bitumen_line",
+      "text": "Mark dry Line Pipe at the cutter. The cream band and four tiles identify Bitumen. Cutting a dry length again returns the blank. A can clears its grade when emptied. Keep water and steam separate."
+    }
+  ]
+}

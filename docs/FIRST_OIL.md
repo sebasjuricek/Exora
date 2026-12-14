@@ -1,6 +1,6 @@
 # B1 · First oil
 
-A shop with an Assembly Bench, a Charging Dock and an electrical supply can survey, pump and distill in existing Overworld chunks. This build covers [delivery slices 1–3](ROADMAP.md#mechanized-b-delivery-plan), plus the Storage Tank and dry Line Pipes in the [B1 inventory](catalog/petroleum.md). Gas, settled feed, grease, transfer stations and the building kits belong to later builds.
+A shop with an Assembly Bench, a Charging Dock and an electrical supply can survey, pump and distill in existing Overworld chunks. This build covers [delivery slices 1–3](ROADMAP.md#mechanized-b-delivery-plan), plus the Storage Tank and dry Line Pipes in the [B1 inventory](catalog/petroleum.md). [B2](GATHERING_LINES.md) adds grease and transfer stations. Gas, settled feed and the building kits belong to later builds.
 
 ![The field line in the development client](images/first-oil.png)
 
@@ -48,4 +48,4 @@ The B1 tests use the Java 21 wrapper and the repository's NeoForge 21.1.268 conf
 
 In a separate client restart check, the still reopened held with 3,840 FE paid and 400/600 mB already stored. After resuming it finished at zero outstanding work and 800/1,200 mB. Screenshots use a staged creative yard with test supplies. The dedicated bank test measures actual FE cost.
 
-The dedicated tests use simulated players. Further release work includes live two-player soak and region-protection mods, forced termination, full survival timings and the larger route and frame-time matrix in the roadmap. Next build the B2 Grease Mill and bearings to use the stored Bottoms.
+The dedicated tests use simulated players. Further release work includes live two-player soak and region-protection mods, forced termination, full survival timings and the larger route and frame-time matrix in the roadmap. Continue with the [Grease Mill and bearings](GATHERING_LINES.md) to use the stored Bottoms.

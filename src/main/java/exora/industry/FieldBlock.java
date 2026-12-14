@@ -23,33 +23,85 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.*;
 import static exora.energy.FluidPipeBlock.Connection;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid = "exora")
-public final class FieldBlock extends HorizontalDirectionalBlock implements EntityBlock, FluidPipeBlock.Terminal {
+public class FieldBlock extends HorizontalDirectionalBlock implements EntityBlock, FluidPipeBlock.Terminal {
     public enum Kind implements StringRepresentable {
         PUMP("pumpjack"),
         STILL("field_still"),
         ENGINE("field_engine"),
-        TANK("storage_tank");
+        TANK("storage_tank"),
+        MILL("grease_mill"),
+        STATION("transfer_station"),
+        STOP("stop_valve"),
+        CHECK("check_valve"),
+        PRIORITY("priority_valve"),
+        METER("flow_meter"),
+        CROSS("line_crossing"),
+        SWITCH("tank_switch");
+
+        public boolean inline() {
+            return this == STOP || this == CHECK || this == PRIORITY || this == METER || this == CROSS;
+        }
+        public boolean gathering() { return this == MILL || this == STATION || inline() || this == SWITCH; }
+        public boolean powered() { return this == MILL || this == STATION || this == PUMP || this == STILL; }
         public final String id;
         Kind(String id) { this.id = id; }
         @Override
         public String getSerializedName() {
             return id;
         }
-        MachineMenu.Layout layout() { return this == STILL ? MachineMenu.Layout.STILL : MachineMenu.Layout.FIELD; }
+        MachineMenu.Layout layout() {
+            return switch (this) {
+                case MILL -> MachineMenu.Layout.GREASE_MILL;
+                case SWITCH -> MachineMenu.Layout.SWITCH;
+                case STILL -> MachineMenu.Layout.STILL;
+                default -> gathering() ? MachineMenu.Layout.LINE : MachineMenu.Layout.FIELD;
+            };
+        }
     }
     public static final EnumProperty<Petroleum> MEDIUM = EnumProperty.create("medium", Petroleum.class);
     private static final MapCodec<FieldBlock> CODEC = RecordCodecBuilder.mapCodec(i
             -> i.group(StringRepresentable.fromEnum(Kind::values).fieldOf("kind").forGetter(b -> b.kind),
                         propertiesCodec())
-                    .apply(i, FieldBlock::new));
+                    .apply(i, FieldBlock::make));
+    static final EnumProperty<Petroleum> SECOND = EnumProperty.create("across", Petroleum.class);
+    private static final class Crossing extends FieldBlock {
+        Crossing(Properties p) { super(Kind.CROSS, p); }
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(SECOND);
+        }
+    }
+    static FieldBlock make(Kind k, Properties p) { return k == Kind.CROSS ? new Crossing(p) : new FieldBlock(k, p); }
+    private static final VoxelShape THROUGH_Z = box(4, 4, 0, 12, 12, 16), THROUGH_X = box(0, 4, 4, 16, 12, 12);
+    private static final VoxelShape HOUSING = box(4, 4, 5, 12, 16, 11), TRANSVERSE = box(5, 4, 4, 11, 16, 12);
+    private static final VoxelShape TALL_Z = Shapes.or(THROUGH_Z, HOUSING), TALL_X = Shapes.or(THROUGH_X, TRANSVERSE);
+    private static final VoxelShape BRIDGE = Shapes.or(THROUGH_Z, THROUGH_X, box(3, 10, 3, 13, 16, 13));
+    private static final VoxelShape TEE = Shapes.or(THROUGH_Z, THROUGH_X, box(4, 6, 4, 12, 13, 12));
+    private static final VoxelShape SENSOR = box(3, 2, 3, 13, 14, 13);
+
+    @Override
+    protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        boolean z = s.getValue(FACING).getAxis() == Direction.Axis.Z;
+        return switch (kind) {
+            case STOP, METER -> z ? TALL_Z : TALL_X;
+            case CROSS -> BRIDGE;
+            case PRIORITY -> TEE;
+            case SWITCH -> SENSOR;
+            case CHECK -> z ? THROUGH_Z : THROUGH_X;
+            default -> super.getShape(s, level, pos, ctx);
+        };
+    }
     public final Kind kind;
     FieldBlock(Kind kind, Properties properties) {
         super(properties);
         this.kind = kind;
-        registerDefaultState(defaultBlockState().setValue(MEDIUM, Petroleum.CRUDE));
+        var defaults = defaultBlockState().setValue(MEDIUM, kind == Kind.MILL ? Petroleum.BOTTOMS : Petroleum.CRUDE);
+        registerDefaultState(kind == Kind.CROSS ? defaults.setValue(SECOND, Petroleum.CRUDE) : defaults);
     }
     @Override
     protected MapCodec<FieldBlock> codec() {
@@ -80,6 +132,7 @@ public final class FieldBlock extends HorizontalDirectionalBlock implements Enti
     @Override
     public Connection connection(BlockState s, Direction side, Fluid fluid) {
         var f = s.getValue(FACING);
+        if (kind.gathering()) return Gathering.connection(kind, s, side, fluid);
         if (kind == Kind.ENGINE && side == f.getClockWise() && fluid == Petroleum.FIELD.fluid())
             return Connection.INPUT;
         if (kind == Kind.TANK && fluid == s.getValue(MEDIUM).fluid()) {
@@ -100,7 +153,13 @@ public final class FieldBlock extends HorizontalDirectionalBlock implements Enti
     }
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player p, BlockHitResult hit) {
-        if (!l.isClientSide && l.getBlockEntity(pos) instanceof FieldUnit unit) unit.open(p);
+        if (!l.isClientSide && l.getBlockEntity(pos) instanceof FieldUnit unit) {
+            if (kind == Kind.STOP && !p.isShiftKeyDown() && !unit.review && unit.control(p, unit.read(2) * 8))
+                l.playSound(null, pos, net.minecraft.sounds.SoundEvents.LEVER_CLICK,
+                        net.minecraft.sounds.SoundSource.BLOCKS, .35f, unit.held ? .65f : 1f);
+            else
+                unit.open(p);
+        }
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
     @Override
@@ -128,6 +187,17 @@ public final class FieldBlock extends HorizontalDirectionalBlock implements Enti
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof FieldUnit unit)
             return List.of(unit.recoveryDrop());
         return List.of(new ItemStack(this));
+    }
+    @Override
+    protected boolean isSignalSource(BlockState s) {
+        return kind == Kind.SWITCH;
+    }
+    @Override
+    protected int getSignal(BlockState s, BlockGetter l, BlockPos p, Direction side) {
+        return kind == Kind.SWITCH && side == s.getValue(FACING).getOpposite()
+                        && l.getBlockEntity(p) instanceof FieldUnit u && u.line.call()
+                ? 15
+                : 0;
     }
     @Override
     protected boolean hasAnalogOutputSignal(BlockState s) {

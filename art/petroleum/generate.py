@@ -1,4 +1,4 @@
-"""Original B1 works master. Coordinates in sixteenths from NW bottom, front north."""
+"""Original B1 and B2 works master. Coordinates in sixteenths from NW bottom, front north."""
 
 import math
 import json
@@ -14,7 +14,7 @@ from paint import P, grain, png, vary
 DEST = ROOT / "src/main/resources/assets/exora"
 assets = {}
 model = "exora:block/field/"
-oils = ["crude_oil", "field_oil", "still_bottoms"]
+oils = ["crude_oil", "field_oil", "still_bottoms", "bitumen"]
 faces = ["west", "east", "down", "up", "north", "south"]
 directions = ["north", "east", "south", "west"]
 custom = set()
@@ -93,6 +93,8 @@ def mesh(name, boxes):
         if sides:
             elements.append(json.dumps({"from": start, "to": end, "faces": sides}, separators=(",", ":")))
     metadata = dict(parent="minecraft:block/block", textures=textures)
+    if name == "journal_bearing":
+        metadata["display"] = {"gui": dict(rotation=[12, 201, 0], scale=[0.9] * 3)}
     if name.startswith("scanner_"):
         metadata["display"] = {
             "gui": dict(rotation=[22, 202, 0], scale=[1.05] * 3),
@@ -130,9 +132,12 @@ for name in ["inlet", "out_a", "out_b", "bolt", "burner", "meter", "latch", "lab
     g.rectangle((1, 1, 14, 14), fill=ink, outline=alloy)
     if name in oils:
         i = oils.index(name)
-        shade = [rim, oxide, P["brick"]][i]
+        shade = [rim, oxide, P["brick"], P["belt"]][i]
         g.rectangle((1, 1, 14, 14), fill=shade, outline=steel)
-        if i == 2:
+        if i == 3:
+            for x, y in [(3, 3), (9, 3), (3, 9), (9, 9)]:
+                g.rectangle((x, y, x + 3, y + 3), fill=cream)
+        elif i == 2:
             for j in range(3):
                 g.rectangle((3 + j, 11 - 3 * j, 12 - j, 12 - 3 * j), fill=cream)
         else:
@@ -430,7 +435,7 @@ for b in ["works_section", "heater_box"]:
     item(b, "section_" + ("free" if b == "works_section" else "heat"))
 
 for i, oil in enumerate(oils):
-    band = ["rim", "orange", "oxide"][i]
+    band = ["rim", "orange", "oxide", "ceramic"][i]
     mesh(oil, [("steel", 5, 5, 5, 6, 6, 6, {f: oil for f in faces})])
     # Keep a continuous stripe on straight spans. Stamp end fittings and junctions only.
     mesh(oil + "_spine", [(band, 5.5, 5.5, 5.5, 5, 5, 5)])
@@ -571,6 +576,10 @@ for name, material in [("bauxite", "oxide"), ("aluminum_stock", "steel")]:
             g.line((2, y + 5, 4, y + 6), alloy)
     assets["textures/item/" + name + ".png"] = png(im)
     put("models/item/" + name, dict(parent="minecraft:item/generated", textures=dict(layer0="exora:item/" + name)))
+
+from gathering import gathering
+
+gathering(mesh, item, block, tile, put, bed, model, oils)
 
 for path, data in assets.items():
     p = DEST / path

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "type": "neoforge:components",
+      "items": "exora:stop_valve",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "item": "exora:control_relay"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "exora:priority_valve",
+    "count": 1
+  }
+}

@@ -21,6 +21,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         STEELWORKS(11, 60, 34, 60, 57, 60, 146, 60, 170, 60),
         LATHE(11, 48, 46, 48, 11, 72, 46, 72, 158, 60),
         FIELD(12, 59), STILL(12, 59, 36, 59),
+        GREASE_MILL(11, 56, 33, 56, 11, 77, 33, 77), LINE(12, 59), SWITCH(),
         ASSEMBLY(11, 48, 46, 48, 11, 72, 46, 72, 158, 60);
 
         final int[] coordinates;
@@ -28,6 +29,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         public int inputs() {
             return switch (this) {
                 case CRUSHER -> 1;
+                case GREASE_MILL -> 2;
                 case STEELWORKS -> 3;
                 case GENERATOR, FURNACE, MILL, BENCH, LATHE, ASSEMBLY -> slots() - 1;
                 default -> slots();
@@ -61,7 +63,11 @@ public final class MachineMenu extends AbstractContainerMenu {
             BlockEntity device, ItemStackHandler handler, View source) {
         super(type, id);
         this.layout = layout;
-        fields = layout == Layout.FIELD || layout == Layout.STILL ? 28 : 8;
+        fields = switch (layout) {
+            case FIELD, STILL -> 28;
+            case GREASE_MILL, LINE, SWITCH -> 36;
+            default -> 8;
+        };
         data = new MenuFields(fields);
         this.device = device;
         this.source = source;

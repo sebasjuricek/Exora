@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PTP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "exora:line_pipe"
+    },
+    "T": {
+      "item": "exora:metal_grating"
+    }
+  },
+  "result": {
+    "id": "exora:line_crossing",
+    "count": 4
+  }
+}

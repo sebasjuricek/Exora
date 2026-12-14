@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:bearing_grease"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:steel_rod"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:formed_case"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:journal_bearing",
+    "count": 2
+  },
+  "energy": 1920
+}

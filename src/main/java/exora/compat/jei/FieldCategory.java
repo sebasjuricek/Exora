@@ -24,7 +24,9 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         SURVEY("prospecting", null),
         PUMP("oil_lifting", Kind.PUMP),
         STILL("field_distillation", Kind.STILL),
-        ENGINE("field_generation", Kind.ENGINE);
+        ENGINE("field_generation", Kind.ENGINE),
+        MILL("grease_milling", Kind.MILL),
+        STATION("fluid_lift", Kind.STATION);
 
         final RecipeType<Step> type;
         final Kind kind;
@@ -37,7 +39,11 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                                 : new ItemStack(FieldWorks.UNITS.get(kind).get());
         }
     }
-    record Step(String id, int grade, StillRecipe recipe) {}
+    record Step(String id, int grade, StillRecipe recipe, MillRecipe mill) {
+        Step(String id, int grade, StillRecipe recipe) {
+            this(id, grade, recipe, null);
+        }
+    }
     private final IDrawable arrow;
 
     static List<Step> steps(Group group, RecipeManager manager) {
@@ -54,6 +60,15 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                 manager.byKey(FieldUnit.RAW).ifPresent(h -> {
                     if (h.value() instanceof StillRecipe r) steps.add(new Step("heat", 0, r));
                 });
+            case MILL -> {
+                for (var order : MillRecipe.Order.values()) {
+                    var recipe = order.find(manager);
+                    if (recipe != null) steps.add(new Step("mill", 0, null, recipe));
+                }
+            }
+            case STATION -> {
+                for (var grade : Petroleum.values()) steps.add(new Step("station", grade.ordinal(), null));
+            }
             case ENGINE -> steps.add(new Step("engine", 0, null));
         }
         return steps;
@@ -98,6 +113,23 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                 b.addOutputSlot(109, 7).setOutputSlotBackground().addFluidStack(Petroleum.FIELD.fluid(), r.field());
                 b.addOutputSlot(136, 7).setOutputSlotBackground().addFluidStack(Petroleum.BOTTOMS.fluid(), r.bottoms());
             }
+            case "mill" -> {
+                var order = step.mill.order();
+                if (order.feed > 0)
+                    b.addInputSlot(15, 7).setStandardSlotBackground().addFluidStack(order.grade.fluid(), order.feed);
+                if (!order.input().isEmpty())
+                    b.addInputSlot(42, 7).setStandardSlotBackground().addItemStack(order.input());
+                if (!order.output().isEmpty())
+                    b.addOutputSlot(109, 7).setOutputSlotBackground().addItemStack(order.output());
+                if (order.product > 0)
+                    b.addOutputSlot(136, 7).setOutputSlotBackground().addFluidStack(
+                            Petroleum.BITUMEN.fluid(), order.product);
+            }
+            case "station" -> {
+                var fluid = Petroleum.values()[step.grade].fluid();
+                b.addInputSlot(30, 7).setStandardSlotBackground().addFluidStack(fluid, 1000);
+                b.addOutputSlot(119, 7).setOutputSlotBackground().addFluidStack(fluid, 1000);
+            }
             case "engine" -> {
                 b.addSlot(RecipeIngredientRole.CATALYST, 15, 7)
                         .setStandardSlotBackground()
@@ -113,6 +145,10 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         var r = step.recipe;
         int rate = step.grade * 2;
         var label = switch (step.id) {
+            case "mill" ->
+                Component.translatable("jei.exora.field.mill",
+                        Component.translatable("field.exora.order." + step.mill.order().ordinal()), step.mill.energy(),
+                        step.mill.rate(), Math.ceilDiv(step.mill.energy(), step.mill.rate()));
             case "lift" ->
                 Component.translatable("jei.exora.field.lift", rate, 12 + 4 * step.grade, Math.ceilDiv(1000, rate));
             case "heat" ->

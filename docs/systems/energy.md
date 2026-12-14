@@ -47,7 +47,7 @@ Field power grows into a dispatchable industrial plant. Add renewables as electi
 
 ### Petroleum power budgets
 
-All examples are **design calculations**, with nominal 20 TPS and loaded machinery. The [B1 bank test](../FIRST_OIL.md#verification) covers the low well and raw still. These replace the [historical model](../PRE_PHASE_B_REVIEW.md#petroleum-operating-budget). Count **gross accepted FE**, subtract the work to make it and separately test the rate at every terminal. A full bank can cover a demand spike by discharging. Leave room when measuring a surplus.
+All examples are **design calculations**, with nominal 20 TPS and loaded machinery. The [B1 bank test](../FIRST_OIL.md#verification) covers the low well and raw still. [B2](../GATHERING_LINES.md) adds two loads rated at 16 FE/t each. Three bearings orders use 1,920 FE. Lifting a 1,000 mB parcel adds 1,000 FE. A sending tank uses no FE. These replace the [historical model](../PRE_PHASE_B_REVIEW.md#petroleum-operating-budget). Count **gross accepted FE**, subtract the work to make it and separately test the rate at every terminal. A full bank can cover a demand spike by discharging. Leave room when measuring a surplus.
 
 **Start from cold.** Precharge the scanner separately. On a full 32,000 FE Level I bank protect 8,000, isolate other loads, pump exactly 1,000 mB and stop. Transfer by can or direct push. Start the raw Field Still with one charcoal. All stages fit the 64 FE/t bank and a 32 FE/t local line individually. A lone 24 FE/t Coal Generator can instead run them sequentially. Allow one-tick intake and transport delays independently of work.
 

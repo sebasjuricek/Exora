@@ -1,4 +1,4 @@
-"""Smoke-test the default manufacturing route through the hand-fed foundry, local handling and first oil."""
+"""Smoke-test the default manufacturing route through the hand-fed foundry, local handling, first oil and gathering lines."""
 import json
 from pathlib import Path
 
@@ -43,8 +43,9 @@ def requirements(recipe):
         if ingredient.get("tag") in STEEL_TAGS:
             needed.add("#" + ingredient["tag"])
             continue
-        if ingredient.get("type") == "neoforge:components" and ingredient["components"] == {"exora:charge": 0}:
-            item = ingredient["items"]  # New cells and packs are empty.
+        if ingredient.get("type") == "neoforge:components" and (ingredient["components"] == {"exora:charge": 0} or
+                ingredient.get("strict") and not ingredient["components"]):
+            item = ingredient["items"]  # Require unused stock for cells, packs and valves.
         elif "item" in ingredient:
             item = ingredient["item"]
         else:
@@ -111,6 +112,17 @@ def default_rules():
     builtins = len(rules)
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
+        if recipe["type"] == "exora:grease_milling":
+            assert path.stem == recipe["order"] and 0 < recipe["rate"] <= 16 and recipe["energy"] > 0
+            source, products = {
+                "bearings": ("fluid:still_bottoms", {"exora:bearing_grease", "fluid:bitumen"}),
+                "paving": ("fluid:still_bottoms", {"fluid:bitumen"}),
+                "road": ("fluid:bitumen", {"exora:asphalt"}),
+                "pack": ("fluid:bitumen", {"exora:bitumen_bale"}),
+                "unpack": ("exora:bitumen_bale", {"fluid:bitumen"}),
+            }[recipe["order"]]
+            rules.append(({"exora:grease_mill", "FE", source}, products))
+            continue
         if recipe["type"] == "exora:field_distillation":
             assert recipe["field_oil"] + recipe["still_bottoms"] == recipe["crude_oil"] <= 2000
             assert recipe["rate"] <= 24
@@ -143,6 +155,13 @@ def check():
     for output, extra in (("fluid:crude_oil", "level_ii"), ("heat:charcoal", "industrial_gas")):
         gated = [(inputs | {extra} if output in products else inputs, products) for inputs, products in rules]
         assert not field <= reachable(gated, set()), extra
+    line = {"exora:" + name for name in ("journal_bearing", "grease_mill", "transfer_station", "stop_valve",
+            "priority_valve", "check_valve", "flow_meter", "tank_switch", "line_crossing", "bitumen_line",
+            "bitumen_bale", "asphalt")}
+    require(rules, line, {"exora:aluminum_stock"}, "gathering lines from B1")
+    for gate in ("exora:journal_bearing", "exora:bearing_grease", "fluid:still_bottoms"):
+        assert "exora:transfer_station" not in reachable(rules, {gate}), gate
+    assert "exora:bitumen_bale" not in reachable(rules, {"fluid:still_bottoms"})
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

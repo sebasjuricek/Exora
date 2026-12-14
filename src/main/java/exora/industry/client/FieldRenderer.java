@@ -25,7 +25,9 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
     public static void models(ModelEvent.RegisterAdditional e) {
         for (String name : List.of("wheel", "piston", "flag", "float", "valve", "beam", "head", "shaft", "linkage",
                      "counter", "alarm_bolt", "alarm_burner", "alarm_out_a", "alarm_out_b", "alarm_inlet",
-                     "alarm_field_oil", "brace", "live", "dark", "fault", "stopped", "token", "catch", "shutter")) {
+                     "alarm_field_oil", "brace", "live", "dark", "fault", "stopped", "token", "catch", "shutter",
+                     "roller", "flap", "ram", "check_disc", "needle", "selector", "stop_wheel", "crude_oil_plate",
+                     "field_oil_plate", "still_bottoms_plate", "bitumen_plate")) {
             var part = ModelResourceLocation.standalone(
                     ResourceLocation.fromNamespaceAndPath("exora", "block/field/" + name));
             PARTS.put(name, part);
@@ -64,7 +66,10 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case IDLE -> "dark";
             default -> "fault";
         };
-        if (u.kind != FieldBlock.Kind.TANK) rig.part(lamp, 0, 0, -.15);
+        if (u.kind.gathering()) {
+            if (u.assembled()) rig.gathering(phase, partial, animate);
+        } else if (u.kind != FieldBlock.Kind.TANK)
+            rig.part(lamp, 0, 0, -.15);
         if (u.assembled()) switch (u.kind) {
                 case PUMP -> rig.beam(phase * Math.PI / 60);
                 case ENGINE -> {
@@ -90,6 +95,38 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
 
     /** All pivots in model pixels. The pitman is the intersection of two circles, not a stretched crank. */
     private record Rig(FieldUnit unit, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        void gathering(float phase, float partial, boolean animate) {
+            var grade = unit.getBlockState().getValue(FieldBlock.MEDIUM).id + "_plate";
+            boolean closed = unit.status() == FieldUnit.State.ISOLATED;
+            switch (unit.kind) {
+                case MILL -> {
+                    double r = phase * Math.PI / 160;
+                    double gap = unit.status() == FieldUnit.State.RUN ? 2.94 : 3.2;
+                    turn("roller", 8 - gap, 11.3, 0, -r, 1, 1, 1);
+                    turn("roller", 8 + gap, 11.3, 0, r, 1, 1, 1);
+                    double lift = animate ? Math.clamp(1 - unit.settlementAge(partial) / 7, 0, 1) : 0;
+                    part("flap", 0, 1.7 * lift, 0);
+                    part(grade, 10, 4.75, .55);
+                }
+                case STATION -> {
+                    double travel = Math.cos(phase * Math.PI / 128);
+                    part("ram", -4, 3, 1.3 + travel);
+                    part("ram", 4, 3, 1.3 - travel);
+                    part("check_disc", 0, Math.max(0, travel) * .8, 0);
+                    part(grade, 12, 3.6, .56);
+                }
+                case STOP -> turn("stop_wheel", 8, 12.5, 0, closed ? Math.PI / 2 : 0, 1, 1, 1, 8, 12.5);
+                case METER -> turn("needle", 8, 10.25, 0, unit.stock() > 0 ? -.52 : .52, 1, 1, 1, 8, 10.25);
+                case PRIORITY -> {
+                    turn("selector", 8, 10.75, 0, unit.stock() == 0 ? 0 : Math.PI, 1, 1, 1, 8, 10.75);
+                    part(grade, 6, 5, 2.48);
+                }
+                case SWITCH -> part(unit.status() == FieldUnit.State.CALL ? "live" : "dark", -2.5, -4.3, 5.4);
+                default -> {
+                }
+            }
+        }
+
         void beam(double t) {
             // Pivot (8,40), 30 px rear arm, 19 px link, 4.25 px eccentric.
             double x = -22 + 4.25 * Math.cos(t), y = 21 + 4.25 * Math.sin(t);

@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.*;
 public enum Petroleum implements StringRepresentable {
     CRUDE("crude_oil"),
     FIELD("field_oil"),
-    BOTTOMS("still_bottoms");
+    BOTTOMS("still_bottoms"), BITUMEN("bitumen");
 
     private static final DeferredRegister<FluidType> TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Exora.MOD_ID);

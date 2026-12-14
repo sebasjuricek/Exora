@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "orange": "exora:block/foundry/orange",
+    "oxide": "exora:block/foundry/oxide",
+    "steel": "exora:block/foundry/steel",
+    "ceramic": "exora:block/field/ceramic",
+    "signal": "exora:block/foundry/signal"
+  },
+  "elements": [
+    {"from":[4,15,7],"to":[12,16,9],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[4,9,7],"to":[12,10,9],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[4,10,7],"to":[5,15,9],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[11,10,7],"to":[12,15,9],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[5,12,7],"to":[11,13,8.98],"faces":{"down":{"texture":"#oxide"},"up":{"texture":"#oxide"},"north":{"texture":"#oxide"},"south":{"texture":"#oxide"}}},
+    {"from":[7,11.5,6],"to":[9,13.5,9],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[7.5,13.5,6.75],"to":[8.5,15.5,8.25],"faces":{"west":{"texture":"#ceramic"},"east":{"texture":"#ceramic"},"up":{"texture":"#ceramic"},"north":{"texture":"#ceramic"},"south":{"texture":"#ceramic"}}},
+    {"from":[9.5,14.5,6],"to":[11.5,16.0,7],"faces":{"west":{"texture":"#signal"},"east":{"texture":"#signal"},"down":{"texture":"#signal"},"up":{"texture":"#signal"},"north":{"texture":"#signal"},"south":{"texture":"#signal"}}}
+  ]
+}

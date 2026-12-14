@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "C",
+    "R"
+  ],
+  "key": {
+    "R": {
+      "item": "exora:steel_rod"
+    },
+    "C": {
+      "item": "exora:control_relay"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "exora:tank_switch",
+    "count": 1
+  }
+}
