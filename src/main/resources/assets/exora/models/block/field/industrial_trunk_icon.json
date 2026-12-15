@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "bolt": "exora:block/field/bolt",
+    "belt": "exora:block/foundry/belt",
+    "orange": "exora:block/foundry/orange",
+    "steel": "exora:block/foundry/steel"
+  },
+  "elements": [
+    {"from":[4,4,4],"to":[12,12,12],"faces":{"west":{"texture":"#bolt","uv":[0,0,16,16]},"east":{"texture":"#bolt","uv":[0,0,16,16]},"down":{"texture":"#bolt","uv":[0,0,16,16]},"up":{"texture":"#bolt","uv":[0,0,16,16]},"north":{"texture":"#bolt","uv":[0,0,16,16]},"south":{"texture":"#bolt","uv":[0,0,16,16]}}},
+    {"from":[0,5,5],"to":[16,11,11],"faces":{"west":{"texture":"#belt"},"east":{"texture":"#belt"},"down":{"texture":"#belt"},"up":{"texture":"#belt"},"north":{"texture":"#belt"},"south":{"texture":"#belt"}}},
+    {"from":[0.2,4.75,4.75],"to":[1.0,11.25,11.25],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[15.0,4.75,4.75],"to":[15.8,11.25,11.25],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[1.55,4.75,4.75],"to":[2.35,11.25,11.25],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[13.649999999999999,4.75,4.75],"to":[14.45,11.25,11.25],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[3,4.75,4.75],"to":[3.8,11.25,11.25],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[12.2,4.75,4.75],"to":[13.0,11.25,11.25],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}}
+  ]
+}

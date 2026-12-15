@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "P P",
+    "CRC"
+  ],
+  "key": {
+    "C": {
+      "item": "exora:reinforced_cable"
+    },
+    "R": {
+      "item": "exora:steel_rod"
+    },
+    "P": {
+      "item": "exora:polymer"
+    }
+  },
+  "result": {
+    "id": "exora:industrial_trunk",
+    "count": 8
+  }
+}

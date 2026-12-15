@@ -1,6 +1,7 @@
-"""Original B1–B3 works master. Coordinates in sixteenths from NW bottom, front north."""
+"""Original B1–B4 works master. Coordinates in sixteenths from NW bottom, front north."""
 
 import math
+import re
 import json
 from pathlib import Path
 import sys
@@ -461,6 +462,12 @@ workshop(mesh, item, block, put, model, bed)
 from tower_yard import yard
 
 yard(mesh, item, block, tile, sections, bed)
+# Every role is a legal saved block state even on a loose fitting. Keep all three
+# variant tables complete when a new plan changes the Java role list.
+source = (ROOT / "src/main/java/exora/industry/WorksSection.java").read_text()
+enum = source.split("public enum Role", 1)[1].split(";", 1)[0]
+roles = {s.lower() for s in re.findall(r"\b([A-Z][A-Z0-9_]*)\(", enum)}
+assert roles == set(sections), roles ^ set(sections)
 for key, boxes in sections.items():
     mesh("section_" + key, boxes)
 put(
@@ -480,7 +487,9 @@ for b in ["works_section", "heater_box"]:
         "blockstates/" + b,
         dict(
             variants={
-                f"facing={f},role={k}": dict(model=model + "section_" + ("heat" if b == "heater_box" else k), y=i * 90)
+                f"facing={f},role={k}": dict(
+                    model=model + "section_" + ("heat" if b == "heater_box" and k != "tower_heat" else k), y=i * 90
+                )
                 for k in sections
                 for i, f in enumerate(directions)
             }
@@ -648,6 +657,10 @@ for name, material in [("bauxite", "oxide"), ("aluminum_stock", "steel")]:
 from gathering import gathering
 
 gathering(mesh, item, block, tile, put, bed, model, oils)
+
+from power_yard import power_yard
+
+power_yard(mesh, item, put, tile, model, directions, assets)
 
 for path, data in assets.items():
     p = DEST / path

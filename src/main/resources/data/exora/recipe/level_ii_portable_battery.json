@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "CLC"
+  ],
+  "key": {
+    "C": {
+      "type": "neoforge:components",
+      "items": "exora:level_ii_battery_cell",
+      "components": {
+        "exora:charge": 0
+      }
+    },
+    "I": {
+      "item": "exora:insulated_cable"
+    },
+    "L": {
+      "item": "exora:lined_case"
+    }
+  },
+  "result": {
+    "id": "exora:level_ii_portable_battery",
+    "count": 1
+  }
+}

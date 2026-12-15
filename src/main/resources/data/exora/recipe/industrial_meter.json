@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EME",
+    " L "
+  ],
+  "key": {
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "M": {
+      "item": "exora:power_meter"
+    },
+    "L": {
+      "item": "exora:lined_case"
+    }
+  },
+  "result": {
+    "id": "exora:industrial_meter",
+    "count": 1
+  }
+}

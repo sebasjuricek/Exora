@@ -1,6 +1,8 @@
 package exora.industry;
 
 import exora.core.Exora;
+import exora.energy.*;
+import net.minecraft.world.level.block.Blocks;
 import exora.industry.FirstOilTest.Rig;
 import exora.industry.WorksSection.Role;
 import exora.materials.Petroleum;
@@ -19,6 +21,51 @@ import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 @GameTestHolder(Exora.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class TowerYardTest {
+    @GameTest(template = "steam_works_rig", batch = "tower_yard", timeoutTicks = 120)
+    public static void splitRatings(GameTestHelper h) {
+        var r = place(h, 7, 10, FieldBlock.Kind.MOTOR, NORTH);
+        var level = r.l();
+        var lead = Role.MOTOR_E.at(r.c(), NORTH, 1).north();
+        var meter = lead.north();
+        var breaker = meter.north();
+        var sink = breaker.north();
+        level.setBlockAndUpdate(lead, ElectricalBlocks.INDUSTRIAL_TRUNK.get().defaultBlockState());
+        level.setBlockAndUpdate(
+                meter, ElectricalBlocks.INDUSTRIAL_METER.get().defaultBlockState().setValue(SupplyBlock.FACING, EAST));
+        level.setBlockAndUpdate(breaker,
+                UtilityBlocks.BREAKER.get()
+                        .defaultBlockState()
+                        .setValue(UtilityBlock.FACING, EAST)
+                        .setValue(UtilityBlock.LIT, true)
+                        .setValue(UtilityBlock.OPEN, false));
+        level.setBlockAndUpdate(
+                sink, UtilityBlocks.BANK_II.get().defaultBlockState().setValue(UtilityBlock.FACING, EAST));
+        var bank = (BatteryBankEntity) level.getBlockEntity(sink);
+        var gauge = (PowerMeterEntity) level.getBlockEntity(meter);
+        r.unit().tanks[0].restore(4000);
+        int[] before = {0};
+        h.runAfterDelay(26, () -> {
+            h.assertTrue(gauge.measured() == 192 && gauge.averageTenths() == 1920 && gauge.peakReading() == 192,
+                    "Industrial delivery " + gauge.measured());
+            level.setBlockAndUpdate(breaker.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            before[0] = bank.stored();
+        });
+        h.runAfterDelay(49, () -> {
+            h.assertTrue(before[0] == bank.stored() && gauge.peakReading() == 0
+                            && level.getBlockState(breaker).getValue(UtilityBlock.OPEN),
+                    "Redstone hold or rolling peak");
+            level.setBlockAndUpdate(
+                    meter, ElectricalBlocks.POWER_METER.get().defaultBlockState().setValue(SupplyBlock.FACING, EAST));
+            level.removeBlock(breaker.above(), false);
+        });
+        h.runAfterDelay(56, () -> {
+            h.assertTrue(((PowerMeterEntity) level.getBlockEntity(meter)).measured() == 128, "Legacy meter rating");
+            h.assertTrue(bank.stored() + r.unit().engine.credit() + r.unit().tanks[0].amount() * 128 == 4000 * 128,
+                    "Motor balance");
+            h.succeed();
+        });
+    }
+
     private static Rig place(GameTestHelper h, int x, int z, FieldBlock.Kind k, Direction facing) {
         var r = new Rig(h.getLevel(), h.absolutePos(new BlockPos(x, 1, z)));
         r.place(k, facing);

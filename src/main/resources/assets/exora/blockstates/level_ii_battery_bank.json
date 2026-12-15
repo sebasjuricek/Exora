@@ -1,0 +1,360 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "charge_level": "0"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "charge_level": "0"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "charge_level": "0"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "charge_level": "0"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "charge_level": "1"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "charge_level": "1"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "charge_level": "1"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "charge_level": "1"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "charge_level": "2"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "charge_level": "2"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "charge_level": "2"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "charge_level": "2"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "charge_level": "3"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "charge_level": "3"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "charge_level": "3"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "charge_level": "3"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "charge_level": "4"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "charge_level": "4"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "charge_level": "4"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "charge_level": "4"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_true",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_true",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_true",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "reversed": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_true",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_false",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_false",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_false",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "reversed": "false"
+      },
+      "apply": {
+        "model": "exora:block/field/rack_keys_false",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank_lamp",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank_lamp",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank_lamp",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank_lamp",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "exora:block/field/level_ii_battery_bank",
+        "y": 270
+      }
+    }
+  ]
+}

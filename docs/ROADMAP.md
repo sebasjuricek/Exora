@@ -6,7 +6,7 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | --- | --- | --- |
 | Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
 | Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
-| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop, Electrical A–F and Mechanized through B3 with recipes and illustrated setups. |
+| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop, Electrical A–F and Mechanized through B4 with recipes and illustrated setups. |
 | Electrical A · First Local Circuit | Implemented | Drive the Dynamo by hand, route FE and finish an iron or copper plate. Verify transfer accounting and saved job recovery. |
 | Electrical B · Repeat Production | Implemented | Run a coal-powered press, furnace, wire mill and electronics bench. Meter mixed-tier branches and verify sided ports, conservation and save recovery. |
 | Electrical C · Local utility and storage | Implemented | Charge and carry packs, run a load from saved energy, isolate and reset a branch, and use rechargeable field tools. |
@@ -17,13 +17,14 @@ Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The or
 | III-B1 · First oil | Implemented · wider playtesting pending | [Survey, lift one can, heat and power the yard](FIRST_OIL.md). Keep old terrain viable and test one-bank supply. |
 | III-B2 · Gathering lines | Implemented | [Run the mill and span a valley](GATHERING_LINES.md). Check the 128-node limit, free and powered transfer, isolation and live unload recovery. |
 | III-B3 · Gas House | Implemented | [Separate, dress, heat, generate and mold](GAS_HOUSE.md). Check both split outlets, the first seal bill, spent heat and saved work. |
+| III-B4 · Tower Yard | Implemented | [Build the tower and commission a feeder](TOWER_YARD.md). Verify three cuts, service, Motor Generator dispatch, branch isolation, shared budgets and Level II reserves. |
 | Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
 
 ## Later slices
 
 | Age | First prototype and acceptance |
 | --- | --- |
-| III-B · Petroleum and Industrial Power | Follow [Gas House](GAS_HOUSE.md) with [three more projects](ages/03-mechanized.md#six-builds-in-survival) through matched fuels and independent feeders. [Delivery plan](#mechanized-b-delivery-plan) |
+| III-B · Petroleum and Industrial Power | Follow [Tower Yard](TOWER_YARD.md) with [two more projects](ages/03-mechanized.md#six-builds-in-survival) through matched fuels and independent feeders. [Delivery plan](#mechanized-b-delivery-plan) |
 | III-C · Road Mobility | Drive, park, store, refuel or recharge, and recover one road hull. Follow with the Facet and Relay after server and range tests. Expand the collection only after the reusable chassis is good. |
 | III-D · Factory Networks and Robotics | Ship a powered terminal and real storage modules first, then import, export, an arm and one processing request. Prove one paid expedition and a loaded farm task before adding repeated requests and higher throughput. |
 | III-E · Field Systems (elective) | Validate a driven tracked hull, one authorized payload and cleanup. Then expand optional roles. Complete civilian III and IV supply with effects disabled. |
@@ -45,7 +46,7 @@ Keep the [pre-B engineering evidence](PRE_PHASE_B_REVIEW.md) as a historical bas
 
 ## Mechanized B delivery plan
 
-**[B1](FIRST_OIL.md) covers slices 1–3 and the first three dry Line Pipes.** See [test results](FIRST_OIL.md#verification) for scope. **[B2](GATHERING_LINES.md#verification) completes slice 4.** **[B3](GAS_HOUSE.md#verification) completes slice 5.** Next is B4, starting with the fixed tower in slice 6. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
+**[B1](FIRST_OIL.md) covers slices 1–3 and the first three dry Line Pipes.** See [test results](FIRST_OIL.md#verification) for scope. **[B2](GATHERING_LINES.md#verification) completes slice 4.** **[B3](GAS_HOUSE.md#verification) completes slice 5.** **[B4](TOWER_YARD.md#verification) completes slices 6 and 7.** Next is slice 8, B5 conversion. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
 
 | Slice | Depends on | Deliverable and exit check |
 | --- | --- | --- |

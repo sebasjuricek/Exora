@@ -1,6 +1,6 @@
 # Petroleum, fuel and service
 
-**[B1](../FIRST_OIL.md) includes raw distillation with charcoal and Field Oil generation.** [B2](../GATHERING_LINES.md) includes all five Grease Mill jobs. [B3](../GAS_HOUSE.md) adds separation, dressing, the settled still order, gas heat, small blends and both molds. Later orders remain proposed. Electrical Coal Generators and Steam Boilers keep their implemented fuels, operating rates and recipes. Petroleum uses invented Minecraft products and equipment with separate fuel, heat and FE accounting. [Industrial reserves](resources.md) · [Energy](energy.md)
+**[B1](../FIRST_OIL.md) includes raw distillation with charcoal and Field Oil generation.** [B2](../GATHERING_LINES.md) includes all five Grease Mill jobs. [B3](../GAS_HOUSE.md) adds separation, dressing, the settled still order, gas heat, small blends and both molds. [B4](../TOWER_YARD.md) adds the three-cut tower, both Naphtha blends, liner molding, depot cans and Motor Generator. Later orders remain proposed. Electrical Coal Generators and Steam Boilers keep their implemented fuels, operating rates and recipes. Petroleum uses invented Minecraft products and equipment with separate fuel, heat and FE accounting. [Industrial reserves](resources.md) · [Energy](energy.md)
 
 ## From a reservoir to useful stock
 

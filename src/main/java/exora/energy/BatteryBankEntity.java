@@ -20,6 +20,9 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     private static final Rating ELECTRICAL = new Rating(CAPACITY, RATE, ChargingDockEntity.RATE, PACK_OUTPUT_RATE,
             List.of(0, 1_600, 4_000, 8_000));
 
+    private static final Rating MECHANIZED = new Rating(256_000, LocalPowerGrid.INDUSTRIAL_RATE, 128, 64,
+            List.of(0, 12_800, 32_000, 64_000));
+
     record Rating(int capacity, int lineRate, int packCharge, int packDischarge, List<Integer> reserves) {
         Rating {
             reserves = List.copyOf(reserves);
@@ -34,10 +37,11 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     private boolean chargePacks = true;
     private final PowerBuffer reserve;
     private long lastMoveTick = Long.MIN_VALUE;
-    private int lastMove;
+    private int lastMove, lastInput;
+    private boolean exchanging;
 
     public BatteryBankEntity(BlockPos pos, BlockState state) {
-        this(UtilityBlocks.BANK_ENTITY.get(), pos, state, ELECTRICAL);
+        this(UtilityBlocks.BANK_ENTITY.get(), pos, state, state.is(UtilityBlocks.BANK_II.get()) ? MECHANIZED : ELECTRICAL);
     }
 
     BatteryBankEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Rating rating) {
@@ -76,11 +80,12 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     }
 
     private int transfer(int amount, boolean simulate, boolean charge) {
-        if (isRemoved()) return 0;
+        if (isRemoved() || exchanging) return 0;
         int moved = charge ? reserve.receiveEnergy(amount, simulate) : reserve.extractEnergy(amount, simulate);
         if (moved > 0 && !simulate && level != null) {
             long tick = level.getGameTime();
-            if (lastMoveTick != tick) lastMove = 0;
+            if (lastMoveTick != tick) lastMove = lastInput = 0;
+            if (charge) lastInput += moved;
             lastMoveTick = tick;
             lastMove += moved;
         }
@@ -111,8 +116,16 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
         ItemStack stack = slots.getStackInSlot(slot);
         var storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (storage == null) return;
-        int available = transfer(chargePacks ? rating.packCharge() : rating.packDischarge(), true, !chargePacks);
-        int moved = chargePacks ? storage.receiveEnergy(available, false) : storage.extractEnergy(available, false);
+        int limit = ChargingDockEntity.socketLimit(stack, chargePacks, chargePacks ? rating.packCharge() : rating.packDischarge());
+        int available = transfer(limit, true, !chargePacks);
+        if (available <= 0) return;
+        exchanging = true;
+        int moved;
+        try {
+            moved = chargePacks ? storage.receiveEnergy(available, false) : storage.extractEnergy(available, false);
+        } finally {
+            exchanging = false;
+        }
         if (moved > 0) transfer(moved, false, !chargePacks);
     }
 
@@ -151,12 +164,15 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
             case 5 -> recentTransfer();
             case 6 -> rating.capacity();
             case 7 -> rating.lineRate();
+            case 8 -> recentTransfer() == 0 ? 0 : lastInput;
+            case 9 -> recentTransfer() == 0 ? 0 : lastMove - lastInput;
             default -> 0;
         };
     }
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (rating == MECHANIZED) tag.putInt("StorageVersion", 1);
         tag.putInt("Energy", stored());
         tag.putInt("Reserve", reserveIndex);
         tag.putBoolean("DrainPacks", !chargePacks);

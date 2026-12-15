@@ -86,6 +86,11 @@
     "exora:naphtha_line",
     "exora:naphtha_header",
     "exora:motor_fuel_line",
-    "exora:motor_fuel_header"
+    "exora:motor_fuel_header",
+    "exora:industrial_trunk",
+    "exora:industrial_meter",
+    "exora:feeder_breaker",
+    "exora:level_ii_battery_bank",
+    "exora:level_ii_charging_dock"
   ]
 }

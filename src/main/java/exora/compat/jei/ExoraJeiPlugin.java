@@ -129,6 +129,13 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.POWER_METER.get()), Component.translatable("jei.exora.power_meter.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.REINFORCED_CABLE.get()), Component.translatable("jei.exora.reinforced_cable.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalMaterials.ASH.get()), Component.translatable("jei.exora.ash.info"));
+        utilityInfo(registration, ElectricalBlocks.INDUSTRIAL_TRUNK.get(), "industrial_trunk");
+        utilityInfo(registration, ElectricalBlocks.INDUSTRIAL_METER.get(), "industrial_meter");
+        utilityInfo(registration, UtilityBlocks.BREAKER.get(), "feeder_breaker");
+        utilityInfo(registration, ElectricalEquipment.CELL_II.get(), "level_ii_battery_cell");
+        utilityInfo(registration, ElectricalEquipment.PACK_II.get(), "level_ii_portable_battery");
+        utilityInfo(registration, UtilityBlocks.BANK_II.get(), "level_ii_battery_bank");
+        utilityInfo(registration, UtilityBlocks.DOCK_II.get(), "level_ii_charging_dock");
         utilityInfo(registration, UtilityBlocks.BANK.get(), "battery_bank");
         utilityInfo(registration, UtilityBlocks.DOCK.get(), "charging_dock");
         utilityInfo(registration, UtilityBlocks.SWITCH.get(), "disconnect_switch");

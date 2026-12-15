@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exora:item/level_ii_portable_battery_3"
+  }
+}

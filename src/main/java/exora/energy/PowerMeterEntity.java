@@ -17,9 +17,11 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 public final class PowerMeterEntity extends BlockEntity implements MenuProvider {
     public static final int WINDOW = 20;
-    private final long[] times = new long[WINDOW];
-    private final int[] amounts = new int[WINDOW];
-    private final int[] directions = new int[WINDOW];
+    // Leave room for this tick while displaying the last twenty complete ticks.
+    private static final int RING = WINDOW + 1;
+    private final long[] times = new long[RING];
+    private final int[] amounts = new int[RING];
+    private final int[] directions = new int[RING];
     private long transferTick = Long.MIN_VALUE;
     private int current;
     private int signed;
@@ -39,7 +41,7 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
         boolean right = worldPosition.relative(getBlockState().getValue(SupplyBlock.FACING).getCounterClockWise()).equals(towards);
         current += amount;
         signed += right ? amount : -amount;
-        int index = Math.floorMod(now, WINDOW);
+        int index = Math.floorMod(now, RING);
         times[index] = now;
         amounts[index] = current;
         lastReading = current;
@@ -56,21 +58,30 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
     public int measured() {
         if (level == null) return 0;
         long previous = level.getGameTime() - 1;
-        int index = Math.floorMod(previous, WINDOW);
+        int index = Math.floorMod(previous, RING);
         return times[index] == previous ? amounts[index] : 0;
     }
 
     private int activeDirection() {
-        return measured() == 0 ? 0 : directions[Math.floorMod(level.getGameTime() - 1, WINDOW)];
+        return measured() == 0 ? 0 : directions[Math.floorMod(level.getGameTime() - 1, RING)];
     }
 
     public int averageTenths() {
         if (level == null) return 0;
         long total = 0;
         long now = level.getGameTime();
-        for (int i = 0; i < WINDOW; i++)
+        for (int i = 0; i < RING; i++)
             if (times[i] < now && times[i] >= now - WINDOW) total += amounts[i];
         return Math.clamp(total * 10 / WINDOW, 0, Integer.MAX_VALUE);
+    }
+
+    public int peakReading() {
+        if (rating() != LocalPowerGrid.INDUSTRIAL_RATE || level == null) return peak;
+        long now = level.getGameTime();
+        int value = 0;
+        for (int i = 0; i < RING; i++)
+            if (times[i] < now && times[i] >= now - WINDOW) value = Math.max(value, amounts[i]);
+        return value;
     }
 
     public int lastReading() { return lastReading; }
@@ -89,13 +100,14 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
                     case 1 -> averageTenths();
                     case 2 -> lastReading;
                     case 3 -> lastDirection;
-                    case 4 -> peak;
+                    case 4 -> peakReading();
                     case 5 -> level instanceof ServerLevel server
                             ? LocalPowerGrid.meterLineRate(server, worldPosition, getBlockState().getValue(SupplyBlock.FACING))
                             : rating();
                     case 6 -> level instanceof ServerLevel server
                             && LocalPowerGrid.exceedsLimit(server, worldPosition) ? 1 : 0;
                     case 7 -> activeDirection();
+                    case 8 -> rating();
                     default -> 0;
                 });
     }

@@ -25,6 +25,9 @@ public final class UtilityBlocks {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Exora.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Exora.MOD_ID);
 
+    public static final DeferredBlock<UtilityBlock> BANK_II = block("level_ii_battery_bank", UtilityBlock.Kind.BANK);
+    public static final DeferredBlock<UtilityBlock> DOCK_II = block("level_ii_charging_dock", UtilityBlock.Kind.DOCK);
+    public static final DeferredBlock<UtilityBlock> BREAKER = block("feeder_breaker", UtilityBlock.Kind.SWITCH);
     public static final DeferredBlock<UtilityBlock> BANK = block(UtilityBlock.Kind.BANK);
     public static final DeferredBlock<UtilityBlock> DOCK = block(UtilityBlock.Kind.DOCK);
     public static final DeferredBlock<UtilityBlock> SWITCH = block(UtilityBlock.Kind.SWITCH);
@@ -34,9 +37,9 @@ public final class UtilityBlocks {
                     .lightLevel(state -> 12).sound(SoundType.LANTERN).pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BatteryBankEntity>> BANK_ENTITY =
-            ENTITIES.register("battery_bank", () -> BlockEntityType.Builder.of(BatteryBankEntity::new, BANK.get()).build(null));
+            ENTITIES.register("battery_bank", () -> BlockEntityType.Builder.of(BatteryBankEntity::new, BANK.get(), BANK_II.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChargingDockEntity>> DOCK_ENTITY =
-            ENTITIES.register("charging_dock", () -> BlockEntityType.Builder.of(ChargingDockEntity::new, DOCK.get()).build(null));
+            ENTITIES.register("charging_dock", () -> BlockEntityType.Builder.of(ChargingDockEntity::new, DOCK.get(), DOCK_II.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuseBoxEntity>> FUSE_ENTITY =
             ENTITIES.register("fuse_box", () -> BlockEntityType.Builder.of(FuseBoxEntity::new, FUSE_BOX.get()).build(null));
 
@@ -50,7 +53,11 @@ public final class UtilityBlocks {
     private UtilityBlocks() {}
 
     private static DeferredBlock<UtilityBlock> block(UtilityBlock.Kind kind) {
-        return BLOCKS.register(kind.getSerializedName(), () -> new UtilityBlock(kind, BlockBehaviour.Properties.of()
+        return block(kind.getSerializedName(), kind);
+    }
+
+    private static DeferredBlock<UtilityBlock> block(String name, UtilityBlock.Kind kind) {
+        return BLOCKS.register(name, () -> new UtilityBlock(kind, BlockBehaviour.Properties.of()
                 .strength(3.0F).noOcclusion().sound(SoundType.COPPER).requiresCorrectToolForDrops()
                 .pushReaction(PushReaction.BLOCK).lightLevel(state -> state.getValue(UtilityBlock.LIT) ? 3 : 0)));
     }
@@ -71,6 +78,9 @@ public final class UtilityBlocks {
 
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(BANK);
+        ITEMS.registerSimpleBlockItem(BANK_II);
+        ITEMS.registerSimpleBlockItem(DOCK_II);
+        ITEMS.registerSimpleBlockItem(BREAKER);
         ITEMS.registerSimpleBlockItem(DOCK);
         ITEMS.registerSimpleBlockItem(SWITCH);
         ITEMS.registerSimpleBlockItem(FUSE_BOX);
@@ -85,7 +95,7 @@ public final class UtilityBlocks {
             event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, entity, side) ->
                     level instanceof ServerLevel server && UtilityBlock.onAxis(state, side)
                             && !state.getValue(UtilityBlock.OPEN) ? LocalPowerGrid.port(server, pos, side) : null,
-                    SWITCH.get(), FUSE_BOX.get());
+                    SWITCH.get(), BREAKER.get(), FUSE_BOX.get());
         });
     }
 }

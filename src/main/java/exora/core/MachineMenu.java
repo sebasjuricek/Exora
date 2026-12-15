@@ -65,6 +65,8 @@ public final class MachineMenu extends AbstractContainerMenu {
         super(type, id);
         this.layout = layout;
         fields = switch (layout) {
+            case BANK -> 10;
+            case METER -> 9;
             case FIELD -> 28;
             case STILL, GAS, MOLD -> 40;
             case GREASE_MILL, LINE, SWITCH -> 36;

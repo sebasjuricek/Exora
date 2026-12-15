@@ -65,10 +65,19 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
         return button;
     }
 
+    private boolean industrial() {
+        return menu.layout() == MachineMenu.Layout.BANK && menu.value(7) == 256
+                || menu.layout() == MachineMenu.Layout.DOCK && menu.value(5) >= 64;
+    }
+
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(PANEL, leftPos, topPos, 0, 0, imageWidth, imageHeight, 192, 202);
         graphics.pose().pushPose();
         graphics.pose().translate(leftPos, topPos, 0);
+        if (industrial()) {
+            MachinePanel.industrial(graphics);
+            graphics.fill(11, 34, 181, 45, WELL);
+        }
         for (int slot = 0; slot < menu.layout().slots(); slot++) {
             int x = menu.layout().x(slot), y = menu.layout().y(slot);
             MachinePanel.slot(graphics, x, y, menu.layout() == MachineMenu.Layout.FUSE ? Role.FITTING : Role.SERVICE);
@@ -98,14 +107,14 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 15, 9, CREAM, false);
+        graphics.drawString(font, title, 15, 9, industrial() ? INK : CREAM, false);
         MachinePanel.ports(graphics, font);
         MachinePanel.status(graphics, font, status(), 23, statusColor());
         Component gauge;
         switch (menu.layout()) {
             case BANK -> {
                 gauge = MachinePanel.energy(menu.value(0), menu.value(6));
-                centered(graphics, label("bank.cell_trays"), 45, 49, INK);
+                centered(graphics, label(industrial() ? "bank.trays_ii" : "bank.cell_trays"), 45, 49, INK);
                 centered(graphics, MachinePanel.rate(menu.value(5), menu.value(7)), 128, 51, INK);
             }
             case DOCK -> {
@@ -114,7 +123,8 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
                         storage == null ? 0 : storage.getMaxEnergyStored());
                 centered(graphics, label("dock.cradle"), 34, 78, INK);
                 int limit = menu.value(5);
-                centered(graphics, MachinePanel.rate(menu.value(3), limit), 118, 97, INK);
+                centered(graphics, menu.value(6) < limit ? label("dock.fitted", menu.value(3), menu.value(6), limit)
+                        : MachinePanel.rate(menu.value(3), limit), 118, 97, INK);
             }
             case FUSE -> {
                 gauge = label("fuse.timer", menu.value(3), menu.value(1));
@@ -132,7 +142,8 @@ public final class UtilityScreen extends AbstractContainerScreen<MachineMenu> {
 
     private Component status() {
         return switch (menu.layout()) {
-            case BANK -> menu.value(4) != 0 ? label("common.paused") : menu.value(5) > 0
+            case BANK -> menu.value(4) != 0 ? label("common.paused") : menu.value(7) == 256 && menu.value(5) > 0
+                    ? label("bank.flow", menu.value(8), menu.value(9), menu.value(7) - menu.value(5)) : menu.value(5) > 0
                     ? label("bank.exchange", menu.value(5)) : menu.value(0) == 0 ? label("bank.empty")
                     : menu.value(0) <= menu.value(1) ? label("bank.holding") : label("bank.idle");
             case DOCK -> {

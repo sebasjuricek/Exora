@@ -1,4 +1,4 @@
-"""Check the live B1–B3 construction bill, then replay the historical pre-B design study."""
+"""Check the live B1–B4 construction bill, then replay the historical pre-B design study."""
 from collections import Counter
 import json
 from math import ceil, hypot
@@ -169,6 +169,12 @@ def check():
     stock, fees = stock_cost(gas)
     print("Gas house including gathering lines", stock, fees.total(), "FE")
     assert stock["bearing_grease"] == 8 and fees.total() == 340_640, (stock, fees)
+    tower = gas + Counter(works_section=45, heater_box=1, tray_bundle=2, fractionating_tower=1)
+    stock, fees = stock_cost(tower)
+    print("Tower including gas house", stock, fees.total(), "FE")
+    assert [stock[name] for name in ("iron_ingot", "iron_nugget", "copper_ingot", "workshop_hammer",
+                                     "polymer", "synthetic_rubber")] == [149, 59, 24, 156, 4, 2], stock
+    assert fees.total() == 407_840, fees
     print("Historical pre-B comparison follows")
     bootstrap()
     distances()

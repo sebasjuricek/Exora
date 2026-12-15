@@ -28,6 +28,11 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 public final class LocalPowerGrid {
     public static final int RATE = 32;
     public static final int REINFORCED_RATE = 128;
+    public static final int INDUSTRIAL_RATE = 256;
+
+    private static boolean disconnect(BlockState state) {
+        return state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.BREAKER.get());
+    }
     public static final int LIMIT = 256;
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final Map<ServerLevel, LocalPowerGrid> LEVELS = new WeakHashMap<>();
@@ -123,7 +128,7 @@ public final class LocalPowerGrid {
 
     public static boolean physicalTerminal(ServerLevel level, BlockPos pos, Direction face) {
         BlockState state = loadedState(level, pos);
-        if (state != null && (state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get())))
+        if (state != null && (disconnect(state) || state.is(UtilityBlocks.FUSE_BOX.get())))
             return UtilityBlock.onAxis(state, face);
         if (state != null && state.is(ElectricalBlocks.STATUS_INDICATOR.get()))
             return face == state.getValue(StatusIndicatorBlock.FACING).getOpposite();
@@ -133,8 +138,8 @@ public final class LocalPowerGrid {
     private static int conductorRate(BlockState state) {
         if (state == null) return 0;
         if (state.getBlock() instanceof Conductor line) return line.lineRate(state);
-        if (state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
-            return state.getValue(UtilityBlock.OPEN) ? 0 : REINFORCED_RATE;
+        if (disconnect(state) || state.is(UtilityBlocks.FUSE_BOX.get()))
+            return state.getValue(UtilityBlock.OPEN) ? 0 : state.is(UtilityBlocks.BREAKER.get()) ? INDUSTRIAL_RATE : REINFORCED_RATE;
         return 0;
     }
 
@@ -146,7 +151,7 @@ public final class LocalPowerGrid {
 
     private static boolean allowsFace(BlockState state, Direction face) {
         if (state.getBlock() instanceof Conductor line) return line.connectsPower(state, face);
-        return !(state.is(UtilityBlocks.SWITCH.get()) || state.is(UtilityBlocks.FUSE_BOX.get()))
+        return !(disconnect(state) || state.is(UtilityBlocks.FUSE_BOX.get()))
                 || UtilityBlock.onAxis(state, face);
     }
 
@@ -222,7 +227,7 @@ public final class LocalPowerGrid {
     public static Component inspect(ServerLevel level, BlockPos pos, Direction side) {
         BlockState state = loadedState(level, pos);
         if (state == null) return null;
-        if (state.is(UtilityBlocks.SWITCH.get()))
+        if (disconnect(state))
             return Component.translatable(state.getValue(UtilityBlock.OPEN) ? "utility.exora.switch.open" : "utility.exora.switch.closed");
         if (level.getBlockEntity(pos) instanceof FuseBoxEntity fuse)
             return Component.translatable(fuse.tripped() ? "utility.exora.probe.tripped" : fuse.open()

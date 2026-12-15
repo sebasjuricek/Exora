@@ -76,6 +76,25 @@ public final class MachinePanel {
         graphics.drawString(font, status, 25, y, INK, false);
     }
 
+    /** Mechanized enclosure, retaining the Electrical tray, inventory and port coordinates. */
+    public static void industrial(GuiGraphics g) {
+        g.fill(0, 0, 192, 202, 0xff141b22);
+        g.fill(1, 1, 191, 201, 0xff596773);
+        g.fill(2, 2, 190, 200, 0xff242b32);
+        g.fill(3, 3, 189, 22, 0xffe27532);
+        for (int x : new int[] {6, 10}) g.fill(x, 6, x + 2, 19, 0xff363e45);
+        g.fill(4, 22, 188, 104, 0xffccdbdf);
+        g.fill(4, 105, 188, 197, 0xff929da3);
+        for (int row = 0; row < 4; row++) {
+            int y = row == 3 ? 178 : 120 + row * 18;
+            for (int col = 0; col < 9; col++) {
+                int x = 15 + 18 * col;
+                g.fill(x, y, x + 18, y + 18, 0xff363e45);
+                g.fill(x + 1, y + 1, x + 17, y + 17, 0xffb1c0c6);
+            }
+        }
+    }
+
     public static void ports(GuiGraphics graphics, Font font) {
         Component text = Component.translatable("machine.exora.ports");
         graphics.fill(151, 7, 181, 20, WELL);

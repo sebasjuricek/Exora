@@ -1,0 +1,34 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:formed_case"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:ceramic_insulator"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:electrical_contact"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:polymer"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:level_ii_battery_cell",
+    "count": 1
+  },
+  "energy": 1920
+}

@@ -109,11 +109,16 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         MachinePanel.gauge(graphics, 19, 94, 154, 6, menu.value(3), menu.value(4), MachinePanel.ENERGY);
     }
 
+    private boolean industrial() {
+        return menu.layout() == MachineMenu.Layout.METER && menu.value(8) == exora.energy.LocalPowerGrid.INDUSTRIAL_RATE;
+    }
+
     private void renderMeter(GuiGraphics graphics) {
-        graphics.fill(11, 34, 181, 102, 0xffc7b795);
-        for (int line = 1; line < 4; line++) graphics.hLine(109, 177, 33 + 17 * line, 0xffae9c7d);
+        if (industrial()) MachinePanel.industrial(graphics);
+        graphics.fill(11, 34, 181, 102, industrial() ? 0xffccdbdf : 0xffc7b795);
+        for (int line = 1; line < 4; line++) graphics.hLine(109, 177, 33 + 17 * line, industrial() ? 0xff929da3 : 0xffae9c7d);
         int left = 15, top = 35, right = 103, bottom = 102;
-        graphics.fill(left, top, right, bottom, 0xff533d2f);
+        graphics.fill(left, top, right, bottom, industrial() ? 0xff596773 : 0xff533d2f);
         graphics.fill(left + 2, top + 2, right - 2, bottom - 2, WELL);
         int x = 59, y = 75;
         for (int i = 0; i <= 16; i++) {
@@ -126,13 +131,13 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (int i = 0; i < 30; i++) {
             int tx = x + (int) Math.round(i * Math.cos(angle));
             int ty = y + (int) Math.round(i * 0.88 * Math.sin(angle));
-            graphics.fill(tx, ty, tx + 2, ty + 2, menu.value(0) > 0 ? GREEN : COPPER);
+            graphics.fill(tx, ty, tx + 2, ty + 2, menu.value(0) > 0 ? (industrial() ? 0xffffab64 : GREEN) : COPPER);
         }
         graphics.fill(x - 2, y - 2, x + 4, y + 4, 0xffad7958);
         centered(graphics, label("meter.exora.current", menu.value(0)), x, 86, LINEN);
         meterLine(graphics, "meter.exora.average", label("meter.exora.average_value", menu.value(1) / 10, menu.value(1) % 10), 36);
         meterLine(graphics, "meter.exora.last", label("meter.exora.last_value", menu.value(2), direction(menu.value(3))), 53);
-        meterLine(graphics, "meter.exora.peak", label("meter.exora.current", menu.value(4)), 70);
+        meterLine(graphics, industrial() ? "meter.exora.peak_20" : "meter.exora.peak", label("meter.exora.current", menu.value(4)), 70);
         meterLine(graphics, "meter.exora.line_limit", label("meter.exora.current", menu.value(5)), 87);
     }
 
@@ -142,7 +147,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 15, 9, LINEN, false);
+        graphics.drawString(font, title, 15, 9, industrial() ? INK : LINEN, false);
         MachinePanel.ports(graphics, font);
         MachinePanel.status(graphics, font, status(), 22, active() ? MachinePanel.LIVE : MachinePanel.CAUTION);
         if (menu.layout() != MachineMenu.Layout.METER) {

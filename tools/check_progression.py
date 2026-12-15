@@ -200,6 +200,15 @@ def check():
     late_mill = [(inputs | {"exora:seal_ring"} if "exora:grease_mill" in products else inputs, products)
                  for inputs, products in rules]
     assert "exora:seal_ring" not in reachable(late_mill, set())
+    yard = {"motor power", "depot fill", "fluid:petrochemical_feedstock", "exora:conversion_liner", "exora:aluminum_stock"}
+    require(rules, yard, {"exora:level_ii_battery_cell", "exora:line_pipe", "exora:industrial_trunk"},
+            "can-fed tower on earlier power")
+    for gate in ("exora:tray_bundle", "exora:lined_case", "fluid:settled_oil", "fluid:naphtha"):
+        assert not yard <= reachable(rules, {gate}), gate
+    industrial = {"exora:" + name for name in ("industrial_meter", "feeder_breaker", "level_ii_charging_dock",
+                  "level_ii_battery_bank")}
+    require(rules, industrial, {"exora:fractionating_tower"}, "industrial power from molded stock")
+    assert "exora:level_ii_battery_bank" not in reachable(rules, {"exora:polymer"})
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "E E",
+    " C ",
+    " LT"
+  ],
+  "key": {
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "C": {
+      "item": "exora:basic_circuit"
+    },
+    "L": {
+      "item": "exora:lined_case"
+    },
+    "T": {
+      "item": "exora:industrial_trunk"
+    }
+  },
+  "result": {
+    "id": "exora:level_ii_charging_dock",
+    "count": 1
+  }
+}

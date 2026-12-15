@@ -1,6 +1,7 @@
 package exora.energy;
 
 import exora.equipment.EngineerEquipment;
+import exora.equipment.ElectricalEquipment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -52,7 +53,9 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     };
 
     public ChargingDockEntity(BlockPos pos, BlockState state) {
-        this(UtilityBlocks.DOCK_ENTITY.get(), pos, state, RATE, BatteryBankEntity.PACK_OUTPUT_RATE);
+        this(UtilityBlocks.DOCK_ENTITY.get(), pos, state,
+            state.is(UtilityBlocks.DOCK_II.get()) ? 128 : RATE,
+            state.is(UtilityBlocks.DOCK_II.get()) ? 64 : BatteryBankEntity.PACK_OUTPUT_RATE);
     }
 
     ChargingDockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state,
@@ -72,13 +75,18 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
         return storage != null && storage.canReceive() && storage.getMaxEnergyStored() > 0;
     }
 
+    static int socketLimit(ItemStack stack, boolean charging, int limit) {
+        if (stack.isEmpty() || stack.is(ElectricalEquipment.PACK_II.get())) return limit;
+        return Math.min(limit, charging ? RATE : BatteryBankEntity.PACK_OUTPUT_RATE);
+    }
+
     private int transact(int amount, boolean simulate, boolean charging) {
         if (isRemoved() || paused() || level == null) return 0;
         var storage = item();
         if (storage == null || !(charging ? storage.canReceive() : storage.canExtract())) return 0;
         long tick = level.getGameTime();
         int spent = tick == transferTick ? transferred : 0;
-        int limit = charging ? chargeRate : supplyRate;
+        int limit = socketLimit(slots.getStackInSlot(0), charging, charging ? chargeRate : supplyRate);
         int request = Math.clamp(amount, 0, Math.max(0, limit - spent));
         int moved = charging ? storage.receiveEnergy(request, simulate) : storage.extractEnergy(request, simulate);
         if (!simulate && moved > 0) {
@@ -172,6 +180,7 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
             case 2 -> paused() ? 1 : 0;
             case 3 -> recentTransfer();
             case 5 -> supply ? supplyRate : chargeRate;
+            case 6 -> socketLimit(slots.getStackInSlot(0), !supply, supply ? supplyRate : chargeRate);
             case 4 -> storage != null && storage.canExtract() ? 1 : 0;
             default -> 0;
         };

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "signal": "exora:block/foundry/signal"
+  },
+  "elements": [
+    {"from":[7,3,0.5],"to":[9,3.9,1.0],"faces":{"west":{"texture":"#signal"},"east":{"texture":"#signal"},"down":{"texture":"#signal"},"up":{"texture":"#signal"},"north":{"texture":"#signal"},"south":{"texture":"#signal"}}}
+  ]
+}

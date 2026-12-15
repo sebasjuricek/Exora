@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PFP",
+    "T T"
+  ],
+  "key": {
+    "P": {
+      "type": "neoforge:components",
+      "items": "exora:level_ii_portable_battery",
+      "components": {
+        "exora:charge": 0
+      }
+    },
+    "C": {
+      "item": "exora:control_assembly"
+    },
+    "F": {
+      "item": "exora:steel_frame"
+    },
+    "T": {
+      "item": "exora:industrial_trunk"
+    }
+  },
+  "result": {
+    "id": "exora:level_ii_battery_bank",
+    "count": 1
+  }
+}

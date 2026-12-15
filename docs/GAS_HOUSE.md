@@ -46,4 +46,4 @@ Collect the first product before changing dies. Two rubber and a Steel Rod make 
 - Both progression checks passed. The default graph reaches 169 recipes and 37 industrial prerequisites. The cumulative B3 construction bill is 340,640 FE, including the B1 and B2 baseline. All three export checks passed including 492 petroleum exports.
 - Inspected the operating machinery, moving parts, controller screens, [gas heat](images/gas-heat.png), [molding](images/gas-mold.png), JEI recipe navigation and the [Patchouli chapter](images/gas-guide.png) in a temporary client world. The visual fixture supplies stock and FE through capabilities. The automated tests and audits cover resource balance and recipe reachability. A timed survival playthrough, live multi-user session and release-scale performance run remain outside this slice.
 
-Next on the [roadmap](ROADMAP.md#mechanized-b-delivery-plan) is the B4 tower.
+Continue with the [B4 tower](TOWER_YARD.md).
