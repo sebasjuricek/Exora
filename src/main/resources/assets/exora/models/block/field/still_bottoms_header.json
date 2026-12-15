@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "still_bottoms": "exora:block/field/still_bottoms"
+  },
+  "elements": [
+    {"from":[4.0,4.0,4.0],"to":[12.0,12.0,12.0],"faces":{"west":{"texture":"#still_bottoms","uv":[0,0,16,16]},"east":{"texture":"#still_bottoms","uv":[0,0,16,16]},"down":{"texture":"#still_bottoms","uv":[0,0,16,16]},"up":{"texture":"#still_bottoms","uv":[0,0,16,16]},"north":{"texture":"#still_bottoms","uv":[0,0,16,16]},"south":{"texture":"#still_bottoms","uv":[0,0,16,16]}}}
+  ]
+}

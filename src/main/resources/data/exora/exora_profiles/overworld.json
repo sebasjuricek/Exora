@@ -4,5 +4,6 @@
   "bauxite": true,
   "low_percent": 30,
   "rich_percent": 20,
-  "field_oil_fe": 80
+  "field_oil_fe": 80,
+  "industrial_gas_fe": 160
 }

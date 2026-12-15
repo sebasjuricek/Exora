@@ -158,9 +158,11 @@ public final class ExoraJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         for (var group : Group.values()) registration.addRecipeCatalyst(group.icon(), group.type);
         registration.addRecipeCatalyst(new ItemStack(SurveyKit.SCANNER.get()), Group.PUMP.type);
-        registration.addRecipeCatalyst(new ItemStack(FieldWorks.CAN.get()), Group.PUMP.type,Group.STILL.type,Group.ENGINE.type,Group.MILL.type,Group.STATION.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.CAN.get()), Group.PUMP.type,Group.STILL.type,Group.ENGINE.type,Group.MILL.type,Group.STATION.type,
+                Group.SEPARATOR.type, Group.DRESSER.type, Group.DRUM.type, Group.PROCESSOR.type, Group.GAS_ENGINE.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.HEATER.get()), Group.STILL.type);
-        registration.addRecipeCatalyst(new ItemStack(FieldWorks.SECTION.get()), Group.STILL.type, Group.PUMP.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.SECTION.get()), Group.STILL.type, Group.PUMP.type,
+                Group.SEPARATOR.type, Group.DRESSER.type, Group.GAS_ENGINE.type);
         for (var kind : FoundryKind.values())
             registration.addRecipeCatalyst(new ItemStack(kind.block()), FoundryRecipeCategory.type(kind));
         var steelmaking = FoundryRecipeCategory.type(FoundryKind.FURNACE);

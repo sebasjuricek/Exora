@@ -1,6 +1,6 @@
 # Exora design guide
 
-Playable content spans Workshop, Electrical A–F, Mechanized A, [First oil](FIRST_OIL.md) and [Gathering lines](GATHERING_LINES.md). The rest of Mechanized and Ages IV–VIII remain proposals. The [changelog](../CHANGELOG.md) records shipped changes. The [roadmap](ROADMAP.md) separates implementation priorities from the larger design.
+Playable content spans Workshop, Electrical A–F, Mechanized A, [First oil](FIRST_OIL.md), [Gathering lines](GATHERING_LINES.md) and [Gas House](GAS_HOUSE.md). The rest of Mechanized and Ages IV–VIII remain proposals. The [changelog](../CHANGELOG.md) records shipped changes. The [roadmap](ROADMAP.md) separates implementation priorities from the larger design.
 
 | If you want to… | Start here |
 | --- | --- |

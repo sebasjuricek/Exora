@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:formed_case"
+    },
+    {
+      "item": "exora:polymer"
+    },
+    {
+      "item": "exora:formed_case"
+    },
+    {
+      "item": "exora:polymer"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "id": "exora:lined_case",
+    "count": 2
+  }
+}

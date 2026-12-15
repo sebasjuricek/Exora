@@ -26,7 +26,12 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         STILL("field_distillation", Kind.STILL),
         ENGINE("field_generation", Kind.ENGINE),
         MILL("grease_milling", Kind.MILL),
-        STATION("fluid_lift", Kind.STATION);
+        STATION("fluid_lift", Kind.STATION),
+        SEPARATOR("separation", Kind.SEPARATOR),
+        DRESSER("dressing", Kind.DRESSER),
+        GAS_ENGINE("gas_generation", Kind.GAS_ENGINE),
+        DRUM("blending", Kind.DRUM),
+        PROCESSOR("molding", Kind.PROCESSOR);
 
         final RecipeType<Step> type;
         final Kind kind;
@@ -39,9 +44,9 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                                 : new ItemStack(FieldWorks.UNITS.get(kind).get());
         }
     }
-    record Step(String id, int grade, StillRecipe recipe, MillRecipe mill) {
+    record Step(String id, int grade, StillRecipe recipe, MillRecipe mill, GasRecipe gas) {
         Step(String id, int grade, StillRecipe recipe) {
-            this(id, grade, recipe, null);
+            this(id, grade, recipe, null, null);
         }
     }
     private final IDrawable arrow;
@@ -56,14 +61,28 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
             case PUMP -> {
                 for (int i = 1; i <= 3; i++) steps.add(new Step("lift", i, null));
             }
-            case STILL ->
-                manager.byKey(FieldUnit.RAW).ifPresent(h -> {
-                    if (h.value() instanceof StillRecipe r) steps.add(new Step("heat", 0, r));
-                });
+            case STILL -> {
+                for (var key : List.of(FieldUnit.RAW, FieldUnit.SETTLED))
+                    manager.byKey(key).ifPresent(h -> {
+                        if (h.value() instanceof StillRecipe r
+                                && r.input() == (key.equals(FieldUnit.RAW) ? Petroleum.CRUDE : Petroleum.SETTLED)) {
+                            steps.add(new Step("heat", 0, r));
+                            steps.add(new Step("heat", 1, r));
+                        }
+                    });
+            }
+            case GAS_ENGINE -> steps.add(new Step("gas_engine", 0, null));
+            case DRUM, PROCESSOR, SEPARATOR, DRESSER -> {
+                for (var order : GasRecipe.Order.values())
+                    if (order.kind == group.kind) {
+                        var recipe = order.find(manager);
+                        if (recipe != null) steps.add(new Step("process", 0, null, null, recipe));
+                    }
+            }
             case MILL -> {
                 for (var order : MillRecipe.Order.values()) {
                     var recipe = order.find(manager);
-                    if (recipe != null) steps.add(new Step("mill", 0, null, recipe));
+                    if (recipe != null) steps.add(new Step("mill", 0, null, recipe, null));
                 }
             }
             case STATION -> {
@@ -104,37 +123,103 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                 b.addSlot(RecipeIngredientRole.CATALYST, 42, 7)
                         .setStandardSlotBackground()
                         .addItemStack(new ItemStack(FieldWorks.SECTION.get(), 12));
-                b.addOutputSlot(119, 7).setOutputSlotBackground().addFluidStack(Petroleum.CRUDE.fluid(), 1000);
+                b.addOutputSlot(119, 7)
+                        .setOutputSlotBackground()
+                        .setFluidRenderer(1000, false, 16, 16)
+                        .addFluidStack(Petroleum.CRUDE.fluid(), 1000);
             }
             case "heat" -> {
                 var r = step.recipe;
-                b.addInputSlot(15, 7).setStandardSlotBackground().addFluidStack(Petroleum.CRUDE.fluid(), r.crude());
-                b.addInputSlot(42, 7).setStandardSlotBackground().addItemStack(new ItemStack(Items.CHARCOAL));
-                b.addOutputSlot(109, 7).setOutputSlotBackground().addFluidStack(Petroleum.FIELD.fluid(), r.field());
-                b.addOutputSlot(136, 7).setOutputSlotBackground().addFluidStack(Petroleum.BOTTOMS.fluid(), r.bottoms());
+                b.addInputSlot(15, 7)
+                        .setStandardSlotBackground()
+                        .setFluidRenderer(r.crude(), false, 16, 16)
+                        .addFluidStack(r.input().fluid(), r.crude());
+                if (step.grade == 0)
+                    b.addInputSlot(42, 7).setStandardSlotBackground().addItemStack(new ItemStack(Items.CHARCOAL));
+                else
+                    b.addInputSlot(42, 7)
+                            .setStandardSlotBackground()
+                            .setFluidRenderer(25, false, 16, 16)
+                            .addFluidStack(Petroleum.GAS.fluid(), 25);
+                b.addOutputSlot(109, 7)
+                        .setOutputSlotBackground()
+                        .setFluidRenderer(r.field(), false, 16, 16)
+                        .addFluidStack(Petroleum.FIELD.fluid(), r.field());
+                b.addOutputSlot(136, 7)
+                        .setOutputSlotBackground()
+                        .setFluidRenderer(r.bottoms(), false, 16, 16)
+                        .addFluidStack(Petroleum.BOTTOMS.fluid(), r.bottoms());
             }
             case "mill" -> {
                 var order = step.mill.order();
                 if (order.feed > 0)
-                    b.addInputSlot(15, 7).setStandardSlotBackground().addFluidStack(order.grade.fluid(), order.feed);
+                    b.addInputSlot(15, 7)
+                            .setStandardSlotBackground()
+                            .setFluidRenderer(order.feed, false, 16, 16)
+                            .addFluidStack(order.grade.fluid(), order.feed);
                 if (!order.input().isEmpty())
                     b.addInputSlot(42, 7).setStandardSlotBackground().addItemStack(order.input());
                 if (!order.output().isEmpty())
                     b.addOutputSlot(109, 7).setOutputSlotBackground().addItemStack(order.output());
                 if (order.product > 0)
-                    b.addOutputSlot(136, 7).setOutputSlotBackground().addFluidStack(
-                            Petroleum.BITUMEN.fluid(), order.product);
+                    b.addOutputSlot(136, 7)
+                            .setOutputSlotBackground()
+                            .setFluidRenderer(order.product, false, 16, 16)
+                            .addFluidStack(Petroleum.BITUMEN.fluid(), order.product);
             }
             case "station" -> {
                 var fluid = Petroleum.values()[step.grade].fluid();
-                b.addInputSlot(30, 7).setStandardSlotBackground().addFluidStack(fluid, 1000);
-                b.addOutputSlot(119, 7).setOutputSlotBackground().addFluidStack(fluid, 1000);
+                b.addInputSlot(30, 7)
+                        .setStandardSlotBackground()
+                        .setFluidRenderer(1000, false, 16, 16)
+                        .addFluidStack(fluid, 1000);
+                b.addOutputSlot(119, 7)
+                        .setOutputSlotBackground()
+                        .setFluidRenderer(1000, false, 16, 16)
+                        .addFluidStack(fluid, 1000);
+            }
+            case "gas_engine" -> {
+                b.addSlot(RecipeIngredientRole.CATALYST, 15, 7)
+                        .setStandardSlotBackground()
+                        .addItemStack(new ItemStack(FieldWorks.SECTION.get(), 5));
+                b.addInputSlot(42, 7)
+                        .setStandardSlotBackground()
+                        .setFluidRenderer(1, false, 16, 16)
+                        .addFluidStack(Petroleum.GAS.fluid(), 1);
+            }
+            case "process" -> {
+                var recipe = step.gas;
+                int in = 15, out = 109;
+                for (var p : recipe.ports()) {
+                    if (p.delta() < 0) {
+                        b.addInputSlot(in, 7)
+                                .setStandardSlotBackground()
+                                .setFluidRenderer(-p.delta(), false, 16, 16)
+                                .addFluidStack(p.grade().fluid(), -p.delta());
+                        in += 27;
+                    } else {
+                        b.addOutputSlot(out, 7)
+                                .setOutputSlotBackground()
+                                .setFluidRenderer(p.delta(), false, 16, 16)
+                                .addFluidStack(p.grade().fluid(), p.delta());
+                        out += 27;
+                    }
+                }
+                if (recipe.order().kind == Kind.PROCESSOR)
+                    b.addOutputSlot(119, 7).setOutputSlotBackground().addItemStack(recipe.order().product());
+                else if (recipe.order().kind != Kind.DRUM)
+                    b.addSlot(RecipeIngredientRole.CATALYST, 42, 7)
+                            .setStandardSlotBackground()
+                            .addItemStack(new ItemStack(FieldWorks.SECTION.get(), 9));
             }
             case "engine" -> {
                 b.addSlot(RecipeIngredientRole.CATALYST, 15, 7)
                         .setStandardSlotBackground()
                         .addItemStack(new ItemStack(FieldWorks.UNITS.get(FieldBlock.Kind.ENGINE).get()));
-                b.addInputSlot(42, 7).setStandardSlotBackground().addFluidStack(Petroleum.FIELD.fluid(), 1);
+                b.addInputSlot(42, 7)
+                        .setStandardSlotBackground()
+                        .setFluidRenderer(1, false, 16, 16)
+                        .addFluidStack(Petroleum.FIELD.fluid(), 1);
             }
         }
     }
@@ -145,6 +230,10 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         var r = step.recipe;
         int rate = step.grade * 2;
         var label = switch (step.id) {
+            case "process" ->
+                Component.translatable("jei.exora.field.process",
+                        Component.translatable("field.exora.job." + step.gas.order().getSerializedName()),
+                        step.gas.energy(), step.gas.rate(), Math.ceilDiv(step.gas.energy(), step.gas.rate()));
             case "mill" ->
                 Component.translatable("jei.exora.field.mill",
                         Component.translatable("field.exora.order." + step.mill.order().ordinal()), step.mill.energy(),
@@ -156,6 +245,7 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                         "jei.exora.field.heat", r.energy(), r.rate(), Math.ceilDiv(r.energy(), r.rate()));
             default -> Component.translatable("jei.exora.field." + step.id);
         };
+        if (step.id.equals("gas_engine")) g.drawString(font, "160 FE/t", 110, 12, 0xff85432a, false);
         if (step.id.equals("engine")) g.drawString(font, "80 FE/t", 110, 12, 0xff85432a, false);
         int top = 32;
         for (var line : font.split(label, 160)) {

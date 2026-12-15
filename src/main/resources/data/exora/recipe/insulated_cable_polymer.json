@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "exora:polymer"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "id": "exora:insulated_cable",
+    "count": 8
+  }
+}

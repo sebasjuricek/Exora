@@ -7,7 +7,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exora:heater_box",
-      "text": "Fit at the front right of a Field Still. Insert charcoal from the front or in Heat. Each order spends one on its first paid tick."
+      "text": "Fit at the front right of a Field Still. Insert charcoal from the front or in Heat. One charcoal pays for one heat. See The Gas House for Industrial Gas."
     },
     {
       "type": "patchouli:spotlight",

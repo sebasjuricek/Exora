@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Implemented [Mechanized B3 · Gas House](docs/GAS_HOUSE.md). Added the Separator, Gas Dresser, Gas Engine, Blend Drum, Materials Processor, gas and settled-oil options for existing stills, five fluid grades, Header Pipe, Storage Silo, molded fittings and Isolation Pads. Added guide entries, JEI orders, section plans, animated machinery and first-seals regression tests.
 - Implemented [Mechanized B2 · Gathering lines](docs/GATHERING_LINES.md). Added five Grease Mill jobs, Journal Bearings, Bitumen Lines and Bales, Asphalt, Transfer Stations, three valves, Line Crossings, Flow Meters and Tank Switches. Sending Storage Tanks can split long runs for free. Fixed cached pipe routes continuing across a chunk that had lost server access. Added in-game instructions, original models, operating panels and recovery tests. Back up existing worlds and update both sides together.
 
 - Implemented [Mechanized B1 · First oil](docs/FIRST_OIL.md). Survey paired oil pockets in existing chunks, sample and smelt Bauxite, and assemble a Pumpjack and charcoal Field Still on earlier power. Transfer three grades with cans, lines and tanks. Supply up to 80 FE/t from Field Oil. Added original machinery, service panels, sealed recovery, JEI and guide entries, and dedicated tests. Use matching builds and back up a world before upgrading.

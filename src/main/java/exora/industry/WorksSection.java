@@ -47,9 +47,66 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         HOOD(1, 1, 0),
         RISER(-1, 1, 1),
         CAP(0, 1, 1),
-        RETURN(1, 1, 1);
+        RETURN(1, 1, 1),
+        SEPARATOR_IN(FieldBlock.Kind.SEPARATOR, -1, 0, 0),
+        SEPARATOR_200(FieldBlock.Kind.SEPARATOR, 1, 0, 0),
+        SEPARATOR_A(FieldBlock.Kind.SEPARATOR, -1, 0, 1),
+        SEPARATOR_101(FieldBlock.Kind.SEPARATOR, 0, 0, 1),
+        SEPARATOR_B(FieldBlock.Kind.SEPARATOR, 1, 0, 1),
+        SEPARATOR_110(FieldBlock.Kind.SEPARATOR, 0, 1, 0),
+        SEPARATOR_210(FieldBlock.Kind.SEPARATOR, 1, 1, 0),
+        SEPARATOR_111(FieldBlock.Kind.SEPARATOR, 0, 1, 1),
+        SEPARATOR_211(FieldBlock.Kind.SEPARATOR, 1, 1, 1),
+        DRESSER_IN(FieldBlock.Kind.DRESSER, -1, 0, 0),
+        DRESSER_A(FieldBlock.Kind.DRESSER, -1, 0, 1),
+        DRESSER_B(FieldBlock.Kind.DRESSER, 0, 0, 1),
+        DRESSER_010(FieldBlock.Kind.DRESSER, -1, 1, 0),
+        DRESSER_110(FieldBlock.Kind.DRESSER, 0, 1, 0),
+        DRESSER_011(FieldBlock.Kind.DRESSER, -1, 1, 1),
+        DRESSER_111(FieldBlock.Kind.DRESSER, 0, 1, 1),
+        DRESSER_120(FieldBlock.Kind.DRESSER, 0, 2, 0),
+        DRESSER_121(FieldBlock.Kind.DRESSER, 0, 2, 1),
+        GAS_ENGINE_IN(FieldBlock.Kind.GAS_ENGINE, -1, 0, 0),
+        GAS_ENGINE_E(FieldBlock.Kind.GAS_ENGINE, 1, 0, 0),
+        GAS_ENGINE_010(FieldBlock.Kind.GAS_ENGINE, -1, 1, 0),
+        GAS_ENGINE_110(FieldBlock.Kind.GAS_ENGINE, 0, 1, 0),
+        GAS_ENGINE_210(FieldBlock.Kind.GAS_ENGINE, 1, 1, 0),
+        SILO_IN(FieldBlock.Kind.SILO, -1, 0, 0),
+        SILO_200(FieldBlock.Kind.SILO, 1, 0, 0),
+        SILO_001(FieldBlock.Kind.SILO, -1, 0, 1),
+        SILO_101(FieldBlock.Kind.SILO, 0, 0, 1),
+        SILO_201(FieldBlock.Kind.SILO, 1, 0, 1),
+        SILO_002(FieldBlock.Kind.SILO, -1, 0, 2),
+        SILO_A(FieldBlock.Kind.SILO, 0, 0, 2),
+        SILO_202(FieldBlock.Kind.SILO, 1, 0, 2),
+        SILO_010(FieldBlock.Kind.SILO, -1, 1, 0),
+        SILO_110(FieldBlock.Kind.SILO, 0, 1, 0),
+        SILO_210(FieldBlock.Kind.SILO, 1, 1, 0),
+        SILO_011(FieldBlock.Kind.SILO, -1, 1, 1),
+        SILO_111(FieldBlock.Kind.SILO, 0, 1, 1),
+        SILO_211(FieldBlock.Kind.SILO, 1, 1, 1),
+        SILO_012(FieldBlock.Kind.SILO, -1, 1, 2),
+        SILO_112(FieldBlock.Kind.SILO, 0, 1, 2),
+        SILO_212(FieldBlock.Kind.SILO, 1, 1, 2),
+        SILO_020(FieldBlock.Kind.SILO, -1, 2, 0),
+        SILO_120(FieldBlock.Kind.SILO, 0, 2, 0),
+        SILO_220(FieldBlock.Kind.SILO, 1, 2, 0),
+        SILO_021(FieldBlock.Kind.SILO, -1, 2, 1),
+        SILO_121(FieldBlock.Kind.SILO, 0, 2, 1),
+        SILO_221(FieldBlock.Kind.SILO, 1, 2, 1),
+        SILO_022(FieldBlock.Kind.SILO, -1, 2, 2),
+        SILO_122(FieldBlock.Kind.SILO, 0, 2, 2),
+        SILO_222(FieldBlock.Kind.SILO, 1, 2, 2),
+        SILO_130(FieldBlock.Kind.SILO, 0, 3, 0),
+        SILO_031(FieldBlock.Kind.SILO, -1, 3, 1),
+        SILO_131(FieldBlock.Kind.SILO, 0, 3, 1),
+        SILO_231(FieldBlock.Kind.SILO, 1, 3, 1),
+        SILO_132(FieldBlock.Kind.SILO, 0, 3, 2);
         public final int x, y, z;
-        Role(int x, int y, int z) {
+        private final FieldBlock.Kind structure;
+        Role(int x, int y, int z) { this(null, x, y, z); }
+        Role(FieldBlock.Kind structure, int x, int y, int z) {
+            this.structure = structure;
             this.x = x;
             this.y = y;
             this.z = z;
@@ -62,18 +119,30 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
             return origin.relative(f.getCounterClockWise(), x * sign).above(y * sign).relative(f, -z * sign);
         }
         public boolean pump() { return ordinal() > 0 && ordinal() < IN.ordinal(); }
+        public boolean belongs(FieldBlock.Kind kind) {
+            return structure != null
+                    ? kind == structure
+                    : this != FREE && (pump() ? kind == FieldBlock.Kind.PUMP : kind == FieldBlock.Kind.STILL);
+        }
+        public boolean inlet() {
+            return this == IN || this == HEAT || this == SEPARATOR_IN || this == DRESSER_IN || this == GAS_ENGINE_IN
+                    || this == SILO_IN;
+        }
+        boolean variable() { return this == IN || this == SILO_IN || this == SILO_A; }
         public Direction side(Direction f) {
             return switch (this) {
                 case OUT -> f.getClockWise();
-                case A, B -> f.getOpposite();
+                case HEAT -> f.getCounterClockWise();
+                case A, B, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
                 default -> f;
             };
         }
         public int tank() {
             return switch (this) {
-                case OUT, IN -> 0;
-                case A -> 1;
-                case B -> 2;
+                case OUT, IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
+                case A, SEPARATOR_A, DRESSER_A -> 1;
+                case B, SEPARATOR_B, DRESSER_B -> 2;
+                case HEAT -> 3;
                 default -> -1;
             };
         }
@@ -85,7 +154,8 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
     public static final EnumProperty<Role> ROLE = EnumProperty.create("role", Role.class);
     WorksSection(Properties p) {
         super(p);
-        registerDefaultState(defaultBlockState().setValue(ROLE, Role.FREE));
+        registerDefaultState(
+                defaultBlockState().setValue(ROLE, Role.FREE).setValue(FieldBlock.MEDIUM, Petroleum.CRUDE));
     }
     @Override
     protected MapCodec<WorksSection> codec() {
@@ -93,7 +163,7 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
     }
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING, ROLE);
+        b.add(FACING, ROLE, FieldBlock.MEDIUM);
     }
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext c) {
@@ -123,10 +193,19 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
     @Override
     public Connection connection(BlockState s, Direction face, Fluid fluid) {
         Role role = s.getValue(ROLE);
-        if (role.tank() < 0 || role.side(s.getValue(FACING)) != face
-                || Petroleum.values()[role.tank()].fluid() != fluid)
-            return Connection.NONE;
-        return role == Role.IN ? Connection.INPUT : Connection.OUTPUT;
+        if (role.tank() < 0 || role.side(s.getValue(FACING)) != face) return Connection.NONE;
+        Petroleum oil = switch (role) {
+            case HEAT, DRESSER_A, GAS_ENGINE_IN -> Petroleum.GAS;
+            case SEPARATOR_A -> Petroleum.SETTLED;
+            case SEPARATOR_B, DRESSER_IN -> Petroleum.WET;
+            case DRESSER_B -> Petroleum.CONDENSATE;
+            case A -> Petroleum.FIELD;
+            case B -> Petroleum.BOTTOMS;
+            case IN, SILO_IN, SILO_A -> s.getValue(FieldBlock.MEDIUM);
+            default -> Petroleum.CRUDE;
+        };
+        if (oil.fluid() != fluid) return Connection.NONE;
+        return role.inlet() ? Connection.INPUT : Connection.OUTPUT;
     }
     @Override
     protected ItemInteractionResult useItemOn(ItemStack item, BlockState s, Level l, BlockPos pos, Player player,

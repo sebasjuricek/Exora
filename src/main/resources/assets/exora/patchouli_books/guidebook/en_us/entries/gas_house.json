@@ -1,0 +1,48 @@
+{
+  "category": "exora:mechanized",
+  "name": "The Gas House",
+  "icon": "exora:separator",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:separator",
+      "text": "Leave space behind the still. At the Assembly Bench spend two Journal Bearings, a Drivetrain Assembly, a Steel Frame and a Control Assembly. Each new machine costs 2,880 FE at the bench."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Split the barrel",
+      "text": "Face the controller. Place one Works Section on either side, three behind and four above the middle and right columns. Feed FE below C and 1,000 mB Crude Oil at front left. At 32 FE/t for 80 ticks the rear delivers 800 Settled Oil on A and 200 Wet Gas on B. A full receiver blocks both."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:gas_dresser",
+      "text": "Fit one Journal Bearing, one Electric Motor, two Ceramic Insulators and a Control Assembly. Surround the front-right controller with a two by two base, a full second layer and two sections on top at right."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Save both cuts",
+      "text": "Run Wet Gas to the front left and FE below C. At 24 FE/t for 60 ticks, 200 Wet Gas gives 150 Industrial Gas on rear A and 50 Condensate on B. A Service Can holds gas too. Divert the first 25 to the heater before starting the engine."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:field_still",
+      "text": "Drain 01 while held. Select Settled and Gas. Supply 800 mB Settled Oil. H takes Industrial Gas from the right or via Feed H. At 24 FE/t for 200 ticks, collect 400 Field Oil and 400 Still Bottoms."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "One heat at a time",
+      "text": "Choose charcoal, gas or gas first before starting. Gas first spends one charcoal if H holds less than 25 mB. A paid heat stays paid on restart. Hold and cancel to recover feed in a can. Spent heat and FE stay spent. Crude and charcoal still work."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:gas_engine",
+      "text": "Use two Journal Bearings, a Drivetrain Assembly, a Control Assembly and three Wound Coils. Mill another 200 Bottoms for the grease if needed. Fit a section either side and three across the top."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Credit on demand",
+      "text": "Feed only Industrial Gas at front left. Draw up to 160 FE/t at front right E. Each mB buys 160 FE by default. The unused credit stays in the engine. The remaining 125 mB buys 20,000 FE. A signal stops export unless you choose Call, which requires one."
+    }
+  ]
+}

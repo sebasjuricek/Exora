@@ -27,7 +27,10 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                      "counter", "alarm_bolt", "alarm_burner", "alarm_out_a", "alarm_out_b", "alarm_inlet",
                      "alarm_field_oil", "brace", "live", "dark", "fault", "stopped", "token", "catch", "shutter",
                      "roller", "flap", "ram", "check_disc", "needle", "selector", "stop_wheel", "crude_oil_plate",
-                     "field_oil_plate", "still_bottoms_plate", "bitumen_plate")) {
+                     "field_oil_plate", "still_bottoms_plate", "bitumen_plate", "settled_oil_plate", "wet_gas_plate",
+                     "industrial_gas_plate", "condensate_plate", "petrochemical_feedstock_plate", "eccentric", "vane",
+                     "rod_cap", "rocker", "paddles", "platen", "hard_die", "soft_die", "sheet_tray", "fold_tray",
+                     "full_a", "full_b", "index")) {
             var part = ModelResourceLocation.standalone(
                     ResourceLocation.fromNamespaceAndPath("exora", "block/field/" + name));
             PARTS.put(name, part);
@@ -41,7 +44,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
 
     @Override
     public AABB getRenderBoundingBox(FieldUnit u) {
-        return new AABB(u.getBlockPos()).inflate(2.1, 2.1, 2.1);
+        return new AABB(u.getBlockPos()).inflate(2.1, u.kind == FieldBlock.Kind.SILO ? 3.1 : 2.1, 2.1);
     }
     @Override
     public void render(FieldUnit u, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -58,9 +61,9 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case RUN -> "live";
             case HELD, ISOLATED -> "stopped";
             case NO_FE -> "alarm_bolt";
-            case NO_FUEL -> "alarm_field_oil";
-            case NO_CRUDE -> "alarm_inlet";
-            case NO_HEAT -> "alarm_burner";
+            case NO_FUEL -> u.kind == FieldBlock.Kind.GAS_ENGINE ? "alarm_inlet" : "alarm_field_oil";
+            case NO_CRUDE, NEED_FEED, NEED_SECOND -> "alarm_inlet";
+            case NO_HEAT, NEED_GAS -> "alarm_burner";
             case FULL_A, FULL -> "alarm_out_a";
             case FULL_B -> "alarm_out_b";
             case IDLE -> "dark";
@@ -68,6 +71,9 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
         };
         if (u.kind.gathering()) {
             if (u.assembled()) rig.gathering(phase, partial, animate);
+        } else if (u.kind.process() || u.kind == FieldBlock.Kind.GAS_ENGINE || u.kind == FieldBlock.Kind.SILO) {
+            if (u.assembled()) rig.gas(phase, partial, animate);
+            if (u.kind != FieldBlock.Kind.PROCESSOR && u.kind != FieldBlock.Kind.DRUM) rig.part(lamp, 0, 0, -.3);
         } else if (u.kind != FieldBlock.Kind.TANK)
             rig.part(lamp, 0, 0, -.15);
         if (u.assembled()) switch (u.kind) {
@@ -124,6 +130,51 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                 case SWITCH -> part(unit.status() == FieldUnit.State.CALL ? "live" : "dark", -2.5, -4.3, 5.4);
                 default -> {
                 }
+            }
+        }
+
+        void gas(float phase, float partial, boolean animate) {
+            double p = Math.clamp(phase / 1000., 0, 1);
+            double release = animate ? Math.clamp(1 - unit.settlementAge(partial) / 8, 0, 1) : 0;
+            int stock = unit.stock();
+            switch (unit.kind) {
+                case SEPARATOR -> turn("eccentric", -4, 20, .45, p * 4 * Math.PI, 1, 1, 1);
+                case DRESSER -> {
+                    double tap = Math.sin(Math.PI * release);
+                    turn("vane", 8, 18, 1.3, 1.05 * tap, 1, 1, 1);
+                    turn("vane", 24, 18, 1.3, -1.05 * tap, 1, 1, 1);
+                }
+                case GAS_ENGINE -> {
+                    double stroke = Math.sin(phase * Math.PI / 800) * 2;
+                    part("rod_cap", -10, 17 - stroke, 0);
+                    part("rod_cap", 10, 17 + stroke, 0);
+                    turn("rocker", 8, 26, 0, Math.atan2(stroke, 10), 1, 1, 1);
+                    part("index", 20, 8.5 + stock * .19, .35);
+                }
+                case DRUM -> {
+                    pose.pushPose();
+                    pose.translate(.5, .87, .7);
+                    pose.mulPose(Axis.XP.rotationDegrees(14));
+                    pose.mulPose(Axis.YP.rotation((float) (p * Math.PI * 2)));
+                    pose.mulPose(Axis.XP.rotationDegrees(90));
+                    part("paddles", -8, -8, -.8);
+                    pose.popPose();
+                }
+                case PROCESSOR -> {
+                    double travel = Math.sin(Math.PI * Math.min(1, p / .86));
+                    part("platen", 0, -1.94 * travel * travel, 0);
+                    part((stock & 2) != 0 ? "soft_die" : "hard_die", 0, 0, 0);
+                    if ((stock & 1) != 0)
+                        part((stock & 4) != 0 ? "fold_tray" : "sheet_tray", 0, 0, 1.85 * release - .25);
+                }
+                case SILO -> part("index", 0, stock * 2.25, -.6);
+                default -> {
+                }
+            }
+            if (unit.kind == FieldBlock.Kind.DRESSER || unit.kind == FieldBlock.Kind.SEPARATOR) {
+                if (unit.status() == FieldUnit.State.FULL_A) part("full_a", 16, 5, -2);
+                if (unit.status() == FieldUnit.State.FULL_B)
+                    part("full_b", unit.kind == FieldBlock.Kind.DRESSER ? 0 : -16, 5, -2);
             }
         }
 

@@ -9,7 +9,8 @@
     "steel": "exora:block/foundry/steel",
     "brick": "exora:block/foundry/brick",
     "burner": "exora:block/field/burner",
-    "oxide": "exora:block/foundry/oxide"
+    "oxide": "exora:block/foundry/oxide",
+    "industrial_gas": "exora:block/field/industrial_gas"
   },
   "elements": [
     {"from":[0,0,1],"to":[16,2,15],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"down":{"texture":"#rim"},"up":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}},
@@ -21,10 +22,11 @@
     {"from":[13,2,13],"to":[15,3,15],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"south":{"texture":"#steel"}}},
     {"from":[1,2,1],"to":[3,3,3],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"}}},
     {"from":[1,2,13],"to":[3,3,15],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"south":{"texture":"#steel"}}},
-    {"from":[0,5,2],"to":[15.96,14.96,16],"faces":{"west":{"texture":"#brick"},"east":{"texture":"#brick"},"down":{"texture":"#brick"},"north":{"texture":"#brick"},"south":{"texture":"#brick"}}},
+    {"from":[0.04,5,2],"to":[15.96,14.96,16],"faces":{"west":{"texture":"#brick"},"east":{"texture":"#brick"},"down":{"texture":"#brick"},"north":{"texture":"#brick"},"south":{"texture":"#brick"}}},
     {"from":[0,15,2],"to":[16,16,16],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
     {"from":[14,4,1],"to":[16,15,3],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
     {"from":[3,4,0.02],"to":[13,14,2.98],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"down":{"texture":"#rim"},"north":{"texture":"#burner","uv":[0,0,16,16]},"south":{"texture":"#rim"}}},
-    {"from":[2,13,0],"to":[14,15,3],"faces":{"west":{"texture":"#oxide"},"east":{"texture":"#oxide"},"down":{"texture":"#oxide"},"up":{"texture":"#oxide"},"north":{"texture":"#oxide"}}}
+    {"from":[2,13,0],"to":[14,15,3],"faces":{"west":{"texture":"#oxide"},"east":{"texture":"#oxide"},"down":{"texture":"#oxide"},"up":{"texture":"#oxide"},"north":{"texture":"#oxide"}}},
+    {"from":[0,4,4],"to":[4,12,12],"faces":{"west":{"texture":"#industrial_gas","uv":[0,0,16,16]},"east":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}}
   ]
 }

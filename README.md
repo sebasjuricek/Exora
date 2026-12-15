@@ -24,6 +24,8 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Mechanized B2 · Gathering lines.** Turn Still Bottoms into Journal Bearings and Asphalt. [Span a valley](docs/GATHERING_LINES.md) with a sending tank or a powered Transfer Station. Read actual flow, close a branch and collect the trapped stock.
 
+**Mechanized B3 · Gas House.** [Separate and dress one barrel](docs/GAS_HOUSE.md). Keep enough gas to fire the still, turn the surplus into electricity and blend the condensate into stock for Polymer or Synthetic Rubber.
+
 **Design previews.** Later phases of Age III propose [a larger petroleum and power district](docs/ages/03-mechanized.md#b--petroleum-and-industrial-power), car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Development

@@ -1,6 +1,6 @@
 # Age III · Mechanized and Applied Technology
 
-**Phase A, [B1](../FIRST_OIL.md) and [B2](../GATHERING_LINES.md) are implemented.** B3–B6 and Phases C–E remain proposed. Age III changes the player’s scale of work: build one steel shop, tap a permanent oil site, then use the output to make cars, supply machines from one terminal, and send a robot out for materials. The physical requirements below define access. Any part can be supplied by another player or made earlier if the station and ingredients are available.
+**Phase A, [B1](../FIRST_OIL.md), [B2](../GATHERING_LINES.md) and [B3](../GAS_HOUSE.md) are implemented.** B4–B6 and Phases C–E remain proposed. Age III changes the player’s scale of work: build one steel shop, tap a permanent oil site, then use the output to make cars, supply machines from one terminal, and send a robot out for materials. The physical requirements below define access. Any part can be supplied by another player or made earlier if the station and ingredients are available.
 
 | Phase | First useful result | What lets it start |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ A power cut, redstone hold, full tray or broken structure preserves progress. Cl
 
 ## B · Petroleum and Industrial Power
 
-**[First oil](../FIRST_OIL.md) and [Gathering lines](../GATHERING_LINES.md) are playable.** The remaining four builds are proposals. Start with a walking beam in a clearing. End with a field on either side of a valley, two lines meeting at a tank farm, a tower with a service gallery and a power hall that keeps running when the road depot fills. The satisfying change is what the player can leave running when they walk away to work elsewhere in the loaded yard.
+**[First oil](../FIRST_OIL.md), [Gathering lines](../GATHERING_LINES.md) and [Gas House](../GAS_HOUSE.md) are playable.** The remaining three builds are proposals. Start with a walking beam in a clearing. End with a field on either side of a valley, two lines meeting at a tank farm, a tower with a service gallery and a power hall that keeps running when the road depot fills. The satisfying change is what the player can leave running when they walk away to work elsewhere in the loaded yard.
 
 This replaces the [preparation study's](../PRE_PHASE_B_REVIEW.md) direct four-product batch and interchangeable generator. **Petroleum Refinery** now names the connected works. Its central Fractionating Tower takes prepared oil and still needs other machines to make road fuel or gas. The first still, grease works and small engines have permanent jobs. Preserve [EX-003, 004 and 012–016](../DECISIONS.md), including earlier power, persistent regional resources, physical progression, Level II and a common base for aerospace. Neither reaching a stage nor building a showcase plant grants permission.
 

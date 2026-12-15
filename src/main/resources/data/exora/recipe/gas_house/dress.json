@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "dress",
+  "ports": [
+    {
+      "grade": "wet_gas",
+      "delta": -200
+    },
+    {
+      "grade": "industrial_gas",
+      "delta": 150
+    },
+    {
+      "grade": "condensate",
+      "delta": 50
+    }
+  ],
+  "energy": 1440,
+  "rate": 24
+}

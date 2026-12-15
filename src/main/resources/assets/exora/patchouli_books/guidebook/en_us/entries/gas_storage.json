@@ -1,0 +1,28 @@
+{
+  "category": "exora:mechanized",
+  "name": "Headers and reserves",
+  "icon": "exora:storage_silo",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:header_pipe",
+      "text": "At the bench fit two Seal Rings and one Iron Pressed Plate to 16 Line Pipe blanks for 1,920 FE. Cut the 16 Header blanks to grade. The cutter also strips a dry pipe back to its own blank."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Share the flow",
+      "text": "A Header node shares 64 mB/t. An ordinary Line node still shares 32. Count both towards 128 per connected span. Keep a break tank in long runs. A Priority Valve with the heater first and a 25 mB floor can protect another heat."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:storage_silo",
+      "text": "Combine two Steel Frames, two Seal Rings, glass and a Control Assembly. Start a three by three base with C at front center. Stack two full layers and cap with a cross. Use 31 Works Sections."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Leave a reserve",
+      "text": "Select grade while empty. Fill at front left. Rear center drains. Store 128,000 mB with 128 mB/t ports. Send keeps zero, a quarter, half or three quarters. Manual withdrawals can reach below that floor. Use a Tank Switch against C for a quarter call and three-quarter reset."
+    }
+  ]
+}

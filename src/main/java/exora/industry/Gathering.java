@@ -26,7 +26,7 @@ final class Gathering {
     private final History meter;
     private boolean latched, connected, pulling, stalled;
     private int floorIndex, delivered;
-    private int observed;
+    private int observed, observedCapacity;
     private long lastFlow = -100;
     private FluidRoutes.Inspection route;
     private long inspectTick = Long.MIN_VALUE;
@@ -154,15 +154,17 @@ final class Gathering {
             boolean previous = call();
             var pos = u.getBlockPos().relative(u.plan.facing.getOpposite());
             connected = false;
-            observed = 0;
+            observed = observedCapacity = 0;
             if (LoadedBlocks.loadedState(l, pos) != null && l.getBlockEntity(pos) instanceof FieldUnit tank
-                    && tank.kind == Kind.TANK && tank.usable()) {
+                    && tank.kind.storage() && tank.usable()) {
                 observed = tank.tanks[0].amount();
                 connected = true;
                 boolean old = latched;
-                if (observed <= 4000)
+                observedCapacity = FieldUnit.capacity(tank.kind, 0);
+                int quarter = observedCapacity / 4;
+                if (observed <= quarter)
                     latched = true;
-                else if (observed >= 12000)
+                else if (observed >= 3 * quarter)
                     latched = false;
                 if (old != latched) u.dirty();
             }
@@ -340,6 +342,7 @@ final class Gathering {
                                               : delivered;
         if (i == 29) return u.medium(active()).ordinal();
         if (i == 30) return u.tanks[active()].lastSecond();
+        if (i == 31 && u.kind == Kind.SWITCH) return observedCapacity;
         if (i == 31) return u.tanks.length > 1 ? u.tanks[1].lastSecond() : 0;
         if (meter != null) {
             if (i == 32) return meter.total(u.now(), 20);

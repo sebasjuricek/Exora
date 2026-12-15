@@ -1,6 +1,8 @@
 package exora.industry;
 
 import com.mojang.serialization.*;
+import exora.materials.Petroleum;
+import net.minecraft.util.StringRepresentable;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -9,8 +11,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-/** B1 has exactly one raw order. Port identities are fixed by the layout and validated on reload. */
-public record StillRecipe(int crude, int field, int bottoms, int energy, int rate) implements Recipe<RecipeInput> {
+/** Keep the original crude_oil amount field readable for B1 paid orders. */
+public record StillRecipe(int crude, int field, int bottoms, int energy, int rate, Petroleum input)
+        implements Recipe<RecipeInput> {
+    public StillRecipe(int crude, int field, int bottoms, int energy, int rate) {
+        this(crude, field, bottoms, energy, rate, Petroleum.CRUDE);
+    }
     public static final MapCodec<StillRecipe> CODEC =
             RecordCodecBuilder
                     .<StillRecipe>mapCodec(i
@@ -22,14 +28,18 @@ public record StillRecipe(int crude, int field, int bottoms, int energy, int rat
                                         Codec.intRange(1, Integer.MAX_VALUE)
                                                 .fieldOf("energy")
                                                 .forGetter(StillRecipe::energy),
-                                        Codec.intRange(1, 24).fieldOf("rate").forGetter(StillRecipe::rate))
+                                        Codec.intRange(1, 24).fieldOf("rate").forGetter(StillRecipe::rate),
+                                        StringRepresentable.fromEnum(Petroleum::values)
+                                                .optionalFieldOf("input", Petroleum.CRUDE)
+                                                .forGetter(StillRecipe::input))
                                     .apply(i, StillRecipe::new))
                     .validate(r
-                            -> r.field + r.bottoms == r.crude
+                            -> (r.input == Petroleum.CRUDE || r.input == Petroleum.SETTLED)
+                                            && r.field + r.bottoms == r.crude
                                     ? DataResult.success(r)
                                     : DataResult.error(()
-                                                               -> "Raw still: A Field Oil + B Still Bottoms must equal "
-                                                      + "01 Crude Oil"));
+                                                               -> "Still outlets must balance "
+                                                      + "01 Crude Oil or Settled Oil"));
     public static final class Serializer implements RecipeSerializer<StillRecipe> {
         @Override
         public MapCodec<StillRecipe> codec() {

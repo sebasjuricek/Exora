@@ -1,0 +1,48 @@
+{
+  "category": "exora:mechanized",
+  "name": "First seals",
+  "icon": "exora:materials_processor",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:blend_drum",
+      "text": "At the bench combine a Journal Bearing, a Steel Frame, an Electric Motor and a Control Assembly. Supply FE below. Deposit 50 mB Condensate at left 01 and 50 mB Field Oil at right 02."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two returns",
+      "text": "After 40 ticks at 32 FE/t take 100 mB Petrochemical Feedstock from the back. A stall keeps both reservations. To cancel, hold first. Use Recover for Condensate and Recover 02 for Field Oil, with separate empty cans."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:materials_processor",
+      "text": "Combine a Steel Frame, a Basic Circuit, an Electric Motor and two Iron Pressed Plates. Connect FE below, feedstock at left and a hopper at the back. Choose the die before paying."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Choose the die",
+      "text": "100 mB feedstock and 640 FE at 16 FE/t make two Polymer with Rigid or two Synthetic Rubber with Resilient. Clear the tray between products. Two barrels through the Gas House let you run one order of each. Each barrel leaves 350 Field Oil and 400 Bottoms before further use."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:seal_ring",
+      "text": "Use rings on a silo or upgrade pipe blanks."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:lined_case",
+      "text": "Set the rigid sheets into a pair of formed housings."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:insulated_cable_polymer",
+      "text": "Keep the paper route or insulate with Polymer."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:isolation_pad",
+      "text": "Place against an engine controller for quieter strokes at the same output."
+    }
+  ]
+}

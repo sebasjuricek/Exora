@@ -5,6 +5,6 @@
     "bitumen": "exora:block/field/bitumen"
   },
   "elements": [
-    {"from":[5,5,5],"to":[11,11,11],"faces":{"west":{"texture":"#bitumen","uv":[0,0,16,16]},"east":{"texture":"#bitumen","uv":[0,0,16,16]},"down":{"texture":"#bitumen","uv":[0,0,16,16]},"up":{"texture":"#bitumen","uv":[0,0,16,16]},"north":{"texture":"#bitumen","uv":[0,0,16,16]},"south":{"texture":"#bitumen","uv":[0,0,16,16]}}}
+    {"from":[5.0,5.0,5.0],"to":[11.0,11.0,11.0],"faces":{"west":{"texture":"#bitumen","uv":[0,0,16,16]},"east":{"texture":"#bitumen","uv":[0,0,16,16]},"down":{"texture":"#bitumen","uv":[0,0,16,16]},"up":{"texture":"#bitumen","uv":[0,0,16,16]},"north":{"texture":"#bitumen","uv":[0,0,16,16]},"south":{"texture":"#bitumen","uv":[0,0,16,16]}}}
   ]
 }

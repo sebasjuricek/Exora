@@ -1,30 +1,37 @@
 package exora.energy;
 
 import java.util.function.BooleanSupplier;
+import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 import java.util.function.LongSupplier;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 
-/** The only FE writer for a Field Engine, shared by cable dispatch and capability pulls. */
+/** The only FE writer for a field generator, shared by cable dispatch and capability pulls. */
 public final class FieldPower implements IEnergyStorage {
     public static final int RATE = 80;
+    private final int rate;
     private final MachineTank fuel;
     private final LongSupplier clock;
     private final BooleanSupplier enabled;
     private final IntSupplier value;
-    private final Runnable changed;
+    private final IntConsumer onDelivery;
     private long tick = Long.MIN_VALUE;
     private int spent, credit, phase;
     private boolean offering;
 
     public FieldPower(
             MachineTank fuel, LongSupplier clock, BooleanSupplier enabled, IntSupplier value, Runnable changed) {
+        this(fuel, clock, enabled, value, before -> changed.run(), RATE);
+    }
+    public FieldPower(MachineTank fuel, LongSupplier clock, BooleanSupplier enabled, IntSupplier value,
+            IntConsumer onDelivery, int rate) {
+        this.rate = rate;
         this.fuel = fuel;
         this.clock = clock;
         this.enabled = enabled;
         this.value = value;
-        this.changed = changed;
+        this.onDelivery = onDelivery;
     }
 
     public int credit() { return credit; }
@@ -34,6 +41,8 @@ public final class FieldPower implements IEnergyStorage {
         this.phase = phase;
     }
     public int delivered() { return tick == clock.getAsLong() ? spent : 0; }
+    // A late capability pull can follow source dispatch. Keep its reading for the next panel sample only.
+    public int recentOutput() { return tick >= clock.getAsLong() - 1 ? spent : 0; }
     public boolean busy() { return offering; }
 
     @Override
@@ -60,14 +69,14 @@ public final class FieldPower implements IEnergyStorage {
     @Override
     public int extractEnergy(int max, boolean simulate) {
         if (offering || max <= 0 || !enabled.getAsBoolean()) return 0;
-        int amount = Math.min(Math.min(max, RATE - delivered()), getEnergyStored());
+        int amount = Math.min(Math.min(max, rate - delivered()), getEnergyStored());
         if (!simulate && amount > 0) pay(amount);
         return amount;
     }
 
     public void send(IEnergyStorage target) {
         if (target == null || !target.canReceive()) return;
-        int bound = extractEnergy(RATE, true);
+        int bound = extractEnergy(rate, true);
         if (bound == 0) return;
         offering = true;
         try {
@@ -92,7 +101,8 @@ public final class FieldPower implements IEnergyStorage {
         credit += debit * price - amount;
         spent = delivered() + amount;
         tick = clock.getAsLong();
+        int before = phase;
         phase = (phase + amount) % 1600;
-        changed.run();
+        onDelivery.accept(before);
     }
 }

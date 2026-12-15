@@ -1,6 +1,6 @@
 # Age III B · Petroleum works inventory
 
-**[First oil](../FIRST_OIL.md) and [Gathering lines](../GATHERING_LINES.md) are implemented.** Crude Oil, Field Oil, Still Bottoms and Bitumen are available. The other grades, gas fittings, optional building kits and builds 3–6 are proposals. [Age III inventory](03-mechanized.md) · [Build sequence](../ages/03-mechanized.md#six-builds-in-survival) · [Fluid recipes and products](../systems/fuel.md#order-sheet) · [Art direction](../systems/visual-language.md#the-petroleum-works)
+**[First oil](../FIRST_OIL.md), [Gathering lines](../GATHERING_LINES.md) and [Gas House](../GAS_HOUSE.md) are implemented.** B3 adds Settled Oil, Wet Gas, Industrial Gas, Condensate and Petrochemical Feedstock. All nine grades support both pipe tiers. Optional building kits and builds 4–6 remain proposals. [Age III inventory](03-mechanized.md) · [Build sequence](../ages/03-mechanized.md#six-builds-in-survival) · [Fluid recipes and products](../systems/fuel.md#order-sheet) · [Art direction](../systems/visual-language.md#the-petroleum-works)
 
 ## Fabrication stock
 
@@ -39,8 +39,8 @@ Each line makes a single block at the Assembly Bench for **2,880 FE** unless mar
 | 3 Separator | 2 Journal Bearings, drive, frame, control | Inspect Crude Oil in, A Settled Oil, B Wet Gas. One or repeat. |
 | 3 Gas Dresser | Journal Bearing, motor, 2 Ceramic Insulators, control | Wet Gas in, A Industrial Gas, B Condensate. Check both catches at the gauge. |
 | 3 Gas Engine | 2 Journal Bearings, drive, control, 3 Wound Coils | Industrial Gas only. Isolate at the wheel. |
-| 3 Blend Drum | Journal Bearing, frame, motor, control | Select blend. 01 Condensate or Naphtha, 02 Field Oil, A selected product. View Bulk Head socket. |
-| 3 Materials Processor | frame, circuit, motor, 2 plates | Select mold or liner, use top stock tray and rear collection. Feedstock or Naphtha in. |
+| 3 Blend Drum | Journal Bearing, frame, motor, control | 01 Condensate, 02 Field Oil, A Feedstock. Naphtha orders and the Bulk Head socket come later. |
+| 3 Materials Processor | frame, circuit, motor, 2 plates | Select a mold for Feedstock and collect at rear. Liner, stock intake and Naphtha come later. |
 | 4 Fractionating Tower, heavy | 3 frames, 2 Seal Rings, control, 2 Lined Cases | Settled Oil in. Check upper A Naphtha, middle B Field Oil, low D Bottoms and heat port. |
 | 4 Motor Generator | drive, Lined Case, control, 3 Wound Coils | Motor Fuel only. Choose demand or reserve stop to share with the depot. |
 | 4 Fuel Service Port | Seal Ring, Lined Case, circuit, glass | Operator can tray, Motor Fuel inlet, protected future vehicle face. |

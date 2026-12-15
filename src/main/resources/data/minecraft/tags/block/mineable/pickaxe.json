@@ -57,6 +57,27 @@
     "exora:grease_mill",
     "exora:transfer_station",
     "exora:asphalt",
-    "exora:bitumen_line"
+    "exora:bitumen_line",
+    "exora:separator",
+    "exora:gas_dresser",
+    "exora:gas_engine",
+    "exora:blend_drum",
+    "exora:materials_processor",
+    "exora:storage_silo",
+    "exora:isolation_pad",
+    "exora:crude_oil_header",
+    "exora:field_oil_header",
+    "exora:still_bottoms_header",
+    "exora:bitumen_header",
+    "exora:settled_oil_line",
+    "exora:settled_oil_header",
+    "exora:wet_gas_line",
+    "exora:wet_gas_header",
+    "exora:industrial_gas_line",
+    "exora:industrial_gas_header",
+    "exora:condensate_line",
+    "exora:condensate_header",
+    "exora:petrochemical_feedstock_line",
+    "exora:petrochemical_feedstock_header"
   ]
 }

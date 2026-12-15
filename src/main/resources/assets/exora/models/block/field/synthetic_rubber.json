@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "belt": "exora:block/foundry/belt",
+    "rim": "exora:block/foundry/rim",
+    "gun": "exora:block/foundry/gun",
+    "oxide": "exora:block/foundry/oxide"
+  },
+  "elements": [
+    {"from":[1.02,4.02,3.02],"to":[15,7,12.98],"faces":{"west":{"texture":"#belt"},"east":{"texture":"#belt"},"down":{"texture":"#belt"},"up":{"texture":"#belt"},"north":{"texture":"#belt"},"south":{"texture":"#belt"}}},
+    {"from":[3,7,3],"to":[15,9,13],"faces":{"east":{"texture":"#rim"},"up":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}},
+    {"from":[1.06,9,3.06],"to":[13,11,12.94],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[1,6,3],"to":[3,10,13],"faces":{"west":{"texture":"#belt"},"east":{"texture":"#belt"},"north":{"texture":"#belt"},"south":{"texture":"#belt"}}},
+    {"from":[8,4,2],"to":[11,12,14],"faces":{"west":{"texture":"#oxide"},"east":{"texture":"#oxide"},"down":{"texture":"#oxide"},"up":{"texture":"#oxide"},"north":{"texture":"#oxide"},"south":{"texture":"#oxide"}}}
+  ]
+}

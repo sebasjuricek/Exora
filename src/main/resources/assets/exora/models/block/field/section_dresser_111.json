@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "bright": "exora:block/field/bright",
+    "steel": "exora:block/foundry/steel",
+    "alloy": "exora:block/foundry/alloy",
+    "oxide": "exora:block/foundry/oxide"
+  },
+  "elements": [
+    {"from":[1,0,0.02],"to":[15,15.98,3.15],"faces":{"west":{"texture":"#bright"},"east":{"texture":"#bright"},"down":{"texture":"#bright"},"up":{"texture":"#bright"},"north":{"texture":"#bright"},"south":{"texture":"#bright"}}},
+    {"from":[2.26,0.04,3.15],"to":[13.74,16,5.6],"faces":{"west":{"texture":"#bright"},"east":{"texture":"#bright"},"down":{"texture":"#bright"},"up":{"texture":"#bright"},"south":{"texture":"#bright"}}},
+    {"from":[4.22,0.06,5.6],"to":[11.78,16,7.0],"faces":{"west":{"texture":"#bright"},"east":{"texture":"#bright"},"down":{"texture":"#bright"},"up":{"texture":"#bright"},"south":{"texture":"#bright"}}},
+    {"from":[7,0,4],"to":[9,1,10],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[15,5,0.02],"to":[15.98,15.98,1.98],"faces":{"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[9,13,0],"to":[16,16,2],"faces":{"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[15,2,0],"to":[16,5,2],"faces":{"east":{"texture":"#oxide"},"down":{"texture":"#oxide"},"north":{"texture":"#oxide"},"south":{"texture":"#oxide"}}}
+  ]
+}

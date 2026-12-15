@@ -40,13 +40,25 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
         PRIORITY("priority_valve"),
         METER("flow_meter"),
         CROSS("line_crossing"),
-        SWITCH("tank_switch");
+        SWITCH("tank_switch"),
+        SEPARATOR("separator"),
+        DRESSER("gas_dresser"),
+        GAS_ENGINE("gas_engine"),
+        DRUM("blend_drum"),
+        PROCESSOR("materials_processor"),
+        SILO("storage_silo");
+
+        public boolean process() { return this == SEPARATOR || this == DRESSER || this == DRUM || this == PROCESSOR; }
+        public boolean generator() { return this == ENGINE || this == GAS_ENGINE; }
+        public boolean storage() { return this == TANK || this == SILO; }
 
         public boolean inline() {
             return this == STOP || this == CHECK || this == PRIORITY || this == METER || this == CROSS;
         }
         public boolean gathering() { return this == MILL || this == STATION || inline() || this == SWITCH; }
-        public boolean powered() { return this == MILL || this == STATION || this == PUMP || this == STILL; }
+        public boolean powered() {
+            return this == MILL || this == STATION || this == PUMP || this == STILL || process();
+        }
         public final String id;
         Kind(String id) { this.id = id; }
         @Override
@@ -58,6 +70,8 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
                 case MILL -> MachineMenu.Layout.GREASE_MILL;
                 case SWITCH -> MachineMenu.Layout.SWITCH;
                 case STILL -> MachineMenu.Layout.STILL;
+                case PROCESSOR -> MachineMenu.Layout.MOLD;
+                case DRUM, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
                 default -> gathering() ? MachineMenu.Layout.LINE : MachineMenu.Layout.FIELD;
             };
         }
@@ -132,6 +146,7 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
     @Override
     public Connection connection(BlockState s, Direction side, Fluid fluid) {
         var f = s.getValue(FACING);
+        if (kind.process()) return GasProcess.connection(kind, s.getValue(FACING), side, fluid);
         if (kind.gathering()) return Gathering.connection(kind, s, side, fluid);
         if (kind == Kind.ENGINE && side == f.getClockWise() && fluid == Petroleum.FIELD.fluid())
             return Connection.INPUT;
@@ -201,7 +216,7 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
     }
     @Override
     protected boolean hasAnalogOutputSignal(BlockState s) {
-        return kind == Kind.TANK;
+        return kind.storage();
     }
     @Override
     protected int getAnalogOutputSignal(BlockState s, Level level, BlockPos pos) {
