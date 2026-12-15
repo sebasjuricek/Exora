@@ -1,0 +1,34 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:journal_bearing"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:drivetrain_assembly"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:steel_frame"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:control_assembly"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:separator",
+    "count": 1
+  },
+  "energy": 2880
+}

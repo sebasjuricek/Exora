@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exora:header_pipe"
+  },
+  "result": {
+    "id": "exora:still_bottoms_header",
+    "count": 1
+  }
+}

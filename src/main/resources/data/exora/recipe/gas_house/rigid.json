@@ -1,0 +1,12 @@
+{
+  "type": "exora:gas_processing",
+  "order": "rigid",
+  "ports": [
+    {
+      "grade": "petrochemical_feedstock",
+      "delta": -100
+    }
+  ],
+  "energy": 640,
+  "rate": 16
+}

@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "weld": "exora:block/field/weld",
+    "alloy": "exora:block/foundry/alloy"
+  },
+  "elements": [
+    {"from":[3,0,0.02],"to":[15.98,16,1.45],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"north":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[6.78,0,1.45],"to":[15.96,16,8.799999999999999],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[12.66,0,8.8],"to":[15.94,16,13.0],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"north":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[2,5,0],"to":[16,7,1.9],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[5.96,5,1.9],"to":[16.0,7,9.6],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[12.12,5,9.6],"to":[16.0,7,14.0],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"south":{"texture":"#alloy"}}}
+  ]
+}

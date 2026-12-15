@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "blend",
+  "ports": [
+    {
+      "grade": "condensate",
+      "delta": -50
+    },
+    {
+      "grade": "field_oil",
+      "delta": -50
+    },
+    {
+      "grade": "petrochemical_feedstock",
+      "delta": 100
+    }
+  ],
+  "energy": 1280,
+  "rate": 32
+}

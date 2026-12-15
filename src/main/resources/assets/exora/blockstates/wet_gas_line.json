@@ -1,0 +1,198 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "east": "true",
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_spine"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "north": "true"
+          },
+          {
+            "west": "true",
+            "south": "true"
+          },
+          {
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "north": "true"
+          },
+          {
+            "east": "true",
+            "south": "true"
+          },
+          {
+            "down": "true",
+            "north": "true"
+          },
+          {
+            "down": "true",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "north": "true"
+          },
+          {
+            "up": "true",
+            "south": "true"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "true",
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "true",
+            "up": "false",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "true",
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "false"
+          },
+          {
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_west"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_east"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_down"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_up"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_north"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "exora:block/field/wet_gas_south"
+      }
+    }
+  ]
+}

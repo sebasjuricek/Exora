@@ -5,6 +5,6 @@
     "field_oil": "exora:block/field/field_oil"
   },
   "elements": [
-    {"from":[5,5,5],"to":[11,11,11],"faces":{"west":{"texture":"#field_oil","uv":[0,0,16,16]},"east":{"texture":"#field_oil","uv":[0,0,16,16]},"down":{"texture":"#field_oil","uv":[0,0,16,16]},"up":{"texture":"#field_oil","uv":[0,0,16,16]},"north":{"texture":"#field_oil","uv":[0,0,16,16]},"south":{"texture":"#field_oil","uv":[0,0,16,16]}}}
+    {"from":[5.0,5.0,5.0],"to":[11.0,11.0,11.0],"faces":{"west":{"texture":"#field_oil","uv":[0,0,16,16]},"east":{"texture":"#field_oil","uv":[0,0,16,16]},"down":{"texture":"#field_oil","uv":[0,0,16,16]},"up":{"texture":"#field_oil","uv":[0,0,16,16]},"north":{"texture":"#field_oil","uv":[0,0,16,16]},"south":{"texture":"#field_oil","uv":[0,0,16,16]}}}
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "gun": "exora:block/foundry/gun"
+  },
+  "elements": [
+    {"from":[4.5,4.5,4.5],"to":[11.5,11.5,11.5],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}}
+  ]
+}

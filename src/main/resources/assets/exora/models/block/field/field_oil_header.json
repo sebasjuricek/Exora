@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "field_oil": "exora:block/field/field_oil"
+  },
+  "elements": [
+    {"from":[4.0,4.0,4.0],"to":[12.0,12.0,12.0],"faces":{"west":{"texture":"#field_oil","uv":[0,0,16,16]},"east":{"texture":"#field_oil","uv":[0,0,16,16]},"down":{"texture":"#field_oil","uv":[0,0,16,16]},"up":{"texture":"#field_oil","uv":[0,0,16,16]},"north":{"texture":"#field_oil","uv":[0,0,16,16]},"south":{"texture":"#field_oil","uv":[0,0,16,16]}}}
+  ]
+}

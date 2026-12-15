@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "settled_oil": "exora:block/field/settled_oil"
+  },
+  "elements": [
+    {"from":[5.0,5.0,5.0],"to":[11.0,11.0,11.0],"faces":{"west":{"texture":"#settled_oil","uv":[0,0,16,16]},"east":{"texture":"#settled_oil","uv":[0,0,16,16]},"down":{"texture":"#settled_oil","uv":[0,0,16,16]},"up":{"texture":"#settled_oil","uv":[0,0,16,16]},"north":{"texture":"#settled_oil","uv":[0,0,16,16]},"south":{"texture":"#settled_oil","uv":[0,0,16,16]}}}
+  ]
+}

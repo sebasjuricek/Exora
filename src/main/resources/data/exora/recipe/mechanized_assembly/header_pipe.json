@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:line_pipe"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "exora:seal_ring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:iron_pressed_plate"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:header_pipe",
+    "count": 16
+  },
+  "energy": 1920
+}

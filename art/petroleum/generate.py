@@ -1,4 +1,4 @@
-"""Original B1 and B2 works master. Coordinates in sixteenths from NW bottom, front north."""
+"""Original B1–B3 works master. Coordinates in sixteenths from NW bottom, front north."""
 
 import math
 import json
@@ -14,7 +14,17 @@ from paint import P, grain, png, vary
 DEST = ROOT / "src/main/resources/assets/exora"
 assets = {}
 model = "exora:block/field/"
-oils = ["crude_oil", "field_oil", "still_bottoms", "bitumen"]
+oils = [
+    "crude_oil",
+    "field_oil",
+    "still_bottoms",
+    "bitumen",
+    "settled_oil",
+    "wet_gas",
+    "industrial_gas",
+    "condensate",
+    "petrochemical_feedstock",
+]
 faces = ["west", "east", "down", "up", "north", "south"]
 directions = ["north", "east", "south", "west"]
 custom = set()
@@ -36,7 +46,7 @@ def finish(name):
 def mesh(name, boxes):
     textures = {"particle": finish("gun")}
     elements = []
-    if name.startswith("section_") or name == "head":
+    if name.startswith("section_") and name.count("_") == 1 or name == "head":
         boxes = [
             (
                 m,
@@ -132,9 +142,22 @@ for name in ["inlet", "out_a", "out_b", "bolt", "burner", "meter", "latch", "lab
     g.rectangle((1, 1, 14, 14), fill=ink, outline=alloy)
     if name in oils:
         i = oils.index(name)
-        shade = [rim, oxide, P["brick"], P["belt"]][i]
+        shade = [rim, oxide, P["brick"], P["belt"], alloy, P["gun"], steel, oxide, P["brick"]][i]
         g.rectangle((1, 1, 14, 14), fill=shade, outline=steel)
-        if i == 3:
+        if i in (5, 6):
+            g.ellipse((3, 3, 8, 8), outline=cream, width=2)
+            if i == 6:
+                g.ellipse((7, 7, 12, 12), outline=cream, width=2)
+            else:
+                g.polygon([(10, 6), (12, 10), (11, 12), (8, 12), (7, 10)], fill=cream)
+        elif i == 7:
+            g.arc((3, 3, 12, 11), 180, 360, fill=cream, width=2)
+            g.polygon([(8, 6), (10, 10), (9, 12), (6, 12), (5, 10)], fill=cream)
+        elif i == 8:
+            g.polygon([(4, 3), (8, 3), (11, 6), (11, 12), (4, 12)], fill=cream)
+            g.line((8, 3, 8, 6, 11, 6), fill=ink)
+            g.line((6, 9, 9, 9), fill=oxide)
+        elif i == 3:
             for x, y in [(3, 3), (9, 3), (3, 9), (9, 9)]:
                 g.rectangle((x, y, x + 3, y + 3), fill=cream)
         elif i == 2:
@@ -142,6 +165,8 @@ for name in ["inlet", "out_a", "out_b", "bolt", "burner", "meter", "latch", "lab
                 g.rectangle((3 + j, 11 - 3 * j, 12 - j, 12 - 3 * j), fill=cream)
         else:
             g.polygon([(7, 3), (8, 3), (11, 9), (10, 11), (8, 12), (6, 12), (4, 10), (4, 8)], fill=cream)
+            if i == 4:
+                g.line((7, 3, 7, 12), ink, 1)
             if i == 1:
                 g.line((5, 12, 11, 6), ink, 2)
                 g.rectangle((8, 6, 10, 8), fill=ink)
@@ -419,6 +444,11 @@ for key in ["riser", "cap", "return"]:
         ("orange", 6 if key == "riser" else 0, 10, 6, 10 if key != "cap" else 16, 3, 3),
         ("steel", 5, 9, 5, 6, 1, 6),
     ]
+from gas_house import machines, skin, workshop
+
+skin(tile)
+machines(sections, block, bed)
+workshop(mesh, item, block, put, model, bed)
 for key, boxes in sections.items():
     mesh("section_" + key, boxes)
 for b in ["works_section", "heater_box"]:
@@ -435,38 +465,52 @@ for b in ["works_section", "heater_box"]:
     item(b, "section_" + ("free" if b == "works_section" else "heat"))
 
 for i, oil in enumerate(oils):
-    band = ["rim", "orange", "oxide", "ceramic"][i]
-    mesh(oil, [("steel", 5, 5, 5, 6, 6, 6, {f: oil for f in faces})])
-    # Keep a continuous stripe on straight spans. Stamp end fittings and junctions only.
-    mesh(oil + "_spine", [(band, 5.5, 5.5, 5.5, 5, 5, 5)])
-    straight = [{f: str(k // 2 == axis).lower() for k, f in enumerate(faces)} for axis in range(3)]
-    corners = [{a: "true", b: "true"} for k, a in enumerate(faces) for j, b in enumerate(faces) if k // 2 < j // 2]
-    ends = [{f: str(k == tip).lower() for k, f in enumerate(faces)} for tip in range(-1, 6)]
-    parts = [
-        dict(when=dict(OR=straight), apply=dict(model=model + oil + "_spine")),
-        dict(when=dict(OR=corners + ends), apply=dict(model=model + oil)),
-    ]
-    for k, f in enumerate(faces):
-        boxes = []
-        for t, w, offset, length in [("alloy", 5, 2, 4), ("steel", 6, 0, 2), (band, 6, 2, 1)]:
-            xyz = [8 - w / 2] * 3
-            sizes = [w] * 3
-            xyz[k // 2] = offset if not k % 2 else 16 - offset - length
-            sizes[k // 2] = length
-            boxes.append((t, *xyz, *sizes))
-        mesh(oil + "_" + f, boxes)
-        parts.append(dict(when={f: "true"}, apply=dict(model=model + oil + "_" + f)))
-    put("blockstates/" + oil + "_line", dict(multipart=parts))
-    mesh(
-        oil + "_icon",
-        [
-            ("steel", 1, 5, 5, 14, 6, 6),
-            ("alloy", 0, 4, 4, 3, 8, 8),
-            ("alloy", 13, 4, 4, 3, 8, 8),
-            (band, 5, 4, 4, 6, 8, 8, {"north": oil}),
-        ],
-    )
-    item(oil + "_line", oil + "_icon")
+    stamp = oil
+    for header in (False, True):
+        oil = stamp + "_header" if header else stamp
+        pipe = oil if header else oil + "_line"
+        width = 8 if header else 6
+        start = 8 - width / 2
+        body = width - 1
+        band = ["rim", "orange", "oxide", "ceramic", "alloy", "belt", "edge", "brick", "gun"][i]
+        mesh(oil, [("steel", start, start, start, width, width, width, {f: stamp for f in faces})])
+        # Keep a continuous stripe on straight spans. Stamp end fittings and junctions only.
+        mesh(oil + "_spine", [(band, start + 0.5, start + 0.5, start + 0.5, body, body, body)])
+        straight = [{f: str(k // 2 == axis).lower() for k, f in enumerate(faces)} for axis in range(3)]
+        corners = [{a: "true", b: "true"} for k, a in enumerate(faces) for j, b in enumerate(faces) if k // 2 < j // 2]
+        ends = [{f: str(k == tip).lower() for k, f in enumerate(faces)} for tip in range(-1, 6)]
+        parts = [
+            dict(when=dict(OR=straight), apply=dict(model=model + oil + "_spine")),
+            dict(when=dict(OR=corners + ends), apply=dict(model=model + oil)),
+        ]
+        for k, f in enumerate(faces):
+            boxes = []
+            for t, w, offset, length in [
+                ("alloy", body, 2, 3 if header else 4),
+                ("steel", width, 0, 2),
+                (band, width, 2, 1),
+                *([("gun", 9, 1, 1)] if header else []),
+            ]:
+                xyz = [8 - w / 2] * 3
+                sizes = [w] * 3
+                xyz[k // 2] = offset if not k % 2 else 16 - offset - length
+                sizes[k // 2] = length
+                boxes.append((t, *xyz, *sizes))
+            mesh(oil + "_" + f, boxes)
+            parts.append(dict(when={f: "true"}, apply=dict(model=model + oil + "_" + f)))
+        put("blockstates/" + pipe, dict(multipart=parts))
+        mesh(
+            oil + "_icon",
+            [
+                ("steel", 1, 5, 5, 14, 6, 6),
+                ("alloy", 0, 4, 4, 3, 8, 8),
+                ("alloy", 13, 4, 4, 3, 8, 8),
+                *([("gun", 3, 3, 3, 1, 10, 10), ("gun", 12, 3, 3, 1, 10, 10)] if header else []),
+                (band, 5, 4, 4, 6, 8, 8, {"north": stamp}),
+            ],
+        )
+        item(pipe, oil + "_icon")
+item("header_pipe", "industrial_gas_header_icon")
 item("line_pipe", "crude_oil_icon")
 
 

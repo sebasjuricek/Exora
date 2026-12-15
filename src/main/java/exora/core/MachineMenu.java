@@ -20,7 +20,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         BENCH(22, 53, 44, 53, 66, 53, 88, 53, 146, 53), BANK(26, 58, 48, 58), DOCK(26, 55), FUSE(26, 57),
         STEELWORKS(11, 60, 34, 60, 57, 60, 146, 60, 170, 60),
         LATHE(11, 48, 46, 48, 11, 72, 46, 72, 158, 60),
-        FIELD(12, 59), STILL(12, 59, 36, 59),
+        FIELD(12, 59), STILL(10, 57, 32, 57), GAS(10,57), MOLD(10,57,32,57),
         GREASE_MILL(11, 56, 33, 56, 11, 77, 33, 77), LINE(12, 59), SWITCH(),
         ASSEMBLY(11, 48, 46, 48, 11, 72, 46, 72, 158, 60);
 
@@ -28,7 +28,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         Layout(int... coordinates) { this.coordinates = coordinates; }
         public int inputs() {
             return switch (this) {
-                case CRUSHER -> 1;
+                case CRUSHER, MOLD -> 1;
                 case GREASE_MILL -> 2;
                 case STEELWORKS -> 3;
                 case GENERATOR, FURNACE, MILL, BENCH, LATHE, ASSEMBLY -> slots() - 1;
@@ -64,7 +64,8 @@ public final class MachineMenu extends AbstractContainerMenu {
         super(type, id);
         this.layout = layout;
         fields = switch (layout) {
-            case FIELD, STILL -> 28;
+            case FIELD -> 28;
+            case STILL, GAS, MOLD -> 40;
             case GREASE_MILL, LINE, SWITCH -> 36;
             default -> 8;
         };

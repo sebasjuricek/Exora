@@ -1,0 +1,9 @@
+{
+  "type": "exora:field_distillation",
+  "input": "settled_oil",
+  "crude_oil": 800,
+  "field_oil": 400,
+  "still_bottoms": 400,
+  "energy": 4800,
+  "rate": 24
+}

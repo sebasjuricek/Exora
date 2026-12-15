@@ -29,13 +29,17 @@ final class FieldSave {
         n.putInt("phase", u.phase);
         n.putInt("lifted", u.lifted);
         n.putInt("recovery", sealed && u.job != null ? u.job.crude() : u.recovery.amount());
+        if (u.kind == Kind.STILL) n.putInt("heatMode", u.heatMode);
+        if (u.kind == Kind.SILO) n.putInt("floor", u.floor);
+        if (u.process != null) u.process.save(n, sealed);
         if (u.line != null) u.line.save(n, registry, sealed);
         if (!sealed && u.job != null) {
             var order = (CompoundTag) StillRecipe.CODEC.codec().encodeStart(NbtOps.INSTANCE, u.job).getOrThrow();
             order.putInt("schema", 1);
-            order.putString("recipe", FieldUnit.RAW.toString());
+            order.putString("recipe", u.stillKey().toString());
             order.putInt("paid", u.progress);
-            order.putBoolean("charcoal", true);
+            order.putBoolean("charcoal", !u.burnedGas);
+            order.putBoolean("gas", u.burnedGas);
             n.put("order", order);
         }
         for (int i = 0; i < u.tanks.length; i++) n.putInt("tank" + i, u.tanks[i].amount());
@@ -71,43 +75,63 @@ final class FieldSave {
             u.serial = n.getLong("serial");
             if (u.serial < 0) throw new IllegalArgumentException("serial");
             u.mode = value(n, "mode", switch (u.kind) {
-                case ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
+                case GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
                 case STOP, CHECK, METER -> 0;
                 default -> 2;
             });
             u.review = n.getBoolean("review");
             u.held = u.review || n.getBoolean("held");
-            u.service = value(n, "service", 5);
+            u.service = value(n, "service", 10);
+            if (u.kind == Kind.STILL && n.contains("heatMode")) u.heatMode = value(n, "heatMode", 2);
+            if (u.kind == Kind.SILO) u.floor = value(n, "floor", 3);
             if (!u.validService(u.service)) throw new IllegalArgumentException("service");
             var medium = grade(n);
-            if ((!placing || u.kind != Kind.TANK && u.line == null) && medium != u.getBlockState().getValue(MEDIUM))
+            if (u.kind == Kind.STILL && medium != Petroleum.CRUDE && medium != Petroleum.SETTLED)
+                throw new IllegalArgumentException("still inlet");
+            if ((!placing || !u.kind.storage() && u.kind != Kind.STILL && u.line == null)
+                    && medium != u.getBlockState().getValue(MEDIUM))
                 throw new IllegalArgumentException("medium does not match placed unit");
             u.power.restore(value(n, "energy", u.kind.powered() ? u.power.getMaxEnergyStored() : 0));
-            u.engine.restore(value(n, "credit", u.kind == Kind.ENGINE ? 9999 : 0), value(n, "shaft", 1599));
+            u.engine.restore(value(n, "credit", u.kind.generator() ? 9999 : 0), value(n, "shaft", 1599));
             u.phase = value(n, "phase", u.kind == Kind.PUMP ? 119 : 999);
             u.lifted = value(n, "lifted", u.kind == Kind.PUMP && u.mode == 0 ? 1000 : Integer.MAX_VALUE);
-            u.recovery.restore(value(n, "recovery", u.kind == Kind.STILL || u.kind == Kind.MILL ? 2000 : 0));
+            u.recovery.restore(
+                    value(n, "recovery", u.process != null || u.kind == Kind.STILL || u.kind == Kind.MILL ? 2000 : 0));
             u.job = null;
             u.progress = 0;
+            if (u.process != null)
+                u.process.load(n);
+            else if (n.contains("process"))
+                throw new IllegalArgumentException("unexpected process");
             if (u.line != null) u.line.load(n, registry, placing);
             if (n.contains("order")) {
                 var order = n.getCompound("order");
                 if (u.kind != Kind.STILL || u.recovery.amount() != 0 || order.getInt("schema") != 1
-                        || !order.getBoolean("charcoal") || !order.getString("recipe").equals(FieldUnit.RAW.toString()))
+                        || order.getBoolean("charcoal") == order.getBoolean("gas")
+                        || !order.getString("recipe").equals(u.stillKey().toString()))
                     throw new IllegalArgumentException("order");
                 u.job = StillRecipe.CODEC.codec().parse(NbtOps.INSTANCE, order).getOrThrow();
+                u.burnedGas = order.getBoolean("gas");
+                if (u.job.input() != medium) throw new IllegalArgumentException("reserved grade");
                 u.progress = value(order, "paid", u.job.energy());
                 if (u.progress == 0) throw new IllegalArgumentException("unpaid");
             }
             for (int i = 0; i < u.tanks.length; i++)
-                u.tanks[i].restore(value(n, "tank" + i, FieldUnit.capacity(u.kind, i)));
+                u.tanks[i].restore(i == 3 && !n.contains("tank3") && !n.contains("heatMode")
+                                ? 0
+                                : value(n, "tank" + i, FieldUnit.capacity(u.kind, i)));
             for (int i = 0; i < u.slots.getSlots(); i++) {
                 var key = "slot" + i;
                 if (!n.contains(key))
                     u.slots.setStackInSlot(i, ItemStack.EMPTY);
                 else {
                     var s = ItemStack.parse(registry, n.get(key)).orElseThrow();
-                    if (!(u.kind == Kind.MILL && i != 0 ? u.line.mill.validSaved(i, s) : u.slots.isItemValid(i, s))
+                    if (!(u.kind == Kind.PROCESSOR && i == 1
+                                        ? ItemStack.isSameItemSameComponents(s, GasRecipe.Order.RIGID.product())
+                                                || ItemStack.isSameItemSameComponents(
+                                                        s, GasRecipe.Order.RESILIENT.product())
+                                        : u.kind == Kind.MILL && i != 0 ? u.line.mill.validSaved(i, s)
+                                                                        : u.slots.isItemValid(i, s))
                             || s.getCount() > s.getMaxStackSize())
                         throw new IllegalArgumentException(key);
                     u.slots.setStackInSlot(i, s);

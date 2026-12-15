@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exora:settled_oil_header"
+  },
+  "result": {
+    "id": "exora:header_pipe",
+    "count": 1
+  }
+}

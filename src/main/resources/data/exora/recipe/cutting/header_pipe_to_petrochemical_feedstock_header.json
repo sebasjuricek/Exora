@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exora:header_pipe"
+  },
+  "result": {
+    "id": "exora:petrochemical_feedstock_header",
+    "count": 1
+  }
+}

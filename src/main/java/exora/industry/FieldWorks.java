@@ -46,6 +46,22 @@ public final class FieldWorks {
             });
     public static final DeferredHolder<RecipeSerializer<?>, MillRecipe.Serializer> MILL_SERIALIZER =
             SERIALIZERS.register("grease_milling", MillRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<GasRecipe>> GAS_PROCESS =
+            TYPES.register("gas_processing", () -> new RecipeType<GasRecipe>() {
+                public String toString() {
+                    return "exora:gas_processing";
+                }
+            });
+    public static final DeferredHolder<RecipeSerializer<?>, GasRecipe.Serializer> GAS_SERIALIZER =
+            SERIALIZERS.register("gas_processing", GasRecipe.Serializer::new);
+    public static final DeferredItem<Item> POLYMER = ITEMS.registerSimpleItem("polymer");
+    public static final DeferredItem<Item> RUBBER = ITEMS.registerSimpleItem("synthetic_rubber");
+    public static final DeferredItem<Item> SEAL = ITEMS.registerSimpleItem("seal_ring");
+    public static final DeferredItem<Item> LINED = ITEMS.registerSimpleItem("lined_case");
+    public static final DeferredItem<Item> HEADER = ITEMS.registerSimpleItem("header_pipe");
+    public static final DeferredBlock<Block> PAD =
+            BLOCKS.registerSimpleBlock("isolation_pad", properties().sound(SoundType.WOOL));
+    public static final Map<Petroleum, DeferredBlock<FluidPipeBlock>> HEADERS = new EnumMap<>(Petroleum.class);
     public static final DeferredItem<Item> GREASE = ITEMS.registerSimpleItem("bearing_grease");
     public static final DeferredItem<Item> BEARING = ITEMS.registerSimpleItem("journal_bearing");
     public static final DeferredItem<Item> BALE =
@@ -80,6 +96,7 @@ public final class FieldWorks {
 
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(ASPHALT);
+        ITEMS.registerSimpleBlockItem(PAD);
         ITEMS.registerSimpleBlockItem(SECTION);
         ITEMS.registerSimpleBlockItem(HEATER);
         for (var k : FieldBlock.Kind.values()) {
@@ -105,6 +122,9 @@ public final class FieldWorks {
             var pipe = BLOCKS.register(oil.id + "_line", () -> new FluidPipeBlock(oil::fluid, 32, properties()));
             PIPES.put(oil, pipe);
             ITEMS.registerSimpleBlockItem(pipe);
+            var header = BLOCKS.register(oil.id + "_header", () -> new FluidPipeBlock(oil::fluid, 64, properties()));
+            HEADERS.put(oil, header);
+            ITEMS.registerSimpleBlockItem(header);
         }
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -116,16 +136,28 @@ public final class FieldWorks {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), FieldUnit::energy);
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENTITY.get(), FieldUnit::port);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(),
-                    (u, face) -> u.line == null ? null : u.line.items(face));
+                    (u, face)
+                            -> u.process != null ? u.process.items(face)
+                            : u.line == null     ? null
+                                                 : u.line.items(face));
             event.registerBlock(Capabilities.FluidHandler.BLOCK,
                     (l, p, s, e, face)
                             -> l instanceof ServerLevel server && face != null
                             ? FluidRoutes.pipePort(server, p, face, (FluidPipeBlock) s.getBlock())
                             : null,
-                    PIPES.values().stream().map(DeferredBlock::get).toArray(Block[] ::new));
+                    java.util.stream.Stream.concat(PIPES.values().stream(), HEADERS.values().stream())
+                            .map(DeferredBlock::get)
+                            .toArray(Block[] ::new));
             event.registerBlock(Capabilities.FluidHandler.BLOCK, (l, p, s, e, face) -> {
                 var unit = WorksSection.owner(l, p, s);
                 return unit == null ? null : unit.sectionPort(s.getValue(WorksSection.ROLE), face);
+            }, SECTION.get(), HEATER.get());
+            event.registerBlock(Capabilities.EnergyStorage.BLOCK, (l, p, s, e, face) -> {
+                if (s.getValue(WorksSection.ROLE) != WorksSection.Role.GAS_ENGINE_E
+                        || face != s.getValue(FieldBlock.FACING))
+                    return null;
+                var unit = WorksSection.owner(l, p, s);
+                return unit == null ? null : unit.engine;
             }, SECTION.get());
             event.registerBlock(Capabilities.ItemHandler.BLOCK, (l, p, s, e, face) -> {
                 var unit = WorksSection.owner(l, p, s);

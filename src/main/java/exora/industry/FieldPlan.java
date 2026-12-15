@@ -81,9 +81,8 @@ final class FieldPlan {
 
     FieldPlan(Kind k, BlockPos origin, Direction f) {
         facing = f;
-        if (k == Kind.STILL || k == Kind.PUMP)
-            for (var r : Role.values())
-                if (r != Role.FREE && r.pump() == (k == Kind.PUMP)) cells.add(new Cell(r, r.at(origin, f, 1)));
+        for (var r : Role.values())
+            if (r.belongs(k)) cells.add(new Cell(r, r.at(origin, f, 1)));
         formed = cells.isEmpty();
         for (var c : cells) chunks.add(ChunkPos.asLong(c.pos));
     }
@@ -104,7 +103,17 @@ final class FieldPlan {
         return true;
     }
 
-    void check(ServerLevel level, UUID owner) {
+    void grade(ServerLevel level, exora.materials.Petroleum oil) {
+        for (var c : cells)
+            if (c.role.variable()) {
+                var s = LoadedBlocks.loadedState(level, c.pos);
+                if (c.role.matches(s, facing) && s.getValue(ROLE) == c.role && s.getValue(FieldBlock.MEDIUM) != oil) {
+                    level.setBlockAndUpdate(c.pos, s.setValue(FieldBlock.MEDIUM, oil));
+                    WorksSection.changed(level, c.pos);
+                }
+            }
+    }
+    void check(ServerLevel level, UUID owner, exora.materials.Petroleum oil) {
         if (cells.isEmpty()) return;
         if (!indexed) {
             var index = INDEX.computeIfAbsent(level, k -> new HashMap<>());
@@ -152,10 +161,12 @@ final class FieldPlan {
                     }
                 }
         }
+        if (ready) grade(level, oil);
         if (ready != formed) {
             formed = ready;
             for (var c : cells)
-                if (LoadedBlocks.loadedState(level, c.pos) != null && (c.role.tank() >= 0 || c.role == Role.HEAT))
+                if (LoadedBlocks.loadedState(level, c.pos) != null
+                        && (c.role.tank() >= 0 || c.role == Role.GAS_ENGINE_E))
                     WorksSection.changed(level, c.pos);
         }
         dirty = false;

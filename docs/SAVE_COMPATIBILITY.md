@@ -1,5 +1,9 @@
 # Existing saves
 
+### Gas House
+
+[B3](GAS_HOUSE.md#ownership-and-packs) retains field schema 1 and all B1/B2 identifiers. A pre-B3 still has an empty heater tank, charcoal mode and a Crude Oil inlet. A paid legacy order keeps its original yield, progress and spent charcoal. New orders save input grade and exactly one heat source. A sealed controller returns unfinished feed through the recovery tray. Heat and work already spent stay spent. Each blend input has a separate return. Gas Engine credit survives a reload, and a silo retains its grade and automatic floor. No world conversion or new terrain is required. Back up before upgrading, use the same build on both sides and avoid downgrading.
+
 ### Mechanized B preparation
 
 No new registry entries, world data, required packs or inventory layouts. Existing water and steam pipe IDs, face properties, fixed tank amount keys, charges, reserve indices, meter records and saved order field names stay in place. The pipe definition codec accepts the former steam flag. Loaded routes and per-tick allowances remain transient. Do not assign new meaning to stored amounts when adding typed products later.

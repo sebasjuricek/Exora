@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "orange": "exora:block/foundry/orange",
+    "out_b": "exora:block/field/out_b"
+  },
+  "elements": [
+    {"from":[5,5,0],"to":[11,11,2],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#out_b","uv":[0,0,16,16]},"south":{"texture":"#orange"}}}
+  ]
+}

@@ -99,6 +99,8 @@ def default_rules():
         ({"exora:bauxite_sample"}, {"exora:bauxite"}),
         ({"survey", "FE", "exora:works_section", "exora:pumpjack"}, {"fluid:crude_oil"}),
         ({"exora:heater_box"}, {"heat:charcoal"}),
+        ({"exora:heater_box", "fluid:industrial_gas"}, {"heat:gas"}),
+        ({"exora:gas_engine", "exora:works_section", "fluid:industrial_gas"}, {"gas power"}),
         ({"exora:field_engine", "fluid:field_oil"}, {"field power"}),
         ({"exora:dynamo", "exora:hand_crank", "exora:local_cable"}, {"FE"}),
         ({"exora:coal_generator"}, {"exora:ash"}),
@@ -112,6 +114,23 @@ def default_rules():
     builtins = len(rules)
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
+        if recipe["type"] == "exora:gas_processing":
+            order = recipe["order"]
+            station = {"separate": "separator", "dress": "gas_dresser", "blend": "blend_drum",
+                       "rigid": "materials_processor", "resilient": "materials_processor"}[order]
+            assert path.stem == order and 0 < recipe["rate"] <= 32 and recipe["energy"] > 0
+            ports = recipe["ports"]
+            needs = {"exora:" + station, "FE", "exora:service_can"}
+            if order in ("separate", "dress"):
+                needs.add("exora:works_section")
+            products = set()
+            for port in ports:
+                (needs if port["delta"] < 0 else products).add("fluid:" + port["grade"])
+            if order in ("rigid", "resilient"):
+                products.add("exora:polymer" if order == "rigid" else "exora:synthetic_rubber")
+            assert sum(p["delta"] for p in ports) == (-100 if station == "materials_processor" else 0)
+            rules.append((needs, products))
+            continue
         if recipe["type"] == "exora:grease_milling":
             assert path.stem == recipe["order"] and 0 < recipe["rate"] <= 16 and recipe["energy"] > 0
             source, products = {
@@ -127,8 +146,9 @@ def default_rules():
             assert recipe["field_oil"] + recipe["still_bottoms"] == recipe["crude_oil"] <= 2000
             assert recipe["rate"] <= 24
             assert min(recipe[k] for k in ("energy", "rate", "field_oil", "still_bottoms")) > 0
-            rules.append(({"fluid:crude_oil", "exora:service_can", "heat:charcoal", "FE",
-                           "exora:field_still", "exora:works_section"}, {"fluid:field_oil", "fluid:still_bottoms"}))
+            for heat in ("heat:charcoal", "heat:gas"):
+                rules.append(({"fluid:" + recipe.get("input", "crude_oil"), "exora:service_can", heat, "FE",
+                               "exora:field_still", "exora:works_section"}, {"fluid:field_oil", "fluid:still_bottoms"}))
             continue
         # A service returns the supplied item. The optional guide cannot unlock a machine.
         if recipe.get("service") or recipe["result"]["id"] == "patchouli:guide_book":
@@ -136,7 +156,7 @@ def default_rules():
         outputs = {recipe[key]["id"] for key in ("result", "secondary") if key in recipe}
         rules.append((requirements(recipe), outputs))
 
-    return rules, len(rules) - builtins
+    return rules, len(rules) - builtins - 2  # two alternative heat rules
 
 
 def check():
@@ -162,6 +182,14 @@ def check():
     for gate in ("exora:journal_bearing", "exora:bearing_grease", "fluid:still_bottoms"):
         assert "exora:transfer_station" not in reachable(rules, {gate}), gate
     assert "exora:bitumen_bale" not in reachable(rules, {"fluid:still_bottoms"})
+    seals = {"heat:gas", "gas power", "exora:polymer", "exora:synthetic_rubber", "exora:seal_ring",
+             "exora:lined_case", "exora:storage_silo", "fluid:petrochemical_feedstock"}
+    require(rules, seals, {"exora:line_pipe", "exora:aluminum_stock"}, "manual first seals")
+    for gate in ("heat:charcoal", "fluid:wet_gas", "exora:journal_bearing", "exora:blend_drum"):
+        assert not seals <= reachable(rules, {gate}), gate
+    late_mill = [(inputs | {"exora:seal_ring"} if "exora:grease_mill" in products else inputs, products)
+                 for inputs, products in rules]
+    assert "exora:seal_ring" not in reachable(late_mill, set())
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

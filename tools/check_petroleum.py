@@ -1,4 +1,4 @@
-"""Check the live B1 construction bill, then replay the historical pre-B design study."""
+"""Check the live B1–B3 construction bill, then replay the historical pre-B design study."""
 from collections import Counter
 import json
 from math import ceil, hypot
@@ -26,8 +26,8 @@ def stock_cost(bill):
     recipes = {}
     for path in sorted(RECIPES.rglob("*.json")):
         recipe = json.loads(path.read_bytes())
-        if recipe["type"] in {"exora:field_distillation", "exora:grease_milling"} or (recipe["type"] == "minecraft:stonecutting"
-                                                         and recipe["result"]["id"] == "exora:line_pipe"):
+        if recipe["type"] in {"exora:field_distillation", "exora:grease_milling", "exora:gas_processing"} or (recipe["type"] == "minecraft:stonecutting"
+                                                         and recipe["result"]["id"] in {"exora:line_pipe", "exora:header_pipe"}):
             continue  # fluid-only order and reverse cuts have no construction cost
         item = recipe["result"]["id"].removeprefix("exora:")
         if not recipe.get("service") and (item not in recipes or "energy" in recipe):
@@ -79,13 +79,13 @@ def bootstrap():
     exclude = {"exora:" + item for item in OPTIONAL}
     require(rules, stock, exclude, "construction stock")
     products = {"fluid:" + name for name in CUTS}
-    rules.extend([(set(), {"heat:charcoal"}), ({"fluid:gas"}, {"heat:gas"}),
+    rules.extend([(set(), {"heat:charcoal"}), ({"fluid:gas"}, {"historical:gas_heat"}),
                   ({"fluid:gas"}, {"power:industrial"}), ({"fluid:feed", "FE"}, {"polymer", "rubber"})])
     rules.append((stock | {"FE"}, {"fluid:crude"}))
     rules.append(({"fluid:crude", "FE", "heat:charcoal"}, products))
-    forbidden = exclude | {"heat:gas", "power:industrial", "polymer", "rubber", "aluminum"}
+    forbidden = exclude | {"historical:gas_heat", "power:industrial", "polymer", "rubber", "aluminum"}
     require(rules, products, forbidden, "first four cuts")
-    for extra in ("heat:gas", "power:industrial", "rubber", "polymer", "aluminum"):
+    for extra in ("historical:gas_heat", "power:industrial", "rubber", "polymer", "aluminum"):
         broken = rules[:-2] + [(rules[-2][0] | {extra}, {"fluid:crude"}), rules[-1]]
         try:
             require(broken, {"fluid:crude"}, label="deliberate cycle")
@@ -163,6 +163,12 @@ def check():
     supplies, power = stock_cost(expansion)
     assert supplies["bearing_grease"] == 6 and power.total() == 193_920, (supplies, power)
     print("Gathering lines including first oil", supplies, power.total(), "FE")
+    gas = expansion + Counter(works_section=23, separator=1, gas_dresser=1, gas_engine=1,
+                              blend_drum=1, materials_processor=1)
+    gas["journal_bearing"] = 1  # spare after the seven installations
+    stock, fees = stock_cost(gas)
+    print("Gas house including gathering lines", stock, fees.total(), "FE")
+    assert stock["bearing_grease"] == 8 and fees.total() == 340_640, (stock, fees)
     print("Historical pre-B comparison follows")
     bootstrap()
     distances()

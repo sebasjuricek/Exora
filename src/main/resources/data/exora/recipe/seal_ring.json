@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:synthetic_rubber"
+    },
+    {
+      "item": "exora:synthetic_rubber"
+    },
+    {
+      "item": "exora:steel_rod"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "id": "exora:seal_ring",
+    "count": 4
+  }
+}

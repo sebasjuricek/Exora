@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "separate",
+  "ports": [
+    {
+      "grade": "crude_oil",
+      "delta": -1000
+    },
+    {
+      "grade": "settled_oil",
+      "delta": 800
+    },
+    {
+      "grade": "wet_gas",
+      "delta": 200
+    }
+  ],
+  "energy": 2560,
+  "rate": 32
+}
