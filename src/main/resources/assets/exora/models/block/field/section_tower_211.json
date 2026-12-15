@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "steel": "exora:block/foundry/steel",
+    "gun": "exora:block/foundry/gun",
+    "weld": "exora:block/field/weld",
+    "alloy": "exora:block/foundry/alloy"
+  },
+  "elements": [
+    {"from":[0,14,0],"to":[16,15,16],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[0.04,12,0.04],"to":[15.96,14,15.96],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[0.06,0,0.06],"to":[15.94,10,3.05],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"north":{"texture":"#weld"}}},
+    {"from":[0.08,0,3.05],"to":[15.92,10,12.95],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"}}},
+    {"from":[0.02,0,12.95],"to":[15.98,10,15.98],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[0,9,0],"to":[16,11,2.6],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"north":{"texture":"#steel"}}},
+    {"from":[0,9,2.6],"to":[16,11,13.4],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"}}},
+    {"from":[0,9,13.4],"to":[16,11,16.0],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[0,11,0],"to":[16,13,3.05],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"north":{"texture":"#alloy"}}},
+    {"from":[0,11,3.05],"to":[16,13,12.95],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"}}},
+    {"from":[0,11,12.95],"to":[16,13,16.0],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"south":{"texture":"#alloy"}}}
+  ]
+}

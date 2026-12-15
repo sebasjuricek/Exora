@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "naphtha": "exora:block/field/naphtha"
+  },
+  "elements": [
+    {"from":[5.0,5.0,5.0],"to":[11.0,11.0,11.0],"faces":{"west":{"texture":"#naphtha","uv":[0,0,16,16]},"east":{"texture":"#naphtha","uv":[0,0,16,16]},"down":{"texture":"#naphtha","uv":[0,0,16,16]},"up":{"texture":"#naphtha","uv":[0,0,16,16]},"north":{"texture":"#naphtha","uv":[0,0,16,16]},"south":{"texture":"#naphtha","uv":[0,0,16,16]}}}
+  ]
+}

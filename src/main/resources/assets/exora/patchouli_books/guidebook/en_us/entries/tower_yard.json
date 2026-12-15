@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Tower Yard",
+  "icon": "exora:fractionating_tower",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:tray_bundle",
+      "text": "At the Assembly Bench spend two Metal Grating, two Seal Rings and two Lined Cases for a pair of trays. Supply 2,880 FE. Keep two more rings and two more cases for the controller."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:fractionating_tower",
+      "text": "Combine three Steel Frames, two Seal Rings, a Control Assembly and two Lined Cases for 5,760 FE. Bring 45 Works Sections, the trays and a Heater Box. Supply FE below C."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Build the plinth",
+      "text": "Stand in front. Ground is five across by three deep. Center C on the front. Fit H on the far right of that row. Fill the rest with sections. Cover with a full second layer. Leave both sides free for downpipes. Face every block the same way."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Stack the column",
+      "text": "On the center row of layers +2 through +7 build the middle three columns. Replace the center with a tray on +3 and +6. At +8 place one cap section in the center. Cycle the port beside the heat selector and open Ports for the layer view."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Run the column",
+      "text": "Pipe 800 mB Settled Oil to front left. H spends one charcoal or 25 mB Industrial Gas. At 64 FE/t allow 100 ticks. Take 250 Naphtha on the left at +6, 350 Field Oil on the right at +3 and 200 Bottoms at rear center below."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read the gauges",
+      "text": "A, B and D must each fit the next lot. At 3,850 mB Field Oil in B, free another 200. Collect by pipe or can. Hold and Return recovers reserved oil once. Spent heat and FE stay spent. The starter still works on a bypass."
+    }
+  ]
+}

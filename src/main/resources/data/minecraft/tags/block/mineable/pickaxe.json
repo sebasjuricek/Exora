@@ -78,6 +78,14 @@
     "exora:condensate_line",
     "exora:condensate_header",
     "exora:petrochemical_feedstock_line",
-    "exora:petrochemical_feedstock_header"
+    "exora:petrochemical_feedstock_header",
+    "exora:fractionating_tower",
+    "exora:tray_bundle",
+    "exora:fuel_service_port",
+    "exora:motor_generator",
+    "exora:naphtha_line",
+    "exora:naphtha_header",
+    "exora:motor_fuel_line",
+    "exora:motor_fuel_header"
   ]
 }

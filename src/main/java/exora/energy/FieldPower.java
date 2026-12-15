@@ -11,6 +11,7 @@ import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 public final class FieldPower implements IEnergyStorage {
     public static final int RATE = 80;
     private final int rate;
+    private final IntSupplier reserve;
     private final MachineTank fuel;
     private final LongSupplier clock;
     private final BooleanSupplier enabled;
@@ -22,10 +23,11 @@ public final class FieldPower implements IEnergyStorage {
 
     public FieldPower(
             MachineTank fuel, LongSupplier clock, BooleanSupplier enabled, IntSupplier value, Runnable changed) {
-        this(fuel, clock, enabled, value, before -> changed.run(), RATE);
+        this(fuel, clock, enabled, value, before -> changed.run(), RATE, () -> 0);
     }
     public FieldPower(MachineTank fuel, LongSupplier clock, BooleanSupplier enabled, IntSupplier value,
-            IntConsumer onDelivery, int rate) {
+            IntConsumer onDelivery, int rate, IntSupplier reserve) {
+        this.reserve = reserve;
         this.rate = rate;
         this.fuel = fuel;
         this.clock = clock;
@@ -47,7 +49,7 @@ public final class FieldPower implements IEnergyStorage {
 
     @Override
     public int getEnergyStored() {
-        return credit + fuel.amount() * value.getAsInt();
+        return credit + Math.max(0, fuel.amount() - reserve.getAsInt()) * value.getAsInt();
     }
     @Override
     public int getMaxEnergyStored() {

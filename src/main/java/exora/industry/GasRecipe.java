@@ -22,7 +22,11 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         DRESS(Kind.DRESSER, 24, 1, WET, GAS, CONDENSATE),
         BLEND(Kind.DRUM, 32, 2, CONDENSATE, FIELD, FEED),
         RIGID(Kind.PROCESSOR, 16, 1, FEED),
-        RESILIENT(Kind.PROCESSOR, 16, 1, FEED);
+        RESILIENT(Kind.PROCESSOR, 16, 1, FEED),
+        TOWER(Kind.TOWER, 64, 1, SETTLED, NAPHTHA, FIELD, BOTTOMS),
+        ROAD(Kind.DRUM, 32, 2, NAPHTHA, FIELD, MOTOR),
+        MATERIALS(Kind.DRUM, 32, 2, NAPHTHA, FIELD, FEED),
+        LINER(Kind.PROCESSOR, 16, 1, NAPHTHA);
         public final Kind kind;
         public final int rate, inputs;
         public final List<Petroleum> grades;
@@ -34,6 +38,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         }
         public static Order first(Kind k) {
             return switch (k) {
+                case TOWER -> TOWER;
                 case SEPARATOR -> SEPARATE;
                 case DRESSER -> DRESS;
                 case DRUM -> BLEND;
@@ -43,7 +48,8 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         }
         public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
         public ResourceLocation key() {
-            return ResourceLocation.fromNamespaceAndPath("exora", "gas_house/" + getSerializedName());
+            return ResourceLocation.fromNamespaceAndPath(
+                    "exora", (ordinal() >= TOWER.ordinal() ? "tower_yard/" : "gas_house/") + getSerializedName());
         }
         public GasRecipe find(RecipeManager recipes) {
             return recipes.byKey(key())
@@ -52,6 +58,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         }
         public ItemStack product() {
             return switch (this) {
+                case LINER -> new ItemStack(FieldWorks.LINER.get(), 2);
                 case RIGID -> new ItemStack(FieldWorks.POLYMER.get(), 2);
                 case RESILIENT -> new ItemStack(FieldWorks.RUBBER.get(), 2);
                 default -> ItemStack.EMPTY;
@@ -70,7 +77,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
     private DataResult<GasRecipe> validate() {
         if (rate > order.rate || ports.size() != order.grades.size())
             return DataResult.error(() -> order.key() + " invalid rate or port count");
-        int net = order.kind == Kind.PROCESSOR ? 100 : 0;
+        int net = order == Order.LINER ? 250 : order.kind == Kind.PROCESSOR ? 100 : 0;
         for (int i = 0; i < ports.size(); i++) {
             var p = ports.get(i);
             if (p.grade != order.grades.get(i) || p.delta == 0 || (p.delta < 0) != (i < order.inputs)) {
@@ -87,11 +94,11 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
                             -> i.group(StringRepresentable.fromEnum(Order::values)
                                                 .fieldOf("order")
                                                 .forGetter(GasRecipe::order),
-                                        Port.CODEC.listOf(1, 3).fieldOf("ports").forGetter(GasRecipe::ports),
+                                        Port.CODEC.listOf(1, 4).fieldOf("ports").forGetter(GasRecipe::ports),
                                         Codec.intRange(1, Integer.MAX_VALUE)
                                                 .fieldOf("energy")
                                                 .forGetter(GasRecipe::energy),
-                                        Codec.intRange(1, 32).fieldOf("rate").forGetter(GasRecipe::rate))
+                                        Codec.intRange(1, 64).fieldOf("rate").forGetter(GasRecipe::rate))
                                     .apply(i, GasRecipe::new))
                     .validate(GasRecipe::validate);
     public static final class Serializer implements RecipeSerializer<GasRecipe> {

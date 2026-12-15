@@ -36,7 +36,7 @@ public final class FirstOilTest {
             l.setBlockAndUpdate(
                     c, FieldWorks.UNITS.get(kind).get().defaultBlockState().setValue(FieldBlock.FACING, facing));
             for (var cell : unit().plan.cells) {
-                var b = cell.role() == Role.HEAT ? FieldWorks.HEATER.get() : FieldWorks.SECTION.get();
+                var b = cell.role().part();
                 l.setBlockAndUpdate(cell.pos(), b.defaultBlockState().setValue(FieldBlock.FACING, facing));
             }
             unit().tick(l);

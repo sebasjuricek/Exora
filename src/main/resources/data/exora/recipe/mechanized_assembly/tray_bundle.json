@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:metal_grating"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:seal_ring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:lined_case"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "exora:tray_bundle",
+    "count": 2
+  },
+  "energy": 2880
+}

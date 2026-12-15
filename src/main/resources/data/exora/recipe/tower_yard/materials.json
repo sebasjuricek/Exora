@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "materials",
+  "ports": [
+    {
+      "grade": "naphtha",
+      "delta": -250
+    },
+    {
+      "grade": "field_oil",
+      "delta": -50
+    },
+    {
+      "grade": "petrochemical_feedstock",
+      "delta": 300
+    }
+  ],
+  "energy": 2560,
+  "rate": 32
+}

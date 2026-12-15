@@ -30,7 +30,8 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                      "field_oil_plate", "still_bottoms_plate", "bitumen_plate", "settled_oil_plate", "wet_gas_plate",
                      "industrial_gas_plate", "condensate_plate", "petrochemical_feedstock_plate", "eccentric", "vane",
                      "rod_cap", "rocker", "paddles", "platen", "hard_die", "soft_die", "sheet_tray", "fold_tray",
-                     "full_a", "full_b", "index")) {
+                     "full_a", "full_b", "index", "naphtha_plate", "motor_fuel_plate", "reel", "count_pin", "pulley",
+                     "belt_link", "deck_arm", "band", "catch_pin", "liner_die", "liner_tray")) {
             var part = ModelResourceLocation.standalone(
                     ResourceLocation.fromNamespaceAndPath("exora", "block/field/" + name));
             PARTS.put(name, part);
@@ -44,7 +45,12 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
 
     @Override
     public AABB getRenderBoundingBox(FieldUnit u) {
-        return new AABB(u.getBlockPos()).inflate(2.1, u.kind == FieldBlock.Kind.SILO ? 3.1 : 2.1, 2.1);
+        return new AABB(u.getBlockPos())
+                .inflate(2.25,
+                        u.kind == FieldBlock.Kind.TOWER          ? 8.1
+                                : u.kind == FieldBlock.Kind.SILO ? 3.1
+                                                                 : 2.1,
+                        2.25);
     }
     @Override
     public void render(FieldUnit u, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -69,9 +75,13 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case IDLE -> "dark";
             default -> "fault";
         };
-        if (u.kind.gathering()) {
+        if (u.kind == FieldBlock.Kind.DEPOT) {
+            rig.part("reel", 0, u.stock() > 0 ? 2 : 0, -.65);
+            rig.part("count_pin", Math.max(0, u.stock() - 1) * .004, 0, -.3);
+        } else if (u.kind.gathering()) {
             if (u.assembled()) rig.gathering(phase, partial, animate);
-        } else if (u.kind.process() || u.kind == FieldBlock.Kind.GAS_ENGINE || u.kind == FieldBlock.Kind.SILO) {
+        } else if (u.kind.process() || u.kind == FieldBlock.Kind.MOTOR || u.kind == FieldBlock.Kind.GAS_ENGINE
+                || u.kind == FieldBlock.Kind.SILO) {
             if (u.assembled()) rig.gas(phase, partial, animate);
             if (u.kind != FieldBlock.Kind.PROCESSOR && u.kind != FieldBlock.Kind.DRUM) rig.part(lamp, 0, 0, -.3);
         } else if (u.kind != FieldBlock.Kind.TANK)
@@ -138,6 +148,30 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             double release = animate ? Math.clamp(1 - unit.settlementAge(partial) / 8, 0, 1) : 0;
             int stock = unit.stock();
             switch (unit.kind) {
+                case MOTOR -> {
+                    double angle = phase * Math.PI / 800;
+                    for (int x : new int[] {-3, 19}) turn("pulley", x, 21, .1, angle, .85, .85, 1);
+                    for (int i = 0; i < 5; i++) {
+                        double offset = (i * 4 + phase / 80) % 20;
+                        part("belt_link", -3 + offset, 25, -.1);
+                        part("belt_link", 16 - offset, 16, -.1);
+                    }
+                    if (stock > 0) part("flag", 0, 1, -.3);
+                }
+                case TOWER -> {
+                    if (unit.status() == FieldUnit.State.RUN)
+                        for (int i = 0; i < 3; i++)
+                            if (p > i / 3.) part("band", 0, 34 + 27 * i + Math.min(1, p * 3 - i) * 25, 15.5);
+                    for (int i = 0; i < 3; i++) {
+                        int x = i == 0 ? 24 : i == 1 ? -8 : 8, y = i == 0 ? 106 : i == 1 ? 58 : 9;
+                        if (i < 2)
+                            turn("deck_arm", x, y, 15.5, Math.PI * Math.clamp(p * 3 - (1 - i), 0., 1.), .76, .76, 1);
+                        part("catch_pin", x - 8, y - 6 + release * 2, i == 2 ? 47.25 : 14);
+                        if ((stock & (1 << i)) != 0)
+                            part("count_pin", x - 5, y - 5 + (animate ? Math.sin(partial * Math.PI) * .6 : 0),
+                                    i == 2 ? 47.5 : 13.6);
+                    }
+                }
                 case SEPARATOR -> turn("eccentric", -4, 20, .45, p * 4 * Math.PI, 1, 1, 1);
                 case DRESSER -> {
                     double tap = Math.sin(Math.PI * release);
@@ -163,9 +197,12 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                 case PROCESSOR -> {
                     double travel = Math.sin(Math.PI * Math.min(1, p / .86));
                     part("platen", 0, -1.94 * travel * travel, 0);
-                    part((stock & 2) != 0 ? "soft_die" : "hard_die", 0, 0, 0);
+                    part((stock & 8) != 0 ? "liner_die" : (stock & 2) != 0 ? "soft_die" : "hard_die", 0, 0, 0);
                     if ((stock & 1) != 0)
-                        part((stock & 4) != 0 ? "fold_tray" : "sheet_tray", 0, 0, 1.85 * release - .25);
+                        part((stock & 16) != 0             ? "liner_tray"
+                                        : (stock & 4) != 0 ? "fold_tray"
+                                                           : "sheet_tray",
+                                0, 0, 1.85 * release - .25);
                 }
                 case SILO -> part("index", 0, stock * 2.25, -.6);
                 default -> {
@@ -219,8 +256,9 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             var layer = RenderType.solid();
             mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
                     unit.getBlockState(), mc.getModelManager().getModel(PARTS.get(name)), 1, 1, 1,
-                    name.equals("live") || name.equals("shutter") ? LightTexture.FULL_BRIGHT : light, overlay,
-                    ModelData.EMPTY, layer);
+                    name.equals("band") || name.equals("live") || name.equals("shutter") ? LightTexture.FULL_BRIGHT
+                                                                                         : light,
+                    overlay, ModelData.EMPTY, layer);
             pose.popPose();
         }
     }

@@ -24,6 +24,8 @@ oils = [
     "industrial_gas",
     "condensate",
     "petrochemical_feedstock",
+    "naphtha",
+    "motor_fuel",
 ]
 faces = ["west", "east", "down", "up", "north", "south"]
 directions = ["north", "east", "south", "west"]
@@ -142,9 +144,16 @@ for name in ["inlet", "out_a", "out_b", "bolt", "burner", "meter", "latch", "lab
     g.rectangle((1, 1, 14, 14), fill=ink, outline=alloy)
     if name in oils:
         i = oils.index(name)
-        shade = [rim, oxide, P["brick"], P["belt"], alloy, P["gun"], steel, oxide, P["brick"]][i]
+        shade = [rim, oxide, P["brick"], P["belt"], alloy, P["gun"], steel, oxide, P["brick"], alloy, orange][i]
         g.rectangle((1, 1, 14, 14), fill=shade, outline=steel)
-        if i in (5, 6):
+        if i == 9:
+            g.line([(7, 2), (13, 7), (8, 13), (2, 8), (7, 2)], fill=cream, width=2)
+        elif i == 10:
+            g.ellipse((2, 2, 13, 13), outline=ink, width=2)
+            for end in [(7, 3), (12, 10), (4, 11)]:
+                g.line([(8, 8), end], ink, 2)
+            g.rectangle((7, 7, 8, 8), fill=cream)
+        elif i in (5, 6):
             g.ellipse((3, 3, 8, 8), outline=cream, width=2)
             if i == 6:
                 g.ellipse((7, 7, 12, 12), outline=cream, width=2)
@@ -449,8 +458,23 @@ from gas_house import machines, skin, workshop
 skin(tile)
 machines(sections, block, bed)
 workshop(mesh, item, block, put, model, bed)
+from tower_yard import yard
+
+yard(mesh, item, block, tile, sections, bed)
 for key, boxes in sections.items():
     mesh("section_" + key, boxes)
+put(
+    "blockstates/tray_bundle",
+    dict(
+        variants={
+            f"facing={f},role={k}": dict(
+                model=model + ("section_" + k if k.startswith("tower_tray") else "spare_tray"), y=i * 90
+            )
+            for k in sections
+            for i, f in enumerate(directions)
+        }
+    ),
+)
 for b in ["works_section", "heater_box"]:
     put(
         "blockstates/" + b,
@@ -472,7 +496,7 @@ for i, oil in enumerate(oils):
         width = 8 if header else 6
         start = 8 - width / 2
         body = width - 1
-        band = ["rim", "orange", "oxide", "ceramic", "alloy", "belt", "edge", "brick", "gun"][i]
+        band = ["rim", "orange", "oxide", "ceramic", "alloy", "belt", "edge", "brick", "gun", "steel", "orange"][i]
         mesh(oil, [("steel", start, start, start, width, width, width, {f: stamp for f in faces})])
         # Keep a continuous stripe on straight spans. Stamp end fittings and junctions only.
         mesh(oil + "_spine", [(band, start + 0.5, start + 0.5, start + 0.5, body, body, body)])
