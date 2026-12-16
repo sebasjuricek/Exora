@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "shadow": "exora:block/foundry/shadow",
+    "alloy": "exora:block/foundry/alloy",
+    "shell_seam": "exora:block/field/shell_seam",
+    "weld": "exora:block/field/weld",
+    "bright": "exora:block/field/bright",
+    "gun": "exora:block/foundry/gun"
+  },
+  "elements": [
+    {"from":[0.02,1,1.02],"to":[15.98,15.98,5],"faces":{"west":{"texture":"#shadow"},"east":{"texture":"#shadow"},"down":{"texture":"#shadow"},"up":{"texture":"#shadow"},"north":{"texture":"#shadow"},"south":{"texture":"#shadow"}}},
+    {"from":[0.04,0.04,0.04],"to":[15.96,1.96,4],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[0,0,0],"to":[16,2.56,2.96],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[0.08,2.56,1],"to":[15.92,7.779999999999999,6.74],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[0.02,7.78,1],"to":[15.98,15.98,8],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[15,0,5],"to":[16,16,11],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"north":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[0,0,5],"to":[1,16,11],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"down":{"texture":"#weld"},"up":{"texture":"#weld"},"north":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[5,0.08,4],"to":[11,16,12],"faces":{"west":{"texture":"#bright"},"east":{"texture":"#bright"},"down":{"texture":"#bright"},"up":{"texture":"#bright"},"north":{"texture":"#bright"},"south":{"texture":"#bright"}}},
+    {"from":[3,0,3],"to":[13,2,13],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"south":{"texture":"#gun"}}}
+  ]
+}

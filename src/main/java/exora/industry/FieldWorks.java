@@ -22,6 +22,7 @@ import net.neoforged.neoforge.registries.*;
 public final class FieldWorks {
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Exora.MOD_ID);
     public static final DeferredHolder<SoundEvent, SoundEvent> GATE = SOUNDS.register("converter_gate", SoundEvent::createVariableRangeEvent);
+    public static final DeferredHolder<SoundEvent, SoundEvent> TURBINE = SOUNDS.register("turbine_run", SoundEvent::createVariableRangeEvent);
     public static final DeferredHolder<SoundEvent, SoundEvent> KNOCK = SOUNDS.register("diesel_knock", SoundEvent::createVariableRangeEvent);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Exora.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Exora.MOD_ID);
@@ -74,6 +75,8 @@ public final class FieldWorks {
             "asphalt", BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE));
     public static final DeferredItem<ServiceCan> CAN = ITEMS.register("service_can", ServiceCan::new);
     public static final DeferredItem<Item> BLANK = ITEMS.registerSimpleItem("line_pipe");
+    public static final DeferredBlock<WorksSection> ROTOR =
+            BLOCKS.register("turbine_rotor", () -> new WorksSection(properties()));
     public static final DeferredBlock<WorksSection> TRAY =
             BLOCKS.register("tray_bundle", () -> new WorksSection(properties()));
     public static final DeferredItem<Item> HEAD = ITEMS.registerSimpleItem("bulk_head", new Item.Properties().stacksTo(1));
@@ -110,6 +113,7 @@ public final class FieldWorks {
         ITEMS.registerSimpleBlockItem(SECTION);
         ITEMS.registerSimpleBlockItem(HEATER);
         ITEMS.registerSimpleBlockItem(TRAY);
+        ITEMS.registerSimpleBlockItem(ROTOR);
         for (var k : FieldBlock.Kind.values()) {
             var unit = BLOCKS.register(k.id, () -> FieldBlock.make(k, properties()));
             UNITS.put(k, unit);
@@ -167,7 +171,7 @@ public final class FieldWorks {
             event.registerBlock(Capabilities.EnergyStorage.BLOCK, (l, p, s, e, face) -> {
                 if (!s.getValue(WorksSection.ROLE).terminal() || face != s.getValue(FieldBlock.FACING)) return null;
                 var unit = WorksSection.owner(l, p, s);
-                return unit == null ? null : unit.engine;
+                return unit == null ? null : unit.terminal(s.getValue(WorksSection.ROLE));
             }, SECTION.get());
             event.registerBlock(Capabilities.ItemHandler.BLOCK, (l, p, s, e, face) -> {
                 var unit = WorksSection.owner(l, p, s);

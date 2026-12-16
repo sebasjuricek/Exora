@@ -202,7 +202,70 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         DIESEL_320(FieldBlock.Kind.DIESEL, 1, 2, 0),
         DIESEL_121(FieldBlock.Kind.DIESEL, -1, 2, 1),
         DIESEL_221(FieldBlock.Kind.DIESEL, 0, 2, 1),
-        DIESEL_321(FieldBlock.Kind.DIESEL, 1, 2, 1);
+        DIESEL_321(FieldBlock.Kind.DIESEL, 1, 2, 1),
+        TURBINE_E(FieldBlock.Kind.TURBINE, -3, 0, 0),
+        TURBINE_100(FieldBlock.Kind.TURBINE, -2, 0, 0),
+        TURBINE_200(FieldBlock.Kind.TURBINE, -1, 0, 0),
+        TURBINE_400(FieldBlock.Kind.TURBINE, 1, 0, 0),
+        TURBINE_500(FieldBlock.Kind.TURBINE, 2, 0, 0),
+        TURBINE_F(FieldBlock.Kind.TURBINE, 3, 0, 0),
+        TURBINE_001(FieldBlock.Kind.TURBINE, -3, 0, 1),
+        TURBINE_101(FieldBlock.Kind.TURBINE, -2, 0, 1),
+        TURBINE_201(FieldBlock.Kind.TURBINE, -1, 0, 1),
+        TURBINE_301(FieldBlock.Kind.TURBINE, 0, 0, 1),
+        TURBINE_401(FieldBlock.Kind.TURBINE, 1, 0, 1),
+        TURBINE_501(FieldBlock.Kind.TURBINE, 2, 0, 1),
+        TURBINE_601(FieldBlock.Kind.TURBINE, 3, 0, 1),
+        TURBINE_002(FieldBlock.Kind.TURBINE, -3, 0, 2),
+        TURBINE_102(FieldBlock.Kind.TURBINE, -2, 0, 2),
+        TURBINE_202(FieldBlock.Kind.TURBINE, -1, 0, 2),
+        TURBINE_IN(FieldBlock.Kind.TURBINE, 0, 0, 2),
+        TURBINE_402(FieldBlock.Kind.TURBINE, 1, 0, 2),
+        TURBINE_502(FieldBlock.Kind.TURBINE, 2, 0, 2),
+        TURBINE_602(FieldBlock.Kind.TURBINE, 3, 0, 2),
+        TURBINE_010(FieldBlock.Kind.TURBINE, -3, 1, 0),
+        TURBINE_110(FieldBlock.Kind.TURBINE, -2, 1, 0),
+        TURBINE_210(FieldBlock.Kind.TURBINE, -1, 1, 0),
+        TURBINE_310(FieldBlock.Kind.TURBINE, 0, 1, 0),
+        TURBINE_410(FieldBlock.Kind.TURBINE, 1, 1, 0),
+        TURBINE_510(FieldBlock.Kind.TURBINE, 2, 1, 0),
+        TURBINE_610(FieldBlock.Kind.TURBINE, 3, 1, 0),
+        TURBINE_011(FieldBlock.Kind.TURBINE, -3, 1, 1),
+        TURBINE_111(FieldBlock.Kind.TURBINE, -2, 1, 1),
+        TURBINE_211(FieldBlock.Kind.TURBINE, -1, 1, 1),
+        TURBINE_ROTOR(FieldBlock.Kind.TURBINE, 0, 1, 1),
+        TURBINE_411(FieldBlock.Kind.TURBINE, 1, 1, 1),
+        TURBINE_511(FieldBlock.Kind.TURBINE, 2, 1, 1),
+        TURBINE_611(FieldBlock.Kind.TURBINE, 3, 1, 1),
+        TURBINE_012(FieldBlock.Kind.TURBINE, -3, 1, 2),
+        TURBINE_112(FieldBlock.Kind.TURBINE, -2, 1, 2),
+        TURBINE_212(FieldBlock.Kind.TURBINE, -1, 1, 2),
+        TURBINE_312(FieldBlock.Kind.TURBINE, 0, 1, 2),
+        TURBINE_412(FieldBlock.Kind.TURBINE, 1, 1, 2),
+        TURBINE_512(FieldBlock.Kind.TURBINE, 2, 1, 2),
+        TURBINE_612(FieldBlock.Kind.TURBINE, 3, 1, 2),
+        TURBINE_120(FieldBlock.Kind.TURBINE, -2, 2, 0),
+        TURBINE_220(FieldBlock.Kind.TURBINE, -1, 2, 0),
+        TURBINE_320(FieldBlock.Kind.TURBINE, 0, 2, 0),
+        TURBINE_420(FieldBlock.Kind.TURBINE, 1, 2, 0),
+        TURBINE_520(FieldBlock.Kind.TURBINE, 2, 2, 0),
+        TURBINE_021(FieldBlock.Kind.TURBINE, -3, 2, 1),
+        TURBINE_121(FieldBlock.Kind.TURBINE, -2, 2, 1),
+        TURBINE_221(FieldBlock.Kind.TURBINE, -1, 2, 1),
+        TURBINE_321(FieldBlock.Kind.TURBINE, 0, 2, 1),
+        TURBINE_421(FieldBlock.Kind.TURBINE, 1, 2, 1),
+        TURBINE_521(FieldBlock.Kind.TURBINE, 2, 2, 1),
+        TURBINE_621(FieldBlock.Kind.TURBINE, 3, 2, 1),
+        TURBINE_122(FieldBlock.Kind.TURBINE, -2, 2, 2),
+        TURBINE_222(FieldBlock.Kind.TURBINE, -1, 2, 2),
+        TURBINE_322(FieldBlock.Kind.TURBINE, 0, 2, 2),
+        TURBINE_422(FieldBlock.Kind.TURBINE, 1, 2, 2),
+        TURBINE_522(FieldBlock.Kind.TURBINE, 2, 2, 2),
+        TURBINE_131(FieldBlock.Kind.TURBINE, -2, 3, 1),
+        TURBINE_231(FieldBlock.Kind.TURBINE, -1, 3, 1),
+        TURBINE_331(FieldBlock.Kind.TURBINE, 0, 3, 1),
+        TURBINE_431(FieldBlock.Kind.TURBINE, 1, 3, 1),
+        TURBINE_531(FieldBlock.Kind.TURBINE, 2, 3, 1);
         public final int x, y, z;
         private final FieldBlock.Kind structure;
         Role(int x, int y, int z) { this(null, x, y, z); }
@@ -227,7 +290,7 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         }
         public boolean inlet() {
             return this == IN || this == HEAT || this == SEPARATOR_IN || this == DRESSER_IN || this == GAS_ENGINE_IN
-                    || this == DIESEL_IN || this == CONVERTER_IN || this == CONVERTER_SECOND
+                    || this == TURBINE_IN || this == DIESEL_IN || this == CONVERTER_IN || this == CONVERTER_SECOND
                     || this == SILO_IN || this == MOTOR_IN || this == TOWER_IN || this == TOWER_HEAT;
         }
         boolean variable() { return this == CONVERTER_A || this == IN || this == SILO_IN || this == SILO_A; }
@@ -235,13 +298,13 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
             return switch (this) {
                 case OUT, TOWER_A -> f.getClockWise();
                 case HEAT, TOWER_HEAT, TOWER_B -> f.getCounterClockWise();
-                case CONVERTER_A, A, B, TOWER_D, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
+                case TURBINE_IN, CONVERTER_A, A, B, TOWER_D, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
                 default -> f;
             };
         }
         public int tank() {
             return switch (this) {
-                case OUT, IN, DIESEL_IN, CONVERTER_IN, MOTOR_IN, TOWER_IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
+                case OUT, IN, TURBINE_IN, DIESEL_IN, CONVERTER_IN, MOTOR_IN, TOWER_IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
                 case CONVERTER_SECOND, A, TOWER_A, SEPARATOR_A, DRESSER_A -> 1;
                 case CONVERTER_A, B, TOWER_B, SEPARATOR_B, DRESSER_B -> 2;
                 case HEAT, TOWER_D -> 3;
@@ -251,8 +314,10 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         }
         public boolean tray() { return this == TOWER_TRAY_3 || this == TOWER_TRAY_6; }
         public boolean heater() { return this == HEAT || this == TOWER_HEAT; }
-        public boolean terminal() { return this == GAS_ENGINE_E || this == MOTOR_E || this == DIESEL_E; }
+        public boolean terminal() { return this == GAS_ENGINE_E || this == MOTOR_E || this == DIESEL_E
+                || this == TURBINE_E || this == TURBINE_F; }
         public Block part() {
+            if (this == TURBINE_ROTOR) return FieldWorks.ROTOR.get();
             return heater() ? FieldWorks.HEATER.get() : tray() ? FieldWorks.TRAY.get() : FieldWorks.SECTION.get();
         }
         boolean matches(BlockState state, Direction f) {
@@ -303,7 +368,7 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         Role role = s.getValue(ROLE);
         if (role.tank() < 0 || role.side(s.getValue(FACING)) != face) return Connection.NONE;
         Petroleum oil = switch (role) {
-            case HEAT, TOWER_HEAT, DRESSER_A, GAS_ENGINE_IN -> Petroleum.GAS;
+            case HEAT, TOWER_HEAT, DRESSER_A, GAS_ENGINE_IN, TURBINE_IN -> Petroleum.GAS;
             case MOTOR_IN -> Petroleum.MOTOR;
             case DIESEL_IN -> Petroleum.STATION_OIL;
             case CONVERTER_IN -> Petroleum.BOTTOMS;

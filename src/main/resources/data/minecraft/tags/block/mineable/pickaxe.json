@@ -96,6 +96,9 @@
     "exora:station_oil_header",
     "exora:residue_converter",
     "exora:station_diesel",
+    "exora:gas_turbine_hall",
+    "exora:turbine_rotor",
+    "exora:reserve_relay",
     "exora:load_governor"
   ]
 }

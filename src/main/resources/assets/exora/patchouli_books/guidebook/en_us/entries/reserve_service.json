@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Reserve service",
+  "icon": "exora:reserve_relay",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:reserve_relay",
+      "text": "Fit the relay against either Battery Bank. The bank touches the back. Point the flag toward the standby engine."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:reserve_relay",
+      "text": "Set the starter to Call. Below one quarter usable charge the flag rises and sends 15 redstone power forward. Above three quarters it falls. Between those marks it holds. The protected floor stays out of the calculation."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cold start",
+      "text": "Isolate the well. Draw on the bank. Leave gas or charcoal for the tower and a can for the starter. Check the relay flag as charge falls. With a missing bank the signal is off. Use Stop mode without a signal for manual service, or switch in an isolated coal line."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Return to service",
+      "text": "Wait for the first tower batch. Restore field power and both feeders. Set the starter back to Call. Keep storage on the load side. Both directions share the bank rating. An oversubscribed feeder slows production."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Meter a shift",
+      "text": "As a test, put the foundry and Crusher on E for 144 FE/t. Put Wire Mill, Electronics Workbench and production on the Diesel line with a bank. In 500 ticks a standard lot leaves 17,840 FE for charging. Stop charging to see liquid stock rise."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Flight stock",
+      "text": "One field and earlier FE are enough for later supply. Use Small blends to mold Polymer and Synthetic Rubber. Use two tower lots for one Road and one Bulk order. Keep 300 mB each of Motor Fuel and Feedstock. Sample Bauxite by hand and smelt Aluminum Stock. The hall is optional."
+    }
+  ]
+}

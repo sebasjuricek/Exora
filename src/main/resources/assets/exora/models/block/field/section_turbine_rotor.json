@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "alloy": "exora:block/foundry/alloy",
+    "shell_seam": "exora:block/field/shell_seam"
+  },
+  "elements": [
+    {"from":[0.02,0.02,0.02],"to":[15.98,2,15.98],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[0,0,0],"to":[16,2.56,16],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}}
+  ]
+}

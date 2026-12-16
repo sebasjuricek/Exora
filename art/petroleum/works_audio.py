@@ -1,4 +1,4 @@
-"""Synthesize original, short, mono mechanical one-shots. No external sample inputs."""
+"""Synthesize original, mono machinery cues and a seamless rotor loop. No external sample inputs."""
 
 from io import BytesIO
 from pathlib import Path
@@ -25,6 +25,10 @@ def cue(name, impacts):
             hit += np.sin(2 * np.pi * phase) * np.exp(-x * (ring + k * 7)) / (1 + k * 0.52)
         y += strength * ramp * hit
     y *= np.minimum(1, (t[-1] - t) * 70)
+    export(name, y)
+
+
+def export(name, y):
     audio = BytesIO()
     sf.write(audio, 0.78 * y / np.abs(y).max(), RATE, format="OGG", subtype="VORBIS")
     # libsndfile randomizes the Ogg stream identifier. Canonicalize each page and its checksum.
@@ -34,7 +38,7 @@ def cue(name, impacts):
         assert data[i : i + 4] == b"OggS"
         header = i + 27 + data[i + 26]
         end = header + sum(data[i + 27 : header])
-        data[i + 14 : i + 18] = b"EXB5"
+        data[i + 14 : i + 18] = b"EXB6" if name == "turbine_run" else b"EXB5"
         data[i + 22 : i + 26] = bytes(4)
         crc = 0
         for byte in data[i:end]:
@@ -71,3 +75,19 @@ cue(
         (0.137, 0.28, 33, [326, 1076], 0.25),
     ],
 )
+
+
+def turbine():
+    # Integer cycles in two seconds. Shape a circular noise bed into a soft intake rush.
+    rng = np.random.default_rng(306)
+    t = np.arange(2 * RATE) / RATE
+    f = np.fft.rfftfreq(len(t), 1 / RATE)
+    air = np.fft.irfft(np.fft.rfft(rng.normal(size=len(t))) * f / (1 + (f / 580) ** 3))
+    y = air * .095 / air.std()
+    theta = 2 * np.pi * t
+    for hz, gain in ((55, .42), (110, .24), (165, .12), (220, .08), (438, .075), (660, .038), (1331, .012)):
+        y += gain * np.sin(hz * theta + .19 * np.sin(2.5 * theta))
+    export("turbine_run", y * (1 + .06 * np.cos(5 * theta)))
+
+
+turbine()

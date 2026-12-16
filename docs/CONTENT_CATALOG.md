@@ -43,4 +43,4 @@ The catalogs distinguish playable content through Mechanized B1 from later propo
 
 - **Confirmed** applies to project requirements, such as eight ages, the hybrid energy architecture, suitable powersuits in hazardous environments and a campaign finale. See [confirmed decisions](DECISIONS.md).
 - **Proposed** identifies future content and provisional balance. **Route** or **Path** identifies useful projects or manufacturing branches.
-- **Implemented** identifies the Workshop tool and press line and the Electrical production, local utility and Engineer equipment lines, the Mechanized foundry, local item handling and [petroleum through Conversion Works](CONVERSION_WORKS.md), including the optional Guidebook and JEI integration. [Development roadmap](ROADMAP.md)
+- **Implemented** identifies the Workshop tool and press line and the Electrical production, local utility and Engineer equipment lines, the Mechanized foundry, local item handling and [petroleum through Power District](POWER_DISTRICT.md), including the optional Guidebook and JEI integration. [Development roadmap](ROADMAP.md)

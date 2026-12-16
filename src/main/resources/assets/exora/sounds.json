@@ -10,5 +10,11 @@
     "sounds": [
       "exora:diesel_knock"
     ]
+  },
+  "turbine_run": {
+    "subtitle": "subtitles.exora.turbine_run",
+    "sounds": [
+      "exora:turbine_run"
+    ]
   }
 }

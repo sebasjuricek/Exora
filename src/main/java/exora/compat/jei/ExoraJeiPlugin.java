@@ -166,11 +166,12 @@ public final class ExoraJeiPlugin implements IModPlugin {
         for (var group : Group.values()) registration.addRecipeCatalyst(group.icon(), group.type);
         registration.addRecipeCatalyst(new ItemStack(SurveyKit.SCANNER.get()), Group.PUMP.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.CAN.get()), Group.PUMP.type,Group.STILL.type,Group.ENGINE.type,Group.MILL.type,Group.STATION.type,
-                Group.SEPARATOR.type, Group.DRESSER.type, Group.DRUM.type, Group.PROCESSOR.type, Group.GAS_ENGINE.type,Group.TOWER.type,Group.CONVERTER.type,Group.DIESEL.type,Group.MOTOR.type,Group.DEPOT.type);
+                Group.SEPARATOR.type, Group.DRESSER.type, Group.DRUM.type, Group.PROCESSOR.type, Group.GAS_ENGINE.type,Group.TOWER.type,Group.CONVERTER.type,Group.DIESEL.type,Group.TURBINE.type,Group.MOTOR.type,Group.DEPOT.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.HEATER.get()), Group.STILL.type,Group.TOWER.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.ROTOR.get()), Group.TURBINE.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.TRAY.get()),Group.TOWER.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.SECTION.get()), Group.STILL.type, Group.PUMP.type,
-                Group.SEPARATOR.type, Group.DRESSER.type, Group.GAS_ENGINE.type,Group.TOWER.type,Group.CONVERTER.type,Group.DIESEL.type,Group.MOTOR.type);
+                Group.SEPARATOR.type, Group.DRESSER.type, Group.GAS_ENGINE.type,Group.TOWER.type,Group.CONVERTER.type,Group.DIESEL.type,Group.TURBINE.type,Group.MOTOR.type);
         for (var kind : FoundryKind.values())
             registration.addRecipeCatalyst(new ItemStack(kind.block()), FoundryRecipeCategory.type(kind));
         var steelmaking = FoundryRecipeCategory.type(FoundryKind.FURNACE);
@@ -193,6 +194,8 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addGuiContainerHandler(FieldScreen.class, new IGuiContainerHandler<>() {
             @Override public List<IGuiClickableArea> getGuiClickableAreas(FieldScreen screen, double x, double y) {
                 if (screen.showingPlan()) return List.of();
+                if (screen.kind() == Group.TURBINE.kind)
+                    return List.of(IGuiClickableArea.createBasic(86, 57, 98, 29, Group.TURBINE.type));
                 for (var group : Group.values())
                     if (group.kind == screen.kind()) return List.of(IGuiClickableArea.createBasic(58,79,124,15,group.type));
                 return List.of();

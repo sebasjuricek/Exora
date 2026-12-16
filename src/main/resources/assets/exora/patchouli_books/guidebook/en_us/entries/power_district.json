@@ -1,0 +1,48 @@
+{
+  "category": "exora:mechanized",
+  "name": "Power District",
+  "icon": "exora:gas_turbine_hall",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:turbine_rotor",
+      "text": "Run Carbon twice in the $(l:conversion_works)Residue Converter$(). Take both inserts to the Assembly Bench. Add two Driven Axles, two Journal Bearings and four Steel Rods. Supply 5,760 FE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:gas_turbine_hall",
+      "text": "Spend four Steel Frames, two Control Assemblies, six Wound Coils and two Lined Cases at the bench for 5,760 FE. Bring the rotor and 62 Works Sections. Leave a clear aisle in front."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Set the shaft",
+      "text": "Face all parts toward the aisle. Lay seven across by three deep. Center C in the front row. Fill the next layer with sections around the rotor in its center.$(br2)At +2 omit the four corners. At +3 place just the middle five of the center row. Check Ports for the missing part."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Split the load",
+      "text": "Reserve 25 mB of gas for tower heat first. Feed Industrial Gas at rear 01. Each mB buys 192 FE. Unused credit stays with the hall. Switch front E and F independently. Each supplies 192 FE/t. A single trunk shared by both carries 256 FE/t."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:industrial_meter",
+      "text": "Give each output a meter and breaker. Open E. Only F should keep its reading. Try the reverse. Close both. A quiet shaft with gas in stock can mean a full bank. Check Call and Hold before reprime."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:load_governor",
+      "text": "One shared load below 256 FE/t? Hold output and select 5:4. Feed just one turbine terminal to the left and Diesel to the right. Isolate the other alternator. Prime both stores. See $(l:matched_dispatch)Station power$() for manual restart."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Across the valley",
+      "text": "Join two distinct sites at a crude header. Give each pump a switched spur. Keep the second off until the tower needs more stock. At full draw the hall needs gas from more than one standard well. Drain Station Oil too. A full outlet can stop the whole train."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read the surplus",
+      "text": "A standard barrel with one lift costs 23,760 FE to turn into 375 gas after heat and 600 Station Oil. Both fuels yield 129,600 FE together. Measure what actually reaches the shop and banks. See $(l:reserve_service)Reserve service$() for a restart drill."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "alloy": "exora:block/foundry/alloy",
+    "shell_seam": "exora:block/field/shell_seam",
+    "steel": "exora:block/foundry/steel",
+    "rim": "exora:block/foundry/rim"
+  },
+  "elements": [
+    {"from":[0.02,0.02,0.02],"to":[12.98,2,15.98],"faces":{"west":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[0,0,0],"to":[11,2.56,16],"faces":{"west":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[11.06,0.06,0.06],"to":[16,2.56,15.94],"faces":{"east":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[11.08,2.56,0.08],"to":[16,7.779999999999999,15.92],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[11.02,7.78,0.02],"to":[16,15.98,15.98],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"down":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[11,0,0],"to":[13,1.98,16],"faces":{"down":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[11,1.98,0],"to":[13,7.49,16],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[11,7.49,0],"to":[13,16.0,16],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[13,0,0],"to":[14,2.212,16],"faces":{"down":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}},
+    {"from":[13,2.212,0],"to":[14,7.606,16],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}},
+    {"from":[13,7.606,0],"to":[14,16.0,16],"faces":{"east":{"texture":"#rim"},"up":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}}
+  ]
+}

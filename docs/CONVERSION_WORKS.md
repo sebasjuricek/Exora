@@ -35,7 +35,7 @@ Feed Still Bottoms to 1 and Condensate to 2. Connect FE below C. The gate select
 | Gas | 250 mB Industrial Gas | — |
 | Carbon | 200 mB Industrial Gas | One Carbon Insert |
 
-Space for the complete result must be available before payment. Carbon needs room in the insert tray too. Its segment accounts for 50 mB of input. Keep inserts for later machinery. They have no B5 consumer. Use the other two orders for unattended runs.
+Space for the complete result must be available before payment. Carbon needs room in the insert tray too. Its segment accounts for 50 mB of input. Keep two inserts for the [Turbine Rotor](POWER_DISTRICT.md). Use the other two orders for unattended runs.
 
 ![Carbon order with paid work, committed inserts and both feed balances](images/converter-panel.png)
 
@@ -53,7 +53,7 @@ Feed Station Oil at 1 on the Diesel. Connect its front E terminal to the load. E
 
 Keep the heater supply ahead of the Gas Engine with a Priority Valve. Connect the Gas Engine to the governor’s left from the aisle, Diesel to its right. Give each a dedicated feeder. Keep banks and consumers on the common rear output. Each input takes up to 192 FE/t into its own 4,096 FE store. Prime both before engaging **Matched**. All rear pulls and pushes share 256 FE/t.
 
-Use **25:24** for this pair. The governor tracks [fractional shares](systems/energy.md#petroleum-power-budgets) across actual deliveries. A dry side stops export at the first unpaid share. Use Left only or Right only to restart while preserving the carry. Hold output to change the ratio and begin a new accounting window. The 5:4 setting is available for a different supply mix. The turbine remains proposed.
+Use **25:24** for this pair. The governor tracks [fractional shares](systems/energy.md#petroleum-power-budgets) across actual deliveries. A dry side stops export at the first unpaid share. Use Left only or Right only to restart while preserving the carry. Hold output to change the ratio and begin a new accounting window. Use 5:4 for one [turbine feeder](POWER_DISTRICT.md) and a Station Diesel.
 
 ![Live governor reading both stores, carry and actual export](images/load-governor.png)
 
@@ -73,4 +73,4 @@ Run `python art/petroleum/generate.py --check` with Pillow 13 for the [geometry,
 - [Eight B5 GameTests](../src/gameTest/java/exora/industry/ConversionWorksTest.java) cover liner molding and bench assembly, rotated ports, blocked outputs, both refunds, reload before commit, two Road orders, the station lot and concurrent generation, sealed fitting and Diesel credit, irregular paired loads, dry restart, held ratio changes and 900 single-FE draws. The paired fixture places both real E terminals against the governor.
 - Build and audits passed. All 120 required tests passed in each local configuration with GeckoLib omitted, with default dependencies and with JEI and Patchouli enabled.
 - The packaged JAR ran in Minecraft 1.21.1 with NeoForge, GeckoLib, JEI and Patchouli. A creative inspection yard exercised moving machinery, the live menus, port diagram, recipe viewer and guide. The screenshots show a supplied demonstration yard. The GameTests measure production and energy separately from the screenshot setup.
-- No timed survival playthrough, live multiplayer session or release-scale district benchmark was performed. The next engineering slice is district commissioning.
+- No timed survival playthrough, live multiplayer session or release-scale district benchmark was performed. See [district commissioning](POWER_DISTRICT.md) for the next slice.

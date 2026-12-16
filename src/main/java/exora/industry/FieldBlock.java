@@ -52,18 +52,24 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
         DEPOT("fuel_service_port"),
         CONVERTER("residue_converter"),
         DIESEL("station_diesel"),
-        GOVERNOR("load_governor");
+        GOVERNOR("load_governor"),
+        TURBINE("gas_turbine_hall"),
+        RELAY("reserve_relay");
+
+        public boolean sensor() { return this == SWITCH || this == RELAY; }
 
         public boolean process() {
             return this == CONVERTER || this == SEPARATOR || this == DRESSER || this == TOWER || this == DRUM || this == PROCESSOR;
         }
-        public boolean generator() { return this == ENGINE || this == GAS_ENGINE || this == MOTOR || this == DIESEL; }
+        public boolean generator() {
+            return this == ENGINE || this == GAS_ENGINE || this == MOTOR || this == DIESEL || this == TURBINE;
+        }
         public boolean storage() { return this == TANK || this == SILO; }
 
         public boolean inline() {
             return this == STOP || this == CHECK || this == PRIORITY || this == METER || this == CROSS;
         }
-        public boolean gathering() { return this == MILL || this == STATION || inline() || this == SWITCH; }
+        public boolean gathering() { return this == MILL || this == STATION || inline() || sensor(); }
         public boolean powered() {
             return this == MILL || this == STATION || this == PUMP || this == STILL || process();
         }
@@ -76,13 +82,13 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
         MachineMenu.Layout layout() {
             return switch (this) {
                 case MILL -> MachineMenu.Layout.GREASE_MILL;
-                case SWITCH -> MachineMenu.Layout.SWITCH;
+                case SWITCH, RELAY -> MachineMenu.Layout.SWITCH;
                 case STILL, TOWER -> MachineMenu.Layout.STILL;
                 case PROCESSOR -> MachineMenu.Layout.MOLD;
                 case GOVERNOR -> MachineMenu.Layout.GOVERNOR;
                 case CONVERTER -> MachineMenu.Layout.CONVERTER;
                 case DRUM -> MachineMenu.Layout.DRUM;
-                case DIESEL, MOTOR, DEPOT, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
+                case TURBINE, DIESEL, MOTOR, DEPOT, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
                 default -> gathering() ? MachineMenu.Layout.LINE : MachineMenu.Layout.FIELD;
             };
         }
@@ -116,7 +122,7 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
             case STOP, METER -> z ? TALL_Z : TALL_X;
             case CROSS -> BRIDGE;
             case PRIORITY -> TEE;
-            case SWITCH -> SENSOR;
+            case SWITCH, RELAY -> SENSOR;
             case CHECK -> z ? THROUGH_Z : THROUGH_X;
             default -> super.getShape(s, level, pos, ctx);
         };
@@ -217,11 +223,11 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
     }
     @Override
     protected boolean isSignalSource(BlockState s) {
-        return kind == Kind.SWITCH;
+        return kind.sensor();
     }
     @Override
     protected int getSignal(BlockState s, BlockGetter l, BlockPos p, Direction side) {
-        return kind == Kind.SWITCH && side == s.getValue(FACING).getOpposite()
+        return kind.sensor() && side == s.getValue(FACING).getOpposite()
                         && l.getBlockEntity(p) instanceof FieldUnit u && u.line.call()
                 ? 15
                 : 0;

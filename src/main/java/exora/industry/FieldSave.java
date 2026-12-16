@@ -24,6 +24,7 @@ final class FieldSave {
         n.putString("grade", u.getBlockState().getValue(MEDIUM).id);
         n.putInt("energy", u.power.getEnergyStored());
         n.putInt("credit", u.engine.credit());
+        if (u.kind == Kind.TURBINE) n.putInt("isolated", u.isolated);
         n.putInt("creditSchema", 1);
         n.putInt("shaft", u.engine.phase());
         n.putInt("phase", u.phase);
@@ -79,8 +80,8 @@ final class FieldSave {
             u.serial = n.getLong("serial");
             if (u.serial < 0) throw new IllegalArgumentException("serial");
             u.mode = value(n, "mode", switch (u.kind) {
-                case DIESEL, MOTOR, GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
-                case STOP, CHECK, METER -> 0;
+                case TURBINE, DIESEL, MOTOR, GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
+                case RELAY, STOP, CHECK, METER -> 0;
                 default -> 2;
             });
             u.review = n.getBoolean("review");
@@ -98,7 +99,9 @@ final class FieldSave {
                     && medium != u.getBlockState().getValue(MEDIUM))
                 throw new IllegalArgumentException("medium does not match placed unit");
             u.power.restore(value(n, "energy", u.kind.powered() ? u.power.getMaxEnergyStored() : 0));
-            u.engine.restore(value(n, "credit", u.kind.generator() ? 9999 : 0), value(n, "shaft", 1599));
+            if (u.kind == Kind.TURBINE) u.isolated = value(n, "isolated", 3);
+            int maxCredit = u.kind == Kind.TURBINE ? 191 : u.kind.generator() ? 9999 : 0;
+            u.engine.restore(value(n, "credit", maxCredit), value(n, "shaft", u.kind == Kind.TURBINE ? 12799 : 1599));
             u.phase = value(n, "phase", u.kind == Kind.PUMP ? 119 : 999);
             u.lifted = value(n, "lifted", u.kind == Kind.PUMP && u.mode == 0 ? 1000 : Integer.MAX_VALUE);
             u.recovery.restore(

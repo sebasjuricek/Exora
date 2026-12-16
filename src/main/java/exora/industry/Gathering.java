@@ -53,7 +53,7 @@ final class Gathering {
 
     // Signed, one-based tank index. Positive is an inlet. A crossing's second arrow runs operator-left.
     static int socket(Kind k, Direction front, Direction side) {
-        if (side == null || side.getAxis().isVertical() || k == Kind.SWITCH) return 0;
+        if (side == null || side.getAxis().isVertical() || k.sensor()) return 0;
         if (k == Kind.MILL) return side == front.getClockWise() ? 1 : side == front.getOpposite() ? -2 : 0;
         if (side == front.getOpposite()) return 1;
         if (k == Kind.PRIORITY) return side.getAxis() != front.getAxis() ? -1 : 0;
@@ -140,7 +140,7 @@ final class Gathering {
     }
     boolean validService(int service) {
         if (service == 0) return true;
-        if (u.kind == Kind.SWITCH) return false;
+        if (u.kind.sensor()) return false;
         return service == 1 || service == 2 || service == 4 || (service == 5 && mill != null);
     }
     boolean trayAllowed() {
@@ -150,12 +150,25 @@ final class Gathering {
 
     void before(ServerLevel l) {
         if (mill != null) mill.refresh(l.getRecipeManager());
-        if (u.kind == Kind.SWITCH) {
+        if (u.kind.sensor()) {
             boolean previous = call();
             var pos = u.getBlockPos().relative(u.plan.facing.getOpposite());
             connected = false;
             observed = observedCapacity = 0;
-            if (LoadedBlocks.loadedState(l, pos) != null && l.getBlockEntity(pos) instanceof FieldUnit tank
+            var neighbor = LoadedBlocks.loadedState(l, pos) == null ? null : l.getBlockEntity(pos);
+            if (u.kind == Kind.RELAY) {
+                if (neighbor instanceof exora.energy.BatteryBankEntity bank && !bank.isRemoved()) {
+                    int floor = bank.neutralReserve();
+                    observed = Math.max(0, bank.stored() - floor);
+                    observedCapacity = bank.capacity() - floor;
+                    connected = observedCapacity > 0;
+                    // At either threshold the previous call survives, including across a reload.
+                    boolean old = latched;
+                    if (4L * observed < observedCapacity) latched = true;
+                    else if (4L * observed > 3L * observedCapacity) latched = false;
+                    if (old != latched) u.dirty();
+                }
+            } else if (neighbor instanceof FieldUnit tank
                     && tank.kind.storage() && tank.usable()) {
                 observed = tank.tanks[0].amount();
                 connected = true;
@@ -173,7 +186,7 @@ final class Gathering {
     }
 
     void notifySwitch() {
-        if (u.kind == Kind.SWITCH) u.server().updateNeighborsAt(u.getBlockPos(), u.getBlockState().getBlock());
+        if (u.kind.sensor()) u.server().updateNeighborsAt(u.getBlockPos(), u.getBlockState().getBlock());
     }
 
     void dispatch(ServerLevel l, boolean batch) {
@@ -220,7 +233,7 @@ final class Gathering {
     }
 
     State condition() {
-        if (u.kind == Kind.SWITCH) return !connected ? State.DISCONNECTED : call() ? State.CALL : State.IDLE;
+        if (u.kind.sensor()) return !connected ? State.DISCONNECTED : call() ? State.CALL : State.IDLE;
         if (mill != null) return mill.condition();
         if (u.kind == Kind.STATION) {
             if (hasUnexpected()) return State.REJECT;
@@ -301,7 +314,7 @@ final class Gathering {
             case 3 -> {
                 if (mill != null) return mill.select();
                 int i = active();
-                if (u.kind == Kind.SWITCH || u.tanks[i].amount() != 0
+                if (u.kind.sensor() || u.tanks[i].amount() != 0
                         || u.kind == Kind.STATION
                                 && (u.tanks[1].amount() != 0 || hasUnexpected() || u.power.getEnergyStored() != 0
                                         || u.mode != 0 && u.lifted != 0 && u.lifted < goal()))
@@ -338,11 +351,11 @@ final class Gathering {
         if (i == 28)
             return mill != null               ? mill.selected.ordinal()
                     : u.kind == Kind.PRIORITY ? floor()
-                    : u.kind == Kind.SWITCH   ? observed
+                    : u.kind.sensor()   ? observed
                                               : delivered;
         if (i == 29) return u.medium(active()).ordinal();
         if (i == 30) return u.tanks[active()].lastSecond();
-        if (i == 31 && u.kind == Kind.SWITCH) return observedCapacity;
+        if (i == 31 && u.kind.sensor()) return observedCapacity;
         if (i == 31) return u.tanks.length > 1 ? u.tanks[1].lastSecond() : 0;
         if (meter != null) {
             if (i == 32) return meter.total(u.now(), 20);
@@ -384,7 +397,7 @@ final class Gathering {
         if (u.kind == Kind.STATION && (u.lifted > goal() || u.phase >= 256))
             throw new IllegalArgumentException("parcel");
         if (u.kind != Kind.STATION && u.lifted != 0 || u.kind != Kind.PRIORITY && floorIndex != 0
-                || u.kind != Kind.STATION && delivered != 0 || u.kind != Kind.SWITCH && latched
+                || u.kind != Kind.STATION && delivered != 0 || !u.kind.sensor() && latched
                 || mill == null && n.contains("mill"))
             throw new IllegalArgumentException("unsupported gathering state");
         if (mill != null) mill.load(n);

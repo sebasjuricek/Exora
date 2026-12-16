@@ -1,5 +1,9 @@
 # Existing saves
 
+### Power District
+
+[B6](POWER_DISTRICT.md#ownership-and-packs) appends two field kinds and new plan roles. Schema 1 still reads earlier controllers and inventories. The hall stores an isolation mask, one gas balance, a common FE credit and a shaft phase. Recovery starts held. The Reserve Relay uses the saved switch latch and resamples its bank on load. No new world data or terrain generation is required. Back up the save before upgrading and use the same build on both sides. Older builds cannot read the new blocks.
+
 ### Conversion Works
 
 [B5](CONVERSION_WORKS.md#ownership-and-packs) appends Station Oil, new roles and orders. Field schema 1 and process version 1 still read a one-slot drum. Its can stays at index 0 and its new fitting slot starts empty. A paid Station order requires its physical head. The converter seals both feeds separately on dismantle and preserves committed inserts. Diesel uses the existing generator credit. The governor stores dispatch version 1, two FE balances, mode, ratio and integer carry. A recovered controller starts under review. Update server and clients together and back up the world before upgrading.
