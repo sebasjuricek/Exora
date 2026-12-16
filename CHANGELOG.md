@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added [Conversion Works](docs/CONVERSION_WORKS.md) for Mechanized B5. Use Conversion Liners in Compression Blocks and a recoverable Bulk Head. Choose between two road blends and a matched Station Diesel and Gas Engine pair. Added three converter orders, Carbon Inserts, Station Oil with both pipe tiers, the Load Governor, original models and sounds, JEI recipes, guide pages and dispatch tests. Back up existing saves and update both sides together.
+
 - Fixed intermittent electrical GameTest failures at chunk boundaries by keeping the equipment inside the test structure. Gameplay and saved data are unchanged.
 - Added [Tower Yard](docs/TOWER_YARD.md) for Mechanized B4. Build a fixed Fractionating Tower, use Naphtha in three orders, meter Motor Fuel into cans or generate 192 FE/t. Added industrial wiring and protection, Level II cells, packs, banks and docks, recipe and guide integration, original art and recovery tests. Drain a Level II bank before moving it. Update clients and servers together.
 

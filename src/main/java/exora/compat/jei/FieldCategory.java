@@ -33,6 +33,8 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         DRUM("blending", Kind.DRUM),
         PROCESSOR("molding", Kind.PROCESSOR),
         TOWER("fractionation", Kind.TOWER),
+        DIESEL("diesel_generation", Kind.DIESEL),
+        CONVERTER("conversion", Kind.CONVERTER),
         MOTOR("motor_generation", Kind.MOTOR),
         DEPOT("fuel_service", Kind.DEPOT);
 
@@ -75,9 +77,10 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                     });
             }
             case GAS_ENGINE -> steps.add(new Step("gas_engine", 0, null));
+            case DIESEL -> steps.add(new Step("diesel", 0, null));
             case MOTOR -> steps.add(new Step("motor", 0, null));
             case DEPOT -> steps.add(new Step("service", 0, null));
-            case TOWER, DRUM, PROCESSOR, SEPARATOR, DRESSER -> {
+            case CONVERTER, TOWER, DRUM, PROCESSOR, SEPARATOR, DRESSER -> {
                 for (var order : GasRecipe.Order.values())
                     if (order.kind == group.kind) {
                         var recipe = order.find(manager);
@@ -186,14 +189,15 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                         .setFluidRenderer(1000, false, 16, 16)
                         .addFluidStack(fluid, 1000);
             }
-            case "motor" -> {
+            case "diesel", "motor" -> {
+                boolean diesel = step.id.equals("diesel");
                 b.addSlot(RecipeIngredientRole.CATALYST, 15, 7)
                         .setStandardSlotBackground()
-                        .addItemStack(new ItemStack(FieldWorks.SECTION.get(), 9));
+                        .addItemStack(new ItemStack(FieldWorks.SECTION.get(), diesel ? 25 : 9));
                 b.addInputSlot(42, 7)
                         .setStandardSlotBackground()
                         .setFluidRenderer(1, false, 16, 16)
-                        .addFluidStack(Petroleum.MOTOR.fluid(), 1);
+                        .addFluidStack((diesel ? Petroleum.STATION_OIL : Petroleum.MOTOR).fluid(), 1);
             }
             case "service" -> {
                 b.addInputSlot(15, 7).setStandardSlotBackground().addItemStack(new ItemStack(FieldWorks.CAN.get()));
@@ -245,7 +249,13 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                         out += tower ? 25 : 27;
                     }
                 }
-                if (recipe.order().kind == Kind.PROCESSOR)
+                if (recipe.order() == GasRecipe.Order.STATION_BLEND)
+                    b.addSlot(RecipeIngredientRole.CATALYST, 64, 7).setStandardSlotBackground().addItemStack(new ItemStack(FieldWorks.HEAD.get()));
+                if (recipe.order().kind == Kind.CONVERTER) {
+                    b.addSlot(RecipeIngredientRole.CATALYST, 64, 7).setStandardSlotBackground().addItemStack(new ItemStack(FieldWorks.SECTION.get(), 19));
+                    if (recipe.order() == GasRecipe.Order.CARBON)
+                        b.addOutputSlot(136, 7).setOutputSlotBackground().addItemStack(recipe.order().product());
+                } else if (recipe.order().kind == Kind.PROCESSOR)
                     b.addOutputSlot(119, 7).setOutputSlotBackground().addItemStack(recipe.order().product());
                 else if (!tower && recipe.order().kind != Kind.DRUM)
                     b.addSlot(RecipeIngredientRole.CATALYST, 42, 7)
@@ -265,7 +275,9 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
     }
     @Override
     public void draw(Step step, IRecipeSlotsView slots, GuiGraphics g, double x, double y) {
-        if (step.gas == null || step.gas.order() != GasRecipe.Order.TOWER)
+        if (step.gas != null && (step.gas.order().kind == Kind.CONVERTER || step.gas.order() == GasRecipe.Order.STATION_BLEND))
+            g.drawString(Minecraft.getInstance().font, "→", 90, 11, 0xff85432a, false);
+        else if (step.gas == null || step.gas.order() != GasRecipe.Order.TOWER)
             arrow.draw(g, 72, 7);
         else
             g.drawString(Minecraft.getInstance().font, "→", 74, 11, 0xff85432a, false);
@@ -290,7 +302,7 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         };
         if (step.id.equals("process") && step.gas.order() == GasRecipe.Order.TOWER)
             g.drawString(font, Component.translatable("jei.exora.field.tower"), 2, 58, 0xff85432a, false);
-        if (step.id.equals("motor")) g.drawString(font, "192 FE/t", 110, 12, 0xff85432a, false);
+        if (step.id.equals("motor") || step.id.equals("diesel")) g.drawString(font, "192 FE/t", 110, 12, 0xff85432a, false);
         if (step.id.equals("gas_engine")) g.drawString(font, "160 FE/t", 110, 12, 0xff85432a, false);
         if (step.id.equals("engine")) g.drawString(font, "80 FE/t", 110, 12, 0xff85432a, false);
         int top = 32;

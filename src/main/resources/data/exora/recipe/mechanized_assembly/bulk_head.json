@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:conversion_liner"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:journal_bearing"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:linear_actuator"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:bulk_head",
+    "count": 1
+  },
+  "energy": 2880
+}

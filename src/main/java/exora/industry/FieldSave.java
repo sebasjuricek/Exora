@@ -30,6 +30,7 @@ final class FieldSave {
         n.putInt("lifted", u.lifted);
         n.putInt("recovery", sealed && u.job != null ? u.job.crude() : u.recovery.amount());
         if (u.depot != null) u.depot.save(n);
+        if (u.governor != null) u.governor.save(n);
         if (u.kind == Kind.STILL || u.kind == Kind.TOWER) n.putInt("heatMode", u.heatMode);
         if (u.kind == Kind.SILO || u.kind == Kind.MOTOR) n.putInt("floor", u.floor);
         if (u.process != null) u.process.save(n, sealed);
@@ -78,7 +79,7 @@ final class FieldSave {
             u.serial = n.getLong("serial");
             if (u.serial < 0) throw new IllegalArgumentException("serial");
             u.mode = value(n, "mode", switch (u.kind) {
-                case MOTOR, GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
+                case DIESEL, MOTOR, GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
                 case STOP, CHECK, METER -> 0;
                 default -> 2;
             });
@@ -141,6 +142,10 @@ final class FieldSave {
                                                         s, GasRecipe.Order.RIGID.product())
                                                 || ItemStack.isSameItemSameComponents(
                                                         s, GasRecipe.Order.RESILIENT.product())
+                                        : u.kind == Kind.CONVERTER && i == 1
+                                        ? ItemStack.isSameItemSameComponents(s, GasRecipe.Order.CARBON.product())
+                                        : u.kind == Kind.DRUM && i == 1
+                                        ? ItemStack.isSameItemSameComponents(s, new ItemStack(FieldWorks.HEAD.get()))
                                         : u.kind == Kind.MILL && i != 0 ? u.line.mill.validSaved(i, s)
                                                                         : u.slots.isItemValid(i, s))
                             || s.getCount() > s.getMaxStackSize())
@@ -149,6 +154,9 @@ final class FieldSave {
                 }
             }
             if (u.depot != null) u.depot.restore(n);
+            if (u.governor != null) u.governor.load(n);
+            if (u.kind == Kind.DRUM && u.process.running() && u.process.selection == GasRecipe.Order.STATION_BLEND
+                    && !u.process.fitted()) throw new IllegalArgumentException("missing fitting");
         } catch (RuntimeException e) {
             u.quarantine = n.copy();
             com.mojang.logging.LogUtils.getLogger().warn(

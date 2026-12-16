@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "gas_order",
+  "ports": [
+    {
+      "grade": "still_bottoms",
+      "delta": -200
+    },
+    {
+      "grade": "condensate",
+      "delta": -50
+    },
+    {
+      "grade": "industrial_gas",
+      "delta": 250
+    }
+  ],
+  "energy": 4800,
+  "rate": 48
+}

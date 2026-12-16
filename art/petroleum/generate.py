@@ -1,4 +1,4 @@
-"""Original B1–B4 works master. Coordinates in sixteenths from NW bottom, front north."""
+"""Original B1–B5 works master. Coordinates in sixteenths from NW bottom, front north."""
 
 import math
 import re
@@ -27,6 +27,7 @@ oils = [
     "petrochemical_feedstock",
     "naphtha",
     "motor_fuel",
+    "station_oil",
 ]
 faces = ["west", "east", "down", "up", "north", "south"]
 directions = ["north", "east", "south", "west"]
@@ -145,9 +146,15 @@ for name in ["inlet", "out_a", "out_b", "bolt", "burner", "meter", "latch", "lab
     g.rectangle((1, 1, 14, 14), fill=ink, outline=alloy)
     if name in oils:
         i = oils.index(name)
-        shade = [rim, oxide, P["brick"], P["belt"], alloy, P["gun"], steel, oxide, P["brick"], alloy, orange][i]
+        shade = [rim, oxide, P["brick"], P["belt"], alloy, P["gun"], steel, oxide, P["brick"], alloy, orange, vary(P["alloy"], -15)][i]
         g.rectangle((1, 1, 14, 14), fill=shade, outline=steel)
-        if i == 9:
+        if i == 11:
+            g.rectangle((3, 3, 12, 7), fill=cream)
+            g.line((3, 5, 12, 5), fill=ink)
+            g.line((8, 8, 6, 11), fill=steel, width=3)
+            g.ellipse((4, 9, 8, 13), fill=orange)
+            g.point((6, 11), ink)
+        elif i == 9:
             g.line([(7, 2), (13, 7), (8, 13), (2, 8), (7, 2)], fill=cream, width=2)
         elif i == 10:
             g.ellipse((2, 2, 13, 13), outline=ink, width=2)
@@ -186,6 +193,9 @@ for name in ["inlet", "out_a", "out_b", "bolt", "burner", "meter", "latch", "lab
         for k in range(0, 16, 4):
             draw.line((k, 3, k + 3, 3), vary(shade, 12))
             draw.line((15 - k, 11, 12 - k, 11), vary(shade, -9))
+        if i == 11:
+            draw.line((0, 6, 15, 6), oxide)
+            draw.line((0, 7, 15, 7), vary(orange, -22))
         assets["textures/block/" + name + ".png"] = png(liquid)
     elif name in ["inlet", "out_a", "out_b"]:
         color = cream if name == "inlet" else orange
@@ -462,6 +472,9 @@ workshop(mesh, item, block, put, model, bed)
 from tower_yard import yard
 
 yard(mesh, item, block, tile, sections, bed)
+from conversion_works import works
+
+works(mesh, item, block, tile, sections)
 # Every role is a legal saved block state even on a loose fitting. Keep all three
 # variant tables complete when a new plan changes the Java role list.
 source = (ROOT / "src/main/java/exora/industry/WorksSection.java").read_text()
@@ -505,7 +518,7 @@ for i, oil in enumerate(oils):
         width = 8 if header else 6
         start = 8 - width / 2
         body = width - 1
-        band = ["rim", "orange", "oxide", "ceramic", "alloy", "belt", "edge", "brick", "gun", "steel", "orange"][i]
+        band = ["rim", "orange", "oxide", "ceramic", "alloy", "belt", "edge", "brick", "gun", "steel", "orange", "ceramic"][i]
         mesh(oil, [("steel", start, start, start, width, width, width, {f: stamp for f in faces})])
         # Keep a continuous stripe on straight spans. Stamp end fittings and junctions only.
         mesh(oil + "_spine", [(band, start + 0.5, start + 0.5, start + 0.5, body, body, body)])

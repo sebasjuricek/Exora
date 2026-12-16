@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "gun": "exora:block/foundry/gun",
+    "orange": "exora:block/foundry/orange",
+    "edge": "exora:block/foundry/edge",
+    "rim": "exora:block/foundry/rim"
+  },
+  "elements": [
+    {"from":[5.3,13,5.5],"to":[10.7,14.5,6.5],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"}}},
+    {"from":[3.9000000000000004,13,6.5],"to":[12.1,14.5,8.25],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"}}},
+    {"from":[3,13,8.25],"to":[13,14.5,12.75],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[3.9000000000000004,13,12.75],"to":[12.1,14.5,14.5],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[5.3,13,14.5],"to":[10.7,14.5,15.5],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[5.43,14.5,5.75],"to":[10.57,15.5,6.7],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"}}},
+    {"from":[4.1,14.5,6.7],"to":[11.899999999999999,15.5,8.36],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"}}},
+    {"from":[3.25,14.5,8.36],"to":[12.75,15.5,12.64],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[4.1,14.5,12.64],"to":[11.899999999999999,15.5,14.3],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[5.43,14.5,14.3],"to":[10.57,15.5,15.25],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[5.71,15.5,6.25],"to":[10.29,16.0,7.1],"faces":{"west":{"texture":"#edge"},"east":{"texture":"#edge"},"down":{"texture":"#edge"},"up":{"texture":"#edge"},"north":{"texture":"#edge"}}},
+    {"from":[4.51,15.5,7.1],"to":[11.49,16.0,8.59],"faces":{"west":{"texture":"#edge"},"east":{"texture":"#edge"},"down":{"texture":"#edge"},"up":{"texture":"#edge"},"north":{"texture":"#edge"}}},
+    {"from":[3.75,15.52,8.59],"to":[12.25,15.98,12.42],"faces":{"west":{"texture":"#edge"},"east":{"texture":"#edge"},"up":{"texture":"#edge"},"north":{"texture":"#edge"},"south":{"texture":"#edge"}}},
+    {"from":[4.51,15.5,12.41],"to":[11.49,16.0,13.9],"faces":{"west":{"texture":"#edge"},"east":{"texture":"#edge"},"down":{"texture":"#edge"},"up":{"texture":"#edge"},"south":{"texture":"#edge"}}},
+    {"from":[5.71,15.5,13.9],"to":[10.29,16.0,14.75],"faces":{"west":{"texture":"#edge"},"east":{"texture":"#edge"},"down":{"texture":"#edge"},"up":{"texture":"#edge"},"south":{"texture":"#edge"}}},
+    {"from":[5,15.9,9],"to":[6,16.3,12],"faces":{"west":{"texture":"#rim","uv":[0,0,16,16]},"east":{"texture":"#rim","uv":[0,0,16,16]},"up":{"texture":"#rim","uv":[0,0,16,16]},"north":{"texture":"#rim","uv":[0,0,16,16]},"south":{"texture":"#rim","uv":[0,0,16,16]}}},
+    {"from":[10,15.9,9],"to":[11,16.3,12],"faces":{"west":{"texture":"#rim","uv":[0,0,16,16]},"east":{"texture":"#rim","uv":[0,0,16,16]},"up":{"texture":"#rim","uv":[0,0,16,16]},"north":{"texture":"#rim","uv":[0,0,16,16]},"south":{"texture":"#rim","uv":[0,0,16,16]}}}
+  ]
+}

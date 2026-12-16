@@ -100,6 +100,8 @@ def default_rules():
         ({"survey", "FE", "exora:works_section", "exora:pumpjack"}, {"fluid:crude_oil"}),
         ({"exora:heater_box"}, {"heat:charcoal"}),
         ({"exora:heater_box", "fluid:industrial_gas"}, {"heat:gas"}),
+        ({"exora:station_diesel", "exora:works_section", "fluid:station_oil"}, {"station power"}),
+        ({"exora:load_governor", "gas power", "station power"}, {"paired dispatch"}),
         ({"exora:motor_generator","exora:works_section","fluid:motor_fuel"},{"motor power"}),
         ({"exora:fuel_service_port","exora:service_can","fluid:motor_fuel"},{"depot fill"}),
         ({"exora:gas_engine", "exora:works_section", "fluid:industrial_gas"}, {"gas power"}),
@@ -120,15 +122,21 @@ def default_rules():
             order = recipe["order"]
             station = {"separate": "separator", "dress": "gas_dresser", "blend": "blend_drum",
                        "tower":"fractionating_tower","road":"blend_drum","materials":"blend_drum","liner":"materials_processor",
+                       "return": "residue_converter", "gas_order": "residue_converter",
+                       "carbon": "residue_converter", "station_blend": "blend_drum",
                        "rigid": "materials_processor", "resilient": "materials_processor"}[order]
-            assert path.stem == order and 0 < recipe["rate"] <= (64 if order=="tower" else 32) and recipe["energy"] > 0
+            assert path.stem == order and 0 < recipe["rate"] <= (64 if order=="tower" else 48 if station=="residue_converter" else 32) and recipe["energy"] > 0
             ports = recipe["ports"]
             needs = {"exora:" + station, "FE", "exora:service_can"}
-            if order in ("separate", "dress"):
+            if order == "station_blend":
+                needs.add("exora:bulk_head")
+            if order in ("separate", "dress") or station == "residue_converter":
                 needs.add("exora:works_section")
             products = set()
             for port in ports:
                 (needs if port["delta"] < 0 else products).add("fluid:" + port["grade"])
+            if order == "carbon":
+                products.add("exora:carbon_insert")
             if order == "tower":
                 needs.update({"exora:works_section","exora:tray_bundle"})
                 rules.append((needs|{"heat:gas"},products))
@@ -138,7 +146,7 @@ def default_rules():
                 products.add("exora:conversion_liner")
             if order in ("rigid", "resilient"):
                 products.add("exora:polymer" if order == "rigid" else "exora:synthetic_rubber")
-            assert sum(p["delta"] for p in ports) == (-250 if order=="liner" else -100 if station == "materials_processor" else 0)
+            assert sum(p["delta"] for p in ports) == (-50 if order=="carbon" else -250 if order=="liner" else -100 if station == "materials_processor" else 0)
             rules.append((needs, products))
             continue
         if recipe["type"] == "exora:grease_milling":
@@ -209,6 +217,12 @@ def check():
                   "level_ii_battery_bank")}
     require(rules, industrial, {"exora:fractionating_tower"}, "industrial power from molded stock")
     assert "exora:level_ii_battery_bank" not in reachable(rules, {"exora:polymer"})
+    base = {"paired dispatch", "exora:residue_converter", "exora:station_oil_header", "exora:station_oil_line"}
+    require(rules, base, {"exora:carbon_insert", "fluid:motor_fuel", "exora:asphalt"}, "station without export sinks")
+    for gate in ("exora:compression_block", "exora:bulk_head", "exora:conversion_liner", "fluid:station_oil"):
+        assert "station power" not in reachable(rules, {gate}), gate
+    circular = [(i | {"exora:carbon_insert"} if "exora:residue_converter" in o else i, o) for i, o in rules]
+    assert "exora:carbon_insert" not in reachable(circular, set())
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

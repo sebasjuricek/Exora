@@ -22,13 +22,14 @@ public final class MachineMenu extends AbstractContainerMenu {
         LATHE(11, 48, 46, 48, 11, 72, 46, 72, 158, 60),
         FIELD(12, 59), STILL(10, 57, 32, 57), GAS(10,57), MOLD(10, 49, 32, 49, 10, 76, 32, 76),
         GREASE_MILL(11, 56, 33, 56, 11, 77, 33, 77), LINE(12, 59), SWITCH(),
-        ASSEMBLY(11, 48, 46, 48, 11, 72, 46, 72, 158, 60);
+        ASSEMBLY(11, 48, 46, 48, 11, 72, 46, 72, 158, 60),
+        DRUM(10, 57, 32, 57), CONVERTER(10, 57, 32, 57), GOVERNOR();
 
         final int[] coordinates;
         Layout(int... coordinates) { this.coordinates = coordinates; }
         public int inputs() {
             return switch (this) {
-                case CRUSHER -> 1;
+                case CRUSHER, CONVERTER -> 1;
                 case MOLD -> 3;
                 case GREASE_MILL -> 2;
                 case STEELWORKS -> 3;
@@ -44,6 +45,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     public interface View {
         int read(int index);
         default boolean stepRecipe(int direction, int expected) { return false; }
+        default boolean slotUnlocked(int slot) { return true; }
         default boolean accessible(Player player) { return true; }
         default boolean control(Player player, int id) { return control(id); }
         default boolean control(int id) { return false; }
@@ -68,7 +70,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             case BANK -> 10;
             case METER -> 9;
             case FIELD -> 28;
-            case STILL, GAS, MOLD -> 40;
+            case STILL, GAS, MOLD, DRUM, CONVERTER, GOVERNOR -> 40;
             case GREASE_MILL, LINE, SWITCH -> 36;
             default -> 8;
         };
@@ -80,7 +82,9 @@ public final class MachineMenu extends AbstractContainerMenu {
         for (int i = 0; i < layout.slots(); i++) {
             boolean output = i >= layout.inputs() || layout == Layout.MOLD && i == 1;
             addSlot(new SlotItemHandler(handler, i, layout.x(i), layout.y(i)) {
-                @Override public boolean mayPlace(ItemStack stack) { return !output && super.mayPlace(stack); }
+                private boolean unlocked() { return source == null || source.slotUnlocked(getSlotIndex()); }
+                @Override public boolean mayPickup(Player player) { return unlocked() && super.mayPickup(player); }
+                @Override public boolean mayPlace(ItemStack stack) { return !output && unlocked() && super.mayPlace(stack); }
                 @Override public void setChanged() { if (device != null) device.setChanged(); }
             });
         }
@@ -124,7 +128,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     @Override public ItemStack quickMoveStack(Player player, int index) {
         if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
-        if (!slot.hasItem()) return ItemStack.EMPTY;
+        if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY;
         int start = layout.slots();
         int hotbar = start + 27;
         ItemStack stack = slot.getItem();

@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Conversion Works",
+  "icon": "exora:residue_converter",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:compression_block",
+      "text": "Mold two Polymer and 250 mB Naphtha into two Conversion Liners. For one block, take two liners, a Drivetrain Assembly, two Seal Rings and a Steel Frame to the Assembly Bench. Supply 4,800 FE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:residue_converter",
+      "text": "Spend a Compression Block, two Steel Frames, a Control Assembly and two Lined Cases at the bench for 5,760 FE. Face 19 Works Sections toward the aisle. Use Ports for all three layers. Supply 48 FE/t below C."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Three orders",
+      "text": "Feed 200 mB Still Bottoms at front 1 and 50 Condensate at 2. Allow 100 ticks. Return sends 250 Naphtha to rear A. Gas sends 250 Industrial Gas. Clear A before changing grade. Hold and cancel to collect both inputs separately."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:carbon_insert",
+      "text": "Carbon sends 200 mB Industrial Gas to A and one segment to the chute below it. Leave room for both. Store the segments for later. A blocked chute stops the next Carbon order before it consumes anything."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two road loads",
+      "text": "Send the tower and Return cuts to Road. Two orders take 500 mB Naphtha and 100 Field Oil over 160 ticks. Collect 600 Motor Fuel. Keep 250 Field Oil and 125 Industrial Gas after reserving 25 gas for tower heat."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:bulk_head",
+      "text": "Assemble one liner, a Journal Bearing and a Linear Actuator for 2,880 FE. Fit it in the stopped drum beside the can. Select Station. Supply 250 mB Naphtha and 350 Field Oil. After 80 ticks at 32 FE/t collect 600 Station Oil. Recover the head between orders."
+    }
+  ]
+}
