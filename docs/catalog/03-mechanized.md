@@ -1,6 +1,6 @@
 # Age III · Mechanized and Applied Technology inventory
 
-Phase A, [B1](../FIRST_OIL.md), [B2](../GATHERING_LINES.md) and [B3](../GAS_HOUSE.md) are implemented. [B4 Tower Yard](../TOWER_YARD.md) adds the tower, depot, Motor Generator and Level II distribution. Later phases remain proposals. Local handling is available in A, while the Workcell Arm and networked controller features belong to D. This page records content and dependencies. Operating details and provisional acceptance are in the [age specification](../ages/03-mechanized.md).
+Phase A, [B1](../FIRST_OIL.md), [B2](../GATHERING_LINES.md) and [B3](../GAS_HOUSE.md) are implemented. [B4 Tower Yard](../TOWER_YARD.md) adds the tower, depot, Motor Generator and Level II distribution. [B5 Conversion Works](../CONVERSION_WORKS.md) adds residue conversion, Station Oil and matched dispatch. Later phases remain proposals. Local handling is available in A, while the Workcell Arm and networked controller features belong to D. This page records content and dependencies. Operating details and provisional acceptance are in the [age specification](../ages/03-mechanized.md).
 
 | Phase | Equipment and results | Physical dependencies and use |
 | --- | --- | --- |
@@ -15,7 +15,8 @@ Phase A, [B1](../FIRST_OIL.md), [B2](../GATHERING_LINES.md) and [B3](../GAS_HOUS
 | B2 · Gathering lines | Grease Mill, Journal Bearings, Bitumen, Asphalt and gathering fittings | [Mill orders, valves and powered transfer](../GATHERING_LINES.md) on the existing grid. |
 | B3 · Gas House | Separator, Gas Dresser, Gas Engine, Blend Drum, Materials Processor, Header Pipe and Storage Silo | [Recover gas and condensate](../GAS_HOUSE.md). Make Polymer and Synthetic Rubber. |
 | B4 · Tower Yard | Fractionating Tower, Tray Bundle, Motor Generator, Fuel Service Port, Industrial Trunk, Industrial Meter, Feeder Breaker, Level II Battery Cell, Portable Battery, Battery Bank and Charging Dock | [Seal the tower](../TOWER_YARD.md), blend Motor Fuel or bulk Feedstock, make liners and supply Level II equipment. |
-| B5–6 · Conversion and power | Residue Converter, bulk blending, Station Diesel, Gas Turbine Hall and distribution | Convert surplus for power or service. Split and meter industrial feeders. |
+| B5 · Conversion Works | Compression Block, Residue Converter, Bulk Head, Station Oil, Station Diesel, Carbon Insert and Load Governor | [Choose a product route](../CONVERSION_WORKS.md) and match engine draws. |
+| B6 · Proposed district | Gas Turbine Hall and distribution | Split and meter independent industrial feeders. |
 | C · Road Mobility | Vehicle Works, Charge Bay, Loading Bay, Fuel Service Port | Create and service one recoverable hull from signed fitting data, stocked parts and clear space. Charge or refill in a matched port. |
 | C · Road Mobility | Juniper Hatchback, Facet electric pickup, Relay Cabover; sports, luxury, SUVs and high-performance models; small work fleet | One system for body, drive and fittings. Match each model to a physical infrastructure or collectibility payoff. [Vehicle inventory](vehicle-families.md#mechanized-fleets) |
 | D · Factory Networks and Robotics | Network Controller, Storage Drive, Storage Module, Data Cable, Access and Crafting Terminals, configurable interfaces | Powered connected storage with real capacity, search, crafting and a starter patterned processing batch. [Digital storage](../systems/digital-storage.md) |

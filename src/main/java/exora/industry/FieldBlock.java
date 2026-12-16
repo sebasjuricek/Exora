@@ -49,12 +49,15 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
         SILO("storage_silo"),
         TOWER("fractionating_tower"),
         MOTOR("motor_generator"),
-        DEPOT("fuel_service_port");
+        DEPOT("fuel_service_port"),
+        CONVERTER("residue_converter"),
+        DIESEL("station_diesel"),
+        GOVERNOR("load_governor");
 
         public boolean process() {
-            return this == SEPARATOR || this == DRESSER || this == TOWER || this == DRUM || this == PROCESSOR;
+            return this == CONVERTER || this == SEPARATOR || this == DRESSER || this == TOWER || this == DRUM || this == PROCESSOR;
         }
-        public boolean generator() { return this == ENGINE || this == GAS_ENGINE || this == MOTOR; }
+        public boolean generator() { return this == ENGINE || this == GAS_ENGINE || this == MOTOR || this == DIESEL; }
         public boolean storage() { return this == TANK || this == SILO; }
 
         public boolean inline() {
@@ -76,7 +79,10 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
                 case SWITCH -> MachineMenu.Layout.SWITCH;
                 case STILL, TOWER -> MachineMenu.Layout.STILL;
                 case PROCESSOR -> MachineMenu.Layout.MOLD;
-                case MOTOR, DEPOT, DRUM, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
+                case GOVERNOR -> MachineMenu.Layout.GOVERNOR;
+                case CONVERTER -> MachineMenu.Layout.CONVERTER;
+                case DRUM -> MachineMenu.Layout.DRUM;
+                case DIESEL, MOTOR, DEPOT, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
                 default -> gathering() ? MachineMenu.Layout.LINE : MachineMenu.Layout.FIELD;
             };
         }

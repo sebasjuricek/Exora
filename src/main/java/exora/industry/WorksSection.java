@@ -158,7 +158,51 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         MOTOR_010(FieldBlock.Kind.MOTOR, -1, 1, 0),
         MOTOR_110(FieldBlock.Kind.MOTOR, 0, 1, 0),
         MOTOR_210(FieldBlock.Kind.MOTOR, 1, 1, 0),
-        MOTOR_111(FieldBlock.Kind.MOTOR, 0, 1, 1);
+        MOTOR_111(FieldBlock.Kind.MOTOR, 0, 1, 1),
+        CONVERTER_IN(FieldBlock.Kind.CONVERTER, -1, 0, 0),
+        CONVERTER_SECOND(FieldBlock.Kind.CONVERTER, 1, 0, 0),
+        CONVERTER_300(FieldBlock.Kind.CONVERTER, 2, 0, 0),
+        CONVERTER_001(FieldBlock.Kind.CONVERTER, -1, 0, 1),
+        CONVERTER_101(FieldBlock.Kind.CONVERTER, 0, 0, 1),
+        CONVERTER_A(FieldBlock.Kind.CONVERTER, 1, 0, 1),
+        CONVERTER_301(FieldBlock.Kind.CONVERTER, 2, 0, 1),
+        CONVERTER_010(FieldBlock.Kind.CONVERTER, -1, 1, 0),
+        CONVERTER_110(FieldBlock.Kind.CONVERTER, 0, 1, 0),
+        CONVERTER_210(FieldBlock.Kind.CONVERTER, 1, 1, 0),
+        CONVERTER_310(FieldBlock.Kind.CONVERTER, 2, 1, 0),
+        CONVERTER_011(FieldBlock.Kind.CONVERTER, -1, 1, 1),
+        CONVERTER_111(FieldBlock.Kind.CONVERTER, 0, 1, 1),
+        CONVERTER_211(FieldBlock.Kind.CONVERTER, 1, 1, 1),
+        CONVERTER_311(FieldBlock.Kind.CONVERTER, 2, 1, 1),
+        CONVERTER_120(FieldBlock.Kind.CONVERTER, 0, 2, 0),
+        CONVERTER_220(FieldBlock.Kind.CONVERTER, 1, 2, 0),
+        CONVERTER_121(FieldBlock.Kind.CONVERTER, 0, 2, 1),
+        CONVERTER_221(FieldBlock.Kind.CONVERTER, 1, 2, 1),
+        DIESEL_IN(FieldBlock.Kind.DIESEL, -2, 0, 0),
+        DIESEL_100(FieldBlock.Kind.DIESEL, -1, 0, 0),
+        DIESEL_300(FieldBlock.Kind.DIESEL, 1, 0, 0),
+        DIESEL_E(FieldBlock.Kind.DIESEL, 2, 0, 0),
+        DIESEL_001(FieldBlock.Kind.DIESEL, -2, 0, 1),
+        DIESEL_101(FieldBlock.Kind.DIESEL, -1, 0, 1),
+        DIESEL_201(FieldBlock.Kind.DIESEL, 0, 0, 1),
+        DIESEL_301(FieldBlock.Kind.DIESEL, 1, 0, 1),
+        DIESEL_401(FieldBlock.Kind.DIESEL, 2, 0, 1),
+        DIESEL_010(FieldBlock.Kind.DIESEL, -2, 1, 0),
+        DIESEL_110(FieldBlock.Kind.DIESEL, -1, 1, 0),
+        DIESEL_210(FieldBlock.Kind.DIESEL, 0, 1, 0),
+        DIESEL_310(FieldBlock.Kind.DIESEL, 1, 1, 0),
+        DIESEL_410(FieldBlock.Kind.DIESEL, 2, 1, 0),
+        DIESEL_011(FieldBlock.Kind.DIESEL, -2, 1, 1),
+        DIESEL_111(FieldBlock.Kind.DIESEL, -1, 1, 1),
+        DIESEL_211(FieldBlock.Kind.DIESEL, 0, 1, 1),
+        DIESEL_311(FieldBlock.Kind.DIESEL, 1, 1, 1),
+        DIESEL_411(FieldBlock.Kind.DIESEL, 2, 1, 1),
+        DIESEL_120(FieldBlock.Kind.DIESEL, -1, 2, 0),
+        DIESEL_220(FieldBlock.Kind.DIESEL, 0, 2, 0),
+        DIESEL_320(FieldBlock.Kind.DIESEL, 1, 2, 0),
+        DIESEL_121(FieldBlock.Kind.DIESEL, -1, 2, 1),
+        DIESEL_221(FieldBlock.Kind.DIESEL, 0, 2, 1),
+        DIESEL_321(FieldBlock.Kind.DIESEL, 1, 2, 1);
         public final int x, y, z;
         private final FieldBlock.Kind structure;
         Role(int x, int y, int z) { this(null, x, y, z); }
@@ -183,22 +227,23 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         }
         public boolean inlet() {
             return this == IN || this == HEAT || this == SEPARATOR_IN || this == DRESSER_IN || this == GAS_ENGINE_IN
+                    || this == DIESEL_IN || this == CONVERTER_IN || this == CONVERTER_SECOND
                     || this == SILO_IN || this == MOTOR_IN || this == TOWER_IN || this == TOWER_HEAT;
         }
-        boolean variable() { return this == IN || this == SILO_IN || this == SILO_A; }
+        boolean variable() { return this == CONVERTER_A || this == IN || this == SILO_IN || this == SILO_A; }
         public Direction side(Direction f) {
             return switch (this) {
                 case OUT, TOWER_A -> f.getClockWise();
                 case HEAT, TOWER_HEAT, TOWER_B -> f.getCounterClockWise();
-                case A, B, TOWER_D, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
+                case CONVERTER_A, A, B, TOWER_D, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
                 default -> f;
             };
         }
         public int tank() {
             return switch (this) {
-                case OUT, IN, MOTOR_IN, TOWER_IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
-                case A, TOWER_A, SEPARATOR_A, DRESSER_A -> 1;
-                case B, TOWER_B, SEPARATOR_B, DRESSER_B -> 2;
+                case OUT, IN, DIESEL_IN, CONVERTER_IN, MOTOR_IN, TOWER_IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
+                case CONVERTER_SECOND, A, TOWER_A, SEPARATOR_A, DRESSER_A -> 1;
+                case CONVERTER_A, B, TOWER_B, SEPARATOR_B, DRESSER_B -> 2;
                 case HEAT, TOWER_D -> 3;
                 case TOWER_HEAT -> 4;
                 default -> -1;
@@ -206,7 +251,7 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         }
         public boolean tray() { return this == TOWER_TRAY_3 || this == TOWER_TRAY_6; }
         public boolean heater() { return this == HEAT || this == TOWER_HEAT; }
-        public boolean terminal() { return this == GAS_ENGINE_E || this == MOTOR_E; }
+        public boolean terminal() { return this == GAS_ENGINE_E || this == MOTOR_E || this == DIESEL_E; }
         public Block part() {
             return heater() ? FieldWorks.HEATER.get() : tray() ? FieldWorks.TRAY.get() : FieldWorks.SECTION.get();
         }
@@ -260,6 +305,10 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         Petroleum oil = switch (role) {
             case HEAT, TOWER_HEAT, DRESSER_A, GAS_ENGINE_IN -> Petroleum.GAS;
             case MOTOR_IN -> Petroleum.MOTOR;
+            case DIESEL_IN -> Petroleum.STATION_OIL;
+            case CONVERTER_IN -> Petroleum.BOTTOMS;
+            case CONVERTER_SECOND -> Petroleum.CONDENSATE;
+            case CONVERTER_A -> s.getValue(FieldBlock.MEDIUM);
             case TOWER_A -> Petroleum.NAPHTHA;
             case SEPARATOR_A, TOWER_IN -> Petroleum.SETTLED;
             case SEPARATOR_B, DRESSER_IN -> Petroleum.WET;

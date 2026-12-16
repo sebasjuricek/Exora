@@ -6,6 +6,7 @@ import exora.materials.Petroleum;
 import java.util.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
@@ -19,6 +20,9 @@ import net.neoforged.neoforge.capabilities.*;
 import net.neoforged.neoforge.registries.*;
 
 public final class FieldWorks {
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Exora.MOD_ID);
+    public static final DeferredHolder<SoundEvent, SoundEvent> GATE = SOUNDS.register("converter_gate", SoundEvent::createVariableRangeEvent);
+    public static final DeferredHolder<SoundEvent, SoundEvent> KNOCK = SOUNDS.register("diesel_knock", SoundEvent::createVariableRangeEvent);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Exora.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Exora.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
@@ -72,6 +76,9 @@ public final class FieldWorks {
     public static final DeferredItem<Item> BLANK = ITEMS.registerSimpleItem("line_pipe");
     public static final DeferredBlock<WorksSection> TRAY =
             BLOCKS.register("tray_bundle", () -> new WorksSection(properties()));
+    public static final DeferredItem<Item> HEAD = ITEMS.registerSimpleItem("bulk_head", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> COMPRESSION = ITEMS.registerSimpleItem("compression_block");
+    public static final DeferredItem<Item> CARBON = ITEMS.registerSimpleItem("carbon_insert");
     public static final DeferredItem<Item> LINER = ITEMS.registerSimpleItem("conversion_liner");
     public static final DeferredBlock<WorksSection> SECTION =
             BLOCKS.register("works_section", () -> new WorksSection(properties()));
@@ -130,6 +137,7 @@ public final class FieldWorks {
             HEADERS.put(oil, header);
             ITEMS.registerSimpleBlockItem(header);
         }
+        SOUNDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -165,6 +173,12 @@ public final class FieldWorks {
                 var unit = WorksSection.owner(l, p, s);
                 return unit == null ? null : unit.heatPort(face);
             }, HEATER.get());
+            event.registerBlock(Capabilities.ItemHandler.BLOCK, (l, p, s, e, face) -> {
+                if (s.getValue(WorksSection.ROLE) != WorksSection.Role.CONVERTER_A || face != net.minecraft.core.Direction.DOWN)
+                    return null;
+                var unit = WorksSection.owner(l, p, s);
+                return unit == null ? null : unit.process.carbonPort();
+            }, SECTION.get());
         });
     }
 }

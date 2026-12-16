@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "station_blend",
+  "ports": [
+    {
+      "grade": "naphtha",
+      "delta": -250
+    },
+    {
+      "grade": "field_oil",
+      "delta": -350
+    },
+    {
+      "grade": "station_oil",
+      "delta": 600
+    }
+  ],
+  "energy": 2560,
+  "rate": 32
+}

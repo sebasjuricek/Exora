@@ -13,7 +13,7 @@ public enum Petroleum implements StringRepresentable {
     CRUDE("crude_oil"),
     FIELD("field_oil"),
     BOTTOMS("still_bottoms"), BITUMEN("bitumen"),
-    SETTLED("settled_oil"), WET("wet_gas"), GAS("industrial_gas"), CONDENSATE("condensate"), FEED("petrochemical_feedstock"), NAPHTHA("naphtha"), MOTOR("motor_fuel");
+    SETTLED("settled_oil"), WET("wet_gas"), GAS("industrial_gas"), CONDENSATE("condensate"), FEED("petrochemical_feedstock"), NAPHTHA("naphtha"), MOTOR("motor_fuel"), STATION_OIL("station_oil");
 
     private static final DeferredRegister<FluidType> TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Exora.MOD_ID);

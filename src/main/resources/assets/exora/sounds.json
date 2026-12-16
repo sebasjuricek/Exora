@@ -1,0 +1,14 @@
+{
+  "converter_gate": {
+    "subtitle": "subtitles.exora.converter_gate",
+    "sounds": [
+      "exora:converter_gate"
+    ]
+  },
+  "diesel_knock": {
+    "subtitle": "subtitles.exora.diesel_knock",
+    "sounds": [
+      "exora:diesel_knock"
+    ]
+  }
+}

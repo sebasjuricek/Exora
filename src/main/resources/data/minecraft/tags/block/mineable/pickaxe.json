@@ -91,6 +91,11 @@
     "exora:industrial_meter",
     "exora:feeder_breaker",
     "exora:level_ii_battery_bank",
-    "exora:level_ii_charging_dock"
+    "exora:level_ii_charging_dock",
+    "exora:station_oil_line",
+    "exora:station_oil_header",
+    "exora:residue_converter",
+    "exora:station_diesel",
+    "exora:load_governor"
   ]
 }

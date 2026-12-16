@@ -31,7 +31,9 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                      "industrial_gas_plate", "condensate_plate", "petrochemical_feedstock_plate", "eccentric", "vane",
                      "rod_cap", "rocker", "paddles", "platen", "hard_die", "soft_die", "sheet_tray", "fold_tray",
                      "full_a", "full_b", "index", "naphtha_plate", "motor_fuel_plate", "reel", "count_pin", "pulley",
-                     "belt_link", "deck_arm", "band", "catch_pin", "liner_die", "liner_tray")) {
+                     "belt_link", "deck_arm", "band", "catch_pin", "liner_die", "liner_tray", "station_oil_plate",
+                     "bulk_collar", "side_rod", "crosshead", "diesel_crank", "gate_face", "gate_arm", "carbon_slide",
+                     "dial_hand", "selector_pin", "override_bar", "balance_tick")) {
             var part = ModelResourceLocation.standalone(
                     ResourceLocation.fromNamespaceAndPath("exora", "block/field/" + name));
             PARTS.put(name, part);
@@ -67,7 +69,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case RUN -> "live";
             case HELD, ISOLATED -> "stopped";
             case NO_FE -> "alarm_bolt";
-            case NO_FUEL -> u.kind == FieldBlock.Kind.GAS_ENGINE ? "alarm_inlet" : "alarm_field_oil";
+            case NO_FUEL -> u.kind == FieldBlock.Kind.GAS_ENGINE || u.kind == FieldBlock.Kind.DIESEL ? "alarm_inlet" : "alarm_field_oil";
             case NO_CRUDE, NEED_FEED, NEED_SECOND -> "alarm_inlet";
             case NO_HEAT, NEED_GAS -> "alarm_burner";
             case FULL_A, FULL -> "alarm_out_a";
@@ -75,12 +77,14 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case IDLE -> "dark";
             default -> "fault";
         };
-        if (u.kind == FieldBlock.Kind.DEPOT) {
+        if (u.kind == FieldBlock.Kind.GOVERNOR) {
+            rig.governor(phase);
+        } else if (u.kind == FieldBlock.Kind.DEPOT) {
             rig.part("reel", 0, u.stock() > 0 ? 2 : 0, -.65);
             rig.part("count_pin", Math.max(0, u.stock() - 1) * .004, 0, -.3);
         } else if (u.kind.gathering()) {
             if (u.assembled()) rig.gathering(phase, partial, animate);
-        } else if (u.kind.process() || u.kind == FieldBlock.Kind.MOTOR || u.kind == FieldBlock.Kind.GAS_ENGINE
+        } else if (u.kind.process() || u.kind == FieldBlock.Kind.DIESEL || u.kind == FieldBlock.Kind.MOTOR || u.kind == FieldBlock.Kind.GAS_ENGINE
                 || u.kind == FieldBlock.Kind.SILO) {
             if (u.assembled()) rig.gas(phase, partial, animate);
             if (u.kind != FieldBlock.Kind.PROCESSOR && u.kind != FieldBlock.Kind.DRUM) rig.part(lamp, 0, 0, -.3);
@@ -143,11 +147,43 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             }
         }
 
+        void governor(float phase) {
+            int stock = unit.stock();
+            for (int i = 0; i < 2; i++) {
+                int level = (stock >> (5 * i)) & 31;
+                turn("dial_hand", 4.5 + i * 7, 10, -.45, (level - 8) * .127, 1, 1, 1);
+            }
+            turn("selector_pin", 8, 4, -.55, (stock & 4096) == 0 ? -.83 : .83, 1, 1, 1);
+            int mode = (stock >> 10) & 3;
+            part("override_bar", 2, mode == 0 ? 3 : mode == 1 ? 5 : 1, -.85);
+            part("balance_tick", 12.3, 3.3 + 1.85 * Math.sin(phase * Math.PI / 500), -.45);
+        }
         void gas(float phase, float partial, boolean animate) {
             double p = Math.clamp(phase / 1000., 0, 1);
             double release = animate ? Math.clamp(1 - unit.settlementAge(partial) / 8, 0, 1) : 0;
             int stock = unit.stock();
             switch (unit.kind) {
+                case CONVERTER -> {
+                    int index = stock & 3;
+                    part("gate_face", -6, 19, .5);
+                    turn("gate_arm", 0, 25, -.45, (index - 1) * .99, 1, 1, 1);
+                    pose.pushPose();
+                    pose.mulPose(Axis.YP.rotationDegrees(180));
+                    part(index == 0 ? "naphtha_plate" : "industrial_gas_plate", 6, 11.7, -32.3);
+                    pose.popPose();
+                    if (release > 0 && (stock & 4) != 0) part("carbon_slide", -16, .5 - 2.5 * (1 - release), 28 + 2 * Math.sin(release * Math.PI));
+                }
+                case DIESEL -> {
+                    for (int i=0;i<3;i++) {
+                        double angle=phase*Math.PI/800+i*Math.PI*2/3;
+                        double x=-6+14*i, dx=-2.55*Math.sin(angle), y=18+2.55*Math.cos(angle);
+                        double top=y+Math.sqrt(81-dx*dx);
+                        turn("diesel_crank",x,18,1.8,angle,1,1,1);
+                        strut("side_rod",x+dx,y,x,top,.7);
+                        part("crosshead",x,top,.6);
+                        part("crosshead",x+dx,y,.35);
+                    }
+                }
                 case MOTOR -> {
                     double angle = phase * Math.PI / 800;
                     for (int x : new int[] {-3, 19}) turn("pulley", x, 21, .1, angle, .85, .85, 1);
@@ -186,6 +222,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                     part("index", 20, 8.5 + stock * .19, .35);
                 }
                 case DRUM -> {
+                    if ((stock & 1) != 0) part("bulk_collar",0,0,0);
                     pose.pushPose();
                     pose.translate(.5, .87, .7);
                     pose.mulPose(Axis.XP.rotationDegrees(14));

@@ -1,5 +1,9 @@
 # Existing saves
 
+### Conversion Works
+
+[B5](CONVERSION_WORKS.md#ownership-and-packs) appends Station Oil, new roles and orders. Field schema 1 and process version 1 still read a one-slot drum. Its can stays at index 0 and its new fitting slot starts empty. A paid Station order requires its physical head. The converter seals both feeds separately on dismantle and preserves committed inserts. Diesel uses the existing generator credit. The governor stores dispatch version 1, two FE balances, mode, ratio and integer carry. A recovered controller starts under review. Update server and clients together and back up the world before upgrading.
+
 ### Tower Yard
 
 [B4](TOWER_YARD.md#ownership-and-packs) retains Field schema 1. New grades and roles are additive. Existing drum and processor choices remain valid. The tower saves reserved feed, spent heat and paid FE. The depot saves its request and delivered volume with the inserted can. The Motor Generator keeps fractional credit and its floor. Use matching builds on both sides.

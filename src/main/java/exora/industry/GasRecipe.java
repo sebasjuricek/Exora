@@ -26,7 +26,11 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         TOWER(Kind.TOWER, 64, 1, SETTLED, NAPHTHA, FIELD, BOTTOMS),
         ROAD(Kind.DRUM, 32, 2, NAPHTHA, FIELD, MOTOR),
         MATERIALS(Kind.DRUM, 32, 2, NAPHTHA, FIELD, FEED),
-        LINER(Kind.PROCESSOR, 16, 1, NAPHTHA);
+        LINER(Kind.PROCESSOR, 16, 1, NAPHTHA),
+        RETURN(Kind.CONVERTER, 48, 2, BOTTOMS, CONDENSATE, NAPHTHA),
+        GAS_ORDER(Kind.CONVERTER, 48, 2, BOTTOMS, CONDENSATE, GAS),
+        CARBON(Kind.CONVERTER, 48, 2, BOTTOMS, CONDENSATE, GAS),
+        STATION_BLEND(Kind.DRUM, 32, 2, NAPHTHA, FIELD, STATION_OIL);
         public final Kind kind;
         public final int rate, inputs;
         public final List<Petroleum> grades;
@@ -38,6 +42,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         }
         public static Order first(Kind k) {
             return switch (k) {
+                case CONVERTER -> RETURN;
                 case TOWER -> TOWER;
                 case SEPARATOR -> SEPARATE;
                 case DRESSER -> DRESS;
@@ -49,7 +54,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
         public ResourceLocation key() {
             return ResourceLocation.fromNamespaceAndPath(
-                    "exora", (ordinal() >= TOWER.ordinal() ? "tower_yard/" : "gas_house/") + getSerializedName());
+                    "exora", (ordinal() >= RETURN.ordinal() ? "conversion_works/" : ordinal() >= TOWER.ordinal() ? "tower_yard/" : "gas_house/") + getSerializedName());
         }
         public GasRecipe find(RecipeManager recipes) {
             return recipes.byKey(key())
@@ -58,6 +63,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
         }
         public ItemStack product() {
             return switch (this) {
+                case CARBON -> new ItemStack(FieldWorks.CARBON.get());
                 case LINER -> new ItemStack(FieldWorks.LINER.get(), 2);
                 case RIGID -> new ItemStack(FieldWorks.POLYMER.get(), 2);
                 case RESILIENT -> new ItemStack(FieldWorks.RUBBER.get(), 2);
@@ -77,7 +83,7 @@ public record GasRecipe(Order order, List<Port> ports, int energy, int rate) imp
     private DataResult<GasRecipe> validate() {
         if (rate > order.rate || ports.size() != order.grades.size())
             return DataResult.error(() -> order.key() + " invalid rate or port count");
-        int net = order == Order.LINER ? 250 : order.kind == Kind.PROCESSOR ? 100 : 0;
+        int net = order == Order.CARBON ? 50 : order == Order.LINER ? 250 : order.kind == Kind.PROCESSOR ? 100 : 0;
         for (int i = 0; i < ports.size(); i++) {
             var p = ports.get(i);
             if (p.grade != order.grades.get(i) || p.delta == 0 || (p.delta < 0) != (i < order.inputs)) {

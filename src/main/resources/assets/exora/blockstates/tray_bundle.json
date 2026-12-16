@@ -2159,6 +2159,710 @@
     "facing=west,role=motor_111": {
       "model": "exora:block/field/spare_tray",
       "y": 270
+    },
+    "facing=north,role=converter_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_second": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_second": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_second": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_second": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_a": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_a": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_a": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_a": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=converter_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=converter_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=converter_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=converter_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_in": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_100": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_100": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_100": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_100": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_300": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_e": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_e": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_e": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_e": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_001": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_101": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_201": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_201": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_201": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_201": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_301": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_401": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_401": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_401": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_401": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_010": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_110": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_210": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_310": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_410": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_410": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_410": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_410": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_011": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_111": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_211": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_311": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_411": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_411": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_411": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_411": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_120": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_220": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_320": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_320": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_320": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_320": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_121": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_221": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
+    },
+    "facing=north,role=diesel_321": {
+      "model": "exora:block/field/spare_tray",
+      "y": 0
+    },
+    "facing=east,role=diesel_321": {
+      "model": "exora:block/field/spare_tray",
+      "y": 90
+    },
+    "facing=south,role=diesel_321": {
+      "model": "exora:block/field/spare_tray",
+      "y": 180
+    },
+    "facing=west,role=diesel_321": {
+      "model": "exora:block/field/spare_tray",
+      "y": 270
     }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "bright": "exora:block/field/bright",
+    "gun": "exora:block/foundry/gun"
+  },
+  "elements": [
+    {"from":[7.15,0,0],"to":[8.85,16,1],"faces":{"west":{"texture":"#bright"},"east":{"texture":"#bright"},"down":{"texture":"#bright"},"up":{"texture":"#bright"},"north":{"texture":"#bright"},"south":{"texture":"#bright"}}},
+    {"from":[7.65,2,-0.1],"to":[8.35,14,0.4],"faces":{"west":{"texture":"#gun","uv":[0,0,16,16]},"east":{"texture":"#gun","uv":[0,0,16,16]},"down":{"texture":"#gun","uv":[0,0,16,16]},"up":{"texture":"#gun","uv":[0,0,16,16]},"north":{"texture":"#gun","uv":[0,0,16,16]}}}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Station power",
+  "icon": "exora:load_governor",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:station_diesel",
+      "text": "Assemble a Compression Block, two Steel Frames, a Control Assembly and four Wound Coils for 5,760 FE. Fit 25 sections. Supply Station Oil at front 1 and take FE from E. One blend buys 57,600 FE over 300 ticks at full load."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:station_oil_header",
+      "text": "The piston marks Station Oil. Stonecut a dry Header or Line Pipe to its grade. Feed a dedicated tank. Leave the Motor Fuel depot on a separate run. The Diesel uses two mB per tick at full load. Partial draws retain credit."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:load_governor",
+      "text": "At the bench spend two Industrial Meters, a Control Assembly, two Capacitors and a Lined Case for 2,880 FE. From the aisle connect Gas Engine left, Diesel right. Keep these runs isolated. Feed the shop from the rear."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Prime the pair",
+      "text": "Use a Priority Valve for tower heat first. The dresser leaves 125 mB of gas and Gas conversion adds 250. Run the Station blend alongside it. One pair gives 117,600 FE gross. Reserve 23,760 FE to process the next standard lot."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Match the load",
+      "text": "Prime both 4,096 FE stores. Each accepts 192 FE/t. Use 25:24 for the engine pair. The rear trunk shares 256 FE/t. Carry tracks partial shares. A dry side stops matched export at the first unpaid share."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Restart",
+      "text": "Use Left only or Right only to restart. Return to Matched when primed. Hold before changing weights. A new ratio starts a fresh count. The 5:4 setting is for a different supply ratio. A changed fuel profile may require manual dispatch."
+    }
+  ]
+}
