@@ -29,8 +29,9 @@ final class FieldSave {
         n.putInt("phase", u.phase);
         n.putInt("lifted", u.lifted);
         n.putInt("recovery", sealed && u.job != null ? u.job.crude() : u.recovery.amount());
-        if (u.kind == Kind.STILL) n.putInt("heatMode", u.heatMode);
-        if (u.kind == Kind.SILO) n.putInt("floor", u.floor);
+        if (u.depot != null) u.depot.save(n);
+        if (u.kind == Kind.STILL || u.kind == Kind.TOWER) n.putInt("heatMode", u.heatMode);
+        if (u.kind == Kind.SILO || u.kind == Kind.MOTOR) n.putInt("floor", u.floor);
         if (u.process != null) u.process.save(n, sealed);
         if (u.line != null) u.line.save(n, registry, sealed);
         if (!sealed && u.job != null) {
@@ -44,8 +45,10 @@ final class FieldSave {
         }
         for (int i = 0; i < u.tanks.length; i++) n.putInt("tank" + i, u.tanks[i].amount());
         for (int i = 0; i < u.slots.getSlots(); i++) {
-            var stack = sealed && u.kind == Kind.MILL && i == 3 && u.line.running() ? u.line.mill.selected.input()
-                                                                                    : u.slots.getStackInSlot(i);
+            var stack = sealed && u.kind == Kind.PROCESSOR && i == 3 && u.process.linerReserved()
+                    ? GasProcess.linerStock()
+                    : sealed && u.kind == Kind.MILL && i == 3 && u.line.running() ? u.line.mill.selected.input()
+                                                                                  : u.slots.getStackInSlot(i);
             if (!stack.isEmpty()) n.put("slot" + i, stack.save(registry));
         }
         return n;
@@ -75,20 +78,22 @@ final class FieldSave {
             u.serial = n.getLong("serial");
             if (u.serial < 0) throw new IllegalArgumentException("serial");
             u.mode = value(n, "mode", switch (u.kind) {
-                case GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
+                case MOTOR, GAS_ENGINE, SILO, ENGINE, TANK, CROSS, SWITCH, PRIORITY -> 1;
                 case STOP, CHECK, METER -> 0;
                 default -> 2;
             });
             u.review = n.getBoolean("review");
             u.held = u.review || n.getBoolean("held");
-            u.service = value(n, "service", 10);
-            if (u.kind == Kind.STILL && n.contains("heatMode")) u.heatMode = value(n, "heatMode", 2);
+            u.service = value(n, "service", 11);
+            if (u.kind == Kind.MOTOR) u.floor = value(n, "floor", 1);
+            if (u.kind == Kind.TOWER || u.kind == Kind.STILL && n.contains("heatMode"))
+                u.heatMode = value(n, "heatMode", 2);
             if (u.kind == Kind.SILO) u.floor = value(n, "floor", 3);
             if (!u.validService(u.service)) throw new IllegalArgumentException("service");
             var medium = grade(n);
             if (u.kind == Kind.STILL && medium != Petroleum.CRUDE && medium != Petroleum.SETTLED)
                 throw new IllegalArgumentException("still inlet");
-            if ((!placing || !u.kind.storage() && u.kind != Kind.STILL && u.line == null)
+            if ((!placing || !u.kind.storage() && u.kind != Kind.STILL && u.line == null && u.process == null)
                     && medium != u.getBlockState().getValue(MEDIUM))
                 throw new IllegalArgumentException("medium does not match placed unit");
             u.power.restore(value(n, "energy", u.kind.powered() ? u.power.getMaxEnergyStored() : 0));
@@ -99,9 +104,10 @@ final class FieldSave {
                     value(n, "recovery", u.process != null || u.kind == Kind.STILL || u.kind == Kind.MILL ? 2000 : 0));
             u.job = null;
             u.progress = 0;
-            if (u.process != null)
+            if (u.process != null) {
                 u.process.load(n);
-            else if (n.contains("process"))
+                if (GasProcess.marker(u.process.selection) != medium) throw new IllegalArgumentException("order grade");
+            } else if (n.contains("process"))
                 throw new IllegalArgumentException("unexpected process");
             if (u.line != null) u.line.load(n, registry, placing);
             if (n.contains("order")) {
@@ -117,7 +123,7 @@ final class FieldSave {
                 if (u.progress == 0) throw new IllegalArgumentException("unpaid");
             }
             for (int i = 0; i < u.tanks.length; i++)
-                u.tanks[i].restore(i == 3 && !n.contains("tank3") && !n.contains("heatMode")
+                u.tanks[i].restore(u.kind == Kind.STILL && i == 3 && !n.contains("tank3") && !n.contains("heatMode")
                                 ? 0
                                 : value(n, "tank" + i, FieldUnit.capacity(u.kind, i)));
             for (int i = 0; i < u.slots.getSlots(); i++) {
@@ -126,8 +132,13 @@ final class FieldSave {
                     u.slots.setStackInSlot(i, ItemStack.EMPTY);
                 else {
                     var s = ItemStack.parse(registry, n.get(key)).orElseThrow();
-                    if (!(u.kind == Kind.PROCESSOR && i == 1
-                                        ? ItemStack.isSameItemSameComponents(s, GasRecipe.Order.RIGID.product())
+                    if (!(u.kind == Kind.PROCESSOR && i == 3
+                                        ? ItemStack.isSameItemSameComponents(s, GasProcess.linerStock())
+                                                && s.getCount() <= 2 && !u.process.running()
+                                        : u.kind == Kind.PROCESSOR && i == 1
+                                        ? ItemStack.isSameItemSameComponents(s, GasRecipe.Order.LINER.product())
+                                                || ItemStack.isSameItemSameComponents(
+                                                        s, GasRecipe.Order.RIGID.product())
                                                 || ItemStack.isSameItemSameComponents(
                                                         s, GasRecipe.Order.RESILIENT.product())
                                         : u.kind == Kind.MILL && i != 0 ? u.line.mill.validSaved(i, s)
@@ -137,6 +148,7 @@ final class FieldSave {
                     u.slots.setStackInSlot(i, s);
                 }
             }
+            if (u.depot != null) u.depot.restore(n);
         } catch (RuntimeException e) {
             u.quarantine = n.copy();
             com.mojang.logging.LogUtils.getLogger().warn(

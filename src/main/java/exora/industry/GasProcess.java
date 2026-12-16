@@ -2,6 +2,7 @@ package exora.industry;
 
 import exora.energy.FluidPipeBlock.Connection;
 import exora.energy.MachineTank;
+import exora.materials.Petroleum;
 import exora.industry.FieldBlock.Kind;
 import exora.industry.FieldUnit.State;
 import exora.industry.GasRecipe.Order;
@@ -45,23 +46,59 @@ final class GasProcess {
         }
         if (tap > 0 && --tap == 0) u.sound(SoundEvents.TRIPWIRE_CLICK_OFF, 1.35f);
     }
-    boolean changeDie() {
-        if (u.kind != Kind.PROCESSOR || running() || u.recovery.amount() > 0) return false;
-        selection = selection == Order.RIGID ? Order.RESILIENT : Order.RIGID;
-        recipe = selection.find(u.server().getRecipeManager());
-        return true;
+    // Keep the existing B3 block state for the original feeds. The two new drum outputs distinguish the bulk orders.
+    static Petroleum marker(Order o) {
+        return switch (o) {
+            case ROAD -> Petroleum.MOTOR;
+            case MATERIALS -> Petroleum.FEED;
+            case LINER -> Petroleum.NAPHTHA;
+            default -> Petroleum.CRUDE;
+        };
     }
+    boolean changeDie() {
+        if (running() || u.recovery.amount() != 0 || extra() != 0) return false;
+        var choices = switch (u.kind) {
+            case PROCESSOR -> new Order[] {Order.RIGID, Order.RESILIENT, Order.LINER};
+            case DRUM -> new Order[] {Order.BLEND, Order.ROAD, Order.MATERIALS};
+            default -> new Order[0];
+        };
+        for (int step = 1; step < choices.length; step++) {
+            var next = choices[(java.util.Arrays.asList(choices).indexOf(selection) + step) % choices.length];
+            boolean fits = true;
+            for (int i = 0; i < u.tanks.length; i++)
+                if (next.grades.get(i) != selection.grades.get(i) && u.tanks[i].amount() != 0) fits = false;
+            if (!fits) continue;
+            selection = next;
+            recipe = next.find(u.server().getRecipeManager());
+            u.server().setBlockAndUpdate(u.getBlockPos(), u.getBlockState().setValue(FieldBlock.MEDIUM, marker(next)));
+            WorksSection.changed(u.server(), u.getBlockPos());
+            return true;
+        }
+        return false;
+    }
+    boolean linerReserved() { return running() && selection == Order.LINER; }
+    static ItemStack linerStock() { return new ItemStack(FieldWorks.POLYMER.get(), 2); }
+    boolean hasReturn() { return u.kind == Kind.PROCESSOR && !u.slots.getStackInSlot(3).isEmpty(); }
+
     State condition() {
         var r = terms();
-        if (u.recovery.amount() > 0 || extra() > 0) return State.RECOVER;
+        if (u.recovery.amount() > 0 || extra() > 0 || hasReturn()) return State.RECOVER;
         if (!running() && u.mode == 2) return State.IDLE;
         if (r == null) return State.NO_ORDER;
-        for (int i = selection.inputs; i < u.tanks.length; i++)
-            if (u.tanks[i].space() < r.amount(i)) return i == selection.inputs ? State.FULL_A : State.FULL_B;
+        for (int i = selection.inputs; i < selection.grades.size(); i++)
+            if (u.tanks[i].space() < r.amount(i))
+                return i == selection.inputs ? State.FULL_A : i == 3 ? State.FULL_D : State.FULL_B;
         if (u.kind == Kind.PROCESSOR && !BatchStock.fits(u.slots, 1, selection.product())) return State.CHUTE_FULL;
         if (!running())
             for (int i = 0; i < selection.inputs; i++)
                 if (u.tanks[i].amount() < r.amount(i)) return i == 0 ? State.NEED_FEED : State.NEED_SECOND;
+        if (!running()) {
+            if (selection == Order.TOWER && !u.gasHeat()) {
+                if (u.heatMode == 1) return State.NEED_GAS;
+                if (u.slots.getStackInSlot(1).isEmpty()) return State.NO_HEAT;
+            }
+            if (selection == Order.LINER && u.slots.getStackInSlot(2).getCount() < 2) return State.NEED_ITEM;
+        }
         return State.RUN;
     }
     int demand() { return Math.min(terms().energy() - u.progress, terms().rate()); }
@@ -73,7 +110,17 @@ final class GasProcess {
     }
     void work() {
         if (!running()) {
-            if (u.power.getEnergyStored() == 0 || !apply(recipe, 0, selection.inputs)) return;
+            if (u.power.getEnergyStored() == 0 || !u.usable() || condition() != State.RUN) return;
+            if (selection == Order.TOWER) {
+                boolean gas = u.gasHeat();
+                if (!MachineTank.exchange(EXECUTE, new MachineTank.Change(u.tanks[0], -recipe.amount(0)),
+                            new MachineTank.Change(u.tanks[4], gas ? -25 : 0)))
+                    return;
+                if (!gas) u.slots.extractItem(1, 1, false);
+                u.burnedGas = gas;
+            } else if (!apply(recipe, 0, selection.inputs))
+                return;
+            if (selection == Order.LINER) u.slots.extractItem(2, 2, false);
             job = recipe;
             u.serial++;
             u.revision++;
@@ -81,8 +128,15 @@ final class GasProcess {
         }
         u.grant = u.power.spend(demand());
         u.progress += u.grant;
-        if (u.progress == job.energy() && condition() == State.RUN && apply(job, selection.inputs, u.tanks.length)) {
+        if (u.progress == job.energy() && condition() == State.RUN
+                && apply(job, selection.inputs, selection.grades.size())) {
             if (u.kind == Kind.PROCESSOR) BatchStock.merge(u.slots, 1, selection.product());
+            if (selection == Order.TOWER) {
+                var p = u.getBlockPos().relative(u.plan.facing.getCounterClockWise(), 2).relative(u.plan.facing);
+                u.server().sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, p.getX() + .5,
+                        p.getY() + .86, p.getZ() + .5, 2, .12, .05, .12, .025);
+                u.sound(SoundEvents.FIRE_EXTINGUISH, .84f);
+            }
             settled = u.serial;
             job = null;
             u.progress = 0;
@@ -90,12 +144,14 @@ final class GasProcess {
             if (u.mode == 0) u.mode = 2;
             u.revision++;
             if (u.kind == Kind.DRESSER || u.kind == Kind.SEPARATOR) tap = 3;
-            u.sound(u.kind == Kind.PROCESSOR ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.TRIPWIRE_CLICK_ON, 1f);
+            if (selection != Order.TOWER)
+                u.sound(u.kind == Kind.PROCESSOR ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.TRIPWIRE_CLICK_ON, 1f);
         }
         u.dirty();
     }
     boolean cancel() {
         if (!u.held || !running() || u.recovery.amount() != 0 || extra() != 0) return false;
+        if (linerReserved()) u.slots.setStackInSlot(3, linerStock());
         u.recovery.restore(job.amount(0));
         if (secondReturn != null) secondReturn.restore(job.amount(1));
         u.service = 5;
@@ -105,6 +161,11 @@ final class GasProcess {
     }
     void push(ServerLevel l) {
         switch (u.kind) {
+            case TOWER -> {
+                u.push(Role.TOWER_A);
+                if (u.usable()) u.push(Role.TOWER_B);
+                if (u.usable()) u.push(Role.TOWER_D);
+            }
             case SEPARATOR, DRESSER -> {
                 boolean sep = u.kind == Kind.SEPARATOR;
                 u.push(sep ? Role.SEPARATOR_A : Role.DRESSER_A);
@@ -124,18 +185,41 @@ final class GasProcess {
         }
         return -1;
     }
-    static Connection connection(Kind k, Direction f, Direction side, Fluid fluid) {
+    static Connection connection(
+            Kind k, net.minecraft.world.level.block.state.BlockState state, Direction side, Fluid fluid) {
+        Direction f = state.getValue(FieldBlock.FACING);
+        Petroleum m = state.getValue(FieldBlock.MEDIUM);
+        var order = k == Kind.DRUM && m == Petroleum.MOTOR      ? Order.ROAD
+                : k == Kind.DRUM && m == Petroleum.FEED         ? Order.MATERIALS
+                : k == Kind.PROCESSOR && m == Petroleum.NAPHTHA ? Order.LINER
+                                                                : Order.first(k);
         int i = socket(k, f, side);
-        if (i < 0 || Order.first(k).grades.get(i).fluid() != fluid) return Connection.NONE;
+        if (i < 0 || order.grades.get(i).fluid() != fluid) return Connection.NONE;
         return i == 2 ? Connection.OUTPUT : Connection.INPUT;
     }
     IFluidHandler port(Direction side) {
         var f = u.plan.facing;
         int i = socket(u.kind, f, side);
-        return i < 0 ? null : u.tanks[i].port(i != 2, () -> u.usable() && !u.review && u.plan.facing == f);
+        var selected = selection;
+        return i < 0
+                ? null
+                : u.tanks[i].port(i != 2, () -> selection == selected && u.usable() && !u.review && u.plan.facing == f);
     }
     IItemHandler items(Direction side) {
-        if (u.kind != Kind.PROCESSOR || side != u.plan.facing.getOpposite()) return null;
+        if (u.kind != Kind.PROCESSOR) return null;
+        if (side == Direction.UP)
+            return new RangedWrapper(u.slots, 2, 3) {
+                @Override
+                public ItemStack insertItem(int i, ItemStack stack, boolean sim) {
+                    return selection == Order.LINER && u.usable() && !u.review ? super.insertItem(i, stack, sim)
+                                                                               : stack;
+                }
+                @Override
+                public ItemStack extractItem(int i, int n, boolean sim) {
+                    return ItemStack.EMPTY;
+                }
+            };
+        if (side != u.plan.facing.getOpposite()) return null;
         return new RangedWrapper(u.slots, 1, 2) {
             @Override
             public ItemStack insertItem(int i, ItemStack stack, boolean sim) {
@@ -163,6 +247,8 @@ final class GasProcess {
             order.putString("recipe", selection.key().toString());
             order.putInt("paid", u.progress);
             order.putLong("serial", u.serial);
+            if (selection == Order.TOWER) order.putString("heat", u.burnedGas ? "gas" : "charcoal");
+            if (linerReserved()) order.putInt("polymer", 2);
             n.put("process", order);
         }
     }
@@ -178,6 +264,14 @@ final class GasProcess {
             var order = n.getCompound("process");
             job = GasRecipe.CODEC.codec().parse(NbtOps.INSTANCE, order).getOrThrow();
             u.progress = FieldSave.value(order, "paid", job.energy());
+            if (selection == Order.TOWER) {
+                u.burnedGas = switch (order.getString("heat")) {
+                    case "gas" -> true;
+                    case "charcoal" -> false;
+                    default -> throw new IllegalArgumentException("tower heat");
+                };
+            }
+            if (linerReserved() && order.getInt("polymer") != 2) throw new IllegalArgumentException("liner stock");
             if (job.order() != selection || !selection.key().toString().equals(order.getString("recipe"))
                     || order.getLong("serial") != u.serial || settled >= u.serial || u.progress == 0 || other != 0
                     || u.recovery.amount() != 0)

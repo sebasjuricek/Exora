@@ -101,7 +101,64 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         SILO_031(FieldBlock.Kind.SILO, -1, 3, 1),
         SILO_131(FieldBlock.Kind.SILO, 0, 3, 1),
         SILO_231(FieldBlock.Kind.SILO, 1, 3, 1),
-        SILO_132(FieldBlock.Kind.SILO, 0, 3, 2);
+        SILO_132(FieldBlock.Kind.SILO, 0, 3, 2),
+        TOWER_IN(FieldBlock.Kind.TOWER, -2, 0, 0),
+        TOWER_100(FieldBlock.Kind.TOWER, -1, 0, 0),
+        TOWER_300(FieldBlock.Kind.TOWER, 1, 0, 0),
+        TOWER_HEAT(FieldBlock.Kind.TOWER, 2, 0, 0),
+        TOWER_001(FieldBlock.Kind.TOWER, -2, 0, 1),
+        TOWER_101(FieldBlock.Kind.TOWER, -1, 0, 1),
+        TOWER_201(FieldBlock.Kind.TOWER, 0, 0, 1),
+        TOWER_301(FieldBlock.Kind.TOWER, 1, 0, 1),
+        TOWER_401(FieldBlock.Kind.TOWER, 2, 0, 1),
+        TOWER_002(FieldBlock.Kind.TOWER, -2, 0, 2),
+        TOWER_102(FieldBlock.Kind.TOWER, -1, 0, 2),
+        TOWER_D(FieldBlock.Kind.TOWER, 0, 0, 2),
+        TOWER_302(FieldBlock.Kind.TOWER, 1, 0, 2),
+        TOWER_402(FieldBlock.Kind.TOWER, 2, 0, 2),
+        TOWER_010(FieldBlock.Kind.TOWER, -2, 1, 0),
+        TOWER_110(FieldBlock.Kind.TOWER, -1, 1, 0),
+        TOWER_210(FieldBlock.Kind.TOWER, 0, 1, 0),
+        TOWER_310(FieldBlock.Kind.TOWER, 1, 1, 0),
+        TOWER_410(FieldBlock.Kind.TOWER, 2, 1, 0),
+        TOWER_011(FieldBlock.Kind.TOWER, -2, 1, 1),
+        TOWER_111(FieldBlock.Kind.TOWER, -1, 1, 1),
+        TOWER_211(FieldBlock.Kind.TOWER, 0, 1, 1),
+        TOWER_311(FieldBlock.Kind.TOWER, 1, 1, 1),
+        TOWER_411(FieldBlock.Kind.TOWER, 2, 1, 1),
+        TOWER_012(FieldBlock.Kind.TOWER, -2, 1, 2),
+        TOWER_112(FieldBlock.Kind.TOWER, -1, 1, 2),
+        TOWER_212(FieldBlock.Kind.TOWER, 0, 1, 2),
+        TOWER_312(FieldBlock.Kind.TOWER, 1, 1, 2),
+        TOWER_412(FieldBlock.Kind.TOWER, 2, 1, 2),
+        TOWER_121(FieldBlock.Kind.TOWER, -1, 2, 1),
+        TOWER_221(FieldBlock.Kind.TOWER, 0, 2, 1),
+        TOWER_321(FieldBlock.Kind.TOWER, 1, 2, 1),
+        TOWER_131(FieldBlock.Kind.TOWER, -1, 3, 1),
+        TOWER_TRAY_3(FieldBlock.Kind.TOWER, 0, 3, 1),
+        TOWER_B(FieldBlock.Kind.TOWER, 1, 3, 1),
+        TOWER_141(FieldBlock.Kind.TOWER, -1, 4, 1),
+        TOWER_241(FieldBlock.Kind.TOWER, 0, 4, 1),
+        TOWER_341(FieldBlock.Kind.TOWER, 1, 4, 1),
+        TOWER_151(FieldBlock.Kind.TOWER, -1, 5, 1),
+        TOWER_251(FieldBlock.Kind.TOWER, 0, 5, 1),
+        TOWER_351(FieldBlock.Kind.TOWER, 1, 5, 1),
+        TOWER_A(FieldBlock.Kind.TOWER, -1, 6, 1),
+        TOWER_TRAY_6(FieldBlock.Kind.TOWER, 0, 6, 1),
+        TOWER_361(FieldBlock.Kind.TOWER, 1, 6, 1),
+        TOWER_171(FieldBlock.Kind.TOWER, -1, 7, 1),
+        TOWER_271(FieldBlock.Kind.TOWER, 0, 7, 1),
+        TOWER_371(FieldBlock.Kind.TOWER, 1, 7, 1),
+        TOWER_281(FieldBlock.Kind.TOWER, 0, 8, 1),
+        MOTOR_IN(FieldBlock.Kind.MOTOR, -1, 0, 0),
+        MOTOR_E(FieldBlock.Kind.MOTOR, 1, 0, 0),
+        MOTOR_001(FieldBlock.Kind.MOTOR, -1, 0, 1),
+        MOTOR_101(FieldBlock.Kind.MOTOR, 0, 0, 1),
+        MOTOR_201(FieldBlock.Kind.MOTOR, 1, 0, 1),
+        MOTOR_010(FieldBlock.Kind.MOTOR, -1, 1, 0),
+        MOTOR_110(FieldBlock.Kind.MOTOR, 0, 1, 0),
+        MOTOR_210(FieldBlock.Kind.MOTOR, 1, 1, 0),
+        MOTOR_111(FieldBlock.Kind.MOTOR, 0, 1, 1);
         public final int x, y, z;
         private final FieldBlock.Kind structure;
         Role(int x, int y, int z) { this(null, x, y, z); }
@@ -126,29 +183,35 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         }
         public boolean inlet() {
             return this == IN || this == HEAT || this == SEPARATOR_IN || this == DRESSER_IN || this == GAS_ENGINE_IN
-                    || this == SILO_IN;
+                    || this == SILO_IN || this == MOTOR_IN || this == TOWER_IN || this == TOWER_HEAT;
         }
         boolean variable() { return this == IN || this == SILO_IN || this == SILO_A; }
         public Direction side(Direction f) {
             return switch (this) {
-                case OUT -> f.getClockWise();
-                case HEAT -> f.getCounterClockWise();
-                case A, B, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
+                case OUT, TOWER_A -> f.getClockWise();
+                case HEAT, TOWER_HEAT, TOWER_B -> f.getCounterClockWise();
+                case A, B, TOWER_D, SEPARATOR_A, SEPARATOR_B, DRESSER_A, DRESSER_B, SILO_A -> f.getOpposite();
                 default -> f;
             };
         }
         public int tank() {
             return switch (this) {
-                case OUT, IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
-                case A, SEPARATOR_A, DRESSER_A -> 1;
-                case B, SEPARATOR_B, DRESSER_B -> 2;
-                case HEAT -> 3;
+                case OUT, IN, MOTOR_IN, TOWER_IN, SEPARATOR_IN, DRESSER_IN, GAS_ENGINE_IN, SILO_IN, SILO_A -> 0;
+                case A, TOWER_A, SEPARATOR_A, DRESSER_A -> 1;
+                case B, TOWER_B, SEPARATOR_B, DRESSER_B -> 2;
+                case HEAT, TOWER_D -> 3;
+                case TOWER_HEAT -> 4;
                 default -> -1;
             };
         }
+        public boolean tray() { return this == TOWER_TRAY_3 || this == TOWER_TRAY_6; }
+        public boolean heater() { return this == HEAT || this == TOWER_HEAT; }
+        public boolean terminal() { return this == GAS_ENGINE_E || this == MOTOR_E; }
+        public Block part() {
+            return heater() ? FieldWorks.HEATER.get() : tray() ? FieldWorks.TRAY.get() : FieldWorks.SECTION.get();
+        }
         boolean matches(BlockState state, Direction f) {
-            return state != null && state.is(this == HEAT ? FieldWorks.HEATER.get() : FieldWorks.SECTION.get())
-                    && state.getValue(FACING) == f;
+            return state != null && state.is(part()) && state.getValue(FACING) == f;
         }
     }
     public static final EnumProperty<Role> ROLE = EnumProperty.create("role", Role.class);
@@ -195,12 +258,14 @@ public final class WorksSection extends HorizontalDirectionalBlock implements Fl
         Role role = s.getValue(ROLE);
         if (role.tank() < 0 || role.side(s.getValue(FACING)) != face) return Connection.NONE;
         Petroleum oil = switch (role) {
-            case HEAT, DRESSER_A, GAS_ENGINE_IN -> Petroleum.GAS;
-            case SEPARATOR_A -> Petroleum.SETTLED;
+            case HEAT, TOWER_HEAT, DRESSER_A, GAS_ENGINE_IN -> Petroleum.GAS;
+            case MOTOR_IN -> Petroleum.MOTOR;
+            case TOWER_A -> Petroleum.NAPHTHA;
+            case SEPARATOR_A, TOWER_IN -> Petroleum.SETTLED;
             case SEPARATOR_B, DRESSER_IN -> Petroleum.WET;
             case DRESSER_B -> Petroleum.CONDENSATE;
-            case A -> Petroleum.FIELD;
-            case B -> Petroleum.BOTTOMS;
+            case A, TOWER_B -> Petroleum.FIELD;
+            case B, TOWER_D -> Petroleum.BOTTOMS;
             case IN, SILO_IN, SILO_A -> s.getValue(FieldBlock.MEDIUM);
             default -> Petroleum.CRUDE;
         };

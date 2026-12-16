@@ -48,6 +48,32 @@ import net.neoforged.neoforge.items.IItemHandler;
 @PrefixGameTestTemplate(false)
 public final class LocalUtilityTest {
     @GameTest(template = "empty")
+    public static void levelTwoRecipesRequireEmptyCellsAndPacks(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var cell = ElectricalEquipment.CELL_II.toStack();
+        var cells = List.of(cell, ElectricalMaterials.INSULATED_CABLE.toStack(), cell.copy(),
+                cell.copy(), exora.industry.FieldWorks.LINED.toStack(), cell.copy());
+        var packRecipe = rig.recipe("level_ii_portable_battery");
+        var grid = CraftingInput.of(3, 2, cells);
+        helper.assertTrue(packRecipe.matches(grid, rig.level), "Pack did not accept empty cells");
+        var pack = packRecipe.assemble(grid, rig.level.registryAccess());
+        cell.getCapability(Capabilities.EnergyStorage.ITEM).receiveEnergy(1, false);
+        helper.assertFalse(packRecipe.matches(CraftingInput.of(3, 2, cells), rig.level), "Spent a charged cell");
+
+        var packs = List.of(pack, exora.materials.FoundryMaterials.CONTROL_ASSEMBLY.toStack(), pack.copy(),
+                pack.copy(), exora.materials.FoundryMaterials.STEEL_FRAME.toStack(), pack.copy(),
+                ElectricalBlocks.INDUSTRIAL_TRUNK.toStack(), ItemStack.EMPTY, ElectricalBlocks.INDUSTRIAL_TRUNK.toStack());
+        helper.assertTrue(rig.craft("level_ii_battery_bank", packs).is(UtilityBlocks.BANK_II.asItem()), "Empty bank");
+        pack.getCapability(Capabilities.EnergyStorage.ITEM).receiveEnergy(1, false);
+        helper.assertTrue(rig.craft("level_ii_battery_bank", packs).isEmpty(), "Spent a charged pack");
+        helper.runAfterDelay(2, () -> {
+            pack.getCapability(Capabilities.EnergyStorage.ITEM).extractEnergy(1, false);
+            helper.assertFalse(rig.craft("level_ii_battery_bank", packs).isEmpty(), "Refused a drained pack");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void componentRecipesRequireEmptyCells(GameTestHelper helper) {
         var rig = new Rig(helper);
         var cell = ElectricalEquipment.BATTERY_CELL.toStack();
@@ -360,11 +386,13 @@ public final class LocalUtilityTest {
     }
 
     private static final class Rig {
+        final GameTestHelper helper;
         final ServerLevel level;
         final BlockPos center;
         final FakePlayer player;
 
         Rig(GameTestHelper helper) {
+            this.helper = helper;
             level = helper.getLevel();
             center = helper.absolutePos(new BlockPos(2, 2, 2));
             player = peer(center);
@@ -377,6 +405,7 @@ public final class LocalUtilityTest {
         }
         void set(BlockPos pos, Block block) { level.setBlockAndUpdate(pos, block.defaultBlockState()); }
         void place(BlockPos pos, Block block, Direction front) {
+            helper.assertTrue(helper.getBounds().contains(Vec3.atCenterOf(pos)), "Utility rig outside test structure at " + pos);
             level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front));
         }
         BlockHitResult hit(BlockPos pos, Direction face) { return new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false); }

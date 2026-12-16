@@ -1,0 +1,48 @@
+{
+  "category": "exora:mechanized",
+  "name": "Industrial Power",
+  "icon": "exora:industrial_meter",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:industrial_trunk",
+      "text": "Connect E on the Motor Generator to the new feeder. Its 192 FE/t leaves room for another 64. All branches share a conductor. Keep the whole network within 256 conductors."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:industrial_meter",
+      "text": "Face the scale toward the aisle. Wire across its sides to see the previous tick, mean and peak over one second. A Power Meter or Reinforced Cable still caps its route at 128 FE/t."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:feeder_breaker",
+      "text": "The handle starts open. Use it to request power. A signal holds the contacts apart. The small pilot shows a run request. Switch it off to keep this branch isolated when the signal goes away."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:level_ii_battery_cell",
+      "text": "Assemble a Formed Case, Ceramic Insulator, two Electrical Contacts and Polymer at the bench for 1,920 FE. A cell stores 16,000 FE. Charge at 32 FE/t or supply 16."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:level_ii_portable_battery",
+      "text": "Use four drained cells. Each pack stores 64,000 FE. Keep one by the service road to restart an isolated plant."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:level_ii_charging_dock",
+      "text": "Wire the rear. At full rate the dock fills a pack in 25 seconds. Supply mode returns up to 64 FE/t. Older packs retain their limits. Load from above and retrieve below."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:level_ii_battery_bank",
+      "text": "Fit four empty packs. Both side ports and both trays share 256 FE/t. With 192 going out only 64 remains. Swap direction at the panel."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Keep a reserve",
+      "text": "Save 0, 5, 12.5 or 25 percent of 256,000 FE for the trays. Automatic discharge stops at this floor. To move the bank, isolate input and drain the balance into packs. Destruction loses stationary charge."
+    }
+  ]
+}

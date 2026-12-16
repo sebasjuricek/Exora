@@ -19,6 +19,9 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
     private final Kind kind;
     private final Button[] controls = new Button[7];
     private boolean diagram;
+    private int towerPort, priorStatus = -1;
+    private static final String[] LETTERS = {"01", "A", "B", "D", "H"};
+    private static final int[] HEIGHTS = {0, 6, 3, 0, 0};
 
     public FieldScreen(MachineMenu menu, Inventory inv, Component title, Kind kind) {
         super(menu, inv, title);
@@ -53,6 +56,10 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
     private void control(int id, int x, int width) {
         controls[id] = addRenderableWidget(
                 Button.builder(Component.empty(), b -> {
+                          if (kind == Kind.TOWER && id == 5) {
+                              towerPort = (towerPort + 1) % 5;
+                              return;
+                          }
                           if (minecraft.gameMode != null)
                               minecraft.gameMode.handleInventoryButtonClick(menu.containerId, v(2) * 8 + id);
                       }).bounds(leftPos + x, topPos + (id < 3 ? 24 : 80), width, 15).build());
@@ -95,40 +102,77 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
         }
     }
     private boolean gasPanel() {
-        return kind.process() || kind == Kind.STILL || kind == Kind.SILO || kind == Kind.GAS_ENGINE;
+        return kind.process() || kind == Kind.STILL || kind == Kind.SILO || kind == Kind.GAS_ENGINE
+                || kind == Kind.MOTOR || kind == Kind.DEPOT;
     }
     private void gasControls() {
         for (int i = 3; i < controls.length; i++) controls[i].visible = false;
+        if (kind == Kind.DEPOT) {
+            option(1, text("request." + v(3)), "amount", 49, 24, 63);
+            option(2, text("serve"), "serve", 113, 24, 75);
+            boolean active = v(28) > v(29);
+            controls[1].active = !active;
+            controls[2].active = !active && v(30) >= 0 && v(30) < 1000;
+            if (active) option(3, text("abort"), "abort", 6, 80, 47);
+            return;
+        }
         label(1,
-                (kind == Kind.SILO                        ? "storage_tank"
-                                : kind == Kind.GAS_ENGINE ? "field_engine"
-                                : kind == Kind.STILL      ? "field_still"
-                                                          : "batch")
+                (kind == Kind.SILO                   ? "storage_tank"
+                                : kind.generator()   ? "field_engine"
+                                : kind == Kind.STILL ? "field_still"
+                                                     : "batch")
                         + "." + v(3));
         label(2, "service." + v(4));
         if (kind == Kind.SILO) {
             option(3, text("medium"), "grade", 6, 80, 47);
             controls[3].active = v(7) == 0;
             option(5, text("floor", 32000 * v(28)), "reserve", 56, 80, 129);
+        } else if (kind == Kind.MOTOR) {
+            option(5, text("floor", v(28)), "motor", 6, 80, 77);
         } else if (kind != Kind.GAS_ENGINE) {
             if (v(19) == 1) {
                 option(4, text("cancel"), "refund", 6, 80, 47);
                 controls[4].active = v(5) == 1;
             } else if (v(3) == 2)
                 option(3, text("start"), "again", 6, 80, 47);
-            if (kind == Kind.STILL) {
+            if (kind == Kind.TOWER) {
+                if (priorStatus != v(1)) {
+                    priorStatus = v(1);
+                    towerPort = switch (FieldUnit.State.values()[v(1)]) {
+                        case FULL_A -> 1;
+                        case FULL_B -> 2;
+                        case FULL_D -> 3;
+                        case NEED_GAS, NO_HEAT -> 4;
+                        default -> towerPort;
+                    };
+                }
+                option(5, text("page", LETTERS[towerPort], HEIGHTS[towerPort]), "page", 55, 43, 60);
+                option(6, text("burn." + v(28)), "burn", 116, 43, 69);
+                controls[6].active = v(19) == 0;
+            } else if (kind == Kind.DRUM) {
+                option(5, text("job." + order().getSerializedName()), "blend", 6, 42, 47);
+                controls[5].active = v(19) == 0 && v(10) + v(29) == 0;
+            } else if (kind == Kind.STILL) {
                 option(5, text(v(6) == 0 ? "raw" : "settled"), "still_grade", 55, 43, 60);
                 controls[5].active = v(19) == 0 && v(7) == 0 && v(10) == 0;
                 option(6, text("burn." + v(28)), "burn", 116, 43, 69);
                 controls[6].active = v(19) == 0;
             } else if (kind == Kind.PROCESSOR) {
-                option(5, text("job." + GasRecipe.Order.values()[v(28)].getSerializedName()), "die", 55, 44, 130);
+                if (controls[4].visible) option(4, text("cancel"), "refund", 55, 44, 46);
+                if (controls[3].visible) option(3, text("start"), "again", 55, 44, 46);
+                option(5, text("job." + order().getSerializedName()), "die", 102, 44, 83);
                 controls[5].active = v(19) == 0;
             }
         }
     }
+    private GasRecipe.Order order() {
+        var base = GasRecipe.Order.first(kind);
+        if (kind == Kind.TOWER) return base;
+        var selected = GasRecipe.Order.values()[v(28)];
+        return selected.kind == kind ? selected : base;
+    }
     private Petroleum grade(int i) {
-        if (kind.process()) return GasRecipe.Order.first(kind).grades.get(i);
+        if (kind.process()) return kind == Kind.TOWER && i == 4 ? Petroleum.GAS : order().grades.get(i);
         return switch (i) {
             case 1 -> Petroleum.FIELD;
             case 2 -> Petroleum.BOTTOMS;
@@ -137,22 +181,43 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
         };
     }
     private void gasLabels(GuiGraphics g) {
-        line(g, text("tray"), 9, 46, 19, SIGNAL);
-        if (kind == Kind.STILL || kind == Kind.PROCESSOR)
-            line(g, text(kind == Kind.STILL ? "heat" : "out"), 30, 46, 22, EDGE);
-        if (kind == Kind.GAS_ENGINE || kind == Kind.SILO) {
+        if (kind != Kind.PROCESSOR && kind != Kind.DRUM) line(g, text("tray"), 9, 46, 19, SIGNAL);
+        if (kind == Kind.PROCESSOR) {
+            line(g, text("tray"), 8, 67, 20, EDGE);
+            line(g, text("out"), 30, 67, 20, SIGNAL);
+        }
+        if (kind == Kind.STILL || kind == Kind.TOWER)
+            line(g, v(30) == 0 ? text("heat") : text("token." + v(30)), 30, 46, 22, EDGE);
+        if (kind.generator() || kind == Kind.DEPOT || kind == Kind.SILO) {
             line(g, oil(v(6)), 55, 45, 130, EDGE);
             int cap = FieldUnit.capacity(kind, 0);
             MachinePanel.gauge(g, 56, 56, 128, 11, v(7), cap, 0xff90462b);
             if (kind == Kind.SILO) MachinePanel.mark(g, 56, 63, 128, 4, v(28) * 32000, cap);
             line(g, Component.literal(v(7) + " / " + cap + " mB"), 56, 58, 128, CERAMIC);
-            if (kind == Kind.GAS_ENGINE) {
+            if (kind == Kind.DEPOT) {
+                line(g, v(30) < 0 ? text("insert") : text("can_stock", v(30)), 55, 70, 130, EDGE);
+                MachinePanel.gauge(g, 56, 80, 128, 14, v(29), Math.max(1, v(28)), 0xff90462b);
+                line(g, text("served", v(29), v(28)), 55, 83, 130, CERAMIC);
+            } else if (kind == Kind.MOTOR) {
+                line(g, text("motor_credit", v(18)), 55, 70, 130, EDGE);
+                line(g, Component.literal(v(14) + " / 192 FE/t"), 84, 83, 100, SIGNAL);
+            } else if (kind == Kind.GAS_ENGINE) {
                 line(g, text("value", v(23)), 55, 70, 130, EDGE);
                 line(g, text("gas_output", v(14), v(18)), 55, 83, 130, SIGNAL);
             }
             return;
         }
-        if (kind == Kind.STILL) {
+        if (kind == Kind.TOWER) {
+            int i = towerPort, n = quantity(i), cap = FieldUnit.capacity(kind, i);
+            for (int y = 0; y < 9; y++) {
+                int w = y < 2 ? 18 : y == 8 ? 5 : 10;
+                g.fill(66 - w / 2, 75 - 2 * y, 66 + (w + 1) / 2, 77 - 2 * y, y == HEIGHTS[i] ? SIGNAL : STEEL);
+            }
+            line(g, oil(grade(i).ordinal()), 77, 60, 106, EDGE);
+            MachinePanel.gauge(g, 77, 69, 106, 10, n, cap, 0xff90462b);
+            MachinePanel.mark(g, 77, 75, 106, 4, due(i) + (i == 0 || i == 4 ? 0 : n), cap);
+            line(g, Component.literal(n + " / " + cap + " mB"), 77, 70, 106, CERAMIC);
+        } else if (kind == Kind.STILL) {
             for (int i = 0; i < 4; i++) {
                 int x = i % 2 == 0 ? 55 : 121, y = 60 + i / 2 * 10;
                 int count = i == 3 ? v(29) : v(7 + i), cap = FieldUnit.capacity(kind, i);
@@ -176,9 +241,42 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
         line(g, refund > 0 ? text("return", refund) : Component.literal(v(12) + " / " + v(13) + " FE"), 56, 83, 128,
                 CERAMIC);
     }
+    private int quantity(int i) { return i == 4 ? v(29) : i == 3 ? v(35) : v(7 + i); }
+    private int due(int i) { return i == 4 ? 25 : i == 3 ? v(36) : v(20 + i); }
+    private void towerPlan(GuiGraphics g) {
+        var missing = Role.values()[v(17)];
+        int layer = missing == Role.FREE ? HEIGHTS[towerPort] : missing.y;
+        for (int y = 0; y < 9; y++) {
+            int w = y < 2 ? 32 : y == 8 ? 7 : 18;
+            g.fill(29 - w / 2, 112 - y * 8, 29 + w / 2, 118 - y * 8, y == layer ? SIGNAL : STEEL);
+        }
+        line(g, text("deck", layer), 49, 43, 62, SIGNAL);
+        for (Role r : Role.values())
+            if (r.belongs(kind) && r.y == layer) {
+                int x = 51 + 12 * (r.x + 2), y = 57 + r.z * 12;
+                frame(g, x, y, 12, 12, r == missing ? ORANGE : r.tank() == towerPort ? 0xff90462b : GUN, STEEL);
+                g.drawString(font,
+                        r.tray()               ? "T"
+                                : r.tank() < 0 ? "·"
+                                               : LETTERS[r.tank()],
+                        x + (r.tank() == 0 ? 0 : 3), y + 2, CERAMIC, false);
+            }
+        if (layer == 0) g.drawString(font, "C", 78, 59, SIGNAL, false);
+        for (int i = 0; i < 5; i++)
+            line(g, Component.literal(LETTERS[i] + "  " + quantity(i) + " mB"), 113, 44 + i * 11, 70,
+                    i == towerPort ? SIGNAL : EDGE);
+        line(g, text("parts"), 48, 104, 135, CERAMIC);
+        line(g, missing == Role.FREE ? text("tower_faces") : text("wrong", missing.x + 3, missing.y, missing.z + 1), 9,
+                124, 176, SIGNAL);
+        line(g, text("rate", v(13), v(23)), 9, 135, 176, EDGE);
+    }
     private void gasPlan(GuiGraphics g) {
+        if (kind == Kind.TOWER) {
+            towerPlan(g);
+            return;
+        }
         int bottom = 43;
-        if (kind != Kind.DRUM && kind != Kind.PROCESSOR) {
+        if (kind != Kind.DRUM && kind != Kind.PROCESSOR && kind != Kind.DEPOT) {
             int layers = kind == Kind.SILO ? 4 : kind == Kind.DRESSER ? 3 : 2;
             int left = 97 - (layers * 44) / 2;
             for (int i = 0; i < layers; i++) line(g, Component.literal("+" + i), left + i * 44, 40, 36, STEEL);
@@ -186,12 +284,12 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
                 if (!r.belongs(kind)) continue;
                 int x = left + r.y * 44 + 12 * (r.x + 1), y = 50 + r.z * 12;
                 frame(g, x, y, 12, 12, r.ordinal() == v(17) ? ORANGE : GUN, STEEL);
-                String mark = r == Role.HEAT     ? "H"
-                        : r == Role.GAS_ENGINE_E ? "E"
-                        : r.inlet()              ? "1"
-                        : r.tank() < 0           ? "·"
-                        : r.tank() == 2          ? "B"
-                                                 : "A";
+                String mark = r == Role.HEAT ? "H"
+                        : r.terminal()       ? "E"
+                        : r.inlet()          ? "1"
+                        : r.tank() < 0       ? "·"
+                        : r.tank() == 2      ? "B"
+                                             : "A";
                 g.drawString(font, mark, x + 4, y + 2, CERAMIC, false);
                 bottom = Math.max(bottom, y + 15);
             }
@@ -208,10 +306,27 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
             MachinePanel.tooltip(g, font, remedy(), mx, my);
             return;
         }
+        if (kind == Kind.PROCESSOR && x < 55 && y >= 42 && y < 96 && (hoveredSlot == null || !hoveredSlot.hasItem())) {
+            MachinePanel.tooltip(g, font, text("liner_slots"), mx, my);
+            return;
+        }
         if (x < 55 || x > 185) return;
+        if (kind == Kind.TOWER && y < 80) {
+            if (y >= 59) {
+                int i = towerPort;
+                MachinePanel.tooltip(g, font,
+                        text("socket", oil(grade(i).ordinal()), LETTERS[i], quantity(i), FieldUnit.capacity(kind, i),
+                                i == 4 ? 32 : 64, i == 4 ? v(37) : v(31 + i))
+                                .copy()
+                                .append("\n")
+                                .append(text("batch_due", due(i))),
+                        mx, my);
+            }
+            return;
+        }
         if (y >= 80 && y < 95 && (kind.process() || kind == Kind.STILL)) {
             var tip = text("rate", v(13), v(23)).copy();
-            if (kind == Kind.STILL) tip.append("\n").append(text("spent." + v(30)));
+            if (kind == Kind.STILL || kind == Kind.TOWER) tip.append("\n").append(text("spent." + v(30)));
             if (kind == Kind.DRUM) tip.append("\n").append(text("recovered", v(10), v(29)));
             MachinePanel.tooltip(g, font, tip, mx, my);
             return;
@@ -229,9 +344,9 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
             return;
         String port = kind == Kind.DRUM ? new String[] {"01", "02", "A"}[i] : new String[] {"01", "A", "B", "H"}[i];
         var tip = text("socket", oil(grade(i).ordinal()), port, i == 3 ? v(29) : v(7 + i), FieldUnit.capacity(kind, i),
-                i == 3 || kind == Kind.GAS_ENGINE ? 32
-                        : kind == Kind.SILO       ? 128
-                                                  : 64,
+                i == 3 || kind.generator() || kind == Kind.DEPOT ? 32
+                        : kind == Kind.SILO                      ? 128
+                                                                 : 64,
                 v(31 + i))
                           .copy();
         if (kind.process() || kind == Kind.STILL) tip.append("\n").append(text("batch_due", i == 3 ? 25 : v(20 + i)));
@@ -385,6 +500,16 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
 
     private Component status() {
         var state = FieldUnit.State.values()[v(1)];
+        if (kind == Kind.TOWER
+                && (state == FieldUnit.State.FULL_A || state == FieldUnit.State.FULL_B
+                        || state == FieldUnit.State.FULL_D)) {
+            int i = state == FieldUnit.State.FULL_A ? 1 : state == FieldUnit.State.FULL_B ? 2 : 3;
+            return text("blocked", LETTERS[i], oil(grade(i).ordinal()), Math.max(0, quantity(i) + due(i) - 4000));
+        }
+        if (kind == Kind.DEPOT && state == FieldUnit.State.NEED_FEED
+                || kind == Kind.MOTOR && state == FieldUnit.State.NO_FUEL)
+            return text("no_motor");
+        if (kind == Kind.PROCESSOR && state == FieldUnit.State.NEED_ITEM) return text("need_polymer");
         if (gasPanel()) {
             if (state == FieldUnit.State.NEED_FEED || state == FieldUnit.State.NO_CRUDE
                     || state == FieldUnit.State.NEED_SECOND) {
@@ -403,6 +528,19 @@ public final class FieldScreen extends AbstractContainerScreen<MachineMenu> {
 
     private Component remedy() {
         if (kind == Kind.MILL && (v(1) == 10 || v(1) == 12)) return text("millhelp." + v(1));
+        if (kind == Kind.TOWER) {
+            var detail = status().copy();
+            if (v(19) == 0) {
+                if (v(7) < v(20)) detail.append("\n").append(text("missing", oil(v(6)), v(20) - v(7)));
+                if ((v(28) == 0 || v(29) < 25) && (v(28) == 1 || !menu.getSlot(1).hasItem()))
+                    detail.append("\n").append(text("heat_due"));
+            }
+            for (int i = 1; i <= 3; i++)
+                if (quantity(i) + due(i) > 4000)
+                    detail.append("\n").append(
+                            text("blocked", LETTERS[i], oil(grade(i).ordinal()), quantity(i) + due(i) - 4000));
+            return detail.append("\n").append(text("tower_help"));
+        }
         if (gasPanel()) return status().copy().append("\n").append(text("plan." + kind.id, v(20), v(23), v(21), v(22)));
         var details = text("help." + v(1));
         return details;

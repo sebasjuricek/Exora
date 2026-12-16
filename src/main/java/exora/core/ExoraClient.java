@@ -68,6 +68,7 @@ public final class ExoraClient {
                 ItemProperties.register(piece.get(), id, (stack, level, entity, seed) ->
                         EngineerEquipment.gaugeStep(stack) / 3.0F);
             for (var item : java.util.List.of(ElectricalEquipment.BATTERY_CELL.get(), ElectricalEquipment.PORTABLE_BATTERY.get(),
+                    ElectricalEquipment.CELL_II.get(), ElectricalEquipment.PACK_II.get(),
                     ElectricalEquipment.WORK_LIGHT.get(), ElectricalEquipment.FIELD_METER.get()))
                 ItemProperties.register(item, id, (stack, level, entity, seed) -> item.charge(stack) / (float) item.capacity());
         });

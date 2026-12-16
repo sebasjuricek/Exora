@@ -277,7 +277,8 @@ public final class RepeatProductionTest {
         var strip = ElectricalMaterials.CONTACT_STRIP.get();
         rig.insert(rig.north, 0, plate, 3);
         rig.insert(rig.north, 1, strip, 1);
-        rig.power(rig.north, Direction.SOUTH).receiveEnergy(16, false);
+        helper.assertTrue(rig.power(rig.north, Direction.SOUTH).receiveEnergy(16, false) == 16,
+                "Press refused the first 16 FE");
         helper.startSequence().thenExecuteAfter(4, () -> {
             var press = (ElectricPressEntity) rig.level.getBlockEntity(rig.north);
             helper.assertTrue(press.spent() == 16 && press.slots().getStackInSlot(0).getCount() == 1, "Press reservation");
@@ -314,7 +315,7 @@ public final class RepeatProductionTest {
         var power = rig.power(rig.north, Direction.SOUTH);
         helper.assertTrue(power.receiveEnergy(16, false) == 0 && menu.getSlot(0).hasItem(), "Blocked output consumed supplies");
         rig.take(rig.north, Items.STICK, 1);
-        power.receiveEnergy(16, false);
+        helper.assertTrue(power.receiveEnergy(16, false) == 16, "Unblocked service bench refused the first 16 FE");
         helper.startSequence().thenExecuteAfter(4, () -> {
             helper.assertTrue(bench.spent() == 16 && bench.needed() == 640 && !menu.getSlot(0).hasItem(), "Service reservation");
             rig.reload(rig.north);
@@ -396,7 +397,10 @@ public final class RepeatProductionTest {
             player.setPos(Vec3.atCenterOf(north));
         }
 
-        void set(BlockPos pos, BlockState state) { level.setBlockAndUpdate(pos, state); }
+        void set(BlockPos pos, BlockState state) {
+            helper.assertTrue(helper.getBounds().contains(Vec3.atCenterOf(pos)), "Production rig outside test structure at " + pos);
+            level.setBlockAndUpdate(pos, state);
+        }
         void place(BlockPos pos, Block block, Direction front) {
             set(pos, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front));
         }

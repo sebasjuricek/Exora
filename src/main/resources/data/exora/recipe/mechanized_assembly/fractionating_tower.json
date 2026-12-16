@@ -1,0 +1,34 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:steel_frame"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "exora:seal_ring"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:control_assembly"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:lined_case"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "exora:fractionating_tower",
+    "count": 1
+  },
+  "energy": 5760
+}

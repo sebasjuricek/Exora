@@ -30,6 +30,15 @@ public final class ElectricalEquipment {
             ITEMS.register("battery_cell", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 4_000, 16, 0, properties()));
     public static final DeferredItem<RechargeableItem> PORTABLE_BATTERY =
             ITEMS.register("portable_battery", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 8_000, 16, 0, properties()));
+    public static final DeferredItem<RechargeableItem> CELL_II =
+            ITEMS.register("level_ii_battery_cell", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 16_000, 16, 0, properties()));
+    public static final DeferredItem<RechargeableItem> PACK_II =
+            ITEMS.register("level_ii_portable_battery", () -> new RechargeableItem(RechargeableItem.Use.STORAGE, 64_000, 64, 0, properties()));
+
+    static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> TRANSFER =
+            COMPONENTS.register("transfer_window", () -> DataComponentType.<Long>builder()
+                    .persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
+
     public static final DeferredItem<RechargeableItem> WORK_LIGHT =
             ITEMS.register("rechargeable_work_light", () -> new RechargeableItem(RechargeableItem.Use.LIGHT, 4_000, 0, 200, properties()));
     public static final DeferredItem<RechargeableItem> FIELD_METER =
@@ -43,6 +52,6 @@ public final class ElectricalEquipment {
         ITEMS.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.EnergyStorage.ITEM,
                 (stack, ignored) -> ((RechargeableItem) stack.getItem()).energy(stack),
-                BATTERY_CELL.get(), PORTABLE_BATTERY.get(), WORK_LIGHT.get(), FIELD_METER.get()));
+                BATTERY_CELL.get(), PORTABLE_BATTERY.get(), CELL_II.get(), PACK_II.get(), WORK_LIGHT.get(), FIELD_METER.get()));
     }
 }

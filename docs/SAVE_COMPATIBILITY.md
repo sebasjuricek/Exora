@@ -1,5 +1,11 @@
 # Existing saves
 
+### Tower Yard
+
+[B4](TOWER_YARD.md#ownership-and-packs) retains Field schema 1. New grades and roles are additive. Existing drum and processor choices remain valid. The tower saves reserved feed, spent heat and paid FE. The depot saves its request and delivered volume with the inserted can. The Motor Generator keeps fractional credit and its floor. Use matching builds on both sides.
+
+Level II items use the existing charge component and a transfer window to prevent repeated withdrawals during one server tick. Level II banks mark storage version 1 and retain Energy, Reserve, tray mode and inventory. Drain them before normal mining. Creative or destructive removal loses stationary FE. Tray contents return once. Level I rules are unchanged.
+
 ### Gas House
 
 [B3](GAS_HOUSE.md#ownership-and-packs) retains field schema 1 and all B1/B2 identifiers. A pre-B3 still has an empty heater tank, charcoal mode and a Crude Oil inlet. A paid legacy order keeps its original yield, progress and spent charcoal. New orders save input grade and exactly one heat source. A sealed controller returns unfinished feed through the recovery tray. Heat and work already spent stay spent. Each blend input has a separate return. Gas Engine credit survives a reload, and a silo retains its grade and automatic floor. No world conversion or new terrain is required. Back up before upgrading, use the same build on both sides and avoid downgrading.
@@ -21,7 +27,7 @@ Electrical Phase A adds new device IDs, `exora:dynamo` and `exora:electric_press
 
 Phase B extends the Electric Press inventory with a fitting slot. Phase A input and output slot IDs and in-flight blank, output, energy and progress fields retain their meaning. The new slot loads empty for older presses. Coal burn time and reserve, manufacturing orders and workbench selection, and the meter’s last reading and peak are saved on their respective blocks. Cable transfer and recent meter averages reset on reload.
 
-The long-term [electrical storage hierarchy](systems/energy-storage.md) classifies the shipped devices as Level I. Later tiers are additive proposals. Keep existing IDs, charge fields, settings and limits when adding new profiles.
+The long-term [electrical storage hierarchy](systems/energy-storage.md) classifies the shipped devices as Level I. Level II is additive and later tiers remain proposals. Keep existing IDs, charge fields, settings and limits when adding new profiles.
 
 ### Fixed machine inventories
 
@@ -57,6 +63,6 @@ A disposable world from the old Electrical build opened with the new Workshop. T
 
 [B1](FIRST_OIL.md#ownership-and-packs) adds per-dimension `exora_reserves.dat`, scanner and can state, stake data and versioned Field units. Bauxite ore appears only during generation. Existing machine IDs and data stay intact. Dismantling an occupied field machine converts an unfinished job to recoverable feed and seals remaining stock. On placement, review it before enabling automation. An unknown schema suspends the unit and preserves the raw record. Inspect server logs and restore a known-good backup before operating it. The following longer-term rules also apply to later builds. Back up and use matching builds. No downgrade guarantee. Leave existing recipes, machine fields, legacy steam flags, old tanks, batteries, charge components and ongoing A orders readable. Create [dimension reserve data](systems/resources.md#survey-and-throughput-targets) lazily. Pin placement version and discovered snapshots. An unopened area needs no scan or terrain rewrite. No four-cut refinery ever shipped, so there is no such migration.
 
-Version controller, site, can, sealed block, order and generation credit separately. [Ownership and recovery](ARCHITECTURE.md#petroleum-ownership) defines what travels. For a proposed Level II bank require draining before normal relocation or explicitly confirming loss of remaining stationary FE, return tray items once and retain current Level I rules. For destructive removal document loss of stationary FE. Never refund a spent fuel charge.
+Version controller, site, can, sealed block, order and generation credit separately. [Ownership and recovery](ARCHITECTURE.md#petroleum-ownership) defines what travels. Never refund a spent fuel charge.
 
 On restart reconcile loaded claims from current block identities, discard transient routes and revalidate every fitting. A normal save/reopen must restore exactly one owner. Chunk files, player inventory and dimension SavedData do not constitute one atomic disk transaction. Test forced termination separately from a clean stop. Use idempotent serials and durable receipts for any future deferred handoff. If torn saves leave inconsistent ownership, suspend the affected operation and diagnose against backup or an operator log. Do not silently replay or claim arbitrary crash rollback across foreign inventories.

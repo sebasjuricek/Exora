@@ -1,6 +1,6 @@
 # Energy
 
-**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phases A–F include sided FE ports, bufferless cable, coal and steam generation, diagnostics, batteries, branch protection and individually rechargeable Engineer equipment. Age I has no electrical storage. The existing devices establish Level I in Age II. Levels II–VII and all later sources remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md). [Storage levels and ratings](energy-storage.md)
+**Status** — The Hand Crank drives the Workshop press or a Dynamo. Electrical Phases A–F include sided FE ports, bufferless cable, coal and steam generation, diagnostics, batteries, branch protection and individually rechargeable Engineer equipment. Age I has no electrical storage. The existing devices establish Level I in Age II. [Tower Yard](../TOWER_YARD.md) introduces Level II. Levels III–VII remain proposed. Energy roles and electrical interoperability follow [confirmed decision EX-004](../DECISIONS.md). [Storage levels and ratings](energy-storage.md)
 
 Power starts with visible motion and develops into systems that can serve different loads across a factory. Every source shows what it turns into power, every route has visible headroom, and machines explain when a supply falls short. The same early machines can run isolated, auxiliary, or emergency circuits in later ages.
 
@@ -24,7 +24,7 @@ Power starts with visible motion and develops into systems that can serve differ
 
 ## Industrial grids and local conversion
 
-Phase A runs on Electrical supply. The Furnace Controller draws up to 24 FE/t plus separate heat fuel. The Power Lathe and Assembly Bench draw up to 48 FE/t each. A smaller delivery advances the same job more slowly. Local handling is passive. The [Field Engine](../FIRST_OIL.md) is implemented. The other sources below are proposed. Build each for a distinct available stream, load and location. [Machine bills](../catalog/petroleum.md#machine-bills-and-connections)
+Phase A runs on Electrical supply. The Furnace Controller draws up to 24 FE/t plus separate heat fuel. The Power Lathe and Assembly Bench draw up to 48 FE/t each. A smaller delivery advances the same job more slowly. Local handling is passive. The [Field Engine](../FIRST_OIL.md), [Gas Engine](../GAS_HOUSE.md) and [Motor Generator](../TOWER_YARD.md) are implemented. The remaining sources below are proposed. Build each for a distinct available stream, load and location. [Machine bills](../catalog/petroleum.md#machine-bills-and-connections)
 
 | Age III supply | Provisional output | Reasons to build it | Service and balance |
 | --- | ---: | --- | --- |
@@ -102,7 +102,7 @@ For IV's illustrative 512 FE/t pad load, use multiple runs or staged charge. One
 | --- | --- | --- |
 | I · Workshop | None | Direct hand-driven work and mechanical fixtures. |
 | II · Electrical | I · Implemented | Hand Dynamo, Coal Generator and modular steam drive. Local 32,000 FE banks and rechargeable 4,000 and 8,000 FE items buffer short jobs. |
-| III · Mechanized and Applied Technology | II · Proposed | Petroleum generation and metered feeders support the factory. Solar, wind and hydro add elective alternatives, and Level II storage handles pauses and peaks. |
+| III · Mechanized and Applied Technology | II · Implemented | Petroleum generation, metered feeders and Level II storage support the factory. Solar, wind and hydro remain proposals. |
 | IV · Aerospace | III · Proposed | Flight Batteries and Charge Bays support short sorties with dedicated return reserves. A separate line powers launch services and propellant handling. |
 | V · Atomic | IV · Proposed | Sustained output comes from the in-game modular reactor. Dedicated reserves supply laboratory and site loads during service. |
 | VI · Fusion | V · Proposed | A precharged reserve starts the high-output fictional Fusion Reactor. High-throughput local buffers support precision batches. |

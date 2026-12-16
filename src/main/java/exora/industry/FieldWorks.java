@@ -70,6 +70,9 @@ public final class FieldWorks {
             "asphalt", BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE));
     public static final DeferredItem<ServiceCan> CAN = ITEMS.register("service_can", ServiceCan::new);
     public static final DeferredItem<Item> BLANK = ITEMS.registerSimpleItem("line_pipe");
+    public static final DeferredBlock<WorksSection> TRAY =
+            BLOCKS.register("tray_bundle", () -> new WorksSection(properties()));
+    public static final DeferredItem<Item> LINER = ITEMS.registerSimpleItem("conversion_liner");
     public static final DeferredBlock<WorksSection> SECTION =
             BLOCKS.register("works_section", () -> new WorksSection(properties()));
     public static final DeferredBlock<WorksSection> HEATER =
@@ -99,6 +102,7 @@ public final class FieldWorks {
         ITEMS.registerSimpleBlockItem(PAD);
         ITEMS.registerSimpleBlockItem(SECTION);
         ITEMS.registerSimpleBlockItem(HEATER);
+        ITEMS.registerSimpleBlockItem(TRAY);
         for (var k : FieldBlock.Kind.values()) {
             var unit = BLOCKS.register(k.id, () -> FieldBlock.make(k, properties()));
             UNITS.put(k, unit);
@@ -153,9 +157,7 @@ public final class FieldWorks {
                 return unit == null ? null : unit.sectionPort(s.getValue(WorksSection.ROLE), face);
             }, SECTION.get(), HEATER.get());
             event.registerBlock(Capabilities.EnergyStorage.BLOCK, (l, p, s, e, face) -> {
-                if (s.getValue(WorksSection.ROLE) != WorksSection.Role.GAS_ENGINE_E
-                        || face != s.getValue(FieldBlock.FACING))
-                    return null;
+                if (!s.getValue(WorksSection.ROLE).terminal() || face != s.getValue(FieldBlock.FACING)) return null;
                 var unit = WorksSection.owner(l, p, s);
                 return unit == null ? null : unit.engine;
             }, SECTION.get());

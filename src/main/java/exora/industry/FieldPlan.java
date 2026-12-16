@@ -165,8 +165,7 @@ final class FieldPlan {
         if (ready != formed) {
             formed = ready;
             for (var c : cells)
-                if (LoadedBlocks.loadedState(level, c.pos) != null
-                        && (c.role.tank() >= 0 || c.role == Role.GAS_ENGINE_E))
+                if (LoadedBlocks.loadedState(level, c.pos) != null && (c.role.tank() >= 0 || c.role.terminal()))
                     WorksSection.changed(level, c.pos);
         }
         dirty = false;

@@ -1,6 +1,8 @@
 package exora.energy;
 
 import com.mojang.serialization.MapCodec;
+import exora.core.LoadedBlocks;
+import net.minecraft.world.level.material.FluidState;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
@@ -126,14 +128,37 @@ public final class UtilityBlock extends HorizontalDirectionalBlock implements En
         if (!level.isClientSide) {
             if (kind == Kind.SWITCH) {
                 boolean opening = !state.getValue(OPEN);
+                if (state.is(UtilityBlocks.BREAKER.get())) {
+                    // LIT records the manual run request even while a redstone hold isolates the feeder.
+                    state = state.cycle(LIT);
+                    opening = !state.getValue(LIT) || LoadedBlocks.hasNeighborSignal((ServerLevel)level,pos);
+                }
                 updateConnection(level, pos, state.setValue(OPEN, opening));
                 level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.32F, opening ? 0.75F : 1F);
-                player.displayClientMessage(Component.translatable(opening ? "utility.exora.switch.open" : "utility.exora.switch.closed"), true);
+                player.displayClientMessage(Component.translatable(opening && state.getValue(LIT) ? "utility.exora.breaker.hold" : opening ? "utility.exora.switch.open" : "utility.exora.switch.closed"), true);
             } else if (level.getBlockEntity(pos) instanceof UtilityDevice device) {
                 player.openMenu(device);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor,
+            BlockPos from, boolean moved) {
+        if (level instanceof ServerLevel server && state.is(UtilityBlocks.BREAKER.get()) && state.getValue(LIT)) {
+            boolean hold = LoadedBlocks.hasNeighborSignal(server, pos);
+            if (state.getValue(OPEN) != hold) updateConnection(level, pos, state.setValue(OPEN, hold));
+        }
+    }
+
+    @Override public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+            boolean harvest, FluidState fluid) {
+        if (state.is(UtilityBlocks.BANK_II.get()) && !player.isCreative()
+                && level.getBlockEntity(pos) instanceof BatteryBankEntity bank && bank.stored() > 0) {
+            player.displayClientMessage(Component.translatable("utility.exora.bank.drain_first", bank.stored()), true);
+            return false;
+        }
+        return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {

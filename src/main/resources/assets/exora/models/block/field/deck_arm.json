@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "steel": "exora:block/foundry/steel",
+    "orange": "exora:block/foundry/orange",
+    "gun": "exora:block/foundry/gun",
+    "pivot": "exora:block/field/pivot"
+  },
+  "elements": [
+    {"from":[3,7,0.02],"to":[12.98,9,1.98],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[10,6,0],"to":[13,10,2],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[6,6,-0.5],"to":[10,10,1.5],"faces":{"west":{"texture":"#gun","uv":[0,0,16,16]},"east":{"texture":"#gun","uv":[0,0,16,16]},"down":{"texture":"#gun","uv":[0,0,16,16]},"up":{"texture":"#gun","uv":[0,0,16,16]},"north":{"texture":"#pivot","uv":[0,0,16,16]},"south":{"texture":"#gun","uv":[0,0,16,16]}}}
+  ]
+}

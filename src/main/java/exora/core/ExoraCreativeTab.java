@@ -63,6 +63,13 @@ public final class ExoraCreativeTab {
                         output.accept(ElectricalMaterials.ELECTRIC_MOTOR.get());
                         output.accept(ElectricalMaterials.FUSE_CARTRIDGE.get());
                         output.accept(ElectricalMaterials.ASH.get());
+                        output.accept(ElectricalBlocks.INDUSTRIAL_TRUNK.get());
+                        output.accept(ElectricalBlocks.INDUSTRIAL_METER.get());
+                        output.accept(UtilityBlocks.BREAKER.get());
+                        output.accept(ElectricalEquipment.CELL_II.get());
+                        output.accept(ElectricalEquipment.PACK_II.get());
+                        output.accept(UtilityBlocks.BANK_II.get());
+                        output.accept(UtilityBlocks.DOCK_II.get());
                         output.accept(UtilityBlocks.BANK.get());
                         output.accept(ElectricalEquipment.BATTERY_CELL.get());
                         output.accept(ElectricalEquipment.PORTABLE_BATTERY.get());

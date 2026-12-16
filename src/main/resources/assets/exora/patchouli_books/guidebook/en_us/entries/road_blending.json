@@ -1,0 +1,38 @@
+{
+  "category": "exora:mechanized",
+  "name": "Road fuel or materials",
+  "icon": "exora:fuel_service_port",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:blend_drum",
+      "text": "Set Road or Bulk with 01 and A empty. Keep Field Oil on 02. Supply 250 mB Naphtha left and 50 Field Oil right. Allow 80 ticks at 32 FE/t for 300 mB Motor Fuel or Feedstock. The Small order still takes Condensate."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:materials_processor",
+      "text": "Bulk supplies three mold orders. For two Conversion Liners, select Liner instead and put 250 mB Naphtha on the left with two Polymer above. Allow 80 ticks at 16 FE/t. Recover canceled Polymer from the lower right tray."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:fuel_service_port",
+      "text": "At the bench combine a Seal Ring, Lined Case, Basic Circuit and glass for 2,880 FE. Feed Motor Fuel from behind. Insert an empty or matching can. Choose 250 mB, 500 mB or Fill and press Dispense. Remove the can to stop."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:motor_generator",
+      "text": "At the bench fit a Drivetrain Assembly, Lined Case, Control Assembly and three Wound Coils for 2,880 FE. Build three wide and two deep with C front center. Cover the front and rear center. Use nine sections."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Save a can",
+      "text": "Supply Motor Fuel front left. At front right draw up to 192 FE/t. Each mB buys 128 FE. Keep protects 1,000 mB for the depot. Hold the engine and use Drain to retrieve it. Call runs only with a signal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mark the drops",
+      "text": "Cut Naphtha and Motor Fuel pipe from Line or Header blanks. The open diamond marks Naphtha. The wheel marks Motor Fuel. Use a valve to select the drum or isolate a takeoff. A filled outlet never vents."
+    }
+  ]
+}

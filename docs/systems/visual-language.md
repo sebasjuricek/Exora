@@ -1,6 +1,6 @@
 # Visual language by age
 
-**Status:** Ages I, II and III-A describe the current assets. Later phases and ages are proposed. The same slot positions, machine states, control vocabulary and accessibility conventions carry between ages.
+**Status:** Ages I, II and III through B4 describe the current assets. Later phases and ages are proposed. The same slot positions, machine states, control vocabulary and accessibility conventions carry between ages.
 
 ## Palettes and signatures
 
@@ -34,7 +34,7 @@ For cross-age builds, preserve a visually distinct service face and shared inter
 
 ## The petroleum works
 
-**[B1 artwork](../FIRST_OIL.md), [B2 operating views](../GATHERING_LINES.md) and the [B3 yard](../GAS_HOUSE.md) follow this brief.** Later builds remain proposed. Start from the [foundry in daylight](../images/mechanized-foundry.png) and its [controller panel](../images/mechanized-panel.png). Match the brick held between narrow steel mullions, orange bands along operating edges, inset black instrument wells and paired arrows. Stand at the front of the first plant. A moving beam breaks the skyline. The orange line on the still leads to a low rack of pipes. Follow it to the taller separator pair and then the tower. Behind it, the station reads as a long horizontal machine, with one meter on each side of the aisle. Make the progression legible even in silhouette.
+**[B1 artwork](../FIRST_OIL.md), [B2 operating views](../GATHERING_LINES.md) and the [B3 yard](../GAS_HOUSE.md) follow this brief alongside [Tower Yard](../TOWER_YARD.md).** Later builds remain proposed. Start from the [foundry in daylight](../images/mechanized-foundry.png) and its [controller panel](../images/mechanized-panel.png). Match the brick held between narrow steel mullions, orange bands along operating edges, inset black instrument wells and paired arrows. Stand at the front of the first plant. A moving beam breaks the skyline. The orange line on the still leads to a low rack of pipes. Follow it to the taller separator pair and then the tower. Behind it, the station reads as a long horizontal machine, with one meter on each side of the aisle. Make the progression legible even in silhouette.
 
 ### Paint and connection vocabulary
 

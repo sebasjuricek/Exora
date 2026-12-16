@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "motor_fuel": "exora:block/field/motor_fuel"
+  },
+  "elements": [
+    {"from":[4.0,4.0,4.0],"to":[12.0,12.0,12.0],"faces":{"west":{"texture":"#motor_fuel","uv":[0,0,16,16]},"east":{"texture":"#motor_fuel","uv":[0,0,16,16]},"down":{"texture":"#motor_fuel","uv":[0,0,16,16]},"up":{"texture":"#motor_fuel","uv":[0,0,16,16]},"north":{"texture":"#motor_fuel","uv":[0,0,16,16]},"south":{"texture":"#motor_fuel","uv":[0,0,16,16]}}}
+  ]
+}

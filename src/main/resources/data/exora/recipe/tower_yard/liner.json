@@ -1,0 +1,12 @@
+{
+  "type": "exora:gas_processing",
+  "order": "liner",
+  "ports": [
+    {
+      "grade": "naphtha",
+      "delta": -250
+    }
+  ],
+  "energy": 1280,
+  "rate": 16
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "R",
+    "L"
+  ],
+  "key": {
+    "S": {
+      "item": "exora:disconnect_switch"
+    },
+    "R": {
+      "item": "exora:control_relay"
+    },
+    "L": {
+      "item": "exora:lined_case"
+    }
+  },
+  "result": {
+    "id": "exora:feeder_breaker",
+    "count": 1
+  }
+}

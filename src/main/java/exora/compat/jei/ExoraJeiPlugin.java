@@ -129,6 +129,13 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.POWER_METER.get()), Component.translatable("jei.exora.power_meter.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.REINFORCED_CABLE.get()), Component.translatable("jei.exora.reinforced_cable.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalMaterials.ASH.get()), Component.translatable("jei.exora.ash.info"));
+        utilityInfo(registration, ElectricalBlocks.INDUSTRIAL_TRUNK.get(), "industrial_trunk");
+        utilityInfo(registration, ElectricalBlocks.INDUSTRIAL_METER.get(), "industrial_meter");
+        utilityInfo(registration, UtilityBlocks.BREAKER.get(), "feeder_breaker");
+        utilityInfo(registration, ElectricalEquipment.CELL_II.get(), "level_ii_battery_cell");
+        utilityInfo(registration, ElectricalEquipment.PACK_II.get(), "level_ii_portable_battery");
+        utilityInfo(registration, UtilityBlocks.BANK_II.get(), "level_ii_battery_bank");
+        utilityInfo(registration, UtilityBlocks.DOCK_II.get(), "level_ii_charging_dock");
         utilityInfo(registration, UtilityBlocks.BANK.get(), "battery_bank");
         utilityInfo(registration, UtilityBlocks.DOCK.get(), "charging_dock");
         utilityInfo(registration, UtilityBlocks.SWITCH.get(), "disconnect_switch");
@@ -159,10 +166,11 @@ public final class ExoraJeiPlugin implements IModPlugin {
         for (var group : Group.values()) registration.addRecipeCatalyst(group.icon(), group.type);
         registration.addRecipeCatalyst(new ItemStack(SurveyKit.SCANNER.get()), Group.PUMP.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.CAN.get()), Group.PUMP.type,Group.STILL.type,Group.ENGINE.type,Group.MILL.type,Group.STATION.type,
-                Group.SEPARATOR.type, Group.DRESSER.type, Group.DRUM.type, Group.PROCESSOR.type, Group.GAS_ENGINE.type);
-        registration.addRecipeCatalyst(new ItemStack(FieldWorks.HEATER.get()), Group.STILL.type);
+                Group.SEPARATOR.type, Group.DRESSER.type, Group.DRUM.type, Group.PROCESSOR.type, Group.GAS_ENGINE.type,Group.TOWER.type,Group.MOTOR.type,Group.DEPOT.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.HEATER.get()), Group.STILL.type,Group.TOWER.type);
+        registration.addRecipeCatalyst(new ItemStack(FieldWorks.TRAY.get()),Group.TOWER.type);
         registration.addRecipeCatalyst(new ItemStack(FieldWorks.SECTION.get()), Group.STILL.type, Group.PUMP.type,
-                Group.SEPARATOR.type, Group.DRESSER.type, Group.GAS_ENGINE.type);
+                Group.SEPARATOR.type, Group.DRESSER.type, Group.GAS_ENGINE.type,Group.TOWER.type,Group.MOTOR.type);
         for (var kind : FoundryKind.values())
             registration.addRecipeCatalyst(new ItemStack(kind.block()), FoundryRecipeCategory.type(kind));
         var steelmaking = FoundryRecipeCategory.type(FoundryKind.FURNACE);

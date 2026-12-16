@@ -1,0 +1,20 @@
+{
+  "type": "exora:gas_processing",
+  "order": "road",
+  "ports": [
+    {
+      "grade": "naphtha",
+      "delta": -250
+    },
+    {
+      "grade": "field_oil",
+      "delta": -50
+    },
+    {
+      "grade": "motor_fuel",
+      "delta": 300
+    }
+  ],
+  "energy": 2560,
+  "rate": 32
+}

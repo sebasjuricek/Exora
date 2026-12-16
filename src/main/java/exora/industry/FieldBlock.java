@@ -46,10 +46,15 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
         GAS_ENGINE("gas_engine"),
         DRUM("blend_drum"),
         PROCESSOR("materials_processor"),
-        SILO("storage_silo");
+        SILO("storage_silo"),
+        TOWER("fractionating_tower"),
+        MOTOR("motor_generator"),
+        DEPOT("fuel_service_port");
 
-        public boolean process() { return this == SEPARATOR || this == DRESSER || this == DRUM || this == PROCESSOR; }
-        public boolean generator() { return this == ENGINE || this == GAS_ENGINE; }
+        public boolean process() {
+            return this == SEPARATOR || this == DRESSER || this == TOWER || this == DRUM || this == PROCESSOR;
+        }
+        public boolean generator() { return this == ENGINE || this == GAS_ENGINE || this == MOTOR; }
         public boolean storage() { return this == TANK || this == SILO; }
 
         public boolean inline() {
@@ -69,9 +74,9 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
             return switch (this) {
                 case MILL -> MachineMenu.Layout.GREASE_MILL;
                 case SWITCH -> MachineMenu.Layout.SWITCH;
-                case STILL -> MachineMenu.Layout.STILL;
+                case STILL, TOWER -> MachineMenu.Layout.STILL;
                 case PROCESSOR -> MachineMenu.Layout.MOLD;
-                case DRUM, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
+                case MOTOR, DEPOT, DRUM, SEPARATOR, DRESSER, GAS_ENGINE, SILO -> MachineMenu.Layout.GAS;
                 default -> gathering() ? MachineMenu.Layout.LINE : MachineMenu.Layout.FIELD;
             };
         }
@@ -146,7 +151,8 @@ public class FieldBlock extends HorizontalDirectionalBlock implements EntityBloc
     @Override
     public Connection connection(BlockState s, Direction side, Fluid fluid) {
         var f = s.getValue(FACING);
-        if (kind.process()) return GasProcess.connection(kind, s.getValue(FACING), side, fluid);
+        if (kind.process()) return GasProcess.connection(kind, s, side, fluid);
+        if (kind == Kind.DEPOT && side == f.getOpposite() && fluid == Petroleum.MOTOR.fluid()) return Connection.INPUT;
         if (kind.gathering()) return Gathering.connection(kind, s, side, fluid);
         if (kind == Kind.ENGINE && side == f.getClockWise() && fluid == Petroleum.FIELD.fluid())
             return Connection.INPUT;

@@ -1,6 +1,7 @@
 package exora.equipment;
 
 import java.util.function.IntSupplier;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
@@ -23,16 +24,28 @@ final class ItemCharge implements IEnergyStorage {
     @Override public boolean canExtract() { return output > 0; }
     @Override public boolean canReceive() { return true; }
 
-    @Override public int receiveEnergy(int amount, boolean simulate) {
+    @Override public int receiveEnergy(int amount, boolean simulate) { return move(amount, simulate, true); }
+    @Override public int extractEnergy(int amount, boolean simulate) { return move(amount, simulate, false); }
+
+    private int move(int amount, boolean simulate, boolean charging) {
+        if (amount <= 0 || stack.getCount() != 1) return 0;
         int stored = getEnergyStored();
-        int moved = stack.getCount() == 1 ? Math.clamp(amount, 0, getMaxEnergyStored() - stored) : 0;
-        if (!simulate && moved > 0) stack.set(ElectricalEquipment.CHARGE.get(), stored + moved);
-        return moved;
-    }
-    @Override public int extractEnergy(int amount, boolean simulate) {
-        int stored = getEnergyStored();
-        int moved = stack.getCount() == 1 ? Math.clamp(amount, 0, Math.min(stored, output)) : 0;
-        if (!simulate && moved > 0) stack.set(ElectricalEquipment.CHARGE.get(), stored - moved);
+        int moved = Math.min(amount, charging ? getMaxEnergyStored() - stored : Math.min(stored, output));
+        if (moved <= 0) return 0;
+
+        // The tick allowance travels with the pack through hopper moves and capability reacquisition.
+        // Extraction consumes twice as much of the common duty cycle as charging.
+        if (stack.is(ElectricalEquipment.PACK_II.get()) || stack.is(ElectricalEquipment.CELL_II.get())) {
+            var server = ServerLifecycleHooks.getCurrentServer();
+            long epoch = server == null ? 0 : server.overworld().getGameTime() << 8;
+            long window = stack.getOrDefault(ElectricalEquipment.TRANSFER.get(), 0L);
+            int spent = (window & ~255L) == epoch ? (int)(window & 255) : 0;
+            int weight = charging ? 1 : 2;
+            moved = Math.min(moved, Math.max(0, 2 * output - spent) / weight);
+            if (!simulate && moved > 0)
+                stack.set(ElectricalEquipment.TRANSFER.get(), epoch | (spent + moved * weight));
+        }
+        if (!simulate && moved > 0) stack.set(ElectricalEquipment.CHARGE.get(), stored + (charging ? moved : -moved));
         return moved;
     }
 }
