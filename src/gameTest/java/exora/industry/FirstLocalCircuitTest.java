@@ -290,6 +290,9 @@ public final class FirstLocalCircuitTest {
             handle = dynamoPos.west();
             cable = dynamoPos.east();
             pressPos = cable.east();
+            // GameTest waits for ticking chunks only inside the template. The entire crank line must fit.
+            helper.assertTrue(helper.getBounds().contains(Vec3.atCenterOf(handle))
+                    && helper.getBounds().contains(Vec3.atCenterOf(pressPos)), "Crank line outside test structure");
             operator = player(level, "Engineer", pressPos);
             level.setBlockAndUpdate(dynamoPos, ElectricalBlocks.DYNAMO.get().defaultBlockState().setValue(DynamoBlock.FACING, Direction.WEST));
             level.setBlockAndUpdate(handle, WorkshopMachines.HAND_CRANK.get().defaultBlockState()

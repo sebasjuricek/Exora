@@ -386,11 +386,13 @@ public final class LocalUtilityTest {
     }
 
     private static final class Rig {
+        final GameTestHelper helper;
         final ServerLevel level;
         final BlockPos center;
         final FakePlayer player;
 
         Rig(GameTestHelper helper) {
+            this.helper = helper;
             level = helper.getLevel();
             center = helper.absolutePos(new BlockPos(2, 2, 2));
             player = peer(center);
@@ -403,6 +405,7 @@ public final class LocalUtilityTest {
         }
         void set(BlockPos pos, Block block) { level.setBlockAndUpdate(pos, block.defaultBlockState()); }
         void place(BlockPos pos, Block block, Direction front) {
+            helper.assertTrue(helper.getBounds().contains(Vec3.atCenterOf(pos)), "Utility rig outside test structure at " + pos);
             level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front));
         }
         BlockHitResult hit(BlockPos pos, Direction face) { return new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false); }

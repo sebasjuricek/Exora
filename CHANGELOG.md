@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed intermittent electrical GameTest failures at chunk boundaries by keeping the equipment inside the test structure. Gameplay and saved data are unchanged.
 - Added [Tower Yard](docs/TOWER_YARD.md) for Mechanized B4. Build a fixed Fractionating Tower, use Naphtha in three orders, meter Motor Fuel into cans or generate 192 FE/t. Added industrial wiring and protection, Level II cells, packs, banks and docks, recipe and guide integration, original art and recovery tests. Drain a Level II bank before moving it. Update clients and servers together.
 
 - Implemented [Mechanized B3 · Gas House](docs/GAS_HOUSE.md). Added the Separator, Gas Dresser, Gas Engine, Blend Drum, Materials Processor, gas and settled-oil options for existing stills, five fluid grades, Header Pipe, Storage Silo, molded fittings and Isolation Pads. Added guide entries, JEI orders, section plans, animated machinery and first-seals regression tests.
