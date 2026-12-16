@@ -2863,6 +2863,1014 @@
     "facing=west,role=diesel_321": {
       "model": "exora:block/field/section_diesel_321",
       "y": 270
+    },
+    "facing=north,role=turbine_e": {
+      "model": "exora:block/field/section_turbine_e",
+      "y": 0
+    },
+    "facing=east,role=turbine_e": {
+      "model": "exora:block/field/section_turbine_e",
+      "y": 90
+    },
+    "facing=south,role=turbine_e": {
+      "model": "exora:block/field/section_turbine_e",
+      "y": 180
+    },
+    "facing=west,role=turbine_e": {
+      "model": "exora:block/field/section_turbine_e",
+      "y": 270
+    },
+    "facing=north,role=turbine_100": {
+      "model": "exora:block/field/section_turbine_100",
+      "y": 0
+    },
+    "facing=east,role=turbine_100": {
+      "model": "exora:block/field/section_turbine_100",
+      "y": 90
+    },
+    "facing=south,role=turbine_100": {
+      "model": "exora:block/field/section_turbine_100",
+      "y": 180
+    },
+    "facing=west,role=turbine_100": {
+      "model": "exora:block/field/section_turbine_100",
+      "y": 270
+    },
+    "facing=north,role=turbine_200": {
+      "model": "exora:block/field/section_turbine_200",
+      "y": 0
+    },
+    "facing=east,role=turbine_200": {
+      "model": "exora:block/field/section_turbine_200",
+      "y": 90
+    },
+    "facing=south,role=turbine_200": {
+      "model": "exora:block/field/section_turbine_200",
+      "y": 180
+    },
+    "facing=west,role=turbine_200": {
+      "model": "exora:block/field/section_turbine_200",
+      "y": 270
+    },
+    "facing=north,role=turbine_400": {
+      "model": "exora:block/field/section_turbine_400",
+      "y": 0
+    },
+    "facing=east,role=turbine_400": {
+      "model": "exora:block/field/section_turbine_400",
+      "y": 90
+    },
+    "facing=south,role=turbine_400": {
+      "model": "exora:block/field/section_turbine_400",
+      "y": 180
+    },
+    "facing=west,role=turbine_400": {
+      "model": "exora:block/field/section_turbine_400",
+      "y": 270
+    },
+    "facing=north,role=turbine_500": {
+      "model": "exora:block/field/section_turbine_500",
+      "y": 0
+    },
+    "facing=east,role=turbine_500": {
+      "model": "exora:block/field/section_turbine_500",
+      "y": 90
+    },
+    "facing=south,role=turbine_500": {
+      "model": "exora:block/field/section_turbine_500",
+      "y": 180
+    },
+    "facing=west,role=turbine_500": {
+      "model": "exora:block/field/section_turbine_500",
+      "y": 270
+    },
+    "facing=north,role=turbine_f": {
+      "model": "exora:block/field/section_turbine_f",
+      "y": 0
+    },
+    "facing=east,role=turbine_f": {
+      "model": "exora:block/field/section_turbine_f",
+      "y": 90
+    },
+    "facing=south,role=turbine_f": {
+      "model": "exora:block/field/section_turbine_f",
+      "y": 180
+    },
+    "facing=west,role=turbine_f": {
+      "model": "exora:block/field/section_turbine_f",
+      "y": 270
+    },
+    "facing=north,role=turbine_001": {
+      "model": "exora:block/field/section_turbine_001",
+      "y": 0
+    },
+    "facing=east,role=turbine_001": {
+      "model": "exora:block/field/section_turbine_001",
+      "y": 90
+    },
+    "facing=south,role=turbine_001": {
+      "model": "exora:block/field/section_turbine_001",
+      "y": 180
+    },
+    "facing=west,role=turbine_001": {
+      "model": "exora:block/field/section_turbine_001",
+      "y": 270
+    },
+    "facing=north,role=turbine_101": {
+      "model": "exora:block/field/section_turbine_101",
+      "y": 0
+    },
+    "facing=east,role=turbine_101": {
+      "model": "exora:block/field/section_turbine_101",
+      "y": 90
+    },
+    "facing=south,role=turbine_101": {
+      "model": "exora:block/field/section_turbine_101",
+      "y": 180
+    },
+    "facing=west,role=turbine_101": {
+      "model": "exora:block/field/section_turbine_101",
+      "y": 270
+    },
+    "facing=north,role=turbine_201": {
+      "model": "exora:block/field/section_turbine_201",
+      "y": 0
+    },
+    "facing=east,role=turbine_201": {
+      "model": "exora:block/field/section_turbine_201",
+      "y": 90
+    },
+    "facing=south,role=turbine_201": {
+      "model": "exora:block/field/section_turbine_201",
+      "y": 180
+    },
+    "facing=west,role=turbine_201": {
+      "model": "exora:block/field/section_turbine_201",
+      "y": 270
+    },
+    "facing=north,role=turbine_301": {
+      "model": "exora:block/field/section_turbine_301",
+      "y": 0
+    },
+    "facing=east,role=turbine_301": {
+      "model": "exora:block/field/section_turbine_301",
+      "y": 90
+    },
+    "facing=south,role=turbine_301": {
+      "model": "exora:block/field/section_turbine_301",
+      "y": 180
+    },
+    "facing=west,role=turbine_301": {
+      "model": "exora:block/field/section_turbine_301",
+      "y": 270
+    },
+    "facing=north,role=turbine_401": {
+      "model": "exora:block/field/section_turbine_401",
+      "y": 0
+    },
+    "facing=east,role=turbine_401": {
+      "model": "exora:block/field/section_turbine_401",
+      "y": 90
+    },
+    "facing=south,role=turbine_401": {
+      "model": "exora:block/field/section_turbine_401",
+      "y": 180
+    },
+    "facing=west,role=turbine_401": {
+      "model": "exora:block/field/section_turbine_401",
+      "y": 270
+    },
+    "facing=north,role=turbine_501": {
+      "model": "exora:block/field/section_turbine_501",
+      "y": 0
+    },
+    "facing=east,role=turbine_501": {
+      "model": "exora:block/field/section_turbine_501",
+      "y": 90
+    },
+    "facing=south,role=turbine_501": {
+      "model": "exora:block/field/section_turbine_501",
+      "y": 180
+    },
+    "facing=west,role=turbine_501": {
+      "model": "exora:block/field/section_turbine_501",
+      "y": 270
+    },
+    "facing=north,role=turbine_601": {
+      "model": "exora:block/field/section_turbine_601",
+      "y": 0
+    },
+    "facing=east,role=turbine_601": {
+      "model": "exora:block/field/section_turbine_601",
+      "y": 90
+    },
+    "facing=south,role=turbine_601": {
+      "model": "exora:block/field/section_turbine_601",
+      "y": 180
+    },
+    "facing=west,role=turbine_601": {
+      "model": "exora:block/field/section_turbine_601",
+      "y": 270
+    },
+    "facing=north,role=turbine_002": {
+      "model": "exora:block/field/section_turbine_002",
+      "y": 0
+    },
+    "facing=east,role=turbine_002": {
+      "model": "exora:block/field/section_turbine_002",
+      "y": 90
+    },
+    "facing=south,role=turbine_002": {
+      "model": "exora:block/field/section_turbine_002",
+      "y": 180
+    },
+    "facing=west,role=turbine_002": {
+      "model": "exora:block/field/section_turbine_002",
+      "y": 270
+    },
+    "facing=north,role=turbine_102": {
+      "model": "exora:block/field/section_turbine_102",
+      "y": 0
+    },
+    "facing=east,role=turbine_102": {
+      "model": "exora:block/field/section_turbine_102",
+      "y": 90
+    },
+    "facing=south,role=turbine_102": {
+      "model": "exora:block/field/section_turbine_102",
+      "y": 180
+    },
+    "facing=west,role=turbine_102": {
+      "model": "exora:block/field/section_turbine_102",
+      "y": 270
+    },
+    "facing=north,role=turbine_202": {
+      "model": "exora:block/field/section_turbine_202",
+      "y": 0
+    },
+    "facing=east,role=turbine_202": {
+      "model": "exora:block/field/section_turbine_202",
+      "y": 90
+    },
+    "facing=south,role=turbine_202": {
+      "model": "exora:block/field/section_turbine_202",
+      "y": 180
+    },
+    "facing=west,role=turbine_202": {
+      "model": "exora:block/field/section_turbine_202",
+      "y": 270
+    },
+    "facing=north,role=turbine_in": {
+      "model": "exora:block/field/section_turbine_in",
+      "y": 0
+    },
+    "facing=east,role=turbine_in": {
+      "model": "exora:block/field/section_turbine_in",
+      "y": 90
+    },
+    "facing=south,role=turbine_in": {
+      "model": "exora:block/field/section_turbine_in",
+      "y": 180
+    },
+    "facing=west,role=turbine_in": {
+      "model": "exora:block/field/section_turbine_in",
+      "y": 270
+    },
+    "facing=north,role=turbine_402": {
+      "model": "exora:block/field/section_turbine_402",
+      "y": 0
+    },
+    "facing=east,role=turbine_402": {
+      "model": "exora:block/field/section_turbine_402",
+      "y": 90
+    },
+    "facing=south,role=turbine_402": {
+      "model": "exora:block/field/section_turbine_402",
+      "y": 180
+    },
+    "facing=west,role=turbine_402": {
+      "model": "exora:block/field/section_turbine_402",
+      "y": 270
+    },
+    "facing=north,role=turbine_502": {
+      "model": "exora:block/field/section_turbine_502",
+      "y": 0
+    },
+    "facing=east,role=turbine_502": {
+      "model": "exora:block/field/section_turbine_502",
+      "y": 90
+    },
+    "facing=south,role=turbine_502": {
+      "model": "exora:block/field/section_turbine_502",
+      "y": 180
+    },
+    "facing=west,role=turbine_502": {
+      "model": "exora:block/field/section_turbine_502",
+      "y": 270
+    },
+    "facing=north,role=turbine_602": {
+      "model": "exora:block/field/section_turbine_602",
+      "y": 0
+    },
+    "facing=east,role=turbine_602": {
+      "model": "exora:block/field/section_turbine_602",
+      "y": 90
+    },
+    "facing=south,role=turbine_602": {
+      "model": "exora:block/field/section_turbine_602",
+      "y": 180
+    },
+    "facing=west,role=turbine_602": {
+      "model": "exora:block/field/section_turbine_602",
+      "y": 270
+    },
+    "facing=north,role=turbine_010": {
+      "model": "exora:block/field/section_turbine_010",
+      "y": 0
+    },
+    "facing=east,role=turbine_010": {
+      "model": "exora:block/field/section_turbine_010",
+      "y": 90
+    },
+    "facing=south,role=turbine_010": {
+      "model": "exora:block/field/section_turbine_010",
+      "y": 180
+    },
+    "facing=west,role=turbine_010": {
+      "model": "exora:block/field/section_turbine_010",
+      "y": 270
+    },
+    "facing=north,role=turbine_110": {
+      "model": "exora:block/field/section_turbine_110",
+      "y": 0
+    },
+    "facing=east,role=turbine_110": {
+      "model": "exora:block/field/section_turbine_110",
+      "y": 90
+    },
+    "facing=south,role=turbine_110": {
+      "model": "exora:block/field/section_turbine_110",
+      "y": 180
+    },
+    "facing=west,role=turbine_110": {
+      "model": "exora:block/field/section_turbine_110",
+      "y": 270
+    },
+    "facing=north,role=turbine_210": {
+      "model": "exora:block/field/section_turbine_210",
+      "y": 0
+    },
+    "facing=east,role=turbine_210": {
+      "model": "exora:block/field/section_turbine_210",
+      "y": 90
+    },
+    "facing=south,role=turbine_210": {
+      "model": "exora:block/field/section_turbine_210",
+      "y": 180
+    },
+    "facing=west,role=turbine_210": {
+      "model": "exora:block/field/section_turbine_210",
+      "y": 270
+    },
+    "facing=north,role=turbine_310": {
+      "model": "exora:block/field/section_turbine_310",
+      "y": 0
+    },
+    "facing=east,role=turbine_310": {
+      "model": "exora:block/field/section_turbine_310",
+      "y": 90
+    },
+    "facing=south,role=turbine_310": {
+      "model": "exora:block/field/section_turbine_310",
+      "y": 180
+    },
+    "facing=west,role=turbine_310": {
+      "model": "exora:block/field/section_turbine_310",
+      "y": 270
+    },
+    "facing=north,role=turbine_410": {
+      "model": "exora:block/field/section_turbine_410",
+      "y": 0
+    },
+    "facing=east,role=turbine_410": {
+      "model": "exora:block/field/section_turbine_410",
+      "y": 90
+    },
+    "facing=south,role=turbine_410": {
+      "model": "exora:block/field/section_turbine_410",
+      "y": 180
+    },
+    "facing=west,role=turbine_410": {
+      "model": "exora:block/field/section_turbine_410",
+      "y": 270
+    },
+    "facing=north,role=turbine_510": {
+      "model": "exora:block/field/section_turbine_510",
+      "y": 0
+    },
+    "facing=east,role=turbine_510": {
+      "model": "exora:block/field/section_turbine_510",
+      "y": 90
+    },
+    "facing=south,role=turbine_510": {
+      "model": "exora:block/field/section_turbine_510",
+      "y": 180
+    },
+    "facing=west,role=turbine_510": {
+      "model": "exora:block/field/section_turbine_510",
+      "y": 270
+    },
+    "facing=north,role=turbine_610": {
+      "model": "exora:block/field/section_turbine_610",
+      "y": 0
+    },
+    "facing=east,role=turbine_610": {
+      "model": "exora:block/field/section_turbine_610",
+      "y": 90
+    },
+    "facing=south,role=turbine_610": {
+      "model": "exora:block/field/section_turbine_610",
+      "y": 180
+    },
+    "facing=west,role=turbine_610": {
+      "model": "exora:block/field/section_turbine_610",
+      "y": 270
+    },
+    "facing=north,role=turbine_011": {
+      "model": "exora:block/field/section_turbine_011",
+      "y": 0
+    },
+    "facing=east,role=turbine_011": {
+      "model": "exora:block/field/section_turbine_011",
+      "y": 90
+    },
+    "facing=south,role=turbine_011": {
+      "model": "exora:block/field/section_turbine_011",
+      "y": 180
+    },
+    "facing=west,role=turbine_011": {
+      "model": "exora:block/field/section_turbine_011",
+      "y": 270
+    },
+    "facing=north,role=turbine_111": {
+      "model": "exora:block/field/section_turbine_111",
+      "y": 0
+    },
+    "facing=east,role=turbine_111": {
+      "model": "exora:block/field/section_turbine_111",
+      "y": 90
+    },
+    "facing=south,role=turbine_111": {
+      "model": "exora:block/field/section_turbine_111",
+      "y": 180
+    },
+    "facing=west,role=turbine_111": {
+      "model": "exora:block/field/section_turbine_111",
+      "y": 270
+    },
+    "facing=north,role=turbine_211": {
+      "model": "exora:block/field/section_turbine_211",
+      "y": 0
+    },
+    "facing=east,role=turbine_211": {
+      "model": "exora:block/field/section_turbine_211",
+      "y": 90
+    },
+    "facing=south,role=turbine_211": {
+      "model": "exora:block/field/section_turbine_211",
+      "y": 180
+    },
+    "facing=west,role=turbine_211": {
+      "model": "exora:block/field/section_turbine_211",
+      "y": 270
+    },
+    "facing=north,role=turbine_rotor": {
+      "model": "exora:block/field/section_turbine_rotor",
+      "y": 0
+    },
+    "facing=east,role=turbine_rotor": {
+      "model": "exora:block/field/section_turbine_rotor",
+      "y": 90
+    },
+    "facing=south,role=turbine_rotor": {
+      "model": "exora:block/field/section_turbine_rotor",
+      "y": 180
+    },
+    "facing=west,role=turbine_rotor": {
+      "model": "exora:block/field/section_turbine_rotor",
+      "y": 270
+    },
+    "facing=north,role=turbine_411": {
+      "model": "exora:block/field/section_turbine_411",
+      "y": 0
+    },
+    "facing=east,role=turbine_411": {
+      "model": "exora:block/field/section_turbine_411",
+      "y": 90
+    },
+    "facing=south,role=turbine_411": {
+      "model": "exora:block/field/section_turbine_411",
+      "y": 180
+    },
+    "facing=west,role=turbine_411": {
+      "model": "exora:block/field/section_turbine_411",
+      "y": 270
+    },
+    "facing=north,role=turbine_511": {
+      "model": "exora:block/field/section_turbine_511",
+      "y": 0
+    },
+    "facing=east,role=turbine_511": {
+      "model": "exora:block/field/section_turbine_511",
+      "y": 90
+    },
+    "facing=south,role=turbine_511": {
+      "model": "exora:block/field/section_turbine_511",
+      "y": 180
+    },
+    "facing=west,role=turbine_511": {
+      "model": "exora:block/field/section_turbine_511",
+      "y": 270
+    },
+    "facing=north,role=turbine_611": {
+      "model": "exora:block/field/section_turbine_611",
+      "y": 0
+    },
+    "facing=east,role=turbine_611": {
+      "model": "exora:block/field/section_turbine_611",
+      "y": 90
+    },
+    "facing=south,role=turbine_611": {
+      "model": "exora:block/field/section_turbine_611",
+      "y": 180
+    },
+    "facing=west,role=turbine_611": {
+      "model": "exora:block/field/section_turbine_611",
+      "y": 270
+    },
+    "facing=north,role=turbine_012": {
+      "model": "exora:block/field/section_turbine_012",
+      "y": 0
+    },
+    "facing=east,role=turbine_012": {
+      "model": "exora:block/field/section_turbine_012",
+      "y": 90
+    },
+    "facing=south,role=turbine_012": {
+      "model": "exora:block/field/section_turbine_012",
+      "y": 180
+    },
+    "facing=west,role=turbine_012": {
+      "model": "exora:block/field/section_turbine_012",
+      "y": 270
+    },
+    "facing=north,role=turbine_112": {
+      "model": "exora:block/field/section_turbine_112",
+      "y": 0
+    },
+    "facing=east,role=turbine_112": {
+      "model": "exora:block/field/section_turbine_112",
+      "y": 90
+    },
+    "facing=south,role=turbine_112": {
+      "model": "exora:block/field/section_turbine_112",
+      "y": 180
+    },
+    "facing=west,role=turbine_112": {
+      "model": "exora:block/field/section_turbine_112",
+      "y": 270
+    },
+    "facing=north,role=turbine_212": {
+      "model": "exora:block/field/section_turbine_212",
+      "y": 0
+    },
+    "facing=east,role=turbine_212": {
+      "model": "exora:block/field/section_turbine_212",
+      "y": 90
+    },
+    "facing=south,role=turbine_212": {
+      "model": "exora:block/field/section_turbine_212",
+      "y": 180
+    },
+    "facing=west,role=turbine_212": {
+      "model": "exora:block/field/section_turbine_212",
+      "y": 270
+    },
+    "facing=north,role=turbine_312": {
+      "model": "exora:block/field/section_turbine_312",
+      "y": 0
+    },
+    "facing=east,role=turbine_312": {
+      "model": "exora:block/field/section_turbine_312",
+      "y": 90
+    },
+    "facing=south,role=turbine_312": {
+      "model": "exora:block/field/section_turbine_312",
+      "y": 180
+    },
+    "facing=west,role=turbine_312": {
+      "model": "exora:block/field/section_turbine_312",
+      "y": 270
+    },
+    "facing=north,role=turbine_412": {
+      "model": "exora:block/field/section_turbine_412",
+      "y": 0
+    },
+    "facing=east,role=turbine_412": {
+      "model": "exora:block/field/section_turbine_412",
+      "y": 90
+    },
+    "facing=south,role=turbine_412": {
+      "model": "exora:block/field/section_turbine_412",
+      "y": 180
+    },
+    "facing=west,role=turbine_412": {
+      "model": "exora:block/field/section_turbine_412",
+      "y": 270
+    },
+    "facing=north,role=turbine_512": {
+      "model": "exora:block/field/section_turbine_512",
+      "y": 0
+    },
+    "facing=east,role=turbine_512": {
+      "model": "exora:block/field/section_turbine_512",
+      "y": 90
+    },
+    "facing=south,role=turbine_512": {
+      "model": "exora:block/field/section_turbine_512",
+      "y": 180
+    },
+    "facing=west,role=turbine_512": {
+      "model": "exora:block/field/section_turbine_512",
+      "y": 270
+    },
+    "facing=north,role=turbine_612": {
+      "model": "exora:block/field/section_turbine_612",
+      "y": 0
+    },
+    "facing=east,role=turbine_612": {
+      "model": "exora:block/field/section_turbine_612",
+      "y": 90
+    },
+    "facing=south,role=turbine_612": {
+      "model": "exora:block/field/section_turbine_612",
+      "y": 180
+    },
+    "facing=west,role=turbine_612": {
+      "model": "exora:block/field/section_turbine_612",
+      "y": 270
+    },
+    "facing=north,role=turbine_120": {
+      "model": "exora:block/field/section_turbine_120",
+      "y": 0
+    },
+    "facing=east,role=turbine_120": {
+      "model": "exora:block/field/section_turbine_120",
+      "y": 90
+    },
+    "facing=south,role=turbine_120": {
+      "model": "exora:block/field/section_turbine_120",
+      "y": 180
+    },
+    "facing=west,role=turbine_120": {
+      "model": "exora:block/field/section_turbine_120",
+      "y": 270
+    },
+    "facing=north,role=turbine_220": {
+      "model": "exora:block/field/section_turbine_220",
+      "y": 0
+    },
+    "facing=east,role=turbine_220": {
+      "model": "exora:block/field/section_turbine_220",
+      "y": 90
+    },
+    "facing=south,role=turbine_220": {
+      "model": "exora:block/field/section_turbine_220",
+      "y": 180
+    },
+    "facing=west,role=turbine_220": {
+      "model": "exora:block/field/section_turbine_220",
+      "y": 270
+    },
+    "facing=north,role=turbine_320": {
+      "model": "exora:block/field/section_turbine_320",
+      "y": 0
+    },
+    "facing=east,role=turbine_320": {
+      "model": "exora:block/field/section_turbine_320",
+      "y": 90
+    },
+    "facing=south,role=turbine_320": {
+      "model": "exora:block/field/section_turbine_320",
+      "y": 180
+    },
+    "facing=west,role=turbine_320": {
+      "model": "exora:block/field/section_turbine_320",
+      "y": 270
+    },
+    "facing=north,role=turbine_420": {
+      "model": "exora:block/field/section_turbine_420",
+      "y": 0
+    },
+    "facing=east,role=turbine_420": {
+      "model": "exora:block/field/section_turbine_420",
+      "y": 90
+    },
+    "facing=south,role=turbine_420": {
+      "model": "exora:block/field/section_turbine_420",
+      "y": 180
+    },
+    "facing=west,role=turbine_420": {
+      "model": "exora:block/field/section_turbine_420",
+      "y": 270
+    },
+    "facing=north,role=turbine_520": {
+      "model": "exora:block/field/section_turbine_520",
+      "y": 0
+    },
+    "facing=east,role=turbine_520": {
+      "model": "exora:block/field/section_turbine_520",
+      "y": 90
+    },
+    "facing=south,role=turbine_520": {
+      "model": "exora:block/field/section_turbine_520",
+      "y": 180
+    },
+    "facing=west,role=turbine_520": {
+      "model": "exora:block/field/section_turbine_520",
+      "y": 270
+    },
+    "facing=north,role=turbine_021": {
+      "model": "exora:block/field/section_turbine_021",
+      "y": 0
+    },
+    "facing=east,role=turbine_021": {
+      "model": "exora:block/field/section_turbine_021",
+      "y": 90
+    },
+    "facing=south,role=turbine_021": {
+      "model": "exora:block/field/section_turbine_021",
+      "y": 180
+    },
+    "facing=west,role=turbine_021": {
+      "model": "exora:block/field/section_turbine_021",
+      "y": 270
+    },
+    "facing=north,role=turbine_121": {
+      "model": "exora:block/field/section_turbine_121",
+      "y": 0
+    },
+    "facing=east,role=turbine_121": {
+      "model": "exora:block/field/section_turbine_121",
+      "y": 90
+    },
+    "facing=south,role=turbine_121": {
+      "model": "exora:block/field/section_turbine_121",
+      "y": 180
+    },
+    "facing=west,role=turbine_121": {
+      "model": "exora:block/field/section_turbine_121",
+      "y": 270
+    },
+    "facing=north,role=turbine_221": {
+      "model": "exora:block/field/section_turbine_221",
+      "y": 0
+    },
+    "facing=east,role=turbine_221": {
+      "model": "exora:block/field/section_turbine_221",
+      "y": 90
+    },
+    "facing=south,role=turbine_221": {
+      "model": "exora:block/field/section_turbine_221",
+      "y": 180
+    },
+    "facing=west,role=turbine_221": {
+      "model": "exora:block/field/section_turbine_221",
+      "y": 270
+    },
+    "facing=north,role=turbine_321": {
+      "model": "exora:block/field/section_turbine_321",
+      "y": 0
+    },
+    "facing=east,role=turbine_321": {
+      "model": "exora:block/field/section_turbine_321",
+      "y": 90
+    },
+    "facing=south,role=turbine_321": {
+      "model": "exora:block/field/section_turbine_321",
+      "y": 180
+    },
+    "facing=west,role=turbine_321": {
+      "model": "exora:block/field/section_turbine_321",
+      "y": 270
+    },
+    "facing=north,role=turbine_421": {
+      "model": "exora:block/field/section_turbine_421",
+      "y": 0
+    },
+    "facing=east,role=turbine_421": {
+      "model": "exora:block/field/section_turbine_421",
+      "y": 90
+    },
+    "facing=south,role=turbine_421": {
+      "model": "exora:block/field/section_turbine_421",
+      "y": 180
+    },
+    "facing=west,role=turbine_421": {
+      "model": "exora:block/field/section_turbine_421",
+      "y": 270
+    },
+    "facing=north,role=turbine_521": {
+      "model": "exora:block/field/section_turbine_521",
+      "y": 0
+    },
+    "facing=east,role=turbine_521": {
+      "model": "exora:block/field/section_turbine_521",
+      "y": 90
+    },
+    "facing=south,role=turbine_521": {
+      "model": "exora:block/field/section_turbine_521",
+      "y": 180
+    },
+    "facing=west,role=turbine_521": {
+      "model": "exora:block/field/section_turbine_521",
+      "y": 270
+    },
+    "facing=north,role=turbine_621": {
+      "model": "exora:block/field/section_turbine_621",
+      "y": 0
+    },
+    "facing=east,role=turbine_621": {
+      "model": "exora:block/field/section_turbine_621",
+      "y": 90
+    },
+    "facing=south,role=turbine_621": {
+      "model": "exora:block/field/section_turbine_621",
+      "y": 180
+    },
+    "facing=west,role=turbine_621": {
+      "model": "exora:block/field/section_turbine_621",
+      "y": 270
+    },
+    "facing=north,role=turbine_122": {
+      "model": "exora:block/field/section_turbine_122",
+      "y": 0
+    },
+    "facing=east,role=turbine_122": {
+      "model": "exora:block/field/section_turbine_122",
+      "y": 90
+    },
+    "facing=south,role=turbine_122": {
+      "model": "exora:block/field/section_turbine_122",
+      "y": 180
+    },
+    "facing=west,role=turbine_122": {
+      "model": "exora:block/field/section_turbine_122",
+      "y": 270
+    },
+    "facing=north,role=turbine_222": {
+      "model": "exora:block/field/section_turbine_222",
+      "y": 0
+    },
+    "facing=east,role=turbine_222": {
+      "model": "exora:block/field/section_turbine_222",
+      "y": 90
+    },
+    "facing=south,role=turbine_222": {
+      "model": "exora:block/field/section_turbine_222",
+      "y": 180
+    },
+    "facing=west,role=turbine_222": {
+      "model": "exora:block/field/section_turbine_222",
+      "y": 270
+    },
+    "facing=north,role=turbine_322": {
+      "model": "exora:block/field/section_turbine_322",
+      "y": 0
+    },
+    "facing=east,role=turbine_322": {
+      "model": "exora:block/field/section_turbine_322",
+      "y": 90
+    },
+    "facing=south,role=turbine_322": {
+      "model": "exora:block/field/section_turbine_322",
+      "y": 180
+    },
+    "facing=west,role=turbine_322": {
+      "model": "exora:block/field/section_turbine_322",
+      "y": 270
+    },
+    "facing=north,role=turbine_422": {
+      "model": "exora:block/field/section_turbine_422",
+      "y": 0
+    },
+    "facing=east,role=turbine_422": {
+      "model": "exora:block/field/section_turbine_422",
+      "y": 90
+    },
+    "facing=south,role=turbine_422": {
+      "model": "exora:block/field/section_turbine_422",
+      "y": 180
+    },
+    "facing=west,role=turbine_422": {
+      "model": "exora:block/field/section_turbine_422",
+      "y": 270
+    },
+    "facing=north,role=turbine_522": {
+      "model": "exora:block/field/section_turbine_522",
+      "y": 0
+    },
+    "facing=east,role=turbine_522": {
+      "model": "exora:block/field/section_turbine_522",
+      "y": 90
+    },
+    "facing=south,role=turbine_522": {
+      "model": "exora:block/field/section_turbine_522",
+      "y": 180
+    },
+    "facing=west,role=turbine_522": {
+      "model": "exora:block/field/section_turbine_522",
+      "y": 270
+    },
+    "facing=north,role=turbine_131": {
+      "model": "exora:block/field/section_turbine_131",
+      "y": 0
+    },
+    "facing=east,role=turbine_131": {
+      "model": "exora:block/field/section_turbine_131",
+      "y": 90
+    },
+    "facing=south,role=turbine_131": {
+      "model": "exora:block/field/section_turbine_131",
+      "y": 180
+    },
+    "facing=west,role=turbine_131": {
+      "model": "exora:block/field/section_turbine_131",
+      "y": 270
+    },
+    "facing=north,role=turbine_231": {
+      "model": "exora:block/field/section_turbine_231",
+      "y": 0
+    },
+    "facing=east,role=turbine_231": {
+      "model": "exora:block/field/section_turbine_231",
+      "y": 90
+    },
+    "facing=south,role=turbine_231": {
+      "model": "exora:block/field/section_turbine_231",
+      "y": 180
+    },
+    "facing=west,role=turbine_231": {
+      "model": "exora:block/field/section_turbine_231",
+      "y": 270
+    },
+    "facing=north,role=turbine_331": {
+      "model": "exora:block/field/section_turbine_331",
+      "y": 0
+    },
+    "facing=east,role=turbine_331": {
+      "model": "exora:block/field/section_turbine_331",
+      "y": 90
+    },
+    "facing=south,role=turbine_331": {
+      "model": "exora:block/field/section_turbine_331",
+      "y": 180
+    },
+    "facing=west,role=turbine_331": {
+      "model": "exora:block/field/section_turbine_331",
+      "y": 270
+    },
+    "facing=north,role=turbine_431": {
+      "model": "exora:block/field/section_turbine_431",
+      "y": 0
+    },
+    "facing=east,role=turbine_431": {
+      "model": "exora:block/field/section_turbine_431",
+      "y": 90
+    },
+    "facing=south,role=turbine_431": {
+      "model": "exora:block/field/section_turbine_431",
+      "y": 180
+    },
+    "facing=west,role=turbine_431": {
+      "model": "exora:block/field/section_turbine_431",
+      "y": 270
+    },
+    "facing=north,role=turbine_531": {
+      "model": "exora:block/field/section_turbine_531",
+      "y": 0
+    },
+    "facing=east,role=turbine_531": {
+      "model": "exora:block/field/section_turbine_531",
+      "y": 90
+    },
+    "facing=south,role=turbine_531": {
+      "model": "exora:block/field/section_turbine_531",
+      "y": 180
+    },
+    "facing=west,role=turbine_531": {
+      "model": "exora:block/field/section_turbine_531",
+      "y": 270
     }
   }
 }

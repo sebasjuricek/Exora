@@ -22,7 +22,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:carbon_insert",
-      "text": "Carbon sends 200 mB Industrial Gas to A and one segment to the chute below it. Leave room for both. Store the segments for later. A blocked chute stops the next Carbon order before it consumes anything."
+      "text": "Carbon sends 200 mB Industrial Gas to A and one segment to the chute below it. Leave room for both. Keep two segments for a $(l:power_district)Turbine Rotor$(). A blocked chute stops the next Carbon order before it consumes anything."
     },
     {
       "type": "patchouli:text",

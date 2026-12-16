@@ -30,7 +30,11 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 **Mechanized B5 · Conversion Works.** [Convert Still Bottoms](docs/CONVERSION_WORKS.md) into a second road blend, Industrial Gas or Carbon Inserts. Fit a Bulk Head to blend Station Oil. Pair a Station Diesel with a Gas Engine on one metered output.
 
-**Design previews.** Later phases of Age III propose [a larger petroleum and power district](docs/ages/03-mechanized.md#b--petroleum-and-industrial-power), car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
+**Mechanized B6 · Power District.** [Build a Gas Turbine Hall](docs/POWER_DISTRICT.md) around a carbon-bearing rotor. Split the shop across two independent 192 FE/t feeders, pair a line with the Station Diesel or call up a standby engine when a bank runs low.
+
+[![Gas Turbine Hall in a working yard](docs/images/power-district.png)](docs/POWER_DISTRICT.md)
+
+**Design previews.** Later phases of Age III propose car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/README.md) · [Age III](docs/ages/03-mechanized.md) · [Aerospace](docs/ages/04-aerospace.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Development
 

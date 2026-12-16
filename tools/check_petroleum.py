@@ -1,4 +1,4 @@
-"""Check the live B1–B5 construction bill, then replay the historical pre-B design study."""
+"""Check the live B1–B6 construction bill, then replay the historical pre-B design study."""
 from collections import Counter
 import json
 from math import ceil, hypot
@@ -150,6 +150,31 @@ def check_dispatch(pump_ticks, draw, expected_cost):
     print("100 cycles at 152 FE/t, peak", peak, "FE/t, headroom per batch", 225 * 512 - used, "FE")
 
 
+def independent_manifest():
+    """Two hand-carried barrels from one standard site in a built B4 yard. No station fuels."""
+    stock = Counter(crude_oil=2000)
+    fe = 2 * 250 * 20
+    for order in ("separate", "dress", "tower", "blend", "rigid",
+                  "separate", "dress", "tower", "blend", "resilient", "road", "materials"):
+        folder = "tower_yard" if order in ("tower", "road", "materials") else "gas_house"
+        job = json.loads((RECIPES / folder / (order + ".json")).read_bytes())
+        if order == "tower":
+            stock["industrial_gas"] -= 25
+        for part in job["ports"]:
+            stock[part["grade"]] += part["delta"]
+        if order in ("rigid", "resilient"):
+            stock["polymer" if order == "rigid" else "synthetic_rubber"] += 2
+        assert min(stock.values()) >= 0, (order, stock)
+        fe += job["energy"]
+    ore = json.loads((RECIPES / "aluminum_stock.json").read_bytes())
+    assert ore["ingredient"]["item"] == "exora:bauxite" and ore["result"]["id"] == "exora:aluminum_stock"
+    stock["aluminum_stock"] = 2 * ore["result"].get("count", 1)
+    assert +stock == Counter(polymer=2, synthetic_rubber=2, aluminum_stock=2, motor_fuel=300,
+                             petrochemical_feedstock=300, industrial_gas=250, field_oil=500, still_bottoms=400)
+    assert fe == 39760
+    print("Independent IV manifest from B4", +stock, fe, "FE plus two manual samples and furnace fuel")
+
+
 def check():
     kit = Counter(geological_scanner=1, pumpjack=1, works_section=22, heater_box=1, field_still=1, service_can=1)
     raw, costs = stock_cost(kit)
@@ -179,6 +204,12 @@ def check():
     stock, fees = stock_cost(additions)
     assert stock["conversion_liner"] == 5 and stock["carbon_insert"] == 0, stock
     print("Conversion pair including governor and drum fitting", stock, fees.total(), "FE")
+    district = Counter(works_section=62, gas_turbine_hall=1, turbine_rotor=1, reserve_relay=1)
+    stock, fees = stock_cost(district)
+    assert stock["carbon_insert"] == 2 and stock["bearing_grease"] == 2 and stock["polymer"] == 2, stock
+    assert fees.total() == 134_560, fees
+    print("Turbine, fittings and reserve relay", stock, fees.total(), "FE")
+    independent_manifest()
     print("Historical pre-B comparison follows")
     bootstrap()
     distances()

@@ -100,6 +100,10 @@ def default_rules():
         ({"survey", "FE", "exora:works_section", "exora:pumpjack"}, {"fluid:crude_oil"}),
         ({"exora:heater_box"}, {"heat:charcoal"}),
         ({"exora:heater_box", "fluid:industrial_gas"}, {"heat:gas"}),
+        ({"exora:gas_turbine_hall", "exora:turbine_rotor", "exora:works_section", "fluid:industrial_gas"},
+         {"turbine power"}),
+        ({"exora:reserve_relay", "exora:battery_bank", "field power"}, {"automatic standby"}),
+        ({"exora:load_governor", "turbine power", "station power"}, {"district dispatch"}),
         ({"exora:station_diesel", "exora:works_section", "fluid:station_oil"}, {"station power"}),
         ({"exora:load_governor", "gas power", "station power"}, {"paired dispatch"}),
         ({"exora:motor_generator","exora:works_section","fluid:motor_fuel"},{"motor power"}),
@@ -223,6 +227,21 @@ def check():
         assert "station power" not in reachable(rules, {gate}), gate
     circular = [(i | {"exora:carbon_insert"} if "exora:residue_converter" in o else i, o) for i, o in rules]
     assert "exora:carbon_insert" not in reachable(circular, set())
+    require(rules, {"district dispatch", "automatic standby"} | industrial,
+            {"exora:aluminum_stock", "fluid:motor_fuel"}, "district without flight or road stock")
+    for gate in ("carbon_insert", "driven_axle", "turbine_rotor", "gas_turbine_hall"):
+        assert "turbine power" not in reachable(rules, {"exora:" + gate}), gate
+    require(rules, {"automatic standby"}, {"exora:level_ii_battery_bank", "exora:gas_turbine_hall"},
+            "standby on Level I")
+    # Only a single survey and earlier FE are supplied. No optional generator can create the FE fact.
+    handoff = {"exora:polymer", "exora:synthetic_rubber", "exora:aluminum_stock",
+               "fluid:petrochemical_feedstock", "fluid:motor_fuel", "exora:fractionating_tower"}
+    elective = {"exora:" + item for item in ("residue_converter", "carbon_insert", "station_diesel", "load_governor",
+                "reserve_relay", "gas_turbine_hall", "turbine_rotor", "bulk_head", "industrial_trunk",
+                "level_ii_battery_cell", "line_pipe", "field_engine", "gas_engine", "motor_generator")}
+    require(rules, handoff, elective, "independent Age IV supplies")
+    for gate in ("exora:sample_canister", "exora:tray_bundle", "exora:materials_processor", "exora:blend_drum"):
+        assert not handoff <= reachable(rules, elective | {gate}), gate
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

@@ -1,0 +1,34 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:carbon_insert"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:driven_axle"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:journal_bearing"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:steel_rod"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "exora:turbine_rotor",
+    "count": 1
+  },
+  "energy": 5760
+}

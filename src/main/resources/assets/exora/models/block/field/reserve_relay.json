@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "rim": "exora:block/foundry/rim",
+    "gun": "exora:block/foundry/gun",
+    "alloy": "exora:block/foundry/alloy",
+    "steel": "exora:block/foundry/steel",
+    "shadow": "exora:block/foundry/shadow",
+    "orange": "exora:block/foundry/orange",
+    "ceramic": "exora:block/field/ceramic",
+    "bolt": "exora:block/field/bolt",
+    "oxide": "exora:block/foundry/oxide"
+  },
+  "elements": [
+    {"from":[3.02,2.02,4],"to":[12.98,13.98,13.98],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"down":{"texture":"#rim"},"up":{"texture":"#rim"},"south":{"texture":"#rim"}}},
+    {"from":[3.04,2.04,3.04],"to":[12.96,13.96,5],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"}}},
+    {"from":[3,13,3],"to":[13,14,14],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[4,4,2.8],"to":[12,12,3.8],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"}}},
+    {"from":[5,5,2.5],"to":[11,11,3.5],"faces":{"west":{"texture":"#shadow"},"east":{"texture":"#shadow"},"down":{"texture":"#shadow"},"up":{"texture":"#shadow"},"north":{"texture":"#shadow"}}},
+    {"from":[4,12,2.6],"to":[12,12.8,3.6],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"}}},
+    {"from":[5,4,13],"to":[11,12,16],"faces":{"west":{"texture":"#ceramic"},"east":{"texture":"#ceramic"},"down":{"texture":"#ceramic"},"up":{"texture":"#ceramic"},"south":{"texture":"#bolt","uv":[0,0,16,16]}}},
+    {"from":[5,14,7],"to":[7,15,11],"faces":{"west":{"texture":"#ceramic"},"east":{"texture":"#ceramic"},"up":{"texture":"#ceramic"},"north":{"texture":"#ceramic"},"south":{"texture":"#ceramic"}}},
+    {"from":[9,14,7],"to":[11,15,11],"faces":{"west":{"texture":"#ceramic"},"east":{"texture":"#ceramic"},"up":{"texture":"#ceramic"},"north":{"texture":"#ceramic"},"south":{"texture":"#ceramic"}}},
+    {"from":[6,2,0.5],"to":[10,4,5.5],"faces":{"west":{"texture":"#oxide"},"east":{"texture":"#oxide"},"down":{"texture":"#oxide"},"up":{"texture":"#oxide"},"north":{"texture":"#oxide"}}}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "rim": "exora:block/foundry/rim",
+    "weld": "exora:block/field/weld",
+    "gun": "exora:block/foundry/gun",
+    "steel": "exora:block/foundry/steel",
+    "oxide": "exora:block/foundry/oxide",
+    "intake_grille": "exora:block/field/intake_grille",
+    "shell_seam": "exora:block/field/shell_seam",
+    "orange": "exora:block/foundry/orange",
+    "bright": "exora:block/field/bright",
+    "alloy": "exora:block/foundry/alloy"
+  },
+  "elements": [
+    {"from":[0,0,0],"to":[16,3,14.98],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"down":{"texture":"#rim"},"up":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}},
+    {"from":[0.04,3,0.04],"to":[15.96,11.96,14],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"north":{"texture":"#weld"},"south":{"texture":"#weld"}}},
+    {"from":[0,11,0.06],"to":[16,13,14.94],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[0.08,13,0.08],"to":[16,14,15],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[0,3,14],"to":[16,4,14.98],"faces":{"west":{"texture":"#oxide"},"east":{"texture":"#oxide"},"up":{"texture":"#oxide"},"south":{"texture":"#oxide"}}},
+    {"from":[1,2,13],"to":[3,12,15],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[1.3,9,12.7],"to":[2.7,10.4,15.299999999999999],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"south":{"texture":"#steel"}}},
+    {"from":[4,5,13.2],"to":[15,10,14.799999999999999],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"down":{"texture":"#rim"},"up":{"texture":"#rim"},"south":{"texture":"#intake_grille","uv":[0,0,16,16]}}},
+    {"from":[0,13.88,0.02],"to":[4.98,15.98,2.96],"faces":{"west":{"texture":"#shell_seam"},"east":{"texture":"#shell_seam"},"up":{"texture":"#shell_seam"},"north":{"texture":"#shell_seam"},"south":{"texture":"#shell_seam"}}},
+    {"from":[2,13.04,0.04],"to":[4.96,15.96,3.68],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[4.06,12.872,0],"to":[5,15.94,3.824],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[5,15.56,0],"to":[7,16.0,1.52],"faces":{"east":{"texture":"#bright"},"down":{"texture":"#bright"},"up":{"texture":"#bright"},"north":{"texture":"#bright"},"south":{"texture":"#bright"}}},
+    {"from":[14,14,3],"to":[16,16,12],"faces":{"west":{"texture":"#rim"},"east":{"texture":"#rim"},"up":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#intake_grille","uv":[0,0,16,16]}}},
+    {"from":[5,14.04,3],"to":[12,15.96,8],"faces":{"up":{"texture":"#alloy"}}},
+    {"from":[6,14.06,2.6],"to":[7,15.94,8.6],"faces":{"up":{"texture":"#steel"}}},
+    {"from":[4,14,2],"to":[13,16,9],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[0,14,5],"to":[2,16,11],"faces":{"west":{"texture":"#weld"},"east":{"texture":"#weld"},"up":{"texture":"#weld"},"north":{"texture":"#weld"},"south":{"texture":"#weld"}}}
+  ]
+}

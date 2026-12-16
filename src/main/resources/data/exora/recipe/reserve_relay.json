@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ETE",
+    " C "
+  ],
+  "key": {
+    "E": {
+      "item": "exora:electrical_contact"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "exora:tank_switch",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "item": "exora:basic_circuit"
+    }
+  },
+  "result": {
+    "id": "exora:reserve_relay",
+    "count": 1
+  }
+}

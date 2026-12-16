@@ -1,6 +1,6 @@
 # Visual language by age
 
-**Status:** Ages I, II and III through B5 describe the current assets. Later phases and ages are proposed. The same slot positions, machine states, control vocabulary and accessibility conventions carry between ages.
+**Status:** Ages I, II and III through B6 describe the current assets. Later phases and ages are proposed. The same slot positions, machine states, control vocabulary and accessibility conventions carry between ages.
 
 ## Palettes and signatures
 

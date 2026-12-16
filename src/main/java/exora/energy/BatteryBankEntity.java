@@ -138,6 +138,7 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
 
     @Override int signal() { return (int) (stored() * 15L / rating.capacity()); }
     public int stored() { return reserve.getEnergyStored(); }
+    public int capacity() { return rating.capacity(); }
     public int neutralReserve() { return rating.reserves().get(reserveIndex); }
     private int recentTransfer() {
         return level == null || lastMoveTick == Long.MIN_VALUE || level.getGameTime() - lastMoveTick > 1 ? 0 : lastMove;

@@ -1,4 +1,4 @@
-"""Original B1–B5 works master. Coordinates in sixteenths from NW bottom, front north."""
+"""Original B1–B6 works master. Coordinates in sixteenths from NW bottom, front north."""
 
 import math
 import re
@@ -475,8 +475,11 @@ yard(mesh, item, block, tile, sections, bed)
 from conversion_works import works
 
 works(mesh, item, block, tile, sections)
+from power_district import district
+
+district(mesh, item, block, tile, sections)
 # Every role is a legal saved block state even on a loose fitting. Keep all three
-# variant tables complete when a new plan changes the Java role list.
+# existing variant tables complete when a new plan changes the Java role list.
 source = (ROOT / "src/main/java/exora/industry/WorksSection.java").read_text()
 enum = source.split("public enum Role", 1)[1].split(";", 1)[0]
 roles = {s.lower() for s in re.findall(r"\b([A-Z][A-Z0-9_]*)\(", enum)}
@@ -494,6 +497,16 @@ put(
             for i, f in enumerate(directions)
         }
     ),
+)
+put(
+    "blockstates/turbine_rotor",
+    dict(variants={
+        f"facing={f},role={k}": dict(
+            model=model + ("section_turbine_rotor" if k == "turbine_rotor" else "spare_rotor"), y=i * 90
+        )
+        for k in sections
+        for i, f in enumerate(directions)
+    }),
 )
 for b in ["works_section", "heater_box"]:
     put(

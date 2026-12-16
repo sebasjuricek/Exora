@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "orange": "exora:block/foundry/orange",
+    "rim": "exora:block/foundry/rim"
+  },
+  "elements": [
+    {"from":[0,0,0],"to":[7,1.5,0.6],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[1,0.5,-0.2],"to":[6,1.0,0.2],"faces":{"west":{"texture":"#rim","uv":[0,0,16,16]},"east":{"texture":"#rim","uv":[0,0,16,16]},"down":{"texture":"#rim","uv":[0,0,16,16]},"up":{"texture":"#rim","uv":[0,0,16,16]},"north":{"texture":"#rim","uv":[0,0,16,16]}}}
+  ]
+}

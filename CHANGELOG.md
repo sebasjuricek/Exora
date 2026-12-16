@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added [Power District](docs/POWER_DISTRICT.md) for Mechanized B6. Craft a Turbine Rotor from two Carbon Inserts, build the Gas Turbine Hall and run two independently switched feeders on one Industrial Gas supply. The Reserve Relay calls a standby generator on usable bank charge. Includes governor integration, original animated and audio assets, JEI and Guidebook pages, metered commissioning and recovery tests. Earlier power still supplies the Age IV stock list. Back up worlds and update clients and servers together.
+
 - Added [Conversion Works](docs/CONVERSION_WORKS.md) for Mechanized B5. Use Conversion Liners in Compression Blocks and a recoverable Bulk Head. Choose between two road blends and a matched Station Diesel and Gas Engine pair. Added three converter orders, Carbon Inserts, Station Oil with both pipe tiers, the Load Governor, original models and sounds, JEI recipes, guide pages and dispatch tests. Back up existing saves and update both sides together.
 
 - Fixed intermittent electrical GameTest failures at chunk boundaries by keeping the equipment inside the test structure. Gameplay and saved data are unchanged.

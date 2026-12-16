@@ -32,7 +32,7 @@
     {
       "type": "patchouli:text",
       "title": "Restart",
-      "text": "Use Left only or Right only to restart. Return to Matched when primed. Hold before changing weights. A new ratio starts a fresh count. The 5:4 setting is for a different supply ratio. A changed fuel profile may require manual dispatch."
+      "text": "Use Left only or Right only to restart. Return to Matched when primed. Hold before changing weights. A new ratio starts a fresh count. Use 5:4 for a $(l:power_district)turbine$() and Diesel. A changed fuel profile may require manual dispatch."
     }
   ]
 }

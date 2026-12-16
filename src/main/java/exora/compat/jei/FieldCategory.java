@@ -33,6 +33,7 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         DRUM("blending", Kind.DRUM),
         PROCESSOR("molding", Kind.PROCESSOR),
         TOWER("fractionation", Kind.TOWER),
+        TURBINE("turbine_generation", Kind.TURBINE),
         DIESEL("diesel_generation", Kind.DIESEL),
         CONVERTER("conversion", Kind.CONVERTER),
         MOTOR("motor_generation", Kind.MOTOR),
@@ -77,6 +78,7 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                     });
             }
             case GAS_ENGINE -> steps.add(new Step("gas_engine", 0, null));
+            case TURBINE -> steps.add(new Step("turbine", 0, null));
             case DIESEL -> steps.add(new Step("diesel", 0, null));
             case MOTOR -> steps.add(new Step("motor", 0, null));
             case DEPOT -> steps.add(new Step("service", 0, null));
@@ -206,6 +208,14 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
                 ServiceCan.write(full, Petroleum.MOTOR, 1000);
                 b.addOutputSlot(119, 7).setOutputSlotBackground().addItemStack(full);
             }
+            case "turbine" -> {
+                b.addSlot(RecipeIngredientRole.CATALYST, 4, 7).setStandardSlotBackground()
+                        .addItemStack(new ItemStack(FieldWorks.SECTION.get(), 62));
+                b.addSlot(RecipeIngredientRole.CATALYST, 26, 7).setStandardSlotBackground()
+                        .addItemStack(new ItemStack(FieldWorks.ROTOR.get()));
+                b.addInputSlot(48, 7).setStandardSlotBackground().setFluidRenderer(2, false, 16, 16)
+                        .addFluidStack(Petroleum.GAS.fluid(), 2);
+            }
             case "gas_engine" -> {
                 b.addSlot(RecipeIngredientRole.CATALYST, 15, 7)
                         .setStandardSlotBackground()
@@ -303,6 +313,7 @@ final class FieldCategory extends AbstractRecipeCategory<FieldCategory.Step> {
         if (step.id.equals("process") && step.gas.order() == GasRecipe.Order.TOWER)
             g.drawString(font, Component.translatable("jei.exora.field.tower"), 2, 58, 0xff85432a, false);
         if (step.id.equals("motor") || step.id.equals("diesel")) g.drawString(font, "192 FE/t", 110, 12, 0xff85432a, false);
+        if (step.id.equals("turbine")) g.drawString(font, "384 FE/t", 110, 12, 0xff85432a, false);
         if (step.id.equals("gas_engine")) g.drawString(font, "160 FE/t", 110, 12, 0xff85432a, false);
         if (step.id.equals("engine")) g.drawString(font, "80 FE/t", 110, 12, 0xff85432a, false);
         int top = 32;

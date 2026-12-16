@@ -33,6 +33,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                      "full_a", "full_b", "index", "naphtha_plate", "motor_fuel_plate", "reel", "count_pin", "pulley",
                      "belt_link", "deck_arm", "band", "catch_pin", "liner_die", "liner_tray", "station_oil_plate",
                      "bulk_collar", "side_rod", "crosshead", "diesel_crank", "gate_face", "gate_arm", "carbon_slide",
+                     "turbine_shaft", "alternator_hand", "line_open", "call_flag", "call_lamp",
                      "dial_hand", "selector_pin", "override_bar", "balance_tick")) {
             var part = ModelResourceLocation.standalone(
                     ResourceLocation.fromNamespaceAndPath("exora", "block/field/" + name));
@@ -47,6 +48,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
 
     @Override
     public AABB getRenderBoundingBox(FieldUnit u) {
+        if (u.kind == FieldBlock.Kind.TURBINE) return new AABB(u.getBlockPos()).inflate(3.1);
         return new AABB(u.getBlockPos())
                 .inflate(2.25,
                         u.kind == FieldBlock.Kind.TOWER          ? 8.1
@@ -69,7 +71,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case RUN -> "live";
             case HELD, ISOLATED -> "stopped";
             case NO_FE -> "alarm_bolt";
-            case NO_FUEL -> u.kind == FieldBlock.Kind.GAS_ENGINE || u.kind == FieldBlock.Kind.DIESEL ? "alarm_inlet" : "alarm_field_oil";
+            case NO_FUEL -> u.kind == FieldBlock.Kind.TURBINE || u.kind == FieldBlock.Kind.GAS_ENGINE || u.kind == FieldBlock.Kind.DIESEL ? "alarm_inlet" : "alarm_field_oil";
             case NO_CRUDE, NEED_FEED, NEED_SECOND -> "alarm_inlet";
             case NO_HEAT, NEED_GAS -> "alarm_burner";
             case FULL_A, FULL -> "alarm_out_a";
@@ -77,7 +79,13 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             case IDLE -> "dark";
             default -> "fault";
         };
-        if (u.kind == FieldBlock.Kind.GOVERNOR) {
+        if (u.kind == FieldBlock.Kind.TURBINE) {
+            rig.part(lamp, 0, 0, -.3);
+            if (u.assembled()) {
+                rig.turbine(phase);
+                TurbineSound.track(u);
+            }
+        } else if (u.kind == FieldBlock.Kind.GOVERNOR) {
             rig.governor(phase);
         } else if (u.kind == FieldBlock.Kind.DEPOT) {
             rig.part("reel", 0, u.stock() > 0 ? 2 : 0, -.65);
@@ -141,9 +149,28 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
                     turn("selector", 8, 10.75, 0, unit.stock() == 0 ? 0 : Math.PI, 1, 1, 1, 8, 10.75);
                     part(grade, 6, 5, 2.48);
                 }
+                case RELAY -> {
+                    boolean call = unit.status() == FieldUnit.State.CALL;
+                    part("call_flag", 0, call ? 4 : 0, 0);
+                    if (call) part("call_lamp", 0, 0, 0);
+                }
                 case SWITCH -> part(unit.status() == FieldUnit.State.CALL ? "live" : "dark", -2.5, -4.3, 5.4);
                 default -> {
                 }
+            }
+        }
+
+        void turbine(float phase) {
+            pose.pushPose();
+            pose.translate(0, 29 / 16f, 22 / 16f);
+            pose.mulPose(Axis.XP.rotation((float) (phase * Math.PI / 6400)));
+            part("turbine_shaft", 0, 0, 0);
+            pose.popPose();
+            for (int n = 0; n < 2; n++) {
+                int step = unit.stock() >> (6 * n) & 63;
+                int center = n == 0 ? 53 : -37;
+                turn("alternator_hand", center, 19.9, -.1, (step - 16) * Math.PI / 48, 1, 1, 1);
+                if ((unit.stock() & (4096 << n)) != 0) part("line_open", center - 3.5, 17.2, -.3);
             }
         }
 
@@ -293,7 +320,7 @@ public final class FieldRenderer implements BlockEntityRenderer<FieldUnit> {
             var layer = RenderType.solid();
             mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
                     unit.getBlockState(), mc.getModelManager().getModel(PARTS.get(name)), 1, 1, 1,
-                    name.equals("band") || name.equals("live") || name.equals("shutter") ? LightTexture.FULL_BRIGHT
+                    name.equals("call_lamp") || name.equals("band") || name.equals("live") || name.equals("shutter") ? LightTexture.FULL_BRIGHT
                                                                                          : light,
                     overlay, ModelData.EMPTY, layer);
             pose.popPose();
