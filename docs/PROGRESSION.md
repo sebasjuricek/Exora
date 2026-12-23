@@ -1,0 +1,55 @@
+# Survival route for 2.0
+
+**Design target.** Follow the [audit](AUDIT.md) for current behavior. This route describes a fresh standard world played without other mods. Each row names a useful project and a physical supply path. Players can skip projects, hand-feed machines or share what they make. Ages never authorize a recipe. Rates, item names and trial bills below need balancing.
+
+## From hand tools to roads
+
+| Age | Project and minimum supply | What changes for the player |
+| --- | --- | --- |
+| I · Workshop | Vanilla wood, iron, copper, brick and fuel → hammer, crank and press → blanks, plates, wire, insulators and shaft. Use vanilla tools for every first fitting. | See one complete forming stroke. Repeat a stack with a held action and queue. Keep manual forming as the power-free repair route. No electrical store. |
+| II · Electrical | Plates, hand wire and a furnace → coal source, or shaft and wire → Dynamo. Either powers the press and contact strips. Strips, paper and wire make the Electronics Workbench. Local FE, circuits, relays, motors and empty Level I cells supply dock, tools and [local stock links](FACTORY.md). | Replace repeated hammer preparation with an ingot-feed setting on the powered press. Keep cheap blank input. Send plates to a buffer while making a rechargeable setter. Choose steam drive and ore recovery for sustained loads. |
+| III-A · Materials and Foundry | Iron, fired brick, two fuel roles and earlier FE → manually built furnace → steel → lathe → rods → bench → frames, actuators, control and drivetrain assemblies. | Build by hand or [by plan](CONSTRUCTION.md). Add belts, reserves, gates and local hold for visible routing. Recover slag with an extra port. Neither slag nor a conveyor is needed for the first heat. |
+| III-B · Factory Networks and Robotics | Ordinary III-A parts and II electronics → powered dispatch desk and physical stores → digital folios, batch requests, local crafting, machine links and [robot docks](ROBOTICS.md). | Assemble an actuator to order. Stage a complete first-oil kit, see the item that limits it and have a builder place the prepared materials. Maintain a supply automatically. |
+| III-C · Petroleum and Industrial Power | Shop-built scanner, driven pump and still → bottoms and bearings → separation, molding and seals → tower and fuels. Supply a larger works with stronger distribution and Level II packs. | Apply the same job system to grades, heater priority and co-products. Return polymer housings, lubricated drives and higher power to the factory. |
+| III-D · Road Mobility | Steel chassis, controls, rubber, polymer and a clear assembly bay plus Motor Fuel or a compatible traction pack. | Start with one serviceable Juniper and prove parking, cargo, driving and recovery. Add a Facet pickup and Relay hauler only when steering, range and load justify distinct vehicles. No paved-road requirement. |
+| III-E · Elective Field Systems | Reuse the serviced chassis or civilian tool fittings under server policy. | Optional field equipment, practice and abstract fictional effects. Keep collection, combat and terrain effects separately switchable. Every civilian route works with these off. |
+
+## First-build proofs to require
+
+**Electrical.** Keep the manual wire recipe, brick insulator, iron plate and shaft. A second powered die cannot make its own first contacts. Power the first press from a directly connected source, then make optional protection and instrumentation. Trial a held crank sequence that stops at the next finished blank and quits on release, stall or loss of reach. Compare the same 16-plate order by discrete hand strokes, assisted cranking and fueled feed. Require fewer deliberate inputs, retained material cost and a visible reason to keep the Dynamo for starting and steam. Consolidate overlapping tools or panels before adding more single-purpose machines.
+
+**Dry shop.** These proposed bills specify the hardest allowed ingredients. Use ordinary crafting or the indicated hand-fed station. Avoid a new intermediate unless another recipe actually uses it.
+
+| Make first | Obtain without the product being made | Deliberately excluded |
+| --- | --- | --- |
+| Local reader, pair of transfer clips, insulated line | Electrical bench or grid with iron, basic circuits, wire, redstone, paper, string and ceramic. Connect existing chests. | Steel crate, software, robot, motor fuel |
+| Rechargeable setter | Grid with motor, iron plate, shaft, basic circuit and empty Level I cell. Charge on a normal dock. | Building a multiblock, a powered setter or a high-tier charger |
+| Furnace, lathe and bench | Reserve two four-steel heats. Spend two ingots on lathe, one for two rods, two more and the rods on bench. Hand-feed the first frame, actuator and controls. | Automated delivery, journal bearing, alloy from off-world |
+| Desk, shelf coupler, rack and folio | Frame plus Control Assembly for desk. Coupler from a clip and steel. Rack from rods and a motor. Folio from contact strips, circuit, glass and ceramic in the bench. Make all by hand. | Storage module, digital-only template, petroleum plastic or rubber |
+| Recipe interface, simple workcell, dock and robot | Actuator, relay, steel frame, dry shaft, circuit and motor. Fit Level I pack and charge locally. Farm, courier, prospector and builder fittings use seeds or ordinary tools, crate, scanner or setter respectively. | Autocrafting, expedition loot, Level II, road chassis, flight sensors |
+| First oil installation | Existing controls, steel drive, ceramic, glass, brick, empty cells, bench electronics, a II clip and a dry III-B coupler. Use III-B kit staging and job monitoring or deliver the same parts by hand. | Oil-derived grease, wet seals, new power source, successful robot mission |
+
+**Why the ordering holds.** Mechanized steel and hand-fed electronics are the shared floor. III-B is a complete, usable production route before III-C and the recommended way to supply it. Petroleum consumes its control and handling technology, including a local II clip and dry III-B coupler for the proposed instrumented pump head. The coupler is a manually craftable part with local flow readout even off-network. Operating the pump needs no desk, previous job receipt or always-on robot. Move scanner access to the end of II for site selection and pre-oil mining profiles. Retain manual mineral sampling. Never require Aluminum Stock to run the first expedition.
+
+**Energy.** Trial the minimal desk with one rack and one active link at up to 8 FE/t combined. A 24 FE/t coal source leaves 16 FE/t for a bench on a 32 FE/t run. A 3,840 FE order at that sustained remainder takes at least 240 ticks. Machine ratings are ceilings. Test partial supply and time-sliced charging without a perpetual brownout. A Level I bank can charge between jobs. A 48 FE/t bench at full rate needs stronger supply and wiring. Keep II's batteries at Level I. III-C introduces Level II from molded stock, then IV–VIII introduce III–VII. A battery level does not guarantee a route rate.
+
+## Commission the refinery in six projects
+
+1. **Field start.** Request one pump and still kit with a can, heat box and spare controls. Carry a charged bank to a low site. Charcoal and a dedicated can start Field Oil and Still Bottoms. Keep first-start loads separate from the distant factory.
+2. **Gathering.** Grease Mill uses bottoms to make grease and Bitumen. Journal Bearings come **after** this. Keep an independent hand-carried first batch. Use valves, metering, crossings and lift when terrain or priority requires them.
+3. **Separation.** Bearings support the separator, dresser and drum. Reserve Field Oil from the starter still. Condensate plus Field Oil gives feedstock before a tower exists. Make polymer and rubber separately for first cases and seals. Keep charcoal available through the gas transition.
+4. **Tower.** Use sealed fittings, trays and the same heater fallback. Split settled feed, keep all three outlets clear, blend Motor Fuel and additional feedstock. Industrial distribution and Level II become useful here. A tower still runs slowly on earlier power.
+5. **Conversion.** Liners precede the converter. It can produce Carbon Inserts for the rotor. Never require an insert in that converter. Offer an export recipe or gas and Station Oil pairing when a real consumer exists.
+6. **Power.** Compare district split feeds with matched dispatch. Reserve heat before export, show each product's sustainable demand and shed charging before control power. Keep a physical cold-start switch and isolated reserve. A demand stall must name the blocked grade and destination.
+
+## Beyond roads
+
+| Future program | Import → first result → return | Guard against back-edges |
+| --- | --- | --- |
+| IV · Aerospace | Manually sampled Bauxite → aluminum. From project 4 take 2 Aluminum Stock, 2 Polymer, 2 Synthetic Rubber, 300 mB Motor Fuel and 300 mB Petrochemical Feedstock as a **supply proof**. The complete rocket bill remains open. Add fiber composites, sensors and a fuel finisher. Test a plane, sealed starter suit and round-trip lunar sortie for Selenite. | No converter, turbine, car, combat, expedition or lunar material in the first return vehicle, oxygen supply or propellant. Reserve the return before launch. |
+| V · Atomic | Earlier sensors, lunar optics, clay and process binder → Field Ceramic. Develop abstract laboratory work and three suit frames. Send a heat-protected expedition to Cinder for Ferrite. | Keep laboratory power independent of an optional reactor. First heat protection must precede Ferrite. |
+| VI · Fusion | Ferrite and ceramic → Field Coil, precision fabrication, shielding and deep-range refit. Demonstrate fictional fusion on a factory load. | Earlier power builds first coils. No Nacre material in the refit. |
+| VII · Orbital and Planetary | Supplied outpost and orbital fabrication → cold-protected Nacre trip → Nacre Alloy → Prism fitting → Prism Crystal. | Pack first shelter, suit and return stock locally. No Prism dependency on the outbound Nacre path. |
+| VIII · Cosmic Engineering | Crystal optics and prior fabrication → Field Lattice → two independently recoverable facilities → Exora Nexus. | Prove metered exchange and a safe local fallback before phase transit. Keep building after the finale. |
+
+**Regression contract.** Run an additive reachability pass with actual stations, tagged alternatives, charge state, grades and heat. Then replay finite quantities, byproducts and throughput. Remove all III-C products and require every III-B role, disable desks, jobs, automatic transfer and robot operation while keeping passive fittings craftable and require first oil and IV supplies, remove gas and require the charcoal path, disable III-D/E and require the independent civilian path through IV and ultimately the Nexus. Deliberately poison a recipe in each family with its own downstream product and require a readable dependency trace. Test an alternate pack and a clean multiplayer handoff. These are future tests, not claims about the current validator.

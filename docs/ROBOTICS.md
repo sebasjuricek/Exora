@@ -1,0 +1,36 @@
+# Robots that take a shift
+
+**Target for III-B.** Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](PROGRESSION.md). Add a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
+
+## Teach by doing
+
+Place a dock beside a supply crate. Fit the farm tool, tap two corners of a plot and touch the output chest. The preview walks the boundary, marks reachable mature plants, reserves seed and shows one sample trip including the charge to get home. Press **Run once**. After its return choose **Repeat while room remains**. A second player should be able to inspect the dock and understand the job without reading a script.
+
+All fittings use **Task · Area or stops · Supplies · Run when · Return**. Default to one trip, dock inventory, nearest valid work and automatic return. Teach stops by touching enabled faces in order, undo the last stop, reverse a route or save the template without copying owner rights. Optional conditions are a stock threshold with hysteresis, redstone enable, sufficient charge and a work window. Show the first false condition. Manual controls are pause after the current safe action, return, unload and clear assignment.
+
+| Role | Setup and work | Stop or recovery |
+| --- | --- | --- |
+| Courier | Fit a cargo tray, mark an ordered loop of bins and sample the item. Move up to the request, respecting minimums. Deliver a kit by a back route around an existing shop. | Recheck the receiving face. A closed gate or full tray keeps cargo aboard. Wait, take the approved alternate stop or return to dock. Never drop a package into the world by default. |
+| Farm tender | Fit a hoe, mark a rectangle and reserve seed. Visit mature allow-listed crops only. Check soil, maturity, expected loot bounds and replant ability before acting. | If output, planting stock or rights are missing, skip and mark that cell. Handle normal drops once. On a denied replant, keep the seed, flag the empty plot and never replay the harvest. No background growth. |
+| Prospector | Fit a scanner and sampling tool. Select a local common mineral profile and review its possible yields, cost, duration and largest return. Pay for one abstract mining trip. | No tunnels, chunk tickets, oil extraction or future-age loot. Block repeat until output clears. Keep vanilla mining and manual Bauxite sampling viable. |
+| Builder | Fit a setter, confirm a pinned plan, layer bounds and material bin. Carry a small load and follow the [ordinary placement sequence](CONSTRUCTION.md). | Skip existing correct work, refuse demolition and stop on a disputed cell. Return unused blocks and unused charge. No arbitrary structure copying or chunk loading. |
+| Fixed arm | Bind two neighboring faces and optionally a filter. Transfer one timed load on a machine-ready signal. | A blocked hand remains one real inventory. Defer this role if side-by-side testing shows a clip already does the job just as well. |
+
+## Dock and travel
+
+A dock owns one serialized chassis identity, fitting, operator, task revision, pack, bounded cargo, cursor, current action and any ticket receipt. The visible local robot represents that identity. Never save a second usable inventory on the visual entity. Trial four cargo slots, a 16 × 16 plot, eight stops, a 32-block home radius and one active job per dock. Authorize all source, destination and affected cells at execution. A template cannot target another dimension.
+
+**Ready → collect → travel → work → return → unload → charge.** Trial a 4,000 FE usable reserve, 2 FE per traversed block, 20 FE per pickup or delivery, and the setter tariff for a placed cell. Do not double-charge the setter and the robot for the same placement. Reserve a traversable way home plus a detour margin before leaving. A 12-block one-way courier with one pickup and one drop needs 88 FE before margin. Trial a 25% margin, so a 110 FE reserve can depart. Debit actual travel and actions. Undelivered cargo is never counted as free stock. Recharge through bounded FE input or exchange a compatible pack at rest. No routine repair clicks.
+
+Use loaded waypoints and a bounded local path search with a saved cursor. Trial 128 expansions per attempt within a rotating per-level budget. Replan on obstruction, then park after three failures and mark the last safe position. Stop before an unloaded or forbidden step. If the return path fails, show **Bring pack** or **Clear path**. Allow authorized recovery at the stranded position into a single sealed chassis after retiring its old representation. Never teleport cargo via the recall button. On dock loss, keep custody with the recovery record and resolve the old ID before a new pairing.
+
+## The one off-screen exception
+
+At departure the loaded dock admits one bounded profile job through Worlds. Limit initial trips to local iron, copper and common stone. Share a regional dispatch allowance between docks. Manual samples remain independent. Avoid making a unique material renewable by accident through data packs.
+
+- Check permission, profile, loaded dock, empty return berth and full payment. Freeze the result or its deterministic inputs, due tick, cost and profile version with a unique trip ID. Store the paid trip and chassis custody together. The traveling chassis cannot also be picked up.
+- Measure elapsed **server running ticks**. A paid trip can become due while its chunk is absent. Server downtime and setting the time of day grant no work. Compare the due value when loaded again. No global trip scan, simulated travel or automatic departure while unloaded.
+- Materialize the fixed result once into the reserved berth. A full or missing dock holds a single recoverable return. Cancellation after departure stops repeat and keeps the paid trip's original outcome. Removing a dock never rerolls or duplicates rewards. Reconcile same-ID receipts on restart.
+- Compare yield per active minute, FE and micromanagement with manual mining and ordinary ore doubling. Tune common supply for tending a small workshop. Keep targeted exploration faster for a specific scarce material.
+
+**Demonstrate** a power loss midway through a delivery, two tenders targeting one crop, a newly protected cell, a blocked return path, partial manual construction, a duplicated trip message, a full berth on reload and a removed dock. Every case must show where the chassis, charge, goods and next legal action are. Run a dock without a desk and then with a desk observing the same job.

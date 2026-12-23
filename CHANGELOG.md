@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Established the [Exora 2.0 design](docs/README.md), [audit](docs/AUDIT.md) and [assignment roadmap](docs/ROADMAP.md). Preserved the original gameplay guides and proposals in [the baseline library](docs/baseline/README.md). Documentation only. The current game, assets and saves are unchanged.
+
 - Added [Power District](docs/baseline/POWER_DISTRICT.md) for Mechanized B6. Craft a Turbine Rotor from two Carbon Inserts, build the Gas Turbine Hall and run two independently switched feeders on one Industrial Gas supply. The Reserve Relay calls a standby generator on usable bank charge. Includes governor integration, original animated and audio assets, JEI and Guidebook pages, metered commissioning and recovery tests. Earlier power still supplies the Age IV stock list. Back up worlds and update clients and servers together.
 
 - Added [Conversion Works](docs/baseline/CONVERSION_WORKS.md) for Mechanized B5. Use Conversion Liners in Compression Blocks and a recoverable Bulk Head. Choose between two road blends and a matched Station Diesel and Gas Engine pair. Added three converter orders, Carbon Inserts, Station Oil with both pipe tiers, the Load Governor, original models and sounds, JEI recipes, guide pages and dispatch tests. Back up existing saves and update both sides together.

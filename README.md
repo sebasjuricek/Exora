@@ -2,11 +2,17 @@
 
 Exora is an original industrial technology expansion for Minecraft Java Edition 1.21.1 and NeoForge. Build a workshop from vanilla stock, turn copper and iron into plates, and keep those parts for larger machines. Materials, tooling, and infrastructure determine what you can build. Eight technological ages organize the intended survival route.
 
-**Playable now.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/baseline/ages/01-workshop.md) · [Workshop recipes](docs/baseline/catalog/01-workshop.md)
+**[Exora 2.0 design and audit](docs/README.md)** · The redesign puts factory networks and robotics before petroleum, followed by roads and elective field systems. [Implementation roadmap](docs/ROADMAP.md) · [Codex assignments](docs/ASSIGNMENTS.md)
+
+## Playing the current build
+
+These guides use the original phase names through B6. The redesign is a plan. No 2.0 gameplay ships with the audit.
+
+**Workshop.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/baseline/ages/01-workshop.md) · [Workshop recipes](docs/baseline/catalog/01-workshop.md)
 
 **In-game help.** With Patchouli installed on client and server, craft the Exora Guidebook from a vanilla book and copper ingot. The age chapters show illustrated Workshop, Electrical and Mechanized setups. JEI shows crafting, pressing, wire drawing, electronics assembly, smelting, ore crushing, steam plant exchanges, steelmaking, turning, mechanized assembly, field processing and fluid transfer. Both integrations are optional. If recipe shortcuts inside the book do nothing, search the item directly in JEI. [Dependency versions](docs/baseline/DEPENDENCIES.md)
 
-**Electrical Phases A–C.** Use Workshop plates, shaft assemblies and tools to build a hand-cranked Dynamo, Local Cable and Electric Press. Use Forge Energy to press plates, then add coal generation, repeat production, electronics and rechargeable storage. [Electrical specification](docs/baseline/ages/02-electrical.md) · [Eight-age route](docs/baseline/PROGRESSION.md)
+**Electrical Phases A–C.** Use Workshop plates, shaft assemblies and tools to build a hand-cranked Dynamo, Local Cable and Electric Press. Use Forge Energy to press plates, then add coal generation, repeat production, electronics and rechargeable storage. [Electrical specification](docs/baseline/ages/02-electrical.md) · [Current recipes](docs/baseline/catalog/02-electrical.md)
 
 **Electrical Phase D.** Add a water-fed Steam Boiler and Steam Engine to drive the existing Dynamo. Power the Ore Crusher to double raw copper and iron into smeltable stock and collect tailings for construction. [Setup and operating rates](docs/baseline/ages/02-electrical.md#phase-d-steam-drive-and-ore-production)
 
@@ -34,7 +40,7 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 [![Gas Turbine Hall in a working yard](docs/images/power-district.png)](docs/baseline/POWER_DISTRICT.md)
 
-**Design previews.** Later phases of Age III propose car manufacturing, digital storage and resource expeditions. Aerospace builds on the same factory for aircraft and a reusable lunar trip. [Design guide](docs/baseline/README.md) · [Age III](docs/baseline/ages/03-mechanized.md) · [Aerospace](docs/baseline/ages/04-aerospace.md) · [Roadmap](docs/baseline/ROADMAP.md)
+The [baseline library](docs/baseline/README.md) preserves the original guides, reference captures, reviews and older proposals. Follow the [2.0 route](docs/PROGRESSION.md) for future work.
 
 ## Development
 
@@ -43,10 +49,7 @@ Use a Java 21 JDK and the checked-in Gradle wrapper. On Windows, use gradlew.bat
 ~~~sh
 ./gradlew build
 ./gradlew runGameTestServer
-./gradlew runGameTestServer -PwithoutGeckoLib
-./gradlew runGameTestServer -PwithPatchouli -PwithJei
 ./gradlew runClient -PwithPatchouli -PwithJei
-./gradlew runClient -PanimationDemo
 ~~~
 
 Development runs include GeckoLib 4.9.6 by default for the linked Power Lathe animation. Clients without that version use a native moving mechanism. The [animated bench meter](docs/baseline/ASSETS.md) is a client test fixture. The release JAR still works without GeckoLib, JEI or Patchouli. See the [pre-Age III review](docs/baseline/PRE_AGE_III_REVIEW.md) for test coverage and the first industrial prerequisites.
@@ -55,11 +58,8 @@ GitHub Actions builds and tests the mod. The installable JAR is in build/libs. F
 
 ## Project documents
 
-Start with the [design guide](docs/baseline/README.md) for a map of the age specs, shared systems, catalogs and development notes.
-
-- [Vision](docs/baseline/VISION.md), [decisions](docs/baseline/DECISIONS.md), and [game design](docs/baseline/GAME_DESIGN.md)
-- [Architecture](docs/baseline/ARCHITECTURE.md), [machine interactions](docs/baseline/systems/machine-interaction.md), [system specifications](docs/baseline/systems/README.md), and [dependency evaluation](docs/baseline/DEPENDENCIES.md)
-- [Progression](docs/baseline/PROGRESSION.md), [age specifications](docs/baseline/ages/README.md), [content catalog](docs/baseline/CONTENT_CATALOG.md), and [roadmap](docs/baseline/ROADMAP.md)
-- [Existing saves](docs/baseline/SAVE_COMPATIBILITY.md), [design review](docs/baseline/DESIGN_REVIEW.md), [contributing](CONTRIBUTING.md), and [changelog](CHANGELOG.md)
+- [Design guide and decisions](docs/README.md) · [Repository audit](docs/AUDIT.md) · [Architecture](docs/ARCHITECTURE.md)
+- [Art and interaction](docs/ART_AND_UX.md) · [Construction](docs/CONSTRUCTION.md) · [Factory](docs/FACTORY.md) · [Robots](docs/ROBOTICS.md)
+- [Contributor checks and full test matrix](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
 
 Exora is distributed under the MIT License. The Gradle Wrapper retains its Apache 2.0 terms. [Exora license](LICENSE) · [Wrapper license](gradle/wrapper/LICENSE)
