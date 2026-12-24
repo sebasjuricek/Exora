@@ -72,6 +72,7 @@ public final class FoundryMachines {
                     RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, kind.process))));
             SERIALIZERS.put(kind, CODECS.register(kind.process, () -> new FoundryRecipe.Serializer(kind)));
             MENUS.put(kind, SCREENS.register(kind.getSerializedName(), () -> new MenuType<>((id, inventory) ->
+                    kind == FoundryKind.BENCH ? new AssemblyMenu(id, inventory) :
                     new MachineMenu(MENUS.get(kind).get(), id, inventory, kind.layout), FeatureFlags.DEFAULT_FLAGS)));
         }
         BLOCKS.register(bus);
@@ -80,6 +81,7 @@ public final class FoundryMachines {
         RECIPES.register(bus);
         CODECS.register(bus);
         SCREENS.register(bus);
+        bus.addListener(AssemblyMenu::register);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), FoundryEntity::energyPort);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(), FoundryEntity::itemPort);

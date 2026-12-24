@@ -77,8 +77,10 @@ public final class DistrictTest {
             for (int k = 0; k < 2; k++) {
                 level.setBlockAndUpdate(sites[k], bench.defaultBlockState());
                 var entity = (FoundryEntity) level.getBlockEntity(sites[k]);
-                for (int n = 0; !choices.get(n).value().result().is(outputs[k]); n++)
-                    h.assertTrue(entity.stepRecipe(1, n + 1), "Select order");
+                var view = entity.assemblyView();
+                var wanted = outputs[k];
+                var id = choices.stream().filter(c -> c.value().result().is(wanted)).findFirst().orElseThrow().id();
+                h.assertTrue(entity.selectAssembly(view.instance(), view.revision(), id), "Select order");
                 var in = level.getCapability(Capabilities.ItemHandler.BLOCK, sites[k], UP);
                 for (int slot = 0; slot < 4; slot++)
                     h.assertTrue(in.insertItem(slot, stock[k][slot], false).isEmpty(), "Bench feed");

@@ -1,6 +1,7 @@
 package exora.industry.client;
 
 import exora.core.MachineMenu;
+import exora.industry.AssemblyMenu;
 import exora.core.MenuFields;
 import exora.core.client.MachinePanel;
 import exora.industry.FoundryEntity.Status;
@@ -17,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** A numbered flow panel. The gauge is also the optional JEI hit area. */
 public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
@@ -57,14 +59,29 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
 
     private Button button(int x, String arrow, String key, int action) {
         return addRenderableWidget(Button.builder(Component.literal(arrow), ignored -> {
-            if (minecraft.gameMode != null)
+            if (menu instanceof AssemblyMenu assembly) {
+                var binding = assembly.selection();
+                if (binding == null || choices.isEmpty()) return;
+                int index = selectedIndex();
+                int next = index < 0 ? 0 : Math.floorMod(index + (action == 0 ? -1 : 1), choices.size());
+                PacketDistributor.sendToServer(binding.choose(choices.get(next).id()));
+            } else if (minecraft.gameMode != null)
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, (menu.value(5) + 1) * 2 + action);
         }).bounds(leftPos + x, topPos + 24, 17, 16)
                 .tooltip(Tooltip.create(Component.translatable("machine.exora." + key))).build());
     }
 
+    private int selectedIndex() {
+        if (!(menu instanceof AssemblyMenu assembly)) return menu.value(5);
+        var state = assembly.selection();
+        if (state == null || state.recipe().isEmpty()) return -1;
+        for (int i = 0; i < choices.size(); i++)
+            if (choices.get(i).id().equals(state.recipe().get())) return i;
+        return -1;
+    }
+
     private FoundryRecipe selected() {
-        int i = menu.value(5);
+        int i = selectedIndex();
         return i < 0 || i >= choices.size() ? null : choices.get(i).value();
     }
 
@@ -180,7 +197,7 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override public void render(GuiGraphics g, int x, int y, float partial) {
         if (minecraft.level == null) return;
-        previous.visible = next.visible = choices.size() > 1 || menu.value(5) < 0;
+        previous.visible = next.visible = choices.size() > 1 || selectedIndex() < 0;
         previous.active = next.active = !active() && !choices.isEmpty();
         super.render(g, x, y, partial);
         renderTooltip(g, x, y);

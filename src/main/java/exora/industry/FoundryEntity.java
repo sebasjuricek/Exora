@@ -7,6 +7,8 @@ import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -44,6 +46,9 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     private final Port feed, products, fuel;
     private final PowerBuffer power;
     private ResourceLocation selection;
+    private final UUID instance = UUID.randomUUID();
+    private long revision;
+    private List<RecipeHolder<FoundryRecipe>> observed;
     private FoundryOrder job;
     private int spent, rate, batches;
     private boolean loading, dismantled;
@@ -117,7 +122,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     IEnergyStorage energyPort(Direction side) { return inlet; }
     IItemHandler itemPort(Direction side) {
         if (side == null || structure != null) return null;
-        return side == Direction.DOWN || side == front().getOpposite() ? products : feed;
+        return AssemblyView.port(front(), side) == AssemblyView.Port.PRODUCT ? products : feed;
     }
     IItemHandler furnacePort(boolean hatch, boolean upper) { return hatch ? fuel : upper ? products : feed; }
 
@@ -147,7 +152,34 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         return -1;
     }
 
+    public AssemblyView assemblyView() {
+        if (kind != FoundryKind.BENCH || !live()) throw new IllegalStateException("No live assembly bench");
+        var available = choices();
+        // Selection caches a new ordered list when the recipe manager replaces its map,
+        // including reloads that leave all keys in exactly the same order.
+        if (observed != available) {
+            observed = available;
+            revision++;
+        }
+        var id = selection == null && !available.isEmpty() ? available.getFirst().id() : selection;
+        return new AssemblyView(instance, revision, Optional.ofNullable(id), front(), status(), spent,
+                job == null ? 0 : job.energy(), power.getEnergyStored(), rate, batches);
+    }
+
+    boolean selectAssembly(UUID expectedInstance, long expectedRevision, ResourceLocation id) {
+        if (!live() || kind != FoundryKind.BENCH || job != null || !instance.equals(expectedInstance)) return false;
+        var current = assemblyView();
+        if (current.revision() != expectedRevision || current.recipe().filter(id::equals).isPresent()) return false;
+        var holder = level.getRecipeManager().byKey(id).orElse(null);
+        if (holder == null || !(holder.value() instanceof FoundryRecipe r) || r.kind() != kind) return false;
+        selection = id;
+        revision++;
+        setChanged();
+        return true;
+    }
+
     @Override public boolean stepRecipe(int direction, int expected) {
+        if (kind == FoundryKind.BENCH) return false;
         if (!live() || job != null || (direction != 1 && direction != -1)) return false;
         var available = choices();
         int index = index(available);
@@ -201,6 +233,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             if (structure == null || i != 2) escrow.add(part);
         }
         ItemStack slag = structure != null && structure.recovery() ? recipe.secondary().copy() : ItemStack.EMPTY;
+        revision++;
         job = new FoundryOrder(selection, List.copyOf(escrow), recipe.result().copy(), slag, recipe.energy());
     }
 
@@ -232,6 +265,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         if (spent >= job.energy()) {
             FoundryOrder finished = job;
             job = null;
+            revision++;
             spent = 0;
             if (batches < Integer.MAX_VALUE) batches++;
             // Publish comparator changes only after both trays have committed.
@@ -278,8 +312,8 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             case 0 -> status().ordinal();
             case 1 -> spent;
             case 2 -> job == null ? 0 : job.energy();
-            case 3 -> fault();
-            case 4 -> structure != null && (job == null ? structure.recovery() : !job.slag().isEmpty()) ? 1 : 0;
+            case 3 -> kind == FoundryKind.BENCH ? front().get3DDataValue() : fault();
+            case 4 -> kind == FoundryKind.BENCH ? batches : structure != null && (job == null ? structure.recovery() : !job.slag().isEmpty()) ? 1 : 0;
             case 5 -> index(choices());
             case 6 -> power.getEnergyStored();
             case 7 -> rate;
@@ -300,6 +334,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
 
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
     @Override public MachineMenu createMenu(int id, Inventory inventory, Player player) {
+        if (kind == FoundryKind.BENCH) return new AssemblyMenu(id, inventory, this, slots);
         return new MachineMenu(FoundryMachines.MENUS.get(kind).get(), id, inventory, kind.layout, this, slots, this);
     }
 
@@ -314,6 +349,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        revision++;
         loading = true;
         try { slots.deserializeNBT(registries, tag.getCompound("Inventory")); }
         finally { loading = false; }

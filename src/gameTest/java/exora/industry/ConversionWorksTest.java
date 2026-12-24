@@ -57,10 +57,10 @@ public final class ConversionWorksTest {
                 var pos = sites[j];
                 l.setBlockAndUpdate(pos, FoundryMachines.ASSEMBLY_BENCH.get().defaultBlockState());
                 var bench = (FoundryEntity) l.getBlockEntity(pos);
-                for (int i = 0; i < choices.size(); i++) {
-                    if (choices.get(i).value().result().is(output[j])) break;
-                    h.assertTrue(bench.stepRecipe(1, i + 1), "Select assembly");
-                }
+                var view = bench.assemblyView();
+                var wanted = output[j];
+                var id = choices.stream().filter(c -> c.value().result().is(wanted)).findFirst().orElseThrow().id();
+                h.assertTrue(bench.selectAssembly(view.instance(), view.revision(), id), "Select assembly");
                 var feed = l.getCapability(Capabilities.ItemHandler.BLOCK, pos, UP);
                 var sleeves = mold.unit().slots.extractItem(1, j + 1, false);
                 ItemStack[] inputs = j == 0

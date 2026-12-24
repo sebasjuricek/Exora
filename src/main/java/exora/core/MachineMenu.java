@@ -12,7 +12,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shared inventory layout and server-side menu validation for the repeat-production devices. */
-public final class MachineMenu extends AbstractContainerMenu {
+public class MachineMenu extends AbstractContainerMenu {
     public enum Layout {
         GENERATOR(30, 53, 146, 53), METER(),
         FURNACE(30, 53, 146, 53), MILL(30, 53, 146, 53),
@@ -112,7 +112,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         // Include the selected index in the client action so a stale viewer cannot skip a peer's selection.
         if (source == null || id < 0 || !stillValid(player)) return false;
         boolean changed = switch (layout) {
-            case BENCH, STEELWORKS, LATHE, ASSEMBLY -> source.stepRecipe((id & 1) == 0 ? -1 : 1, id >>> 1);
+            case BENCH, STEELWORKS, LATHE -> source.stepRecipe((id & 1) == 0 ? -1 : 1, id >>> 1);
             default -> source.control(player, id);
         };
         if (changed) broadcastChanges();
