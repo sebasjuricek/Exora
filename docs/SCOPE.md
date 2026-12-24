@@ -4,6 +4,8 @@
 
 **Add** introduces a new capability. **Retain** keeps a player capability. **Consolidate** moves it into a shared system. **Replace** names the change and its reason. **Elective** means the civilian route works without it. **Defer** keeps a candidate for a stated need. **Exclude** removes it from the design. A retained family can still be entirely unbuilt. Individual catalog recipes, models, ratings and limits remain proposals unless adopted by the owning specification.
 
+**Foundation review.** [M1 and M2](FOUNDATIONS.md) change the engineering baseline of the existing Assembly Bench and inventory the existing art. The visual studies supply comparison evidence only. Family decisions, age gates and the scope of Workshop remain unchanged.
+
 ## Workshop through the industrial district
 
 | Family and archive | In the game at [1e3ce30](AUDIT.md) | 2.0 disposition |

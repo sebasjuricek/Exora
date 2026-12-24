@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Matched offline gas rate and port validation to the installed recipe codecs. Separated steel output from optional slag recovery. Installed costs and recipes are unchanged.
+- Bound shared Assembly Bench changes to recipe IDs, the current viewer, menu session and machine. Preserved paused orders and queued inputs through reloads. Unsupported records are suspended for recovery. **Back up before updating clients and server together.** See [supported saves](docs/ARCHITECTURE.md#supported-saves-and-recovery).
+- Added the [asset census](docs/ASSET_CENSUS.md), original machinery, interface and sound studies, and [in-game comparisons](docs/FOUNDATIONS.md). Study assets stay outside the release JAR.
+
 - Established the [Exora 2.0 design](docs/README.md), [audit](docs/AUDIT.md) and [assignment roadmap](docs/ROADMAP.md). Preserved the original gameplay guides and proposals in [the baseline library](docs/baseline/README.md). Recorded [feature scope](docs/SCOPE.md), direct terminal crafting, scalable network rules and milestone delivery. Documentation only. The current game, assets and saves are unchanged.
 
 - Added [Power District](docs/baseline/POWER_DISTRICT.md) for Mechanized B6. Craft a Turbine Rotor from two Carbon Inserts, build the Gas Turbine Hall and run two independently switched feeders on one Industrial Gas supply. The Reserve Relay calls a standby generator on usable bank charge. Includes governor integration, original animated and audio assets, JEI and Guidebook pages, metered commissioning and recovery tests. Earlier power still supplies the Age IV stock list. Back up worlds and update clients and servers together.

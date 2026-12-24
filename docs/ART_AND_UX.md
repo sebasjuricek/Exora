@@ -4,6 +4,14 @@
 
 **Creative freedom.** Artists and implementers can invent the silhouette, geometry, resolution, materials, palette, lighting, animation, effects, panel layout, illustration style and sound of each family. Compare alternatives in the world. Judge them by character, physical credibility, clarity during play, family resemblance and measured cost. The examples below are starting points. An earlier asset, prototype or sample value sets no permanent constraint.
 
+## Foundation study decision
+
+Use the [inventory and trials](ASSET_CENSUS.md) as the baseline for future assignments. Start the Workshop with oxidized enamel, graphite feet, bright working steel, brass collars and a narrow copper stock path. Keep the maker plate small. Reserve diagonal bands for pinch points. Let silhouette, level and text carry the signal in monochrome. Test movement against real stock and installed neighboring blocks before adopting a model.
+
+Follow the [bench and tower studies](FOUNDATIONS.md#art-and-interaction) for hierarchy. Keep item and inventory positions stable. Show the result and the immediate obstacle together. Offer a separate Ports view with a keyboard equivalent. Structures may use a side sheet to keep the marked fitting visible. Wrap recovery text before positioning controls. Put limits, current contents and pending amounts on distinct lines. Confirm destructive operations separately. The prototype shortcut letters are local trials, subject to rebinding and localization.
+
+Bake shells and static fittings into the chunk mesh. Spend live vertices on working links, gauges and held stock. Measure those passes separately with culling and effects disabled. Use the [measured study](FOUNDATIONS.md#cost) as a comparison, never as a guaranteed budget for a populated factory.
+
 ## A family resemblance across eight ages
 
 Try a recurring detail such as a maker's plate with a cut corner. Repeat it on the service face, inventory icon and plan thumbnail so players can orient the machine. Give each age its own engineering character while keeping the meanings of familiar controls, connections and warnings consistent.

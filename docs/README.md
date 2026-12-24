@@ -2,7 +2,7 @@
 
 **Start by making one part by hand. Finish by designing the factory that can make it while you are away at the next workbench.** The reward for a new machine should be a new project, a decision about layout or relief from a task the player already understands. A good early factory is worth keeping when the player comes home from the Moon.
 
-**Status** · The code still plays through Power District. This branch establishes the redesign and its evidence. It adds no game content. See the [roadmap](ROADMAP.md) for milestone status and [copyable prompts](ASSIGNMENTS.md) to start or resume work.
+**Status** · The game runs through Power District. [M1 and M2](FOUNDATIONS.md) align recipe checks, harden the Assembly Bench and establish development-only presentation studies. See the [roadmap](ROADMAP.md), [asset census](ASSET_CENSUS.md) and [assignment format](ASSIGNMENTS.md) before starting the Workshop.
 
 ## Where decisions live
 
