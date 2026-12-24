@@ -50,6 +50,10 @@
     },
     {
       "type": "patchouli:text",
+      "text": "$(bold)Share the bench$()$(br2)Check the selected result after another operator changes it or a data pack reloads. Choose again if needed. Work already paid for keeps its original result.$(br2)If the bench reports suspended data, leave it in place and ask the operator to restore a supported backup."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(bold)Recover a job$()$(br2)To cancel, break the machine or Furnace Controller with an iron pickaxe or better. Collect the queued stock, reserved ingredients and finished products. Spent FE and fuel stay spent.$(br2)Removing only a hatch or casing pauses a furnace job."
     }
   ]
