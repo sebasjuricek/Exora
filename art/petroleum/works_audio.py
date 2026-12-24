@@ -28,7 +28,7 @@ def cue(name, impacts):
     export(name, y)
 
 
-def export(name, y):
+def export(name, y, directory=DEST):
     audio = BytesIO()
     sf.write(audio, 0.78 * y / np.abs(y).max(), RATE, format="OGG", subtype="VORBIS")
     # libsndfile randomizes the Ogg stream identifier. Canonicalize each page and its checksum.
@@ -47,34 +47,15 @@ def export(name, y):
                 crc = ((crc << 1) ^ (0x04C11DB7 if crc & 0x80000000 else 0)) & 0xFFFFFFFF
         data[i + 22 : i + 26] = crc.to_bytes(4, "little")
         i = end
-    path = DEST / (name + ".ogg")
+    path = directory / (name + ".ogg")
     if "--check" in sys.argv:
         assert data == path.read_bytes(), path
     else:
-        DEST.mkdir(parents=True, exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     wave, rate = sf.read(path)
     assert rate == RATE and wave.ndim == 1 and 0.4 < np.abs(wave).max() < 1
     print(name, len(data), "bytes")
-
-
-cue(
-    "diesel_knock",
-    [
-        (0, 1, 22, [72, 118, 202, 413, 820], 0.19),
-        (0.027, 0.33, 46, [124, 377, 582], 0.35),
-        (0.179, 0.32, 26, [81, 146, 392], 0.15),
-    ],
-)
-cue(
-    "converter_gate",
-    [
-        (0, 0.36, 60, [307, 544, 1820], 0.54),
-        (0.048, 0.24, 85, [431, 706, 1282], 0.33),
-        (0.102, 1, 34, [162, 293, 670, 1326, 2417], 0.42),
-        (0.137, 0.28, 33, [326, 1076], 0.25),
-    ],
-)
 
 
 def turbine():
@@ -90,4 +71,22 @@ def turbine():
     export("turbine_run", y * (1 + .06 * np.cos(5 * theta)))
 
 
-turbine()
+if __name__ == "__main__":
+    cue(
+        "diesel_knock",
+        [
+            (0, 1, 22, [72, 118, 202, 413, 820], 0.19),
+            (0.027, 0.33, 46, [124, 377, 582], 0.35),
+            (0.179, 0.32, 26, [81, 146, 392], 0.15),
+        ],
+    )
+    cue(
+        "converter_gate",
+        [
+            (0, 0.36, 60, [307, 544, 1820], 0.54),
+            (0.048, 0.24, 85, [431, 706, 1282], 0.33),
+            (0.102, 1, 34, [162, 293, 670, 1326, 2417], 0.42),
+            (0.137, 0.28, 33, [326, 1076], 0.25),
+        ],
+    )
+    turbine()

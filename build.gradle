@@ -49,6 +49,28 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run/client')
+            if (providers.gradleProperty('foundationStudy').isPresent()) {
+                gameDirectory = project.file('run/foundation')
+                systemProperty 'exora.foundation', providers.gradleProperty('foundationStudy').get()
+                def options = project.file('run/foundation/options.txt')
+                if (!options.exists()) {
+                    options.parentFile.mkdirs()
+                    options.setText('''version:3955
+onboardAccessibility:false
+guiScale:3
+enableVsync:false
+maxFps:260
+renderDistance:5
+simulationDistance:5
+pauseOnLostFocus:false
+tutorialStep:none
+soundCategory_master:0.3
+bobView:false
+autoJump:false
+''', 'UTF-8')
+                }
+                programArguments.addAll('--width', '1440', '--height', '900')
+            }
             if (providers.gradleProperty('animationDemo').isPresent()) {
                 if (providers.gradleProperty('withoutGeckoLib').isPresent()) {
                     throw new GradleException('The animation demo needs GeckoLib.')
