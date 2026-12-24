@@ -1,0 +1,15 @@
+{
+  "carbon": {"id": "conversion_works/carbon", "max_rate": 48, "ports": ["-still_bottoms", "-condensate", "+industrial_gas"]},
+  "gas_order": {"id": "conversion_works/gas_order", "max_rate": 48, "ports": ["-still_bottoms", "-condensate", "+industrial_gas"]},
+  "return": {"id": "conversion_works/return", "max_rate": 48, "ports": ["-still_bottoms", "-condensate", "+naphtha"]},
+  "station_blend": {"id": "conversion_works/station_blend", "max_rate": 32, "ports": ["-naphtha", "-field_oil", "+station_oil"]},
+  "blend": {"id": "gas_house/blend", "max_rate": 32, "ports": ["-condensate", "-field_oil", "+petrochemical_feedstock"]},
+  "dress": {"id": "gas_house/dress", "max_rate": 24, "ports": ["-wet_gas", "+industrial_gas", "+condensate"]},
+  "resilient": {"id": "gas_house/resilient", "max_rate": 16, "ports": ["-petrochemical_feedstock"]},
+  "rigid": {"id": "gas_house/rigid", "max_rate": 16, "ports": ["-petrochemical_feedstock"]},
+  "separate": {"id": "gas_house/separate", "max_rate": 32, "ports": ["-crude_oil", "+settled_oil", "+wet_gas"]},
+  "liner": {"id": "tower_yard/liner", "max_rate": 16, "ports": ["-naphtha"]},
+  "materials": {"id": "tower_yard/materials", "max_rate": 32, "ports": ["-naphtha", "-field_oil", "+petrochemical_feedstock"]},
+  "road": {"id": "tower_yard/road", "max_rate": 32, "ports": ["-naphtha", "-field_oil", "+motor_fuel"]},
+  "tower": {"id": "tower_yard/tower", "max_rate": 64, "ports": ["-settled_oil", "+naphtha", "+field_oil", "+still_bottoms"]}
+}

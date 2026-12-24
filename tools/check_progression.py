@@ -1,4 +1,4 @@
-"""Smoke-test the default manufacturing route through the hand-fed foundry, local handling, first oil and gathering lines."""
+"""Smoke-test the default manufacturing route through the hand-fed foundry, local handling, all six petroleum projects."""
 import json
 from pathlib import Path
 
@@ -92,6 +92,49 @@ def require(rules, targets, excluded=frozenset(), label="default survival route"
     raise SystemExit(f"Unreachable in {label} ({reason}): {' needs '.join(trail)}. Missing: {', '.join(sorted(missing))}")
 
 
+# This small test manifest is also checked against every GasRecipe.Order by the Java codec fixture.
+GAS = json.loads((RECIPES.parents[4] / "gameTest/resources/exora/gas_orders.json").read_bytes())
+RECOVERY = "furnace:second_item_port"
+
+
+def validate_gas(path, recipe):
+    order = recipe.get("order")
+    spec = GAS.get(order)
+    if not spec or path.relative_to(RECIPES).with_suffix("").as_posix() != spec["id"]:
+        raise ValueError(f"{path}: no installed machine lookup for {order!r}")
+    for key, maximum in (("rate", spec["max_rate"]), ("energy", 2**31 - 1)):
+        value = recipe.get(key)
+        if type(value) is not int or not 1 <= value <= maximum:
+            raise ValueError(f"{spec['id']}: {key} {value!r} outside 1..{maximum}")
+    ports = recipe.get("ports")
+    if not isinstance(ports, list) or len(ports) != len(spec["ports"]):
+        raise ValueError(f"{order}: expected {len(spec['ports'])} ports")
+    net = {"carbon": 50, "liner": 250, "rigid": 100, "resilient": 100}.get(order, 0)
+    for i, (port, expected) in enumerate(zip(ports, spec["ports"])):
+        delta = port.get("delta") if isinstance(port, dict) else None
+        if (type(delta) is not int or not -2000 <= delta <= 4000 or not delta
+                or ("+" if delta > 0 else "-") != expected[0] or port.get("grade") != expected[1:]):
+            raise ValueError(f"{order}: expected {expected} at port {i} with delta in -2000..4000")
+        net += delta
+    if net:
+        raise ValueError(f"{order}: unbalanced fluids ({net:+d} mB)")
+
+
+def check_gas_boundaries():
+    for spec in GAS.values():
+        path = RECIPES / (spec["id"] + ".json")
+        data = json.loads(path.read_bytes())
+        validate_gas(path, dict(data, rate=spec["max_rate"]))
+        for invalid in (dict(data, rate=spec["max_rate"] + 1), dict(data, energy=0),
+                        dict(data, ports=list(reversed(data["ports"])) if len(data["ports"]) > 1 else []),
+                        dict(data, ports=[dict(data["ports"][0], delta=0), *data["ports"][1:]])):
+            try:
+                validate_gas(path, invalid)
+            except ValueError:
+                continue
+            raise AssertionError(f"Accepted invalid gas recipe {invalid}")
+
+
 def default_rules():
     rules = [
         ({"exora:charging_dock", "FE", "exora:geological_scanner"}, {"survey"}),
@@ -119,17 +162,19 @@ def default_rules():
         path = RECIPES.parents[1] / namespace / "tags/item" / (name + ".json")
         for item in json.loads(path.read_bytes())["values"]:
             rules.append(({item}, {"#" + tag}))
-    builtins = len(rules)
+    rules.append(({"exora:item_port", "exora:furnace_controller"}, {RECOVERY}))
+    count = 0
     for path in sorted(RECIPES.rglob("*.json")):
+        count += 1
         recipe = json.loads(path.read_bytes())
         if recipe["type"] == "exora:gas_processing":
+            validate_gas(path, recipe)
             order = recipe["order"]
             station = {"separate": "separator", "dress": "gas_dresser", "blend": "blend_drum",
                        "tower":"fractionating_tower","road":"blend_drum","materials":"blend_drum","liner":"materials_processor",
                        "return": "residue_converter", "gas_order": "residue_converter",
                        "carbon": "residue_converter", "station_blend": "blend_drum",
                        "rigid": "materials_processor", "resilient": "materials_processor"}[order]
-            assert path.stem == order and 0 < recipe["rate"] <= (64 if order=="tower" else 48 if station=="residue_converter" else 32) and recipe["energy"] > 0
             ports = recipe["ports"]
             needs = {"exora:" + station, "FE", "exora:service_can"}
             if order == "station_blend":
@@ -150,7 +195,6 @@ def default_rules():
                 products.add("exora:conversion_liner")
             if order in ("rigid", "resilient"):
                 products.add("exora:polymer" if order == "rigid" else "exora:synthetic_rubber")
-            assert sum(p["delta"] for p in ports) == (-50 if order=="carbon" else -250 if order=="liner" else -100 if station == "materials_processor" else 0)
             rules.append((needs, products))
             continue
         if recipe["type"] == "exora:grease_milling":
@@ -174,15 +218,26 @@ def default_rules():
             continue
         # A service returns the supplied item. The optional guide cannot unlock a machine.
         if recipe.get("service") or recipe["result"]["id"] == "patchouli:guide_book":
+            count -= 1
             continue
         outputs = {recipe[key]["id"] for key in ("result", "secondary") if key in recipe}
-        rules.append((requirements(recipe), outputs))
+        inputs = requirements(recipe)
+        if recipe["type"] == "exora:steelmaking" and "secondary" in recipe:
+            slag = recipe["secondary"]["id"]
+            outputs.discard(slag)
+            rules.append((inputs | {RECOVERY}, {slag}))
+        rules.append((inputs, outputs))
 
-    return rules, len(rules) - builtins - 3  # three alternative heat rules
+    return rules, count
 
 
 def check():
     rules, count = default_rules()
+    check_gas_boundaries()
+    bypass = require(rules, {"exora:steel_ingot"}, {RECOVERY}, "steel without the second item port")
+    if "exora:furnace_slag" in bypass:
+        raise SystemExit("Slag reachable with the second item port disabled")
+    require(rules, {"exora:furnace_slag"}, label="fitted slag recovery")
     require(rules, {"exora:" + item for item in HAND_FED}, {"exora:" + item for item in OPTIONAL},
             "hand-fed route without handling or slag")
     targets = {"exora:" + item for item in HANDOFF}
