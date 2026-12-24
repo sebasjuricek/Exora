@@ -1,119 +1,140 @@
-# Development roadmap
+# Implementation roadmap and status
 
-Workshop manufacturing is playable on Minecraft Java 1.21.1 and NeoForge. The original hammer, blanks, press, crank, plates and shaft assembly are the first supported factory line. The refactor adds a press panel, physical feedback, a Patchouli guide and JEI recipe access.
+**01 · Master design and refinement** is under review in [PR #30](https://github.com/sebasjuricek/Exora/pull/30). The [audit](AUDIT.md) covers main at `1e3ce30`. Adoption of this documentation on main closes 01. **Next recommended milestone is M1, engineering foundation, covering 02a–02c.** No 2.0 gameplay is implemented by this design PR.
 
-| Work | Status | Acceptance |
-| --- | --- | --- |
-| Workshop hand forming | Implemented | Both blank recipes consume one hammer use and handle the final use. |
-| Mechanical pressing and handling | Implemented | Either metal works. The menu, crank, hoppers and redstone preserve job state and material ownership through interruptions. |
-| Reference and discovery | Implemented | Optional guidebook and JEI cover Workshop, Electrical A–F and Mechanized through B6 with recipes and illustrated setups. |
-| Electrical A · First Local Circuit | Implemented | Drive the Dynamo by hand, route FE and finish an iron or copper plate. Verify transfer accounting and saved job recovery. |
-| Electrical B · Repeat Production | Implemented | Run a coal-powered press, furnace, wire mill and electronics bench. Meter mixed-tier branches and verify sided ports, conservation and save recovery. |
-| Electrical C · Local utility and storage | Implemented | Charge and carry packs, run a load from saved energy, isolate and reset a branch, and use rechargeable field tools. |
-| Electrical D · Mechanical alternative and ore line | Implemented | Use a water-fed Boiler and Engine to drive the Dynamo, then feed a Crusher and recover both outputs. Check fluid accounting, blocked-output recovery, and a full burn on the dedicated GameTest server. |
-| Electrical E · Engineer equipment and servicing | Implemented | Manufacture all nine pieces, recharge them, work down their capacity and overhaul the original item. Exercise charged and depleted ratings, enchantments and shared dock access. |
-| Electrical F · Workshop utilities and Mechanized handoff | Implemented · playtesting pending | Buffer water between a Pump and Boiler, diagnose a branch with an Indicator, use Ash and Tailings in construction, and exercise the Workshop and Electrical panels. Validate the full survival route before tuning the foundry supply assumptions. |
-| III-A · Materials and Foundry | Implemented · balance playtesting pending | [Make steel, motion parts and assemblies](ages/03-mechanized.md#a--materials-and-foundry) and feed a sorted workshop. Verify interruption and recovery with the original Electrical supply. |
-| III-B1 · First oil | Implemented · wider playtesting pending | [Survey, lift one can, heat and power the yard](FIRST_OIL.md). Keep old terrain viable and test one-bank supply. |
-| III-B2 · Gathering lines | Implemented | [Run the mill and span a valley](GATHERING_LINES.md). Check the 128-node limit, free and powered transfer, isolation and live unload recovery. |
-| III-B3 · Gas House | Implemented | [Separate, dress, heat, generate and mold](GAS_HOUSE.md). Check both split outlets, the first seal bill, spent heat and saved work. |
-| III-B4 · Tower Yard | Implemented | [Build the tower and commission a feeder](TOWER_YARD.md). Verify three cuts, service, Motor Generator dispatch, branch isolation, shared budgets and Level II reserves. |
-| III-B5 · Conversion Works | Implemented | [Close the product routes](CONVERSION_WORKS.md). Run Return, Gas and Carbon, blend Station Oil and share a trunk under uneven demand. |
-| III-B6 · Power District | Implemented · survival playtesting pending | [Commission the hall](POWER_DISTRICT.md). Interrupt and restore independent feeders, call standby, meter the two-field yard and check the earlier IV supply route. |
-| Later equipment and destinations | Proposed | Prove one manufacturing or expedition loop per slice before expanding variants. |
+## How to use this roadmap
 
-## Later slices
+The user’s [milestone assignment](ASSIGNMENTS.md) defines the authorized outcome and related work. Row IDs keep evidence traceable across commits and sessions. **Needs** denotes a technical dependency, satisfied by verified existing work or an earlier change in the same milestone. A passing row allows work to continue. It needs no separate chat, approval or PR. Default to the order below. Independent work can overlap within the authorized scope.
 
-| Age | First prototype and acceptance |
+Adapt internal order, split or combine steps and add necessary supporting work when justified. Preserve the acceptance cases and update the dependency map and rationale. Seek direction for consequential departures from the vision or work beyond authorization. Apply [validation](../CONTRIBUTING.md) proportionately, including recovery, presentation and in-game help for each changed family. Numerical fixtures below test a specific case. The [architecture](ARCHITECTURE.md) separates invariants from tuning choices.
+
+## M1 · Engineering foundation
+
+Make offline and runtime recipe checks agree and prove one trustworthy machine interaction. Own the necessary fixtures, narrow adapters, fixes and documentation. Preserve installed recipe balance and saved work. Leave art rollout, general frameworks and player-facing overhauls for later.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 02a | 01 | [Recipe parity](AUDIT.md) for gas processing and slag, with negative fixtures | Default reachability and petroleum bills stay reproducible. The offline and Java checks accept valid controls and reject dress at 25 FE/t and rigid at 17. A furnace without the extra port still makes steel but cannot supply slag. Show one actionable failure trace. |
+| 02b | 02a | [Named machine view](ARCHITECTURE.md) for one Assembly Bench | Compare named and current readings for a wide job. Select by ID. Reject stale selection after reload. Preserve hopper use, queued work and restart. Keep client classes off the server. |
+| 02c | 02b | Server action guard, instance identity and supported-save boundary on that bench | Replace the block, issue competing commands from two viewers, replay and deny access. No extra operation. Reopen after restart. Document supported schemas, rejection and backup procedure. |
+
+**Milestone proof.** Build on Java 21, run the progression and petroleum scripts, focused recipe and bench regressions, a dedicated-server run and the client interaction and restart checks. Show the failed cases before and after, plus the save support decision.
+
+## M2 · Art and interface foundation
+
+Set an original industrial and scientific direction through representative comparisons. The census is independent of M1 and can overlap it when authorized. Use the named view for the interactive prototype.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 03a | 01 | [Asset census](ART_AND_UX.md) and material trials | Map every baseline family and runtime effect to a master or explicit gap. Reproduce current exports. Compare two finish studies on the same press and dock. Record a choice and why. |
+| 03b | 03a, 02b | Interface principles and prototype set | Compare press, dock, lathe, utility crossing and tower D fault in context. Match world and panel. Test long text, grayscale, optional rendering, effects off and specialized layouts. Record frame and loop costs and reasons for the chosen direction. |
+
+**Milestone proof.** Reproduce the masters and demonstrate legibility and measured cost. Document principles and justified exceptions before production rollout.
+
+## M3 · Workshop overhaul
+
+Keep the satisfying first press cycle while reducing repeated work. Bring the hand tools, components, sound and help along with the press.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 04a | 02c, 03b | [Workshop](PROGRESSION.md) forming, assisted crank and early asset family | Complete a fresh first plate and shaft. Compare 16 plates. Fewer repeated inputs, no work after release or unload, correct blocked and canceled jobs. |
+
+**Milestone proof.** Complete a clean survival start with and without optional help. Record action counts and a successful player-led recovery.
+
+## M4 · Electrical overhaul
+
+Make power, local distribution and assisted construction useful before steel. Use the existing furnace as a construction fixture so the setter can ship with its first practical use.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 04b | 04a | First FE, powered feed, wire, electronics and first storage | Start independently with crank or coal. Feed ingots without manual blanks. Charge and recover Level I equipment. Measure 16 plates and prove no material gain. |
+| 04c | 04b | [Local stock](FACTORY.md) reader and one filtered route | Pair two chests with no steel or rule editor. Then maintain eight plates while protecting four at source. Full destination, power loss, cut line and competing extraction preserve counts. |
+| 04d | 04b | Stationary utilities and instrumentation | Cover steam, water, crushing, byproducts, meters and protection. Prove cold restart, a full byproduct tray and corrected wiring. Close family art and guide gaps. |
+| 04e | 04b | Portable equipment, lighting, scanner and sample kit | Charge and service worn gear, test light recovery and take a manual mineral sample using only Electrical supplies. Check armor, tools, inventory art and guide entries. |
+| 05a | 04b | [Furnace plan](CONSTRUCTION.md) and manual diagnosis using the existing machine | Match all rotations and both slag choices against the old validator. Reject overlap and distinguish wrong facing from unloaded. Prove the manual path without a preview or tool. |
+| 05b | 05a | Free hologram, material bill and layer navigation | From a clean client without JEI or Patchouli, find and manually finish the furnace. A denied or unknown cell reveals no private data. Recount after a variant change. |
+| 05c | 05b, 04e | Level I setter and alignment mode | Place nine casings with nine items and the quoted charge. Interrupt, retry and deny the last step. Match the manual result with no duplicate debit. |
+
+**Milestone proof.** One player builds the first circuit, transfers stock, charges a tool and follows the free plan. Prove the same build by hand, with no mandatory guide mod or steel prerequisite for the tool.
+
+## M5 · Foundry and manufacturing overhaul
+
+Make steel, assembly and visible handling reliable both by hand and under automation.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 06a | 04c, 05c | [Foundry](PROGRESSION.md) heat, turning and searchable assembly | Hand-feed the two-heat lathe, bench, frame and actuator path without handling. Prove the next heat supplies controls. Test the extra port, searchable recipes and a pack reload. |
+| 06b | 06a | Local belts, gate, reserve crate, hold and bench receipt | A single staged actuator settles once through full output and restart. Unrelated work cannot satisfy its receipt. Preserve the hand-fed route and finish foundry art. |
+
+**Milestone proof.** Compare both routes on real stock. Reconcile the recipe and output through obstruction and restart before connecting a scheduler.
+
+## M6 · Factory networks and computing
+
+Make ordinary storage and crafting effortless, then earn the dispatch controls with one useful production order. Move the crafting grid earlier within the milestone if it helps the first usable desk.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 07a | 06b | [Desk](FACTORY.md), item bus, coupled storage and direct use | Connect one chest and FE. Search, sort, insert and withdraw at the desk and a second terminal without a ticket or item route. Count aliases once. Test protected units, split, reconnect, loop and conflicting owners. |
+| 07b | 07a | Transfer commitments, intake, outlet and tray | Two users request the last plate. One succeeds. Demonstrate a partial return, changed external count, canceled promise, filter, reserve, full tray and no refill loop on restart. |
+| 07c | 07b | Rack, digital folio and recovery | Round-trip exact charged and named stacks through the unified view. Compare capacity with crates. Test bounded data, overflow, recursion, ejection, duplicate custody, power loss and reload on a broken site. |
+| 07d | 07b | Terminal crafting and first automatic order | Craft from the grid without dispatch. Test missing ingredients, full inventory, tool wear, container returns and close. Make one supported grid recipe and one bench actuator on request. Reject stale recipes and unrelated manual results. |
+| 07e | 07c, 07d | Lathe receipts, multistep jobs, stock presets and project tickets | Deliver two actuators with one turn and two assemblies. Verify FE, surplus, interrupted delivery, changed recipe, cycle handling and repeat. Keep the desk responsive during a large quote. |
+| 07f | 07e, 04d | Metered fluid requests and site status | Move water through real pipes into a bounded tank. Reject wrong grades and preserve headroom on split. The item bus cannot transfer FE or fluids. Show one alert and a local hold. |
+
+**Milestone proof.** Observe a new player at a powered desk with a single chest. Repeat with mixed shelves and folios, a machine order and a dispatched kit. Demonstrate conservation under contention. Profile indexing, query response and queued work under load.
+
+## M7 · Robotics
+
+Apply the existing [robot specification](ROBOTICS.md). Keep local operation independent of a desk and verify the four pre-oil roles.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 08a | 07e, 05c | [Dock and courier](ROBOTICS.md), local route and charging | Run the same round trip standalone and on a ticket. Block the way home, remove a dock and recover one chassis and cargo. No forced chunk loads. |
+| 08b | 08a | Farm task | Two units contest one crop. Verify bounded loaded area, seed reserve, denied replant, full inventory and a return for charge. |
+| 08c | 08a, 04e | Paid regional prospector | Build with ordinary mining. Prove one paid yield through unload, save, recall, changed loot and missing berth. No repeat while dormant. |
+| 08d | 08a, 07e | Builder and plan-to-kit delivery | Order a variant, place part by hand, let the builder finish. Deny one cell and reload. Match manual material and actual FE ledgers. |
+| 08e | 08b, 08c, 08d, 07f | Pre-oil survival trial and robot review | Remove every oil input, including bearings and Level II. Build the desk, rack, all four roles and a staged furnace kit with Level I. Demonstrate recovery from low charge and decide whether an arm beats a clip. |
+
+**Milestone proof.** Run the pre-oil survival trial. Account for chassis, charge, inputs and output after interruption.
+
+## M8 · Petroleum and industrial power
+
+Refit the existing six projects around factory supply and plans. Preserve an affordable manual start.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 09a | 08e | [Field start and gathering](PROGRESSION.md), second plan family | Stage a kit with surplus and hand jobs visible. Reprice the pump fittings. Compare portable packs and local generation on a low site. Reach grease and bearings with charcoal and hand supply. Compare true travel and build time. |
+| 09b | 09a | Gas House, molding and automatic grade staging | Receive first polymer and rubber with no tower. Reserve heater gas. Block each outlet and recover without losing a batch. Prove the manual bypass. |
+| 09c | 09b | Tower, depot, industrial FE and Level II | Compare all plan rotations. Resolve D from the world and the panel. Produce the IV manifest on earlier power with no converter, car or fleet. |
+| 09d | 09c | Conversion, paired dispatch, turbine and standby | Run actual pipes from cold beside the scripted duty test. Compare independent and shared feeds. Force liquid backup, edited profiles and black start. Close remaining works assets. |
+
+**Milestone proof.** Demonstrate an actual cold start, correct shutdown and recovery, co-product handling, dispatch and the independent flight stock list.
+
+## M9 · Mechanized Age completion
+
+Integrate and balance the works before committing to vehicles. Keep the existing road and elective checkpoints visible. Confirm the vehicle and field slice against the scope register when this milestone approaches.
+
+| ID | Needs | Deliver | Accept when |
+| --- | --- | --- | --- |
+| 10a | 09d | Integration and performance | Run the full build and three server configurations. Exercise two players, server restart, topology churn, pack changes, supported saves and measured idle/active budgets. Publish reproducible conditions and failures. |
+| 10b | 10a | Balance, current art closure and readiness for roads | Compare fresh solo manual and automated routes and a shared yard. Count actions, waits, setup, recovery errors and time to first output. Review every implemented asset family, guides and licenses. Record readiness, blockers and the IV supply proof. |
+| 11a | 10b | Road Mobility foundation | Prove one civilian hull, driving, cargo, service and recovery through parking, depletion, blocked berth and reload. Reconcile identity and fuel. Record the remaining [fleet scope](SCOPE.md). |
+| 11b | 11a | Elective Field Systems boundary and Mechanized review | Check the agreed elective slice and server policy. Prove the civilian route with field systems disabled. Record unbuilt variants and known limits explicitly. Recheck the IV supply proof and outstanding player-facing work. |
+
+**Milestone proof.** Report readiness before roads, then repeat affected integration, art, accessibility and balance checks after vehicle and elective work. Separate remaining optional variants from unresolved civilian blockers.
+
+## M10 · Aerospace and subsequent ages
+
+**12 · Aerospace feasibility** starts from the independent IV supply proof in 10b. M9 precedes it in the preferred development sequence. A car or field system is never a survival prerequisite for flight. When authorized, verify outbound and return costs and sealed protection before world production. Scope later work from the retained [feature families](SCOPE.md) and [high-level route](PROGRESSION.md) as each age approaches. This horizon does not authorize all later ages together.
+
+## Open decisions and completion record
+
+| Decide by | Evidence required |
 | --- | --- |
-| III-B · Petroleum and Industrial Power | Playtest the [six builds](ages/03-mechanized.md#six-builds-in-survival) through [Power District](POWER_DISTRICT.md) before tuning the full phase. [Delivery plan](#mechanized-b-delivery-plan) |
-| III-C · Road Mobility | Drive, park, store, refuel or recharge, and recover one road hull. Follow with the Facet and Relay after server and range tests. Expand the collection only after the reusable chassis is good. |
-| III-D · Factory Networks and Robotics | Ship a powered terminal and real storage modules first, then import, export, an arm and one processing request. Prove one paid expedition and a loaded farm task before adding repeated requests and higher throughput. |
-| III-E · Field Systems (elective) | Validate a driven tracked hull, one authorized payload and cleanup. Then expand optional roles. Complete civilian III and IV supply with effects disabled. |
-| IV · Aerospace | Make a light frame and local survey aircraft, then reuse the refinery at a Fuel Finisher and make the Moon trip with separate power, propellant, air and return supplies. Add helicopters, jets, larger civil craft and drones after local flight and recovery. |
-| V · Atomic | Make Field Ceramic with an existing grid. Fit the Shield frame and return Cinder Ferrite. Prototype a modular reactor as an equipment choice and exercise a safe stop. |
-| VI · Fusion | Make precision stock on an existing grid and run a productive batch on Fusion power. Refit an existing rocket for deep range. |
-| VII · Orbital and Planetary | Verify a supplied lunar habitat and local glass line. Equip and run Nacre and Prism expeditions with distinct environment requirements. Validate one resupply route before a larger station. |
-| VIII · Cosmic Engineering | Demonstrate a two-site utility corridor with safe travel, delivered power, authorized remote work and distinct freight. Verify recovery after either site unloads. |
+| 02c | Which schemas can safely load and which protection policies can authorize automation? Test deny by default for unknown protected actions. |
+| 03b / 04b | Which finishes, pixel density, audio mix and crank pacing stay readable and save effort at actual GUI scales? Compare controlled captures and action counts. |
+| 07c / 07e | Can custody and acknowledgments survive mismatched record saves? What folio capacity and planner limits fit measured latency? Treat third-party counts as estimates until stock is staged. |
+| 08e / 09d | Are mining yield, travel range, energy overhead, crude rates and co-product sinks enjoyable and stable? Use real throughput and stopped-time evidence. |
+| 10b | What world sizes, clients, saves and packs can be supported? Publish limits and remaining regressions before roads. |
 
-### Recommended Age III implementation order
-
-Keep the [pre-B engineering evidence](PRE_PHASE_B_REVIEW.md) as a historical baseline. The [expanded design](ages/03-mechanized.md#b--petroleum-and-industrial-power) supersedes its plant and balance targets. The [pre-A review](PRE_AGE_III_REVIEW.md) records the earlier assumptions. Recheck each proposal against actual recipes as it arrives.
-
-1. Retain the Electrical fixture and [Phase A validation](#mechanized-phase-a-validation). Time a survival run to the first frame, actuator and sorter before locking balance.
-2. Follow the [B slices](#mechanized-b-delivery-plan) on old and new saves. Keep a loaded local bootstrap demonstrable throughout.
-3. After A and B, develop C and D in parallel: one road hull plus recovery, and one Network Controller plus real drive storage. Finish one physical transfer and one network-requested machine batch before scaling patterns.
-4. Add the powered dock and its saved expedition transaction, then farming and further cars. Tune endurance, wait time, facility size and practical yield in a fresh survival run.
-5. Add elective field systems, construction or renewable variants when the core is robust. Keep an early route to IV open through steel, petroleum, light stock and an attainable launch plant.
-
-## Mechanized B delivery plan
-
-**[B1](FIRST_OIL.md) covers slices 1–3 and the first three dry Line Pipes.** See [test results](FIRST_OIL.md#verification) for scope. **[B2](GATHERING_LINES.md#verification) completes slice 4.** **[B3](GAS_HOUSE.md#verification) completes slice 5.** **[B4](TOWER_YARD.md#verification) completes slices 6 and 7.** **[B5](CONVERSION_WORKS.md#verification) completes slice 8.** **[B6](POWER_DISTRICT.md#verification) completes slice 9.** Next is slice 10, including full survival playtesting and tuning. [Six player projects](ages/03-mechanized.md#six-builds-in-survival) are different from the engineering sequence below. Give each slice its own playable endpoint, guide entry, diagnostic panel where needed, supported recipe viewers, recovery tests, save notes and art review. Avoid landing an unused general framework. Treat every numeric target as provisional.
-
-| Slice | Depends on | Deliverable and exit check |
-| --- | --- | --- |
-| 1 · Survey an old world | Retained A and Electrical F fixtures | Pin paired coordinates, place a stake and obtain four Bauxite by hand. Repeat with no new terrain. Reject a duplicate sample. Check independent pocket keys and fallback behavior before freezing placement. |
-| 2 · Fill one can | 1 | First Works Sections and Pumpjack, local storage and direct controlled transfer. Enforce grade even across two claimants. From an empty buffer measure 1,000 mB in 500/250/167 paid ticks at the three grades. Reload, move the machine and try an obsolete claim. |
-| 3 · First heater and engine | 2 | Prove a raw still with one charcoal, the two exact products, Field Engine credit and recovery. Isolated low-site pump and run spend 13,760 FE with no other supply. Block each outlet. Finish the saved job once after repair. |
-| [4 · Span a valley](GATHERING_LINES.md) · implemented | 3 | Grease, bearing, packing and asphalt jobs. Add rated pipe, break tanks, Transfer Station and valves. Demonstrate 128 versus 129 nodes, two spans and one real loaded-edge pause. Compare an unpowered break tank to a paid pull. |
-| 5 · Capture gas | 4 | Separate, dress, heat the same still from gas, supply the Gas Engine and mold both materials. Verify the [first-seals balance](systems/fuel.md#four-useful-settings-for-the-same-yard), wrong grade, no vent, one gas debit per use. |
-| 6 · Build the tower | 5 | Validate the fixed tower from every facing, each tray, downpipes and upper-port reach. Make a depot fill and a material run. Recover an isolated order. Test Motor Generator on earlier wiring and stop at the selected floor. |
-| 7 · Distribute the load | 5 for molded stock, 6 for test load | Meter 192 on a full trunk and 128 behind the old meter. Store and restore a Level II reserve, charge a pack and serve a Level I device within its own limit. Include larger buffers, headers and service indications. |
-| 8 · Close the product routes | 6–7 | Make liners, Bulk Head and Compression Block. Run all converter modes. Verify two-blend export and full Station Diesel service alongside a Gas Engine. No roads or item sinks needed on base load. Check matched dispatch under uneven demand. |
-| 9 · Commission a district | 8 | Build turbine hall, test one output and both, independently trip a feeder and recover on earlier supply. Prove the [metered exercise](systems/energy.md#petroleum-power-budgets), then a second field and an unscheduled working yard. Show an independent IV supply manifest. |
-| 10 · Finish and tune | First examples with 2, 4 and 6, final pass after 9 | Complete optional site kits, labels, panels, acoustic mix and integration coverage. Compare solo and shared survival, record full timings and decide which variants justify shipping. |
-
-### Test obligations
-
-- **Reachability.** Expand the current recipe audit when real data exists. Separate FE, heat, machine kinds, fluids, one-time fittings, catalysts, quantities, containers and recoverable outputs. Exercise the bootstrap from A without any B product, then every stage from earlier stock. Remove the heater's charcoal path, require a seal on the mill or an insert on the converter, and require Level II for the first pump in negative fixtures. Each must report a broken path. Keep the manual route through Bauxite, polymer, rubber, Feedstock and Motor Fuel with C/D/E, renewables and every elective building disabled. Keep all older survival fixtures green.
-- **Generation and geography.** Compare at least 16 ordinary seeds, negative coordinates around cell edges, water, tall terrain, superflat, a retained explored region, constrained borders, protected plots and a pack with a changed grade. Log horizontal and actual route lengths, server simulation settings, overlap, first legal platform and alternative. No chunk creation on scan. Target a first legal ordinary candidate inside the scan radius when terrain and access permit, and two practical heads served from a central yard with under 256 placed pipe total on most open paired sites. Record failures, including where the player preferred bringing a can.
-- **Conservation.** Ledger items, exact components, mB, heat, FE, credit and escrow at every boundary. Require zero unexplained difference. Simulate repeatedly, overfill by one, move partial cans and prime without spare heat. Start with 3,850 Field Oil in B and verify the 200 mB tower shortfall. Interrupt before reservation, after the first payment, one FE before settlement, on completion and on export. Hold, break each part, dismantle twice, unload one edge, rotate, restart a real server, reload recipes with changed yields and remove a medium. Exercise unknown schemas and quarantined data. Verify one refund or one completed result, never both.
-- **Contested access.** On dedicated multiplayer, two claimants alternate at one well and use separate wells. Disconnect the first, invalidate its menu and replace its controller. Race can, hopper, belt and port access against each other and a final payment. Replay stale selections, revoke permission, test an out-of-reach player and overlapping footprints across a claim. Exercise a foreign receiver accepting less than simulation and a reentrant callback. Refusals cannot spend stock, paid work or a second allowance.
-- **Rates and outages.** Profile 100 primed periods per grade at a feasible cadence, recording any bank drift and actual residuals. Test matched governor ratios, tiny loads, full stores, 0 demand, load-side buffering, isolated restart and both terminals joined. Cut one fuel line and restore after the other fills. Test 256/257 conductors, mixed pipe rates, crossing isolation, valve edits, route churn, rejoining saved stock and an unpowered transfer. Verify no flow through a missing midpoint and no free catch-up.
-- **Scale.** Record hardware, JVM, seed, distances, mod set and active controllers. Warm up first. Compare idle, saturated and churn windows of at least 6,000 ticks with 1/16/64 active controllers, several full-size plans and 16/128-node spans. Capture median and p95/p99 tick time, path rebuilds, allocation, queue latency, bytes per viewer and client frame time with static versus animated views. Investigate a p95 delta above 2 ms/tick for the ordinary two-well yard or sustained inability to meet 20 TPS. These are review thresholds, not measurements. Hold a two-player dedicated soak through repeated unloads for at least one hour. Ensure stale roots, claims, sounds and tracking subscriptions do not accumulate.
-- **Release.** Java 21 build and dedicated GameTests, then all supported JEI/Patchouli/GeckoLib presence combinations, same-build client/server, resource reload and a packaged client. Test recipe links, full guide discovery and a no-addons survival setup. [Art checks](ASSETS.md#petroleum-asset-plan) include reduced motion and all blocked states. Publish actual results separately from the [historical preparation](PRE_PHASE_B_REVIEW.md#verification-and-remaining-work).
-
-### Review questions and survival evidence
-
-1. **Pair every primary?** Compare the proposed paired field with a single candidate and with pairs only on guaranteed cells. Decide from solo simulation overlap, cost of a second run and whether players still search for better sites. Never reroll discovered fields.
-2. **How many stations earn their space?** Have an unfamiliar player follow the first three builds, then diagnose a deliberately blocked takeoff without external help. If the dresser or transfer step adds only inventory shuffling, trial adjacent direct coupling before combining machines. Compare the two liquid engines by actual depot competition and the number of forced stops.
-3. **Is late power worth distributing?** Log generation versus export, fraction spent on auxiliary work, tank stalls, abandoned grades, unattended runtime and real charging demand. Compare a matched governor against separately switched engines. Tune around the five-station shop, a second simultaneous factory and IV staging. Keep benchmarks separate from player requirements.
-4. **What can other players recover?** Choose a maintainer/team policy and sealed-block behavior under protected destruction and unexpected server termination. Require explicit conflict diagnostics before enabling shared long-lived automation. Follow [save boundaries](SAVE_COMPATIBILITY.md#proposed-petroleum-saves).
-5. **Is the project substantial without chores?** Time at least a sparsely stocked solo player, an experienced stocked builder and a cooperative pair. Log elapsed and person-hours at first can, self-supply, first seal, tower, second well and turbine. Split construction, design, discovery, raw gathering, repeated crafting, idle delay and repair. Compare with an actual A route. Investigate repeated blank handling or unproductive waits exceeding a quarter of active time, or recurring intervention on a stable loaded line. Test higher fitting yields or optional powered blank forming before increasing costs. Do not stretch a good shorter route to hit the target.
-
-## Evidence for a release
-
-Phase A validation passed on Java 21 and NeoForge 21.1.268. The Gradle build passed, and seven Phase A GameTests passed in each dedicated-server run, with and without optional integrations. They cover survival crafting, FE accounting and limits, disconnect and block-entity reload, hopper and redstone behavior, recovery on dismantling, and two simulated players sharing the crank and press. A Minecraft client with JEI and Patchouli displayed both machine panels, produced a copper plate, opened both pressing recipes from the progress bar, and displayed the guide's recipes and circuit diagram.
-
-Phase B passed 21 dedicated-server GameTests with and without JEI and Patchouli on Java 21 and NeoForge 21.1.268. Tests cover Workshop and Phase A regressions, a complete component chain from Workshop stock, lossless FE accounting, mixed tiers and branch reconnection, simulated transfers, hopper input and output, paused burns, backpressure and save-data recovery. A development client exercised working machines, the meter, the press and electronics JEI categories, and the Patchouli crafting pages and circuit diagram.
-
-Phase C passed 28 required dedicated-server GameTests with and without JEI and Patchouli on Java 21 and NeoForge 21.1.268. Seven new tests cover empty-cell recipes, a manufactured pack powering a remote press, simulated FE, shared budgets and reserve behavior, player handoff, dock hoppers, split and reload conservation, delayed fuse trip and reset, and temporary light expiry. The development client reopened the Phase B fixture world and displayed the live bank, dock and fuse panels, the JEI cell recipe and the Patchouli wiring diagram.
-
-Phase D passed 36 required dedicated-server GameTests with and without JEI and Patchouli on Java 21 and NeoForge 21.1.268. Eight new tests cover a full boiler burn with a working ore line, pump accounting and restart, fluid and FE simulation, saved fractional steam work, relief and backpressure, shared pipe limits and reconnection, both Crusher output trays and hopper extraction, and larger storage ratings. The development client opened a test world and loaded the Exora models, JEI recipe registration and Patchouli resources. Hands-on checks of the new panels, recipe displays and guidebook pages remain open.
-
-Phase E passed all 45 required dedicated-server GameTests both with and without JEI and Patchouli. The nine new tests cover all crafting patterns and enchantment eligibility, both vanilla equipment profiles, exact FE and wear accounting, cancelled actions, per-piece armor, Mending, anvil and grindstone handling, counted press reservations, service interruption and worn-capacity dock export. A client opened a copy of an earlier Electrical save and rendered equipped armor, held tools, the dock, the service panel, JEI’s linked service inputs and outputs, and the Patchouli recipe and overhaul pages.
-
-Two separate clients connected to a loopback integrated server. One put a named pickaxe with 987 FE and 233 wear into the dock. The other took it through the shared menu. Both the receiving client and server saw the correct state, and the server saw one copy. In the single-client visual fixture, seven samples of the integrated server’s rolling average ranged from 5.5 to 16.4 ms/tick.
-
-Phase F passed all 53 required dedicated-server GameTests with and without JEI and Patchouli. The eight added tests exercise Tank ports and reload, a Pump–Tank–Boiler circuit across a split, all three Indicator modes, construction recipes, exact Pump diagnostics, multi-source external FE transfer, and a two-Engine Boiler burn that delivers 51,200 FE without venting. The existing tests also cover legacy Workshop press data, production reservations, shared menus, storage, charging and servicing.
-
-A development client loaded a copy of the Phase D fixture and rendered the Phase F blocks, the 5,500 mB tank readout, the JEI item list and the new Patchouli tank recipe and installation diagram. [Workshop fixture](images/electrical-phase-f-workshop.png) · [Tank panel](images/electrical-phase-f-tank-panel.png)
-
-### Mechanized Phase A validation
-
-On Java 21, NeoForge 21.1.268 and Minecraft 1.21.1 the clean build and 66 dedicated-server GameTests passed. Tested without optional mods, GeckoLib alone, GeckoLib with JEI, GeckoLib with Patchouli and all three together. The 12 new tests cover every crafting pattern and machine order, rotated chambers, unloaded edges, shared walls, slag backpressure, reformation, exact FE cost, save and recovery, conflicting menu actions, transport, filtering, Keep One and controller holds. One Coal Generator burn delivered two steel batches through a Power Meter. [Machine tests](../src/gameTest/java/exora/industry/FoundryTest.java) · [Crafting tests](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [Handling tests](../src/gameTest/java/exora/logistics/HandlingTest.java)
-
-The [reachability check](../tools/check_progression.py) found 89 recipes and 37 prerequisites. It separately solves the bootstrap without slag or handling. Disposable edits requiring steel for a controller, rods for a lathe, or a frame or slag for a bench all failed. Both art export checks passed. The release archive contains neither test drivers nor shaded integrations.
-
-Development clients opened copies of an Electrical Phase E world. Observed the three machine panels and JEI categories, the Patchouli furnace and sorting diagrams, resource reload and both rendering paths. Two clients on a loopback integrated server both attempted to shift-click one frame. Both saw the tray empty and the server counted one frame across both players. A restart with a test pack changing steel from four ingots at 4,800 FE to three at 2,400 FE finished the saved order at the original terms, then the next order at the new terms. Two old preview functions in the copied world referenced the optional Patchouli book and failed to parse without it. Neither is shipped. The [existing Patchouli shortcut warning](DEPENDENCIES.md) remains.
-
-A short client check placed 0, 1, 16 and 64 working Power Lathes in view, in that order, with GeckoLib and direct FE supply. Four late samples per stage showed 59–60 FPS at a 60 FPS cap. The integrated server's rolling average ranged from 2.17–2.55, 1.69–1.93, 1.56–1.59 and 1.53–1.57 ms/tick respectively. Warm-up and the frame cap limit comparisons. This check excludes grid distribution and sustained dedicated-server load.
-
-**Next checks.** Time a fresh survival route, compare service and replacement costs, exercise sustained two-client dedicated play with repeated chunk turnover and confirm a retained Electrical Phase F world. Verify book shortcuts in a packaged client. Phase B remains a separate proposal.
-
-### Release checklist
-
-- Reproduce the production loop from a fresh save and an earlier supported save. Record fixtures and remaining playtests.
-- Verify interruptions, persistent reservations, authorized actions and output commitment with GameTests. Exercise the normal client interactions and a shared dedicated-server fixture when those paths change.
-- Check data-pack definitions, actual in-game recipe visibility and the resources loaded by optional integrations. Profile loaded machines and bound active work before expanding networks.
-- Keep the [save compatibility notes](SAVE_COMPATIBILITY.md), [content catalog](CONTENT_CATALOG.md) and [changelog](../CHANGELOG.md) current.
+For each milestone, record its status, covered IDs, revision or PR, evidence and open cases here. Distinguish verified, blocked and deferred work. Update the next pointer when the milestone is complete. Keep player impact in the [changelog](../CHANGELOG.md) and detailed logs with the relevant review.
