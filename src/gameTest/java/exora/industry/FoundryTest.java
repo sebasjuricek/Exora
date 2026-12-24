@@ -201,8 +201,11 @@ public final class FoundryTest {
             rig.take(rig.pos, 0, STEEL_FRAME.get(), 1);
             var other = rig.operator();
             var peer = rig.machine().createMenu(2, other.getInventory(), other);
+            other.containerMenu = peer;
+            var stale = ((AssemblyMenu) peer).selection();
             rig.next();
-            helper.assertFalse(peer.clickMenuButton(other, 3), "Stale selection advanced a second recipe");
+            helper.assertFalse(((AssemblyMenu) peer).apply(other, stale.choose(
+                    FoundryRecipe.choices(rig.level.getRecipeManager(), FoundryKind.BENCH).get(2).id())), "Stale selection advanced a second recipe");
             rig.put(rig.pos, 0, STEEL_ROD.get(), 1);
             rig.put(rig.pos, 1, WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.get(), 1);
             rig.put(rig.pos, 2, WorkshopMaterials.IRON_PRESSED_PLATE.get(), 1);
@@ -211,7 +214,10 @@ public final class FoundryTest {
         }).thenExecuteAfter(86, () -> {
             var other = rig.operator();
             var peer = rig.machine().createMenu(2, other.getInventory(), other);
-            helper.assertTrue(rig.menu().quickMoveStack(rig.player, 4).is(LINEAR_ACTUATOR.get())
+            other.containerMenu = peer;
+            var first = rig.menu();
+            rig.player.containerMenu = first;
+            helper.assertTrue(first.quickMoveStack(rig.player, 4).is(LINEAR_ACTUATOR.get())
                     && peer.quickMoveStack(other, 4).isEmpty(), "Duplicate collection or missing actuator");
             rig.next();
             rig.put(rig.pos, 0, ElectricalMaterials.BASIC_CIRCUIT.get(), 1);
@@ -234,7 +240,10 @@ public final class FoundryTest {
         for (int i = 0; i < choices.size(); i++) {
             int index = selector.value(5);
             if (choices.get(index).value().result().is(DRIVETRAIN_ASSEMBLY.get())) break;
-            helper.assertTrue(selector.clickMenuButton(rig.player, (index + 1) * 2), "Reverse selector");
+            rig.player.containerMenu = selector;
+            var assembly = (AssemblyMenu) selector;
+            helper.assertTrue(assembly.apply(rig.player, assembly.selection().choose(
+                    choices.get(Math.floorMod(index - 1, choices.size())).id())), "Reverse selector");
         }
         rig.put(rig.pos, 0, DRIVEN_AXLE.get(), 1);
         rig.put(rig.pos, 1, ElectricalMaterials.ELECTRIC_MOTOR.get(), 1);
@@ -304,7 +313,12 @@ public final class FoundryTest {
         MachineMenu menu() { return machine().createMenu(1, player.getInventory(), player); }
         void next() {
             var menu = menu();
-            helper.assertTrue(menu.clickMenuButton(player, 2 * (menu.value(5) + 1) + 1), "Selection rejected");
+            if (menu instanceof AssemblyMenu assembly) {
+                player.containerMenu = assembly;
+                var choices = FoundryRecipe.choices(level.getRecipeManager(), FoundryKind.BENCH);
+                helper.assertTrue(assembly.apply(player, assembly.selection().choose(
+                        choices.get(menu.value(5) + 1).id())), "Assembly selection rejected");
+            } else helper.assertTrue(menu.clickMenuButton(player, 2 * (menu.value(5) + 1) + 1), "Selection rejected");
         }
         void put(BlockPos spot, int slot, ItemLike item, int n) {
             var port = port(spot, UP);

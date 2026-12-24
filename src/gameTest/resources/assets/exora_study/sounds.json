@@ -1,0 +1,5 @@
+{
+  "stroke": {"subtitle": "subtitles.exora_study.stroke", "sounds": ["exora:foundation/stroke"]},
+  "detent": {"subtitle": "subtitles.exora_study.detent", "sounds": ["exora:foundation/detent"]},
+  "spindle": {"subtitle": "subtitles.exora_study.spindle", "sounds": ["exora:foundation/spindle"]}
+}

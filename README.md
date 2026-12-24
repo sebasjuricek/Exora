@@ -6,7 +6,7 @@ Exora is an original industrial technology expansion for Minecraft Java Edition 
 
 ## Playing the current build
 
-These guides use the original phase names through B6. The guide describes the target. This documentation update leaves gameplay unchanged.
+These guides use the original phase names through B6. [Foundation results and captures](docs/FOUNDATIONS.md) cover the Assembly Bench changes and art studies. Back up the complete world and update clients and server together. The new bench reads existing saves and [suspends unsupported records](docs/ARCHITECTURE.md#supported-saves-and-recovery). The visual studies are development-only.
 
 **Workshop.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/baseline/ages/01-workshop.md) · [Workshop recipes](docs/baseline/catalog/01-workshop.md)
 

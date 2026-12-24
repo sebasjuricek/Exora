@@ -25,14 +25,18 @@ python -B tools/check_petroleum.py
 python -B art/test_meter/generate.py --check
 ~~~
 
-**Art and interaction.** Use the [standard](docs/ART_AND_UX.md) and reproduce affected masters. For the existing production checks use an isolated CPython 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. The final command checks rotor clearance without an editor. [Historical export instructions](docs/baseline/ASSETS.md) and [district rig](docs/baseline/POWER_DISTRICT.md) describe the optional studies.
+**Art and interaction.** Use the [standard](docs/ART_AND_UX.md) and reproduce affected masters. For the existing production checks use an isolated CPython 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. The district rig checks rotor clearance without an editor. [Historical export instructions](docs/baseline/ASSETS.md) and [district rig](docs/baseline/POWER_DISTRICT.md) describe the optional studies.
 
 ~~~sh
 python -B art/foundry/generate.py --check
 python -B art/petroleum/generate.py --check
 python -B art/petroleum/works_audio.py --check
 python -B art/petroleum/district_rig.py
+python -B tools/asset_census.py --check
+python -B art/foundation/generate.py --check
 ~~~
+
+[Foundation capture instructions](docs/FOUNDATIONS.md#reproduce) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
 
 Regenerate only intended outputs. Review in the editor and client when changing presentation. Include comparable captures or audio evidence, licensing and exact reproduction steps. Keep third-party notices and record new dependencies. [License](LICENSE)
 

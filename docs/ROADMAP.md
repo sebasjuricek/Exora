@@ -1,6 +1,6 @@
 # Implementation roadmap and status
 
-**01 · Master design and refinement** is under review in [PR #30](https://github.com/sebasjuricek/Exora/pull/30). The [audit](AUDIT.md) covers main at `1e3ce30`. Adoption of this documentation on main closes 01. **Next recommended milestone is M1, engineering foundation, covering 02a–02c.** No 2.0 gameplay is implemented by this design PR.
+**01** landed in [PR #30](https://github.com/sebasjuricek/Exora/pull/30) at `8b57c85`. **M1 and M2 are ready for review** on `codex/exora-2-engineering-art-foundations`. See [results, open checks and handoff](FOUNDATIONS.md). The [audit](AUDIT.md) retains its original baseline. **Next proposed milestone is M3, Workshop**, pending separate authorization.
 
 ## How to use this roadmap
 
@@ -9,6 +9,8 @@ The user’s [milestone assignment](ASSIGNMENTS.md) defines the authorized outco
 Adapt internal order, split or combine steps and add necessary supporting work when justified. Preserve the acceptance cases and update the dependency map and rationale. Seek direction for consequential departures from the vision or work beyond authorization. Apply [validation](../CONTRIBUTING.md) proportionately, including recovery, presentation and in-game help for each changed family. Numerical fixtures below test a specific case. The [architecture](ARCHITECTURE.md) separates invariants from tuning choices.
 
 ## M1 · Engineering foundation
+
+**02a–02c implemented.** [Parity, identity, interruption and restart evidence](FOUNDATIONS.md#engineering-evidence) · [save support and recovery](ARCHITECTURE.md#supported-saves-and-recovery).
 
 Make offline and runtime recipe checks agree and prove one trustworthy machine interaction. Own the necessary fixtures, narrow adapters, fixes and documentation. Preserve installed recipe balance and saved work. Leave art rollout, general frameworks and player-facing overhauls for later.
 
@@ -21,6 +23,8 @@ Make offline and runtime recipe checks agree and prove one trustworthy machine i
 **Milestone proof.** Build on Java 21, run the progression and petroleum scripts, focused recipe and bench regressions, a dedicated-server run and the client interaction and restart checks. Show the failed cases before and after, plus the save support decision.
 
 ## M2 · Art and interface foundation
+
+**03a–03b prototyped.** [Inventory and material trials](ASSET_CENSUS.md) · [in-game comparisons](FOUNDATIONS.md#art-and-interaction) · [measurements](FOUNDATIONS.md#cost). Production rollout remains open.
 
 Set an original industrial and scientific direction through representative comparisons. The census is independent of M1 and can overlap it when authorized. Use the named view for the interactive prototype.
 

@@ -2,15 +2,18 @@ package exora.industry;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -25,6 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class FoundryBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -61,8 +66,25 @@ public final class FoundryBlock extends HorizontalDirectionalBlock implements En
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isSpectator()) return InteractionResult.PASS;
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FoundryEntity machine) player.openMenu(machine);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FoundryEntity machine) {
+            if (machine.suspended()) player.displayClientMessage(Component.translatable("foundry.exora.suspended"), true);
+            else if (machine.accessible(player)) player.openMenu(machine);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        var drops = super.getDrops(state, params);
+        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof FoundryEntity machine
+                && machine.suspended()) {
+            for (var drop : drops) {
+                if (drop.is(asItem())) {
+                    machine.saveToItem(drop, params.getLevel().registryAccess());
+                    break;
+                }
+            }
+        }
+        return drops;
     }
 
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {

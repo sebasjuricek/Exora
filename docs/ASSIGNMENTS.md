@@ -4,7 +4,7 @@ Choose a [roadmap milestone](ROADMAP.md) and paste one prompt. A milestone may s
 
 ## First implementation prompt
 
-Use after PR #30 lands on main. If work must start earlier, name the intended base and review target explicitly.
+Historical M1 example. [PR #30](https://github.com/sebasjuricek/Exora/pull/30) has landed. Consult [milestone status](ROADMAP.md) before commissioning further work.
 
 ~~~text
 Implement Exora 2.0 milestone M1, Engineering foundation, in sebasjuricek/Exora from the latest main containing the 2.0 guide. Use a dedicated branch. Read AGENTS.md, CONTRIBUTING.md, docs/README.md, docs/ROADMAP.md, docs/AUDIT.md and docs/ARCHITECTURE.md. Complete 02a, 02b and 02c together.

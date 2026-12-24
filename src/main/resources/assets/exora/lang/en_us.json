@@ -465,6 +465,7 @@
   "survey.exora.charge": "%s / 4,000 FE · %s",
   "field.exora.moved": "Moved %s mB · can holds %s / 1,000 mB",
   "field.exora.port": "%s · %s · %s / %s mB · %s mB/t · last second %s mB",
+  "foundry.exora.suspended": "Assembly data suspended. Keep the bench in place and restore a supported backup.",
   "field.exora.quarantine": "Unknown field data · sealed for recovery",
   "field.exora.sealed": "Sealed stock · review and resume after placing",
   "field.exora.can": "Service one oil grade · 1,000 mB",
