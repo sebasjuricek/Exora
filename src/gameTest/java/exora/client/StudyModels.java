@@ -60,23 +60,29 @@ public final class StudyModels {
         var layer = gray ? VALUE : COLOR;
         float time = mc.level.getGameTime() % 40 + event.getPartialTick().getGameTimeDeltaPartialTick(false);
         float cycle = running && mc.options.screenEffectScale().get() > 0 ? time / 40 : phase;
+        if (FoundationStudy.FILM) cycle = FoundationStudy.filmCycle();
         int light = LevelRenderer.getLightColor(mc.level, new BlockPos(0, 100, 0));
         var m = new StudyModels(p, buffers.getBuffer(layer), light, cycle);
         p.pushPose();
         p.translate(-pos.x, 100 - pos.y, -pos.z);
         p.scale(1/32f, 1/32f, 1/32f);
-        p.mulPose(Axis.YP.rotationDegrees(facing * 90));
+        if (scene != Scene.PAIR) p.mulPose(Axis.YP.rotationDegrees(facing * 90));
         switch (scene) {
             case PAIR -> {
                 p.translate(-20, 0, 0);
+                p.pushPose();
+                p.mulPose(Axis.YP.rotationDegrees(facing * 90));
                 m.press();
+                p.popPose();
                 p.translate(40, 0, 0);
+                p.mulPose(Axis.YP.rotationDegrees(facing * 90));
                 m.dock();
             }
             case SHOP -> m.lathe();
             case SERVICES -> m.services();
             case TOWER -> m.tower();
             case ROW -> {
+                p.translate(0, 0, -22);
                 int width = (int) Math.sqrt(count);
                 for (int i = 0; i < count; i++) {
                     p.pushPose();
@@ -167,7 +173,7 @@ public final class StudyModels {
         box(enamel, 0, 28, 0, 23, 1.3f, 17);
         box(BLACK, 0, 29.2f, 0, 9, 1.4f, 10);
         box(STEEL, 0, 30.6f, 0, 6, 1, 7);
-        box(BADGE, 0, 23.3f, 9.6f, 5, 4.5f, .6f);
+        box(blocked ? WARN : BADGE, 0, 23.3f, 9.6f, 5, 4.5f, .6f);
         for (int s : new int[]{-1, 1}) {
             box(accent, s*7, 25, 9.6f, 8, .8f, .4f);
             box(STEEL, s*11, 24.6f, 9.8f, 1.2f, 1.5f, .4f);
@@ -196,7 +202,7 @@ public final class StudyModels {
 
     private void dock() {
         deck(28, 25);
-        box(BAR, 0, 2.3f, 12.6f, 12, 2.6f, .4f);
+        box(blocked ? STRIPE : BAR, 0, 2.3f, 12.6f, 12, 2.6f, .4f);
         box(enamel, 0, 6, -7, 26, 14, 10);
         box(VENT, 0, 8, -12, 15, 9, .5f);
         box(IRON, 0, 19.8f, -7, 27, 1, 10.6f);
@@ -228,7 +234,152 @@ public final class StudyModels {
         meter(0, 20.8f, -3, -18 + (float)Math.sin(turn*6.28)*9);
     }
 
-    private void lathe() {}
-    private void services() {}
-    private void tower() {}
+private void lathe() {
+        deck(31, 21);
+        box(VENT, -8, 2.3f, 10.7f, 8, 2.8f, .5f);
+        box(BADGE, 0, 2.2f, 10.7f, 4, 3.1f, .5f);
+        box(IRON, 9, 2.5f, 10.7f, 7, 2.2f, .5f);
+        box(enamel, 0, 6, -8, 30, 8, 2);
+        box(BONE, 0, 13.8f, -8, 30, .8f, 3);
+        box(INK, 0, 6.2f, 0, 30, 2, 13);
+        for (int s : new int[]{-1, 1}) box(CHROME, 0, 8, s*4, 30, 1.4f, 2.3f);
+        box(STEEL, 0, 7, 8, 28, 1, 1);
+        box(enamel, -11, 8, 0, 8, 13, 15);
+        box(IRON, -11, 20.6f, 0, 8.3f, 1.2f, 15.4f);
+        box(enamel, -11, 21.7f, 0, 6.5f, 1.4f, 13);
+        box(VENT, -15, 11, 0, .4f, 7, 10);
+        box(BLACK, -11, 10, 7.6f, 6, 9, .8f);
+        box(STRIPE, -11, 17, 8, 5, 1.2f, .3f);
+        box(RED, -12, 11, 8.4f, 1.7f, 1.7f, 1);
+        box(running ? LAMP : STEEL, -10, 11, 8.4f, 1.4f, 1.7f, 1);
+        box(BRASS, -11, 14, 8.6f, 2.3f, 2.3f, 1.6f);
+        // Chuck axis points along +X. Clamp three jaws on a brass blank.
+        p.pushPose();
+        p.translate(-6, 16, 0);
+        p.mulPose(Axis.YP.rotationDegrees(90));
+        p.mulPose(Axis.ZP.rotationDegrees(turn * 1440));
+        for (int i=0; i<3; i++) {
+            pivot(0, 0, 0, i*120);
+            box(IRON, 0, -4, 0, 5, 8, 3);
+            box(CHROME, 0, 1.5f, 2, 2, 2.8f, 2);
+            box(INK, 0, 3.2f, 3, 1, .7f, .25f);
+            p.popPose();
+        }
+        box(BRASS, 0, -1.4f, 8, 2.8f, 2.8f, 12);
+        p.popPose();
+        box(enamel, 11, 9.4f, 0, 6, 9.5f, 11);
+        box(IRON, 11, 9, 0, 7, 1.4f, 13);
+        box(CHROME, 9, 14.7f, 0, 8, 2.6f, 3);
+        box(BLACK, 12, 14, 0, 4, 4, 5);
+        box(STEEL, 14, 13, 0, 1, 6, 6);
+        box(RED, 14.9f, 17.6f, 0, 1, 2, 1.8f);
+        float travel = (float) (.5 - .5*Math.cos(turn*2*Math.PI));
+        p.pushPose();
+        p.translate(5 - travel*6, 0, 0);
+        box(IRON, 0, 9.3f, 3, 7, 2.5f, 12);
+        box(enamel, 0, 7.6f, 9, 7, 5.3f, 3);
+        box(STEEL, 0, 11.6f, 5, 5, 2.5f, 6);
+        box(BLACK, 0, 14, 5, 4, 3, 4);
+        box(CHROME, 0, 15, 3, 1, 1, 3.1f);
+        box(COPPER, 0, 17, 5, 2, 1, 2);
+        p.translate(0, 10.1, 11.6);
+        wheel(2.8f, 1, travel*240, STEEL);
+        p.popPose();
+        // Shielded task lamp and flexible neck.
+        box(IRON, -9, 20, -6, 1, 8, 1);
+        box(IRON, -5, 27, -6, 9, 1, 1);
+        box(enamel, 0, 25, -6, 6, 2.5f, 5);
+        box(running ? LAMP : BONE, 0, 24.5f, -6, 5, .6f, 4);
+    }
+
+    private void services() {
+        // Keyed square FE saddles pass over an octagonal liquid line. No central junction.
+        for (int s : new int[]{-1, 1}) {
+            box(BLACK, 0, 0, s*20, 16, 2, 6);
+            box(IRON, 0, 2, s*20, 11, 4, 4);
+        }
+        for (int n=0; n<4; n++) {
+            pivot(0, 9, 0, n*45);
+            box(BLUE, 0, -5, 0, 4.15f, 10, 60);
+            for (int z : new int[]{-24, -10, 10, 24}) {
+                box(IRON, 0, -6.5f, z, 5.35f, 13, 3);
+                box(COPPER, 0, -6.8f, z, 5.55f, 13.6f, 1);
+                box(CHROME, 0, 5, z+1.6f, 1, 1, .9f);
+                box(CHROME, 0, -6, z+1.6f, 1, 1, .9f);
+            }
+            p.popPose();
+        }
+        box(INK, 0, 6, 30, 6, 6, .4f);
+        box(FLOW, 0, 6.7f, 30.25f, 5, 4.6f, .3f);
+        box(BLACK, 0, 21, 0, 75, 5, 6);
+        box(COPPER, 0, 22.5f, 3, 75, 2, .4f);
+        for (int i=-4; i<=4; i++) {
+            box(IRON, i*8, 20.3f, 0, 2, 6.4f, 7);
+            box(BRASS, i*8, 22, 3.6f, 1.5f, 2.5f, .7f);
+        }
+        for (int s : new int[]{-1, 1}) {
+            box(BLACK, s*22, 0, 0, 11, 2, 12);
+            box(enamel, s*22, 2, 0, 6, 12, 7);
+            box(BLACK, s*22, 12, 0, 9, 3, 10);
+            box(IRON, s*22, 15, 0, 4, 6, 4);
+            for (int n=0; n<3; n++) box(BONE, s*22, 15.4f+n*1.8f, 0, 7, 1, 7);
+            box(enamel, s*22, 20, 0, 9, 8, 9);
+            box(BADGE, s*22, 21, 4.6f, 6, 6, .5f);
+            box(COPPER, s*22, 28, 0, 3, 1, 3);
+        }
+    }
+
+    private void tower() {
+        // Scaled rear elevation of the nine levels. D at ground level, B at 3, A at 6.
+        box(BLACK, 0, 0, 0, 50, 3, 30);
+        box(enamel, 0, 3, 0, 49, 16, 29);
+        box(IRON, 0, 18, 0, 50, 2, 30);
+        for (int s : new int[]{-1, 1}) {
+            box(VENT, s*15, 6, 14.6f, 12, 8, .6f);
+            box(IRON, s*22, 3, 14.6f, 2, 15, 1.5f);
+            box(BRASS, s*20, 20, 9, 1, 8, 1);
+        }
+        box(BRASS, 0, 27, 9, 41, 1, 1);
+        for (int i=0; i<4; i++) {
+            pivot(0, 0, 0, 0);
+            p.mulPose(Axis.YP.rotationDegrees(i*45));
+            box(BONE, 0, 20, 0, 8.25f, 59, 20);
+            for (int n=0; n<6; n++) {
+                box(n%3==1 ? enamel : STEEL, 0, 20+n*10, 0, 8.9f, 3, 21.6f);
+                box(BLACK, 0, 19.6f+n*10, 0, 8.9f, .65f, 21.7f);
+            }
+            box(IRON, 0, 78, 0, 8.7f, 3, 21);
+            box(BLACK, 0, 81, 0, 6.5f, 3, 16);
+            p.popPose();
+        }
+        box(COPPER, 0, 84, 0, 6, 4, 6);
+        box(IRON, 0, 88, 0, 8, 1.5f, 8);
+        for (int s : new int[]{-1, 1}) {
+            int y = s < 0 ? 33 : 63;
+            box(COPPER, s*14, y, -2, 14, 5, 5);
+            box(BLACK, s*13, y-1, -2, 2, 7, 7);
+            box(STEEL, s*20, y-1, -2, 2, 7, 7);
+            box(COPPER, s*19, 20, -2, 4, y-16, 5);
+            for (int n=23; n<y; n+=10) box(IRON, s*19, n, -2, 5, 2, 6);
+            box(enamel, 0, y+5, 10, 10, 7, 2);
+            box(BAR, 0, y+6, 11, 8, 5, .4f);
+        }
+        for (int s : new int[]{-1, 1}) box(BRASS, -9+s*2.5f, 20, 10, 1, 61, 1);
+        for (int n=22; n<=80; n+=4) box(STEEL, -9, n, 10, 6, .8f, 1);
+        box(INK, 0, 3, 15, 14, 14, 4);
+        box(BRASS, 0, 4, 17, 12, 12, 2);
+        box(PORT, 0, 5, 18, 10, 10, 1);
+        box(IRON, 12, 14, 16, 1, 11, 1);
+        if (blocked) {
+            box(AMBER, 12, 23, 16, 10, 9, 1);
+            box(WARN, 12, 23.5f, 16.6f, 9, 8, .6f);
+            box(STRIPE, 0, 16, 16, 15, 2, 3);
+        }
+        if (StudyPanel.tracing) {
+            for (int s : new int[]{-1, 1}) {
+                box(AMBER, s*7, 3, 18.6f, .7f, 14, .7f);
+                box(AMBER, 0, 10+s*7, 18.6f, 14.6f, .7f, .7f);
+            }
+        }
+    }
 }

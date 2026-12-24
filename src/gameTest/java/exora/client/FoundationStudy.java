@@ -36,12 +36,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
 public final class FoundationStudy {
     static final String MODE = System.getProperty("exora.foundation");
-    static final Path OUTPUT = Path.of("studies");
-    private static final String WORLD = "Exora-Study";
+    static final boolean FILM = "motion".equals(MODE);
+    static final Path OUTPUT = Path.of(FILM ? "motion" : "studies");
+    private static final String WORLD = FILM ? "Exora-Motion" : "Exora-Study";
     private static final BlockPos BENCH = new BlockPos(2, 100, 4);
     private static final ResourceLocation TARGET = ResourceLocation.parse("exora:mechanized_assembly/02_linear_actuator");
     private static boolean started, restart;
-    private static int tick, age;
+    private static int tick, age, frame = -1;
+    private static AssemblyMenu.Selection beforeReload;
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post e) throws IOException {
@@ -74,9 +76,21 @@ public final class FoundationStudy {
         }
         if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null || mc.getOverlay() != null) return;
         if (tick == 0 && mc.screen != null) return;
+        if (frame >= 0 && frame < 121 && frame != 60) return;
         tick++;
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
+        if (FILM && tick >= 115) {
+            if (tick == 115) {
+                StudyModels.running = true;
+                frame = 0;
+            } else if (tick == 116) {
+                StudyModels.scene = StudyModels.Scene.SHOP;
+                server.execute(() -> pose(server.getPlayerList().getPlayer(id), .66, 100, 1.31, 153, 38));
+            } else if (tick == 131) frame = 61;
+            else if (frame == 121) finish();
+            return;
+        }
         switch (tick) {
             case 1 -> server.execute(() -> prepare(server.getPlayerList().getPlayer(id)));
             case 34 -> server.execute(() -> {
@@ -87,7 +101,26 @@ public final class FoundationStudy {
             case 52 -> {
                 mc.options.hideGui = false;
                 var menu = (AssemblyMenu) mc.player.containerMenu;
-                if (!restart) PacketDistributor.sendToServer(menu.selection().choose(TARGET));
+                beforeReload = menu.selection();
+                server.execute(() -> server.reloadResources(server.getPackRepository().getSelectedIds()).join());
+            }
+            case 53 -> {
+                var menu = (AssemblyMenu) mc.player.containerMenu;
+                if (menu.selection().revision() == beforeReload.revision()) {
+                    if (age > 900) throw new AssertionError("No fresh server binding");
+                    tick--;
+                    return;
+                }
+                PacketDistributor.sendToServer(beforeReload.choose(TARGET));
+            }
+            case 59 -> {
+                var menu = (AssemblyMenu) mc.player.containerMenu;
+                if (!menu.selection().recipe().equals(beforeReload.recipe())) throw new AssertionError("Accepted stale action");
+                System.out.println("FOUNDATION reload confirmed, stale ID unchanged, revision " + menu.selection().revision());
+                if (!restart) {
+                    if (mc.screen instanceof StudyPanel.Bench panel) panel.selectNext();
+                    else PacketDistributor.sendToServer(menu.selection().choose(TARGET));
+                }
             }
             case 65 -> {
                 var menu = (AssemblyMenu) mc.player.containerMenu;
@@ -114,21 +147,149 @@ public final class FoundationStudy {
                 if (restart && !owner.equals(Files.readString(receipt))) throw new AssertionError("Owner changed");
                 Files.writeString(receipt, owner);
                 System.out.println("FOUNDATION " + (restart ? "RESTORED " : "NEW ") + view);
-                capture("bench");
+                if (mc.screen instanceof StudyPanel.Bench panel) {
+                    capture("flow");
+                    panel.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_P, 0, 0);
+                } else capture("bench");
             }
             case 92 -> {
+                if (mc.screen instanceof StudyPanel.Bench) capture("ports");
                 mc.player.closeContainer();
                 mc.options.hideGui = true;
                 StudyModels.scene = StudyModels.Scene.PAIR;
                 server.execute(() -> pose(server.getPlayerList().getPlayer(id), .84, 100, 1.88, 156, 27));
             }
+            case 101, 105, 109 -> StudyModels.facing++;
+            case 104, 108, 112 -> capture("pair-" + StudyModels.facing);
+            case 113 -> StudyModels.facing = 0;
             case 120 -> {
                 capture("enamel");
                 StudyModels.limestone = true;
             }
-            case 130 -> capture("limestone");
-            case 138 -> finish();
+            case 130 -> {
+                capture("limestone");
+                StudyModels.limestone = false;
+                if ("pair".equals(MODE)) { finish(); return; }
+                StudyModels.phase = .50f;
+                StudyCost.sound("stroke", -.625, 0, false);
+                StudyCost.sound("detent", .625, 0, false);
+            }
+            case 139 -> {
+                capture("stroke");
+                StudyModels.gray = true;
+                mc.options.screenEffectScale().set(0.0);
+                StudyModels.running = true;
+            }
+            case 147 -> {
+                capture("values");
+                StudyModels.gray = false;
+                mc.options.screenEffectScale().set(1.0);
+            }
+            case 168 -> {
+                StudyModels.running = false;
+                StudyModels.phase = .18f;
+                server.execute(() -> {
+                    var level = server.overworld();
+                    for (int x=-8; x<=8; x+=4) level.removeBlock(new BlockPos(x, 101, -4), false);
+                    level.setDayTime(18000);
+                });
+            }
+            case 190 -> {
+                capture("night");
+                StudyModels.blocked = true;
+            }
+            case 205 -> {
+                capture("night-stop");
+                StudyModels.blocked = false;
+                server.execute(() -> server.overworld().setBlockAndUpdate(new BlockPos(0, 100, -2),
+                        Blocks.TORCH.defaultBlockState()));
+            }
+            case 216 -> {
+                capture("torch");
+                StudyModels.blocked = true;
+            }
+            case 227 -> {
+                capture("torch-stop");
+                StudyModels.blocked = false;
+                server.execute(() -> {
+                    server.overworld().removeBlock(new BlockPos(0, 100, -2), false);
+                    server.overworld().setDayTime(5000);
+                    for (int x=-8; x<=8; x+=4) server.overworld().setBlockAndUpdate(
+                            new BlockPos(x, 101, -4), Blocks.LANTERN.defaultBlockState());
+                    pose(server.getPlayerList().getPlayer(id), .66, 100, 1.31, 153, 38);
+                });
+                StudyModels.scene = StudyModels.Scene.SHOP;
+                StudyModels.running = true;
+                StudyCost.sound("spindle", 0, 0, true);
+            }
+            case 264 -> capture("lathe");
+            case 270, 279, 288 -> StudyModels.facing++;
+            case 277, 286, 295 -> capture("side-" + StudyModels.facing);
+            case 296 -> {
+                StudyCost.quiet();
+                StudyModels.facing = 0;
+                StudyModels.running = false;
+                StudyModels.scene = StudyModels.Scene.SERVICES;
+                server.execute(() -> pose(server.getPlayerList().getPlayer(id), 1.15, 100.18, 2.05, 151, 29));
+            }
+            case 301, 304, 307, 310, 321, 324, 327, 330 ->
+                    StudyModels.facing = (StudyModels.facing + 1) % 4;
+            case 303, 306, 309, 323, 326, 329 -> capture(StudyModels.scene.name() + "-" + StudyModels.facing);
+            case 315 -> {
+                capture("crossing");
+                StudyModels.scene = StudyModels.Scene.TOWER;
+                StudyModels.blocked = true;
+                server.execute(() -> pose(server.getPlayerList().getPlayer(id), 1.74, 100.12, 3.62, 169, 7));
+            }
+            case 335 -> {
+                capture("tower");
+                mc.setScreen(new StudyPanel());
+            }
+            case 341 -> mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_D, 0, 0);
+            case 349 -> {
+                if (!StudyPanel.tracing) throw new AssertionError("D keyboard trace");
+                capture("outlet");
+                StudyPanel.expanded = true;
+                mc.setScreen(new StudyPanel());
+                StudyModels.gray = true;
+            }
+            case 360 -> {
+                capture("expanded");
+                mc.setScreen(null);
+                StudyModels.gray = false;
+                StudyModels.blocked = false;
+                StudyModels.scene = StudyModels.Scene.ROW;
+                StudyModels.count = 64;
+                server.execute(() -> {
+                    var level = server.overworld();
+                    for (int x=-8; x<=9; x++) for (int y=101; y>=100; y--)
+                        level.removeBlock(new BlockPos(x, y, -4), false);
+                    pose(server.getPlayerList().getPlayer(id), 0, 108.5, 9.8, 180, 45);
+                });
+            }
+            case 386 -> {
+                capture("sixty-four");
+                StudyCost.advance();
+            }
+            default -> {
+                if (StudyCost.done) {
+                    mc.options.screenEffectScale().set(1.0);
+                    StudyModels.scene = null;
+                    finish();
+                }
+            }
         }
+    }
+
+    @SubscribeEvent
+    public static void record(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) {
+        if (frame < 0 || frame == 60 || frame >= 121) return;
+        capture("frame-" + (frame > 60 ? frame - 1 : frame));
+        frame++;
+    }
+
+    static float filmCycle() {
+        return Math.max(0, frame > 60 ? frame - 61 : frame)/60f;
     }
 
     static void pose(ServerPlayer player, double x, double y, double z, float yaw, float pitch) {
