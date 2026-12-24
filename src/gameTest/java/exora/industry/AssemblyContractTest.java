@@ -5,6 +5,7 @@ import exora.materials.FoundryMaterials;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -12,9 +13,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -163,5 +165,35 @@ public final class AssemblyContractTest {
         restored.run(level, restored.getBlockState());
         h.assertTrue(restored.completedBatches() == 1 && menu.getSlot(4).hasItem(), "Failed recovery");
         h.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 60)
+    public static void vanillaHoppersAcrossInterruptedBatch(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlockAndUpdate(pos, FoundryKind.BENCH.block().defaultBlockState());
+        var bench = (FoundryEntity) level.getBlockEntity(pos);
+        var saved = bench.saveWithoutMetadata(level.registryAccess());
+        var job = new FoundryOrder(bench.assemblyView().recipe().orElseThrow(),
+                List.of(FoundryMaterials.STEEL_ROD.toStack(4), exora.materials.WorkshopMaterials.IRON_PRESSED_PLATE.toStack(2)),
+                FoundryMaterials.STEEL_FRAME.toStack(), ItemStack.EMPTY, 2880);
+        saved.put("Job", job.save(level.registryAccess(), job.energy()-7));
+        bench.loadWithComponents(saved, level.registryAccess());
+        level.setBlockAndUpdate(pos.above(), Blocks.HOPPER.defaultBlockState());
+        level.setBlockAndUpdate(pos.below(), Blocks.HOPPER.defaultBlockState());
+        var top = (HopperBlockEntity) level.getBlockEntity(pos.above());
+        var bottom = (HopperBlockEntity) level.getBlockEntity(pos.below());
+        top.setItem(0, FoundryMaterials.STEEL_ROD.toStack());
+        h.runAfterDelay(14, () -> {
+            h.assertTrue(top.isEmpty() && bottom.isEmpty(), "Hopper feed or early product");
+            bench.loadWithComponents(bench.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+            h.assertTrue(bench.energyPort(null).receiveEnergy(48, false) == 7, "Remainder changed");
+        });
+        h.runAfterDelay(35, () -> {
+            h.assertTrue(bottom.getItem(0).is(FoundryMaterials.STEEL_FRAME) && bottom.getItem(0).getCount() == 1
+                    && bench.itemPort(Direction.UP).getStackInSlot(0).is(FoundryMaterials.STEEL_ROD)
+                    && bench.completedBatches() == 1, "Hopper queue or product lost");
+            h.succeed();
+        });
     }
 }
