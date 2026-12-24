@@ -2,11 +2,11 @@
 
 Exora is an original industrial technology expansion for Minecraft Java Edition 1.21.1 and NeoForge. Build a workshop from vanilla stock, turn copper and iron into plates, and keep those parts for larger machines. Materials, tooling, and infrastructure determine what you can build. Eight technological ages organize the intended survival route.
 
-**[Exora 2.0 design and audit](docs/README.md)** · The redesign puts factory networks and robotics before petroleum, followed by roads and elective field systems. [Implementation roadmap](docs/ROADMAP.md) · [Codex assignments](docs/ASSIGNMENTS.md)
+**[Exora 2.0 design and audit](docs/README.md)** · The redesign puts factory networks and robotics before petroleum, followed by roads and elective field systems. [Feature scope](docs/SCOPE.md) · [Milestones](docs/ROADMAP.md) · [Codex prompts](docs/ASSIGNMENTS.md)
 
 ## Playing the current build
 
-These guides use the original phase names through B6. The redesign is a plan. No 2.0 gameplay ships with the audit.
+These guides use the original phase names through B6. The guide describes the target. This documentation update leaves gameplay unchanged.
 
 **Workshop.** Craft a Workshop Hammer and turn ingots into Metal Blanks. Craft the Mechanical Press and mount a Hand Crank on its copper face. Load a blank, turn the crank four times, and collect the plate from the output slot. Craft a Workshop Shaft Assembly from an iron plate, iron nugget and stick. [Workshop setup](docs/baseline/ages/01-workshop.md) · [Workshop recipes](docs/baseline/catalog/01-workshop.md)
 

@@ -1,12 +1,12 @@
 # Contributing to Exora
 
-Start at the [2.0 guide](docs/README.md) and select a bounded [roadmap row](docs/ROADMAP.md). Follow [AGENTS.md](AGENTS.md) and the [assignment card](docs/ASSIGNMENTS.md#standard-assignment-card). Keep historical operating notes in [the baseline library](docs/baseline/README.md) available for comparison. Put new requirements in their owning specification.
+Start at the [2.0 guide](docs/README.md) and identify the authorized [milestone and its checkpoints](docs/ROADMAP.md). Follow [AGENTS.md](AGENTS.md) and the [assignment card](docs/ASSIGNMENTS.md#standard-assignment-card). Keep historical operating notes in [the baseline library](docs/baseline/README.md) available for comparison. Put new requirements in their owning specification.
 
 ## Choose evidence for the change
 
 **Documentation only.** Check `git diff --check` against the base, local links, image paths and heading anchors. Check historical claims against their pinned source. Run inexpensive relevant validators when a document relies on their results. No Gradle or client run is needed for prose alone.
 
-**Implementation.** Use JDK 21 and `./gradlew build`. On Windows use `.\gradlew.bat`. A build compiles GameTests. Run affected behavior on the dedicated GameTest server as well. Add a regression fixture for the important failure case. Test a representative clean start, restart and data reload. Record which optional integrations and client/server versions were present.
+**Implementation.** Keep focused checks close to each change, fix regressions and repeat affected cases. Combine expensive checks at meaningful integration points and before delivery. Record evidence by step and across the milestone. Use JDK 21 and `./gradlew build`. On Windows use `.\gradlew.bat`. A build compiles GameTests. Run affected behavior on the dedicated GameTest server as well. Add a regression fixture for the important failure case. Test a representative clean start, restart and data reload. Record which optional integrations and client/server versions were present.
 
 ~~~sh
 ./gradlew runGameTestServer
@@ -38,4 +38,4 @@ Regenerate only intended outputs. Review in the editor and client when changing 
 
 ## Delivery
 
-Identify the base and head, player impact, acceptance evidence, exact checks and skipped checks, breaking changes, known risks and next available row. Link the changed specification and update the [changelog](CHANGELOG.md). A pending review is not an accepted prerequisite. Follow the requested delivery scope and leave review branches unmerged unless explicitly instructed otherwise.
+Identify the base and head, player impact, acceptance evidence, exact checks and skipped checks, breaking changes, known risks and next milestone. Link the changed specification and update the [changelog](CHANGELOG.md). Use verified results within the same milestone without a separate review per step. For another branch’s prerequisite, confirm its actual revision is present. Follow the requested delivery scope and leave review branches unmerged unless explicitly instructed otherwise.

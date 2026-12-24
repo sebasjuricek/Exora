@@ -1,44 +1,52 @@
-# Working with Codex
+# Commissioning a milestone with Codex
 
-Use one new conversation per [roadmap row](ROADMAP.md). Paste the prompt for 02a after this documentation lands on main. If it is still under review, use its head for **planning** or explicitly request a stacked branch. Never assume that another chat's workspace or test result exists.
+Choose a [roadmap milestone](ROADMAP.md) and paste one prompt. A milestone may span several related assignments, commits and test cycles in one conversation. The IDs are checkpoints for validation and handoff. Continue as long as the authorized outcome requires. If the user explicitly asks for one row or a review, honor that smaller scope.
 
 ## First implementation prompt
 
+Use after PR #30 lands on main. If work must start earlier, name the intended base and review target explicitly.
+
 ~~~text
-Work in sebasjuricek/Exora from the latest main containing the 2.0 design guide. Read AGENTS.md, docs/README.md, docs/ROADMAP.md row 02a, docs/AUDIT.md and CONTRIBUTING.md. Take only 02a on a dedicated branch. Compare tools/check_progression.py with the actual GasRecipe.Order validation and the furnace recovery rules. Add small positive and negative fixtures covering valid rates, dressing at 25 FE/t, molding at 17 FE/t, and steel with and without the extra slag port. Require a useful explanation for failures. Preserve default survival reachability, petroleum construction costs and installed recipe balance. Test the affected validation paths and record exact results, limitations and the next eligible ID. Do not redesign gameplay or start 02b. Commit, push and open an unmerged PR against main with the evidence. Stop there.
+Implement Exora 2.0 milestone M1, Engineering foundation, in sebasjuricek/Exora from the latest main containing the 2.0 guide. Use a dedicated branch. Read AGENTS.md, CONTRIBUTING.md, docs/README.md, docs/ROADMAP.md, docs/AUDIT.md and docs/ARCHITECTURE.md. Complete 02a, 02b and 02c together.
+
+Align offline recipe checks with actual Java decoding for gas process rates and optional slag recovery. Exercise valid boundaries and invalid packs. Preserve default progression and petroleum bills. Prove a named Assembly Bench view and recipe-ID selection against existing behavior, including wide values, stale reloads and hopper use. Guard server actions against replacement, denial, replay and competing viewers. Preserve queued stock through restart and document the save support boundary.
+
+Own necessary prerequisites, tests, fixes and documentation within M1. Adapt the internal order as justified and keep acceptance evidence by ID. Use coherent commits. Run the relevant Python checks, Java 21 build, targeted regressions, dedicated-server and client checks, and verify recovery. Report unavailable checks explicitly. Leave gameplay balance, art rollout, factory development and later milestones out of scope. Push the branch and open an unmerged PR against main with results, remaining risks and the next recommended milestone. Never merge.
 ~~~
 
-## Reusable prompt for any active row
+## Reusable implementation prompt
 
-Replace `07e` with one eligible ID. This example commissions multistep production.
+Replace M6 with the authorized milestone. The example covers the entire factory and computing milestone.
 
 ~~~text
-Take Exora 2.0 assignment 07e only in sebasjuricek/Exora. Start on current main and read AGENTS.md, docs/README.md, docs/ROADMAP.md and the owning specification. Verify the prerequisites in source and tests. Use docs/ASSIGNMENTS.md to state the assignment in eight fields, then implement it on a dedicated branch without waiting for routine approval. Exercise each acceptance case, one interruption and one recovery. Update the affected documentation, status and changelog. Report exact checks, evidence, uncertainties and the next eligible row. If a prerequisite is absent, identify the smallest missing dependency and stop before dependent edits. Commit, push and open an unmerged PR against main. Do not merge or continue into a second row.
+Complete Exora 2.0 milestone M6 in sebasjuricek/Exora. Use the latest main and a dedicated branch. Read AGENTS.md, CONTRIBUTING.md, docs/README.md, docs/SCOPE.md, docs/ROADMAP.md and the owning specifications. Resolve the milestone’s dependencies against actual source and tests. State the assignment card briefly, then proceed through all related steps. Implement necessary supporting work, make routine decisions, adjust the internal plan when justified, test, fix discovered issues and update the relevant documents and status.
+
+Keep each acceptance case traceable to its ID and make coherent commits. Validate the complete player workflow, failure and recovery, compatibility and performance where applicable. Follow the escalation rules in AGENTS.md. Report actual checks, open risks, deferred cases and the next milestone. Push the branch and open an unmerged PR against main. Do not merge.
 ~~~
 
-## Art prototype prompt
+## Resume existing work
 
 ~~~text
-Take Exora 2.0 assignment 03b only. Use sebasjuricek/Exora, current main, AGENTS.md and the 03a inventory. Confirm 02b and 03a are present. Follow docs/ART_AND_UX.md. Prove the press, dock, lathe, mixed utility crossing and blocked tower D panel in a small review scene. Compare the chosen finishes, motion off, optional rendering paths and interface readability in repeatable captures. Report any unavailable editor or runtime checks separately. Include editable masters, export commands, evidence and the decision that should govern rollout. Stop before mass replacement. Commit on a dedicated branch, push and open an unmerged PR against main.
+Continue the authorized Exora milestone on the existing branch and open PR identified in this request. Reconstruct progress from AGENTS.md, the roadmap, Git history, the PR, current files and test evidence. Preserve unrelated changes. Verify completed checkpoints as needed and finish the remaining in-scope prerequisites, implementation, fixes, tests and documentation. Update that same PR with a concise evidence summary. Do not merge or start another milestone.
 ~~~
 
 ## Independent review prompt
 
 ~~~text
-Review the current Exora assignment branch against its merge base, AGENTS.md and its single docs/ROADMAP.md row. Work read-only. Trace an ordinary survival path, a failed or interrupted operation and the recovery. Check the applicable recipe, permissions, inventory, energy, chunk, rendering and help requirements. Report findings by severity with file and line, user impact, minimal reproduction and missing evidence. Separate observed failures from risks. Do not edit, publish, merge or begin another assignment.
+Review the current Exora milestone branch against its base, AGENTS.md, its roadmap steps and the owning specifications. Work read-only. Check dependency coverage and compare the integrated player workflow with the individual acceptance cases. Trace success, interruption and recovery. Report prioritized findings with file and line, impact, minimal reproduction and missing evidence. Separate observed failures from risks. Do not edit, publish or merge.
 ~~~
 
 ## Standard assignment card
 
-| Field | Required content |
+| Field | What to record once for the milestone |
 | --- | --- |
-| Objective | ID, player result or engineering invariant and why it matters |
-| Scope | One vertical slice, affected owners and explicit exclusions |
-| Dependencies | Starting SHA, required accepted rows, existing behavior and fallback route |
-| Requirements | Owning specification, data and UI contract, rights, compatibility and failure policy |
-| Acceptance criteria | Observable success, denial, interruption and recovery as applicable, with quantities or evidence |
-| Validation | Exact commands or play steps, variants, comparison fixture and evidence to retain |
-| Stopping conditions | Done at this row's proof. Stop earlier for a real missing dependency, unsafe loss, contradictory constraints or inaccessible required evidence after reasonable recovery. Report what remains. |
-| Delivery | Requested branch and review destination, change summary, links, checks run and skipped, known limitations, status update and next eligible row |
+| Objective | Milestone ID, intended player result or engineering invariant and why it matters |
+| Scope | Included steps, supporting work, affected owners and explicit exclusions |
+| Dependencies | Starting revision and branch, prerequisite evidence, missing work to supply within scope and fallback route |
+| Requirements | Owning specifications, player defaults, technical and artistic constraints, permissions and compatibility |
+| Acceptance criteria | Per-ID checks and an integrated end-to-end proof with failure and recovery cases |
+| Validation | Commands, fixtures, variants, measurements and evidence to retain |
+| Stopping conditions | Finish the authorized outcome. Pause only affected work for a genuine blocker or a decision under [AGENTS.md](../AGENTS.md). Never mark missing evidence as passed. |
+| Delivery | Requested branch or PR, coherent commits, documentation, verification, remaining risks and next milestone |
 
-State this card briefly in the working plan or PR. Do not create a parallel backlog. If a row needs several PRs, name the current device or case, list the remaining acceptance cases under the same ID and keep dependent work pending. Local-only requests override publishing language in these examples.
+Keep the card in the plan or review. Update the roadmap when dependencies change. A status line can be as short as “02b verified at revision X · stale recipe rejected · restart covered by 02c.” Record exact remaining cases when resuming later. A milestone may use one review with multiple commits. Follow explicit local-only or existing-PR instructions over the example delivery language.
