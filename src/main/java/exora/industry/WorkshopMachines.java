@@ -53,6 +53,7 @@ public final class WorkshopMachines {
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(HAND_CRANK);
         ITEMS.registerSimpleBlockItem(MECHANICAL_PRESS);
+        WorkshopSound.EVENTS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -60,6 +61,7 @@ public final class WorkshopMachines {
         SERIALIZERS.register(bus);
         MENUS.register(bus);
         bus.addListener(WorkshopMachines::registerPorts);
+        bus.addListener(PressActions::register);
     }
 
     private static void registerPorts(RegisterCapabilitiesEvent event) {

@@ -16,5 +16,35 @@
     "sounds": [
       "exora:turbine_run"
     ]
+  },
+  "workshop_stock": {
+    "subtitle": "subtitles.exora.workshop_stock",
+    "sounds": [
+      "exora:workshop/stock"
+    ]
+  },
+  "workshop_form": {
+    "subtitle": "subtitles.exora.workshop_form",
+    "sounds": [
+      "exora:workshop/form"
+    ]
+  },
+  "workshop_stroke": {
+    "subtitle": "subtitles.exora.workshop_stroke",
+    "sounds": [
+      "exora:workshop/stroke"
+    ]
+  },
+  "workshop_finish": {
+    "subtitle": "subtitles.exora.workshop_finish",
+    "sounds": [
+      "exora:workshop/finish"
+    ]
+  },
+  "workshop_stop": {
+    "subtitle": "subtitles.exora.workshop_stop",
+    "sounds": [
+      "exora:workshop/stop"
+    ]
   }
 }

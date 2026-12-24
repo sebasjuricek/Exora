@@ -1,0 +1,315 @@
+package exora.industry;
+
+import static exora.equipment.WorkshopEquipment.WORKSHOP_HAMMER;
+import static exora.materials.ElectricalMaterials.CERAMIC_INSULATOR;
+import static exora.materials.ElectricalMaterials.COPPER_WIRE;
+import static exora.materials.WorkshopMaterials.*;
+import static net.minecraft.world.item.Items.*;
+
+import com.mojang.authlib.GameProfile;
+import exora.core.Exora;
+import exora.energy.ElectricalBlocks;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(Exora.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class WorkshopRouteTest {
+    private static final class Shop {
+        final GameTestHelper h;
+        final ServerLevel level;
+        final FakePlayer player;
+        final BlockPos frame, handle;
+        final Map<Item, Integer> stock = new HashMap<>();
+        ItemStack hammer = ItemStack.EMPTY;
+
+        Shop(GameTestHelper helper) {
+            h = helper;
+            level = h.getLevel();
+            frame = h.absolutePos(new BlockPos(1, 2, 2));
+            handle = frame.north();
+            player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "Toolmaker"));
+            player.setPos(frame.getX()+.5, frame.getY()+.81-player.getEyeHeight(), frame.getZ()-1.8);
+            player.setYRot(0);
+            player.setXRot(0);
+        }
+
+        void mount() {
+            level.setBlockAndUpdate(frame, WorkshopMachines.MECHANICAL_PRESS.get().defaultBlockState());
+            level.setBlockAndUpdate(handle, WorkshopMachines.HAND_CRANK.get().defaultBlockState());
+        }
+
+        void supply(ItemLike item, int n) { stock.merge(item.asItem(), n, Integer::sum); }
+
+        ItemStack take(ItemLike item, int n) {
+            h.assertTrue(stock.merge(item.asItem(), -n, Integer::sum) >= 0, "Missing " + item);
+            return new ItemStack(item, n);
+        }
+
+        // Use the real crafting result slot and keep every surviving hammer component.
+        void craft(ItemLike expected, ItemLike... grid) {
+            var menu = new CraftingMenu(4, player.getInventory(), ContainerLevelAccess.create(level, frame));
+            player.containerMenu = menu;
+            for (int i=0; i<grid.length; i++) {
+                if (grid[i] == null) continue;
+                if (grid[i] == WORKSHOP_HAMMER) {
+                    menu.getSlot(i+1).set(hammer);
+                    hammer = ItemStack.EMPTY;
+                } else menu.getSlot(i+1).set(take(grid[i], 1));
+            }
+            menu.clicked(0, 0, ClickType.PICKUP, player);
+            var result = menu.getCarried();
+            h.assertTrue(result.is(expected.asItem()), "Expected " + expected + " but received " + result);
+            if (expected == WORKSHOP_HAMMER) hammer = result;
+            else supply(expected, result.getCount());
+            menu.setCarried(ItemStack.EMPTY);
+            for (int i=1; i<=9; i++) {
+                var left = menu.getSlot(i).getItem();
+                if (left.isEmpty()) continue;
+                h.assertTrue(left.is(WORKSHOP_HAMMER) && hammer.isEmpty(), "Unexpected crafting remainder");
+                hammer = left;
+                menu.getSlot(i).set(ItemStack.EMPTY);
+            }
+            player.containerMenu = player.inventoryMenu;
+        }
+
+        MechanicalPressEntity press() { return (MechanicalPressEntity) level.getBlockEntity(frame); }
+
+        void form(ItemStack stack) {
+            player.setItemInHand(InteractionHand.OFF_HAND, hammer);
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            level.getBlockState(frame).useItemOn(stack, level, player, InteractionHand.MAIN_HAND, hit(frame));
+            hammer = player.getOffhandItem();
+            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        }
+
+        void collect(ItemLike item, int count) {
+            var out = press().removeItem(1, 64);
+            h.assertTrue(out.is(item.asItem()) && out.getCount() == count, "Expected " + count + " plates, got " + out);
+            supply(item, count);
+        }
+
+        BlockHitResult hit(BlockPos pos) { return new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false); }
+        void tap() { level.getBlockState(handle).useWithoutItem(level, player, hit(handle)); }
+        PressActions.Turn ticket() { return new PressActions.Turn(handle, press().turnKey()); }
+        void pulse() {
+            var request = ticket();
+            h.assertTrue(request.grant() != null && PressActions.continueTurn(player, request), "No valid grip for next stroke");
+            h.assertFalse(PressActions.continueTurn(player, request), "Repeated a stroke");
+        }
+    }
+
+    @GameTest(template = "press_rig", timeoutTicks = 200)
+    public static void vanillaStockToFirstElectricalPair(GameTestHelper h) {
+        var rig = new Shop(h);
+        rig.supply(IRON_INGOT, 9);
+        rig.supply(IRON_NUGGET, 5);
+        rig.supply(COPPER_INGOT, 3);
+        rig.supply(STICK, 5);
+        rig.supply(OAK_PLANKS, 2);
+        rig.supply(COBBLESTONE, 6);
+        rig.supply(BRICK, 4);
+        rig.craft(WORKSHOP_HAMMER, IRON_INGOT, STICK, IRON_INGOT, null, STICK);
+        rig.craft(WorkshopMachines.MECHANICAL_PRESS, COBBLESTONE, IRON_INGOT, COBBLESTONE, OAK_PLANKS,
+                IRON_NUGGET, OAK_PLANKS, COBBLESTONE, COBBLESTONE, COBBLESTONE);
+        rig.craft(WorkshopMachines.HAND_CRANK, COPPER_INGOT, STICK, null, IRON_NUGGET);
+        rig.take(WorkshopMachines.MECHANICAL_PRESS, 1);
+        rig.take(WorkshopMachines.HAND_CRANK, 1);
+        rig.mount();
+        rig.craft(IRON_METAL_BLANK, WORKSHOP_HAMMER, IRON_INGOT);
+        rig.form(rig.take(IRON_METAL_BLANK, 1));
+        for (int i=0; i<32; i++) {
+            int step = i;
+            h.runAfterDelay(1+i*4, () -> {
+                if (step == 4) {
+                    rig.collect(IRON_PRESSED_PLATE, 1);
+                    rig.craft(WORKSHOP_SHAFT_ASSEMBLY, IRON_PRESSED_PLATE, STICK, IRON_NUGGET);
+                    rig.form(rig.take(IRON_INGOT, 5));
+                }
+                if (step == 24) {
+                    rig.collect(IRON_PRESSED_PLATE, 5);
+                    rig.form(rig.take(COPPER_INGOT, 2));
+                }
+                if (step % 4 == 0) rig.tap();
+                else rig.pulse();
+            });
+        }
+        h.runAfterDelay(130, () -> {
+            rig.collect(COPPER_PRESSED_PLATE, 2);
+            rig.craft(WORKSHOP_SHAFT_ASSEMBLY, IRON_PRESSED_PLATE, STICK, IRON_NUGGET);
+            for (int i=0; i<2; i++) rig.craft(COPPER_WIRE, COPPER_PRESSED_PLATE, WORKSHOP_HAMMER);
+            for (int i=0; i<4; i++) rig.craft(CERAMIC_INSULATOR, WORKSHOP_HAMMER, BRICK);
+            for (boolean dynamo : new boolean[]{true, false}) {
+                rig.craft(dynamo ? ElectricalBlocks.DYNAMO : ElectricalMachines.ELECTRIC_PRESS,
+                        CERAMIC_INSULATOR, COPPER_WIRE, CERAMIC_INSULATOR, IRON_PRESSED_PLATE,
+                        WORKSHOP_SHAFT_ASSEMBLY, IRON_PRESSED_PLATE, COPPER_WIRE, dynamo ? IRON_NUGGET : COBBLESTONE);
+            }
+            rig.take(ElectricalBlocks.DYNAMO, 1);
+            rig.take(ElectricalMachines.ELECTRIC_PRESS, 1);
+            h.assertTrue(rig.hammer.getDamageValue() == 14 && rig.stock.values().stream().allMatch(n -> n == 0),
+                    "Unaccounted stock or wear " + rig.stock);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "press_rig", timeoutTicks = 310)
+    public static void sixteenHoldsAndNoRunOn(GameTestHelper h) {
+        batch(h, true);
+    }
+
+    @GameTest(template = "press_rig", timeoutTicks = 310)
+    public static void sixtyFourTaps(GameTestHelper h) {
+        batch(h, false);
+    }
+
+    private static void batch(GameTestHelper h, boolean hold) {
+        var rig = new Shop(h);
+        rig.mount();
+        rig.hammer = WORKSHOP_HAMMER.toStack();
+        rig.form(new ItemStack(IRON_INGOT, 16));
+        for (int i=0; i<64; i++) {
+            int stroke = i;
+            h.runAfterDelay(1+4*i, () -> {
+                if (!hold || stroke%4 == 0) rig.tap();
+                else rig.pulse();
+                h.assertTrue(rig.press().progress() == (stroke+1)%4 && rig.press().getItem(1).getCount() == (stroke+1)/4,
+                        "Wrong count at stroke " + stroke);
+                if (stroke%4 == 3) h.assertTrue(rig.press().turnKey() == null, "Hold crossed a blank");
+            });
+        }
+        h.runAfterDelay(268, () -> {
+            rig.collect(IRON_PRESSED_PLATE, 16);
+            h.assertTrue(rig.hammer.getDamageValue() == 16 && rig.press().getItem(0).isEmpty(), "Batch cost");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "press_rig")
+    public static void depletedHammerAndMixedStock(GameTestHelper h) {
+        var rig = new Shop(h);
+        rig.mount();
+        rig.hammer = WORKSHOP_HAMMER.toStack();
+        rig.hammer.setDamageValue(61);
+        rig.form(new ItemStack(IRON_INGOT, 18));
+        h.assertTrue(rig.hammer.isEmpty() && rig.player.getMainHandItem().getCount() == 15
+                && rig.press().getItem(0).getCount() == 3, "Spent through hammer break");
+        rig.hammer = WORKSHOP_HAMMER.toStack();
+        rig.form(new ItemStack(COPPER_INGOT, 8));
+        h.assertTrue(rig.hammer.getDamageValue() == 0 && rig.player.getMainHandItem().getCount() == 8, "Mixed queue consumed stock");
+        rig.press().setItem(0, IRON_METAL_BLANK.toStack(63));
+        rig.form(new ItemStack(IRON_INGOT, 17));
+        h.assertTrue(rig.hammer.getDamageValue() == 1 && rig.player.getMainHandItem().getCount() == 16
+                && rig.press().getItem(0).getCount() == 64, "Queue overflow");
+        h.succeed();
+    }
+
+    @GameTest(template = "press_rig")
+    public static void noWorkFromAbandonedOrDetachedGrips(GameTestHelper h) {
+        var rig = new Shop(h);
+        rig.mount();
+        rig.press().setItem(0, IRON_METAL_BLANK.toStack(2));
+        rig.tap();
+        var expired = rig.ticket();
+        h.startSequence().thenExecuteAfter(24, () -> {
+            h.assertTrue(rig.press().progress() == 1 && !PressActions.continueTurn(rig.player, expired),
+                    "Paid a stroke with no current intent");
+            rig.tap();
+        }).thenExecuteAfter(5, () -> {
+            var next = rig.ticket();
+            var other = new FakePlayer(rig.level, new GameProfile(UUID.randomUUID(), "Foreman"));
+            other.setPos(rig.player.position());
+            h.assertFalse(PressActions.continueTurn(other, next), "Shared another player's grip");
+            rig.level.removeBlock(rig.handle, false);
+            rig.level.setBlockAndUpdate(rig.handle, WorkshopMachines.HAND_CRANK.get().defaultBlockState());
+            h.assertFalse(PressActions.continueTurn(rig.player, next), "Turn crossed crank replacement");
+            rig.tap();
+        }).thenExecuteAfter(5, () -> {
+            var press = rig.press();
+            var next = rig.ticket();
+            var saved = press.saveWithFullMetadata(rig.level.registryAccess());
+            saved.remove("PressSchema");
+            rig.level.removeBlockEntity(rig.frame);
+            rig.level.setBlockEntity(net.minecraft.world.level.block.entity.BlockEntity.loadStatic(rig.frame,
+                    rig.level.getBlockState(rig.frame), saved, rig.level.registryAccess()));
+            h.assertTrue(rig.press().progress() == 3 && !PressActions.continueTurn(rig.player, next)
+                    && !press.crank(Direction.NORTH, rig.player), "Grip survived reload");
+        }).thenExecuteAfter(8, () -> {
+            h.assertTrue(rig.press().progress() == 3, "Reload completed abandoned work");
+            rig.tap();
+            rig.collect(IRON_PRESSED_PLATE, 1);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "press_rig")
+    public static void recoveryScopedToOneReservation(GameTestHelper h) {
+        var rig = new Shop(h);
+        rig.mount();
+        rig.press().setItem(0, IRON_METAL_BLANK.toStack(2));
+        rig.tap();
+        var owner = rig.player;
+        var menu = new MechanicalPressMenu(2, owner.getInventory(), rig.press());
+        owner.containerMenu = menu;
+        var old = menu.recovery();
+        h.assertTrue(menu.recover(owner, old), "Could not recover first blank");
+        h.runAfterDelay(5, () -> {
+            rig.tap();
+            menu.broadcastChanges();
+            var current = menu.recovery();
+            h.assertFalse(menu.recover(owner, old), "Replayed an old cancellation");
+            var origin = owner.position();
+            owner.setPos(origin.add(0, 0, 24));
+            h.assertFalse(menu.recover(owner, current), "Distant recovery");
+            owner.setPos(origin);
+            h.assertTrue(menu.recover(owner, current) && owner.getInventory().countItem(IRON_METAL_BLANK.get()) == 2,
+                    "Reservation or queue settled twice");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "press_rig")
+    public static void sealUnknownPressRecords(GameTestHelper h) {
+        var rig = new Shop(h);
+        rig.mount();
+        rig.press().setItem(0, COPPER_METAL_BLANK.toStack(2));
+        rig.tap();
+        var press = rig.press();
+        var registry = rig.level.registryAccess();
+        var good = press.saveWithoutMetadata(registry);
+        for (int i = 0; i<4; i++) {
+            var bad = good.copy();
+            switch (i) {
+                case 0 -> bad.putInt("PressSchema", 999);
+                case 1 -> bad.getCompound("Job").remove("Operator");
+                case 2 -> bad.getCompound("Job").putInt("Progress", 5);
+                case 3 -> bad.getCompound("Job").remove("Blank");
+            }
+            press.loadWithComponents(bad, registry);
+            h.assertTrue(press.sealed() && !press.accessible(rig.player)
+                    && press.getSlotsForFace(Direction.UP).length == 0
+                    && press.saveWithoutMetadata(registry).equals(bad), "Lost unsupported press data");
+        }
+        press.loadWithComponents(good, registry);
+        h.assertTrue(press.progress() == 1 && press.ownsJob(rig.player) && press.getItem(0).getCount() == 1,
+                "Supported record did not recover");
+        h.succeed();
+    }
+}

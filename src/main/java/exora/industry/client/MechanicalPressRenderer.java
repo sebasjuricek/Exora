@@ -19,6 +19,9 @@ public final class MechanicalPressRenderer implements BlockEntityRenderer<Mechan
     public static final ModelResourceLocation RAM_MODEL = ModelResourceLocation.standalone(
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/mechanical_press_ram"));
 
+    public static final ModelResourceLocation WHEEL_MODEL = ModelResourceLocation.standalone(
+            ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/mechanical_press_wheel"));
+
     public MechanicalPressRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
@@ -29,10 +32,20 @@ public final class MechanicalPressRenderer implements BlockEntityRenderer<Mechan
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - state.getValue(MechanicalPressBlock.FACING).toYRot()));
-        pose.translate(-0.5F, -0.5F - press.ramTravel(partialTick), -0.5F);
+        boolean motion = minecraft.options.screenEffectScale().get() != 0;
+        pose.pushPose();
+        pose.translate(-0.5F, -0.5F - (motion ? press.ramTravel(partialTick) : 0), -0.5F);
         var layer = RenderType.solid();
         minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
                 state, minecraft.getModelManager().getModel(RAM_MODEL), 1.0F, 1.0F, 1.0F,
+                light, overlay, ModelData.EMPTY, layer);
+        pose.popPose();
+
+        pose.translate(0, 3.85 / 16, 0);
+        if (motion) pose.mulPose(Axis.XP.rotationDegrees(press.wheelAngle(partialTick)));
+        pose.translate(-.5, -11.85 / 16, -.5);
+        minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
+                state, minecraft.getModelManager().getModel(WHEEL_MODEL), 1, 1, 1,
                 light, overlay, ModelData.EMPTY, layer);
         pose.popPose();
 

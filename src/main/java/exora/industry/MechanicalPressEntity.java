@@ -1,6 +1,8 @@
 package exora.industry;
 
+import exora.core.LoadedBlocks;
 import exora.energy.CrankReceiver;
+import exora.energy.HandCrankBlockEntity;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -13,6 +15,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -38,6 +43,39 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     // Only the reserved blank has material value until the result is committed.
     private record Job(ResourceLocation recipe, UUID operator, ItemStack blank, ItemStack result, int required) {}
     private Job job;
+    private record Turn(UUID key, UUID user, HandCrankBlockEntity handle, long expiry) {}
+    private Turn turn;
+    private boolean dismantled;
+    private CompoundTag sealed;
+
+    boolean sealed() { return sealed != null; }
+    Object reservation() { return job; }
+
+    boolean accessible(Player player) {
+        return live() && player.level() == level && player.isAlive() && !player.isSpectator()
+                && level.mayInteract(player, worldPosition) && player.canInteractWithBlock(worldPosition, 4);
+    }
+
+    private boolean live() {
+        return !isRemoved() && !dismantled && !sealed() && level instanceof ServerLevel server
+                && LoadedBlocks.loadedState(server, worldPosition) != null
+                && server.shouldTickBlocksAt(ChunkPos.asLong(worldPosition)) && server.getBlockEntity(worldPosition) == this;
+    }
+
+    UUID turnKey() { return turn == null ? null : turn.key; }
+
+    boolean consumeTurn(Player player, HandCrankBlockEntity crank, UUID key) {
+        if (turn == null || !turn.key.equals(key) || !turn.user.equals(player.getUUID())) return false;
+        Turn current = turn;
+        turn = null;
+        return crank == current.handle && !crank.isRemoved() && job != null && !isFinished()
+                && accessible(player) && level.getGameTime() >= nextStroke && level.getGameTime() <= current.expiry;
+    }
+
+    ItemStack expectedProduct() {
+        if (job != null) return job.result();
+        return recipeFor(getItem(INPUT)).map(holder -> holder.value().result()).orElse(ItemStack.EMPTY);
+    }
     private int progress;
     private long nextStroke;
     private ItemStack display = ItemStack.EMPTY;
@@ -61,8 +99,14 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public boolean crank(Direction port, Player operator) {
-        if (!(level instanceof ServerLevel server) || operator.isSpectator() || !acceptsCrank(port)
-                || server.getGameTime() < nextStroke || isFinished() || server.hasNeighborSignal(worldPosition)) return false;
+        if (!(level instanceof ServerLevel server) || operator.isSpectator() || !accessible(operator) || !acceptsCrank(port)
+                || server.getGameTime() < nextStroke || isFinished() || LoadedBlocks.hasNeighborSignal(server, worldPosition)) return false;
+        var handle = worldPosition.relative(port);
+        if (!server.mayInteract(operator, handle) || !operator.canInteractWithBlock(handle, 0)
+                || LoadedBlocks.loadedState(server, handle) == null || !server.shouldTickBlocksAt(ChunkPos.asLong(handle))
+                || !(server.getBlockEntity(handle) instanceof HandCrankBlockEntity crank)
+                || crank.getBlockState().getValue(exora.energy.HandCrankBlock.FACING) != port) return false;
+        turn = null;
         if (job == null) {
             var recipe = recipeFor(getItem(INPUT));
             if (recipe.isEmpty()) return false;
@@ -74,9 +118,15 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         progress++;
         nextStroke = level.getGameTime() + STROKE_INTERVAL_TICKS;
         commitIfReady();
+        if (job != null && !isFinished() && operator instanceof ServerPlayer player && player.getMainHandItem().isEmpty()) {
+            turn = new Turn(UUID.randomUUID(), player.getUUID(), crank, nextStroke + 16);
+            PacketDistributor.sendToPlayer(player, new PressActions.Turn(handle, turn.key));
+        }
         setChanged();
         syncDisplay();
-        server.blockEvent(worldPosition, getBlockState().getBlock(), MechanicalPressBlock.STROKE_EVENT, 0);
+        if (job != null) WorkshopSound.play(server, worldPosition,
+                isFinished() ? WorkshopSound.STOP : WorkshopSound.STROKE, .35f);
+        server.blockEvent(worldPosition, getBlockState().getBlock(), MechanicalPressBlock.STROKE_EVENT, job == null ? 1 : 0);
         return true;
     }
 
@@ -85,12 +135,13 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     }
 
     void commitIfReady() {
-        if (!isFinished()) return;
+        if (!isFinished() || !live()) return;
         ItemStack output = getItem(OUTPUT);
         ItemStack result = job.result();
         if (!output.isEmpty() && (!ItemStack.isSameItemSameComponents(output, result)
                 || output.getCount() + result.getCount() > result.getMaxStackSize())) return;
         slots.set(OUTPUT, result.copyWithCount(output.getCount() + result.getCount()));
+        WorkshopSound.play(level, worldPosition, WorkshopSound.FINISH, .54f);
         job = null;
         progress = 0;
         setChanged();
@@ -102,10 +153,10 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         if (job == null && getItem(INPUT).isEmpty()) return getItem(OUTPUT).isEmpty() ? Condition.EMPTY : Condition.OUTPUT;
         if (job == null && recipeFor(getItem(INPUT)).isEmpty()) return Condition.INVALID;
         if (level instanceof ServerLevel server) {
-            if (server.hasNeighborSignal(worldPosition)) return Condition.PAUSED;
+            if (LoadedBlocks.hasNeighborSignal(server, worldPosition)) return Condition.PAUSED;
             var face = getBlockState().getValue(MechanicalPressBlock.FACING);
             var drive = worldPosition.relative(face);
-            if (!server.isLoaded(drive)) return Condition.NO_CRANK;
+            if (LoadedBlocks.loadedState(server, drive) == null) return Condition.NO_CRANK;
             var state = server.getBlockState(drive);
             if (!state.is(WorkshopMachines.HAND_CRANK.get()) || state.getValue(exora.energy.HandCrankBlock.FACING) != face)
                 return Condition.NO_CRANK;
@@ -170,15 +221,36 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     public ItemStack displayedStock() { return display; }
 
-    void animateStroke() {
-        if (level != null && level.isClientSide) animationStart = level.getGameTime();
+    private int wheelStep = -1;
+
+    void animateStroke(boolean completed) {
+        if (level == null || !level.isClientSide) return;
+        animationStart = level.getGameTime();
+        wheelStep = (wheelStep + 1) & 3;
+        if (!completed) return;
+        Direction face = getBlockState().getValue(MechanicalPressBlock.FACING);
+        var point = worldPosition.getCenter().relative(face, .26);
+        Direction side = face.getClockWise();
+        for (int sign = -1; sign <= 1; sign += 2) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.WAX_OFF,
+                    point.x, point.y - .14, point.z, .06 * sign * side.getStepX(), .01, .06 * sign * side.getStepZ());
+        }
+    }
+
+    public float wheelAngle(float partialTick) {
+        return wheelStep < 0 ? 0 : 90 * (wheelStep + phase(partialTick));
+    }
+
+    private float phase(float partialTick) {
+        if (level == null || animationStart == Long.MIN_VALUE) return 0.0F;
+        float elapsed = level.getGameTime() - animationStart + partialTick;
+        return Mth.clamp(elapsed / STROKE_INTERVAL_TICKS, 0.0F, 1.0F);
     }
 
     public float ramTravel(float partialTick) {
-        if (level == null || animationStart == Long.MIN_VALUE) return 0.0F;
-        float elapsed = level.getGameTime() - animationStart + partialTick;
-        float phase = Mth.clamp(elapsed / STROKE_INTERVAL_TICKS, 0.0F, 1.0F);
-        return Mth.sin(Mth.PI * phase) * (3.25F / 16.0F);
+        float phase = phase(partialTick);
+        float travel = phase < .4f ? phase / .4f : (1 - phase) / .6f;
+        return travel * travel * (3 - 2 * travel) * (3.25F / 16.0F);
     }
 
     // Retry after the inventory transaction has settled (a hopper can probe or roll back a transfer).
@@ -201,7 +273,9 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     }
 
     ItemStack cancelJob(Player player) {
-        if (!ownsJob(player) || player.isSpectator()) return ItemStack.EMPTY;
+        if (!ownsJob(player) || !accessible(player)) return ItemStack.EMPTY;
+        turn = null;
+        WorkshopSound.play(level, worldPosition, WorkshopSound.LOAD, .34f);
         ItemStack blank = job.blank();
         job = null;
         progress = 0;
@@ -211,6 +285,9 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     }
 
     void dropContents() {
+        if (dismantled || sealed()) return;
+        dismantled = true;
+        turn = null;
         Containers.dropContents(level, worldPosition, slots);
         if (job != null) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), job.blank());
@@ -223,6 +300,11 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (sealed()) {
+            tag.merge(sealed);
+            return;
+        }
+        tag.putInt("PressSchema", 1);
         ContainerHelper.saveAllItems(tag, slots, registries);
         tag.putLong("NextStroke", nextStroke);
         if (job != null) {
@@ -241,10 +323,17 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         slots.clear();
-        ContainerHelper.loadAllItems(tag, slots, registries);
-        nextStroke = tag.getLong("NextStroke");
         job = null;
         progress = 0;
+        turn = null;
+        sealed = null;
+        if (!PressSave.supported(tag, registries)) {
+            sealed = tag.copy();
+            com.mojang.logging.LogUtils.getLogger().warn("Suspending Mechanical Press at {}. Restore a supported backup.", worldPosition);
+            return;
+        }
+        ContainerHelper.loadAllItems(tag, slots, registries);
+        nextStroke = tag.getLong("NextStroke");
         if (tag.contains("Job")) {
             CompoundTag active = tag.getCompound("Job");
             job = new Job(ResourceLocation.parse(active.getString("Recipe")), active.getUUID("Operator"),
@@ -256,6 +345,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public int[] getSlotsForFace(Direction side) {
+        if (sealed() || isRemoved() || dismantled) return CLOSED;
         return switch (side) {
             case UP -> TOP;
             case DOWN -> BOTTOM;
@@ -265,7 +355,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return slot == INPUT && recipeFor(stack).isPresent();
+        return !sealed() && !isRemoved() && !dismantled && slot == INPUT && recipeFor(stack).isPresent();
     }
 
     @Override
@@ -275,7 +365,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return side == Direction.DOWN && slot == OUTPUT;
+        return live() && side == Direction.DOWN && slot == OUTPUT;
     }
 
     @Override
@@ -313,7 +403,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
 
     @Override
     public boolean stillValid(Player player) {
-        return Container.stillValidBlockEntity(this, player);
+        return accessible(player);
     }
 
     @Override

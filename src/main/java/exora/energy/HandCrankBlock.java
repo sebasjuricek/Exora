@@ -1,6 +1,9 @@
 package exora.energy;
 
 import com.mojang.serialization.MapCodec;
+import exora.industry.MechanicalPressEntity;
+import exora.industry.WorkshopSound;
+import exora.core.LoadedBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -28,10 +31,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class HandCrankBlock extends HorizontalDirectionalBlock implements EntityBlock {
     private static final MapCodec<HandCrankBlock> CODEC = simpleCodec(HandCrankBlock::new);
     public static final int STROKE_EVENT = 0;
-    private static final VoxelShape NORTH = box(2, 9, 6, 14, 16, 16);
-    private static final VoxelShape SOUTH = box(2, 9, 0, 14, 16, 10);
-    private static final VoxelShape EAST = box(0, 9, 2, 10, 16, 14);
-    private static final VoxelShape WEST = box(6, 9, 2, 16, 16, 14);
+    private static final VoxelShape NORTH = box(4.75, 9.9, 5, 11.25, 16, 16);
+    private static final VoxelShape SOUTH = box(4.75, 9.9, 0, 11.25, 16, 11);
+    private static final VoxelShape EAST = box(0, 9.9, 4.75, 11, 16, 11.25);
+    private static final VoxelShape WEST = box(5, 9.9, 4.75, 16, 16, 11.25);
 
     public HandCrankBlock(Properties properties) {
         super(properties);
@@ -91,11 +94,14 @@ public final class HandCrankBlock extends HorizontalDirectionalBlock implements 
         if (level instanceof ServerLevel server) {
             Direction face = state.getValue(FACING);
             BlockPos target = pos.relative(face.getOpposite());
-            if (server.isLoaded(target) && server.getBlockEntity(target) instanceof CrankReceiver receiver
+            if (LoadedBlocks.loadedState(server, target) != null && server.mayInteract(player, target) && server.getBlockEntity(target) instanceof CrankReceiver receiver
                     && receiver.acceptsCrank(face)) {
                 if (receiver.crank(face, player)) {
                     level.blockEvent(pos, this, STROKE_EVENT, 0);
-                    level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
+                    if (!(receiver instanceof MechanicalPressEntity))
+                        level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
+                } else if (receiver instanceof MechanicalPressEntity) {
+                    WorkshopSound.play(server, pos, WorkshopSound.STOP, .19f);
                 }
                 player.displayClientMessage(receiver.status(), true);
             } else {
