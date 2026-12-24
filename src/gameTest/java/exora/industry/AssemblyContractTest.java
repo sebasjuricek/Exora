@@ -9,7 +9,11 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -77,6 +81,87 @@ public final class AssemblyContractTest {
         h.assertTrue(products.extractItem(0, 64, false).is(FoundryMaterials.STEEL_FRAME)
                 && products.extractItem(0, 1, false).isEmpty() && feed.getStackInSlot(0).getCount() == 1
                 && bench.assemblyView().batches() == 1, "Lost queue or double product");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void viewerAndBlockBinding(GameTestHelper h) {
+        var bench = bench(h);
+        var level = h.getLevel();
+        var pos = bench.getBlockPos();
+        var a = h.makeMockPlayer(GameType.SURVIVAL);
+        var b = h.makeMockPlayer(GameType.SURVIVAL);
+        var first = open(bench, a);
+        var other = open(bench, b);
+        var recipes = FoundryRecipe.choices(level.getRecipeManager(), FoundryKind.BENCH);
+        var target = recipes.get(1).id();
+        var request = first.selection().choose(target);
+        var rival = other.selection().choose(recipes.getLast().id());
+        h.assertFalse(first.apply(b, request) || other.apply(b, request)
+                || first.apply(a, request.choose(ResourceLocation.parse("minecraft:stick"))), "Foreign authority");
+        h.assertTrue(first.apply(a, request) && !first.apply(a, request) && !other.apply(b, rival)
+                && bench.assemblyView().recipe().orElseThrow().equals(target), "Lost race or accepted replay");
+        var pending = first.selection().choose(recipes.getFirst().id());
+        var reopened = open(bench, a);
+        h.assertFalse(first.apply(a, pending) || reopened.apply(a, pending), "Reused menu number");
+        var fresh = reopened.selection().choose(recipes.getFirst().id());
+        reopened.getSlot(4).set(new ItemStack(Items.IRON_INGOT));
+        a.setPos(Vec3.atCenterOf(pos.above(32)));
+        reopened.clicked(4, 0, ClickType.PICKUP, a);
+        h.assertTrue(!reopened.apply(a, fresh) && reopened.quickMoveStack(a, 4).isEmpty()
+                && reopened.getSlot(4).hasItem() && reopened.getCarried().isEmpty(), "Distant access");
+        a.setPos(Vec3.atCenterOf(pos));
+        var oldPort = bench.itemPort(Direction.DOWN);
+        level.removeBlock(pos, false);
+        var replacement = bench(h);
+        var menu = open(replacement, a);
+        h.assertFalse(reopened.apply(a, fresh) || menu.apply(a, fresh) || oldPort.getStackInSlot(0).is(Items.IRON_INGOT)
+                || replacement.selectAssembly(fresh.instance(), menu.selection().revision(), target)
+                || replacement.assemblyView().instance().equals(fresh.instance()), "Replaced instance accepted request");
+        var spectator = h.makeMockPlayer(GameType.SPECTATOR);
+        spectator.setPos(Vec3.atCenterOf(pos));
+        h.assertTrue(replacement.createMenu(3, spectator.getInventory(), spectator) == null, "Spectator opened bench");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void preserveUnknownWorkAndRecoverFromLegacy(GameTestHelper h) {
+        var bench = bench(h);
+        var level = h.getLevel();
+        var registry = level.registryAccess();
+        var legacy = bench.saveWithoutMetadata(registry);
+        legacy.remove("BenchSchema");
+        legacy.remove("BenchId");
+        var job = new FoundryOrder(ResourceLocation.parse("exora:old/retired"),
+                List.of(FoundryMaterials.STEEL_ROD.toStack()), FoundryMaterials.STEEL_FRAME.toStack(),
+                ItemStack.EMPTY, 250);
+        legacy.put("Job", job.save(registry, 241));
+        bench.loadWithComponents(legacy, registry);
+        var supported = bench.saveWithoutMetadata(registry);
+        var before = bench.assemblyView();
+        for (int i = 0; i < 4; i++) {
+            var bad = supported.copy();
+            switch (i) {
+                case 0 -> bad.putInt("BenchSchema", 99);
+                case 1 -> bad.getCompound("Job").putInt("Version", 9);
+                case 2 -> bad.getCompound("Job").putInt("Spent", -1);
+                case 3 -> bad.getCompound("Inventory").putInt("Size", 77);
+            }
+            bench.loadWithComponents(bad, registry);
+            bench.run(level, bench.getBlockState());
+            h.assertTrue(bench.suspended() && bench.energyPort(null).receiveEnergy(48, false) == 0
+                    && bench.saveWithoutMetadata(registry).equals(bad), "Changed unsupported data " + i);
+            var drops = Block.getDrops(bench.getBlockState(), level, bench.getBlockPos(), bench);
+            h.assertTrue(drops.size() == 1 && drops.getFirst().has(DataComponents.BLOCK_ENTITY_DATA), "Unsealed drop");
+        }
+        level.removeBlock(bench.getBlockPos(), false);
+        var restored = bench(h);
+        restored.loadWithComponents(supported, registry);
+        var menu = open(restored, h.makeMockPlayer(GameType.SURVIVAL));
+        h.assertTrue(before.instance().equals(menu.observation().instance()) && menu.value(1) == 241
+                && restored.energyPort(null).receiveEnergy(48, false) == 9, "Changed saved owner or payment");
+        restored.run(level, restored.getBlockState());
+        h.assertTrue(restored.completedBatches() == 1 && menu.getSlot(4).hasItem(), "Failed recovery");
         h.succeed();
     }
 }

@@ -12,6 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -86,9 +88,26 @@ public final class AssemblyMenu extends MachineMenu {
         return changed;
     }
 
+    @Override public boolean stillValid(Player player) {
+        return player == viewer && super.stillValid(player);
+    }
+
+    private boolean mayChange(Player player) {
+        return player.containerMenu == this && stillValid(player);
+    }
+
+    @Override public void clicked(int slot, int button, ClickType type, Player player) {
+        if (mayChange(player)) super.clicked(slot, button, type, player);
+    }
+
+    @Override public ItemStack quickMoveStack(Player player, int index) {
+        return mayChange(player) ? super.quickMoveStack(player, index) : ItemStack.EMPTY;
+    }
+
     @Override public void broadcastChanges() {
+        if (bench != null && !mayChange(viewer)) return;
         super.broadcastChanges();
-        if (bench != null && viewer instanceof ServerPlayer player && viewer.containerMenu == this && stillValid(viewer)) {
+        if (bench != null && viewer instanceof ServerPlayer player) {
             var current = selection();
             if (!current.equals(last)) {
                 last = current;

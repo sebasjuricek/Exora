@@ -214,7 +214,10 @@ public final class FoundryTest {
         }).thenExecuteAfter(86, () -> {
             var other = rig.operator();
             var peer = rig.machine().createMenu(2, other.getInventory(), other);
-            helper.assertTrue(rig.menu().quickMoveStack(rig.player, 4).is(LINEAR_ACTUATOR.get())
+            other.containerMenu = peer;
+            var first = rig.menu();
+            rig.player.containerMenu = first;
+            helper.assertTrue(first.quickMoveStack(rig.player, 4).is(LINEAR_ACTUATOR.get())
                     && peer.quickMoveStack(other, 4).isEmpty(), "Duplicate collection or missing actuator");
             rig.next();
             rig.put(rig.pos, 0, ElectricalMaterials.BASIC_CIRCUIT.get(), 1);
