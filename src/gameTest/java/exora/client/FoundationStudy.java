@@ -298,7 +298,7 @@ public final class FoundationStudy {
         player.teleportTo(player.serverLevel(), x, y, z, yaw, pitch);
     }
 
-    private static void prepare(ServerPlayer player) {
+    static void courtyard(ServerPlayer player) {
         var level = player.serverLevel();
         level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, level.getServer());
         level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, level.getServer());
@@ -321,6 +321,11 @@ public final class FoundationStudy {
             level.setBlockAndUpdate(new BlockPos(x + 1, 100, -4), Blocks.CUT_COPPER.defaultBlockState());
             level.setBlockAndUpdate(new BlockPos(x, 101, -4), Blocks.LANTERN.defaultBlockState());
         }
+    }
+
+    private static void prepare(ServerPlayer player) {
+        courtyard(player);
+        var level = player.serverLevel();
         if (!restart) level.setBlockAndUpdate(BENCH, FoundryKind.BENCH.block().defaultBlockState());
         pose(player, 1.5, 100, 5.8, 165, 20);
     }
