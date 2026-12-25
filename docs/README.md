@@ -4,7 +4,7 @@
 
 **[Find a technology](PROGRESSION.md)** → follow its stage to the owning spec, Java classes, recipes and tests → [validate the change](../CONTRIBUTING.md). For example, jump to [II-D2 · Steam Generation](PROGRESSION.md#ii-d2--steam-generation) or [III-C4 · Tower Yard](PROGRESSION.md#iii-c4--tower-yard). One requested behavior can be a complete PR.
 
-**Current baseline.** [PR #31](https://github.com/sebasjuricek/Exora/pull/31) established [bench and recipe contracts](FOUNDATIONS.md). [PR #32](https://github.com/sebasjuricek/Exora/pull/32) merged the [Workshop overhaul](WORKSHOP.md). Electrical, foundry and all six petroleum stages are playable with the exceptions marked in the index. Local stock links, direct powered ingot feed, the shared plan and setter, networks, robots and vehicles are design targets.
+**Current baseline.** [PR #31](https://github.com/sebasjuricek/Exora/pull/31) established [bench and recipe contracts](FOUNDATIONS.md). [PR #32](https://github.com/sebasjuricek/Exora/pull/32) merged the [Workshop overhaul](WORKSHOP.md). Electrical, foundry and all six petroleum stages are playable with the exceptions marked in the index. Local stock links, the shared plan and setter, networks, robots and vehicles are design targets.
 
 ## Where decisions live
 
@@ -45,5 +45,6 @@ Use source and reproducible tests for current behavior. Use this decision log an
 | 2.0-10 | Keep the factory safe today and extensible tomorrow. | Preserve authority, bounded work, recovery and conservation. Tune numerical limits and storage density from evidence without hard-coding the first site size as the final one. |
 | 2.0-11 | Scope work to an age, phase, stage or individual technology so a focused change can be reviewed on its own. Technical dependencies determine what else needs attention. | Replaces the old delivery sequence. Keep its evidence. All 27 named Electrical stages are retained. Stage references are editorial, with no change to player access, registry or save IDs. |
 | 2.0-12 | Preserve a hand-supplied first oil route alongside the planned factory. An earlier proposal called for a clip and coupler on the pump for readout. | Keep the existing Pumpjack recipe and early power route. Leave a future readout fitting for owner review. The desk and robots need no petroleum, and oil needs neither. |
+| 2.0-13 | Let the [Electric Press](ELECTRICAL.md) form ingots directly to save repeated blank preparation. | Keep the Workshop startup bill, blank recipes, metal yield and power rates. The original press remains the unpowered route. |
 
 These decisions supersede conflicting phase order, preservation requirements and preliminary recipes in the [original record](baseline/DECISIONS.md). Treat trial values and art samples as proposals. Preserve live recipes, equipment, costs and behavior until an approved change replaces them.
