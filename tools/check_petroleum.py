@@ -21,7 +21,7 @@ CUTS = {"motor": 350, "gas": 250, "feed": 300, "bitumen": 100}
 GRADES = [(2, 16), (4, 20), (6, 24)]
 
 
-def stock_cost(bill):
+def stock_cost(bill, *, direct_ingots=True):
     """Prefer powered plates and wire. Pool leftovers and round each real recipe up to whole batches."""
     recipes = {}
     for path in sorted(RECIPES.rglob("*.json")):
@@ -30,6 +30,12 @@ def stock_cost(bill):
                                                          and recipe["result"]["id"] in {"exora:line_pipe", "exora:header_pipe"}):
             continue  # fluid-only order and reverse cuts have no construction cost
         item = recipe["result"]["id"].removeprefix("exora:")
+        # Both powered feeds make the same plates. Select by input, independent of file order.
+        if recipe["type"] == "exora:electric_pressing" and item in {"iron_pressed_plate", "copper_pressed_plate"}:
+            metal = item.removesuffix("_pressed_plate")
+            feed = {"tag": f"c:ingots/{metal}"} if direct_ingots else {"item": f"exora:{metal}_metal_blank"}
+            if recipe["ingredient"] != feed:
+                continue
         if not recipe.get("service") and (item not in recipes or "energy" in recipe):
             recipes[item] = recipe
     left, raw, orders = Counter(), Counter(), Counter()
@@ -198,8 +204,12 @@ def check():
     stock, fees = stock_cost(tower)
     print("Tower including gas house", stock, fees.total(), "FE")
     assert [stock[name] for name in ("iron_ingot", "iron_nugget", "copper_ingot", "workshop_hammer",
-                                     "polymer", "synthetic_rubber")] == [149, 59, 24, 156, 4, 2], stock
+                                     "polymer", "synthetic_rubber")] == [149, 59, 24, 31, 4, 2], stock
     assert fees.total() == 407_840, fees
+    # The same tower via blanks spends one extra hammer use per plate, with no other change.
+    blanks, blank_fees = stock_cost(tower, direct_ingots=False)
+    assert blanks["workshop_hammer"] == 156 and blanks == stock + Counter(workshop_hammer=125), blanks
+    assert blank_fees == fees, (blank_fees, fees)
     additions = Counter(works_section=44, bulk_head=1, residue_converter=1, station_diesel=1, load_governor=1)
     stock, fees = stock_cost(additions)
     assert stock["conversion_liner"] == 5 and stock["carbon_insert"] == 0, stock
@@ -218,7 +228,7 @@ def check():
                    power_lathe=1, assembly_bench=1, steel_frame=1, linear_actuator=1)
     for name, bill, expected in [("Phase A shop", shop, 46_400), ("First batch", FIRST, 95_200),
                                  ("Working line", WORKS, 129_120)]:
-        raw, costs = stock_cost(bill)
+        raw, costs = stock_cost(bill, direct_ingots=False)
         assert costs.total() == expected, f"{name} component costs changed. Recheck the construction budget."
         print(name, raw, costs, costs.total(), "FE")
     investment = costs.total()
