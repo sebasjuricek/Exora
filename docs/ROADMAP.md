@@ -1,6 +1,6 @@
 # Implementation roadmap and status
 
-**01** landed in [PR #30](https://github.com/sebasjuricek/Exora/pull/30) at `8b57c85`. **M1 and M2 are ready for review** on `codex/exora-2-engineering-art-foundations`. See [results, open checks and handoff](FOUNDATIONS.md). The [audit](AUDIT.md) retains its original baseline. **Next proposed milestone is M3, Workshop**, pending separate authorization.
+**01** landed in [PR #30](https://github.com/sebasjuricek/Exora/pull/30) and **M1–M2** landed in [PR #31](https://github.com/sebasjuricek/Exora/pull/31) at `d35c08a`. [M3 Workshop](WORKSHOP.md) is implemented for review on `codex/exora-2-workshop-overhaul`. The next milestone, M4, awaits separate authorization. The [audit](AUDIT.md) retains its original baseline.
 
 ## How to use this roadmap
 
@@ -24,7 +24,7 @@ Make offline and runtime recipe checks agree and prove one trustworthy machine i
 
 ## M2 · Art and interface foundation
 
-**03a–03b prototyped.** [Inventory and material trials](ASSET_CENSUS.md) · [in-game comparisons](FOUNDATIONS.md#art-and-interaction) · [measurements](FOUNDATIONS.md#cost). Production rollout remains open.
+**03a–03b prototyped.** [Inventory and material trials](ASSET_CENSUS.md) · [in-game comparisons](FOUNDATIONS.md#art-and-interaction) · [measurements](FOUNDATIONS.md#cost). Workshop is the first production rollout. Other families await their own milestones.
 
 Set an original industrial and scientific direction through representative comparisons. The census is independent of M1 and can overlap it when authorized. Use the named view for the interactive prototype.
 
@@ -36,6 +36,8 @@ Set an original industrial and scientific direction through representative compa
 **Milestone proof.** Reproduce the masters and demonstrate legibility and measured cost. Document principles and justified exceptions before production rollout.
 
 ## M3 · Workshop overhaul
+
+**04a implemented.** [Survival bill and measured comparison](WORKSHOP.md#balance) · [controls and captures](WORKSHOP.md#operating-the-press) · [acceptance evidence and limits](WORKSHOP.md#verification). The assisted hold removes three separate taps per standard plate. The older continuous auto-repeat could also consume the whole queue. The new stop at each blank trades some throughput for control.
 
 Keep the satisfying first press cycle while reducing repeated work. Bring the hand tools, components, sound and help along with the press.
 

@@ -2,6 +2,8 @@
 
 **Design target.** Follow the [audit](AUDIT.md) for current behavior. This route describes a fresh standard world played without other mods. Each row names a useful project and a physical supply path. Players can skip projects, hand-feed machines or share what they make. Ages never authorize a recipe. Rates, item names and trial bills below need balancing.
 
+**Implemented in 04a.** [Workshop results](WORKSHOP.md#balance) supersede the hand-forming trial below. Five iron ingots including one split into nuggets, one copper, four sticks, two planks and five cobblestone cover the hammer, frame, crank, first plate and shaft. Six nuggets remain. No power or optional mod is needed.
+
 ## From hand tools to roads
 
 | Age | Project and minimum supply | What changes for the player |
@@ -16,7 +18,7 @@
 
 ## First-build proofs to require
 
-**Electrical.** Keep the manual wire recipe, brick insulator, iron plate and shaft. Make the first contacts with the ordinary press before requiring any powered die upgrade. Power the first press from a directly connected source, then make optional protection and instrumentation. Trial a held crank sequence that stops at the next finished blank and quits on release, stall or loss of reach. Compare the same 16-plate order by discrete hand strokes, assisted cranking and fueled feed. Require fewer deliberate inputs, retained material cost and a visible reason to keep the Dynamo for starting and steam. Consolidate overlapping tools or panels before adding more single-purpose machines.
+**Electrical.** Keep the manual wire recipe, brick insulator, iron plate and shaft. Make the first contacts with the ordinary press before requiring any powered die upgrade. Power the first press from a directly connected source, then make optional protection and instrumentation. Keep the Workshop hold bounded to one blank. Repeat the [16-plate exercise](WORKSHOP.md#balance) with powered ingot feed in 04b. Require fewer deliberate inputs, retained material cost and a visible reason to keep the Dynamo for starting and steam. Consolidate overlapping tools or panels before adding more single-purpose machines.
 
 **Dry shop.** These proposed bills specify the hardest allowed ingredients. Use ordinary crafting or the indicated hand-fed station. Avoid a new intermediate unless another recipe actually uses it.
 

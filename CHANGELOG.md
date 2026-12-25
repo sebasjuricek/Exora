@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- [M3 Workshop · 04a](docs/WORKSHOP.md) adds direct batch forming. Hold ingots and equip the hammer in your offhand to load up to 16 blanks. Tap the crank for one stroke or hold to finish one blank. Release between plates. Recipes, yields and tool costs are unchanged.
+- Sneak-use now unloads queued blanks. Only the job starter can return the reserved blank through the confirmation in the panel. The server checks the current machine and operator. **Back up the complete world and update both sides together.** Read the [press save boundary](docs/ARCHITECTURE.md#mechanical-press-contract--m3) before upgrading.
+- Rebuilt the press, crank, hammer, blanks, plates, shaft, wire and insulator. Added a working wheel, revised die motion, five spatial cues with subtitles, a port view, native hints and illustrated help.
+
 - Matched offline gas rate and port validation to the installed recipe codecs. Separated steel output from optional slag recovery. Installed costs and recipes are unchanged.
 - Bound shared Assembly Bench changes to recipe IDs, the current viewer, menu session and machine. Preserved paused orders and queued inputs through reloads. Unsupported records are suspended for recovery. **Back up before updating clients and server together.** See [supported saves](docs/ARCHITECTURE.md#supported-saves-and-recovery).
 - Added the [asset census](docs/ASSET_CENSUS.md), original machinery, interface and sound studies, and [in-game comparisons](docs/FOUNDATIONS.md). Study assets stay outside the release JAR.
