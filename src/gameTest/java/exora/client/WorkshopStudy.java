@@ -202,7 +202,15 @@ public final class WorkshopStudy {
                 mc.options.hideGui = true;
                 mc.player.getInventory().selected = 8;
             }
-            case 146 -> use = true;
+            case 146 -> {
+                int selected = mc.player.getInventory().selected;
+                server.submit(() -> {
+                    var player = server.getPlayerList().getPlayer(id);
+                    if (selected != 8 || player.getInventory().selected != selected || !player.getMainHandItem().isEmpty())
+                        throw new AssertionError("Client and server must agree on the empty hand after recovery");
+                }).join();
+                use = true;
+            }
             case 148 -> use = false;
             case 157 -> {
                 verify(1, 1, 1);
@@ -358,7 +366,9 @@ public final class WorkshopStudy {
         level.setBlockAndUpdate(FRAME.north(2).east(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(FRAME.north(2), Blocks.FURNACE.defaultBlockState());
         player.getInventory().clearContent();
+        // A returning player may still have slot 8 cached by MultiPlayerGameMode. Reset both ends.
         player.getInventory().selected = 0;
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
         player.getInventory().setItem(2, IRON_METAL_BLANK.toStack(2));
         player.getInventory().setItem(3, IRON_PRESSED_PLATE.toStack());
         player.getInventory().setItem(4, WORKSHOP_SHAFT_ASSEMBLY.toStack());
