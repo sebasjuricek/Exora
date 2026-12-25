@@ -53,6 +53,16 @@
     {
       "type": "patchouli:text",
       "text": "An upper hopper feeds blanks and a lower hopper pulls plates. Redstone pauses new jobs. A cut cable leaves work and charge where they are. Reconnect to resume. Cable branches share bandwidth. Use a smaller circuit if the status panel reports more than 256 loaded cables."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Electrical shop",
+      "text": "$(l:electrical_overview)A · First circuit$()$(br)Wire a Dynamo to the press.$(br2)$(l:electrical_repeat_power)B · Coal and meters$()$(br)Set up $(l:electrical_repeat_stock)repeat batches$() and $(l:electrical_components)electronics$().$(br2)$(l:electrical_local_storage)C · Storage$()$(br)Charge a pack and $(l:electrical_branch_service)protect a branch$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Beyond the press",
+      "text": "$(l:electrical_steam_drive)D · Steam drive$()$(br)Check $(l:electrical_water_and_venting)water and venting$() before $(l:electrical_ore_crushing)crushing ore$().$(br2)$(l:electrical_engineer_equipment)E · Engineer gear$()$(br)$(l:electrical_equipment_service)Service a tool$() or $(l:field_survey)survey a site$().$(br2)$(l:electrical_water_storage)F · Utilities$()$(br)Add $(l:electrical_status_indicators)indicators$() and $(l:electrical_industrial_construction)building stock$()."
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "category": "exora:mechanized",
+  "category": "exora:electrical",
   "name": "Survey the field",
   "icon": "exora:geological_scanner",
-  "sortnum": 4,
+  "sortnum": 12,
   "pages": [
     {
       "type": "patchouli:crafting",

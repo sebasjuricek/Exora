@@ -2,7 +2,7 @@
   "category": "exora:electrical",
   "name": "Industrial construction",
   "icon": "exora:industrial_flooring",
-  "sortnum": 14,
+  "sortnum": 15,
   "pages": [
     {
       "type": "patchouli:crafting",
