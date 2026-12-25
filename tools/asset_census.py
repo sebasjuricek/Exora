@@ -1,4 +1,4 @@
-"""Rebuild the pre-rollout census from actual exporter manifests and checked-in sources."""
+"""Rebuild the asset census from actual exporter manifests and checked-in sources."""
 import csv
 import io
 import json
@@ -25,10 +25,12 @@ def exports(family):
     program = runpy.run_path(str(ROOT / script))
     if family == "foundry":
         program["generate"](SimpleNamespace(check=True, blockbench=None, blend=None))
-    if family == "test_meter":
+    if family in ("test_meter", "workshop"):
         paths = program["export"]()
     else:
         paths = program["assets"]
+    if family == "workshop":
+        paths = [*paths, *(f"sounds/workshop/{cue}.ogg" for cue in program["SOUNDS"])]
     for path in paths:
         key = (DEV if family == "test_meter" else MAIN) + path
         assert key not in masters, key
@@ -36,7 +38,7 @@ def exports(family):
     sys.path.pop(0)
 
 
-for name in ("foundry", "petroleum", "test_meter"):
+for name in ("foundry", "petroleum", "test_meter", "workshop"):
     exports(name)
 for cue in ("diesel_knock", "converter_gate", "turbine_run"):
     masters[MAIN + "sounds/" + cue + ".ogg"] = "art/petroleum/works_audio.py"
@@ -53,7 +55,7 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
         if not file.is_file() or file.name.startswith("."):
             continue
         path = file.relative_to(ROOT).as_posix()
-        if "/foundation/" in path or base == DEV and path not in masters:
+        if "/foundation/" in path or path.startswith("docs/images/workshop/") or base == DEV and path not in masters:
             continue
         local = path.removeprefix(base)
         master = masters.get(path)
@@ -79,7 +81,7 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
                 info = data.get("parent", "") + " " + str(len(data.get("elements", []))) + " local cuboids"
             if local.startswith("blockstates/"):
                 info = f'{len(data.get("variants", data.get("multipart", [])))} variants/parts'
-        record(path, owner, role, master, info.strip())
+        record(path, owner, role, master, info.strip(), "prototyped" if owner == "workshop" else "unreviewed")
 
 assert not (set(masters) - {r[0] for r in rows}), set(masters) - {r[0] for r in rows}
 # Inventory code-owned surfaces, including vanilla calls with no Exora resource of their own.

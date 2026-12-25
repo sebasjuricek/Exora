@@ -1,6 +1,10 @@
-# 03a · Inventory before rollout
+# 03a · Asset inventory
 
-The [row-level inventory](asset-census.csv) covers the presentation surface inherited from `8b57c85` and the M1 changes. It is a review queue. Every inherited entry starts **unreviewed** for 2.0. The [foundation studies](FOUNDATIONS.md) are separate **prototypes**. No inherited family has been retired or approved for mass replacement.
+**04a update.** The [current CSV](asset-census.csv) has 1,553 rows. There are 1,420 production files, 84 Java surfaces, four meter exports, three test rigs and 42 historical images. Of 1,004 generated outputs, 44 now belong to the [Workshop master](../art/workshop/generate.py). These are installed and marked `prototyped` pending review. Eight sprites now have editable masters. The remaining 140 flattened maps and 280 hand-authored data files stay in the queue. New [Workshop captures](WORKSHOP.md) are evidence outside this count. Run `python -B art/workshop/generate.py --check` before the census.
+
+## Original M2 baseline
+
+The [original inventory](https://github.com/sebasjuricek/Exora/blob/d35c08a/docs/asset-census.csv) covers the presentation surface inherited from `8b57c85` and the M1 changes. It is a review queue. Every inherited entry starts **unreviewed** for 2.0. The [foundation studies](FOUNDATIONS.md) are separate **prototypes**. No inherited family has been retired or approved for mass replacement.
 
 ## Ownership and gaps
 
