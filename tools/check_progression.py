@@ -248,14 +248,14 @@ def check():
     require(rules, field, {"exora:line_pipe"}, "manual first oil")
     for gate in ("heat:charcoal", "survey", "exora:linear_actuator", "exora:service_can"):
         assert not field <= reachable(rules, {gate}), gate
-    # Guard both ways of silently moving B1 behind a later build.
+    # Guard both ways of silently moving III-C1 behind a later build.
     for output, extra in (("fluid:crude_oil", "level_ii"), ("heat:charcoal", "industrial_gas")):
         gated = [(inputs | {extra} if output in products else inputs, products) for inputs, products in rules]
         assert not field <= reachable(gated, set()), extra
     line = {"exora:" + name for name in ("journal_bearing", "grease_mill", "transfer_station", "stop_valve",
             "priority_valve", "check_valve", "flow_meter", "tank_switch", "line_crossing", "bitumen_line",
             "bitumen_bale", "asphalt")}
-    require(rules, line, {"exora:aluminum_stock"}, "gathering lines from B1")
+    require(rules, line, {"exora:aluminum_stock"}, "gathering lines from III-C1")
     for gate in ("exora:journal_bearing", "exora:bearing_grease", "fluid:still_bottoms"):
         assert "exora:transfer_station" not in reachable(rules, {gate}), gate
     assert "exora:bitumen_bale" not in reachable(rules, {"fluid:still_bottoms"})

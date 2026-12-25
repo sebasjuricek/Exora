@@ -1,6 +1,6 @@
 # Robots that take a shift
 
-**Target for III-B.** Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](PROGRESSION.md). Add a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
+**[Planned for III-B5 through B7](PROGRESSION.md#iii-b5--factory-robotics).** Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](ROUTE.md#first-build-proofs-to-require). Add a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
 
 ## Teach by doing
 

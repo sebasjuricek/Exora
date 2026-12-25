@@ -1,5 +1,7 @@
 # Factory networks, storage and computing
 
+[II-C4 local links](PROGRESSION.md#ii-c4--local-logistics) and [III-B networks](PROGRESSION.md#iii-b--factory-networks-and-robotics) are planned. The desk replaces the separate controller-first sequence in the [earlier storage proposal](baseline/systems/digital-storage.md). The desk, racks and terminals share one inventory.
+
 **III-B design.** Walk up to a powered dispatch desk, type “iron”, take a stack and craft a shaft. Put the leftovers back with shift-click. Later, ask the same desk to make two actuators and send a kit to a loading bay. The first interaction should feel as familiar as opening a chest. The second gives the factory a job.
 
 ## What a player builds

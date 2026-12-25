@@ -1,4 +1,4 @@
-"""Check the live B1–B6 construction bill, then replay the historical pre-B design study."""
+"""Check the live III-C1–C6 construction bill, then replay the historical pre-B design study."""
 from collections import Counter
 import json
 from math import ceil, hypot
@@ -151,7 +151,7 @@ def check_dispatch(pump_ticks, draw, expected_cost):
 
 
 def independent_manifest():
-    """Two hand-carried barrels from one standard site in a built B4 yard. No station fuels."""
+    """Two hand-carried barrels from one standard site in a built III-C4 yard. No station fuels."""
     stock = Counter(crude_oil=2000)
     fe = 2 * 250 * 20
     for order in ("separate", "dress", "tower", "blend", "rigid",
@@ -172,7 +172,7 @@ def independent_manifest():
     assert +stock == Counter(polymer=2, synthetic_rubber=2, aluminum_stock=2, motor_fuel=300,
                              petrochemical_feedstock=300, industrial_gas=250, field_oil=500, still_bottoms=400)
     assert fe == 39760
-    print("Independent IV manifest from B4", +stock, fe, "FE plus two manual samples and furnace fuel")
+    print("Independent IV manifest from III-C4", +stock, fe, "FE plus two manual samples and furnace fuel")
 
 
 def check():
