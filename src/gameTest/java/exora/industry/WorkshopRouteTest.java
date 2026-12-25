@@ -8,6 +8,7 @@ import static net.minecraft.world.item.Items.*;
 
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
+import exora.energy.DynamoEntity;
 import exora.energy.ElectricalBlocks;
 import java.util.HashMap;
 import java.util.Map;
@@ -118,7 +119,7 @@ public final class WorkshopRouteTest {
         }
     }
 
-    @GameTest(template = "press_rig", timeoutTicks = 200)
+    @GameTest(template = "press_rig", timeoutTicks = 230)
     public static void vanillaStockToFirstElectricalPair(GameTestHelper h) {
         var rig = new Shop(h);
         rig.supply(IRON_INGOT, 9);
@@ -167,6 +168,24 @@ public final class WorkshopRouteTest {
             rig.take(ElectricalMachines.ELECTRIC_PRESS, 1);
             h.assertTrue(rig.hammer.getDamageValue() == 14 && rig.stock.values().stream().allMatch(n -> n == 0),
                     "Unaccounted stock or wear " + rig.stock);
+
+            // Move the one handle to the new pair. Buy only the stock for the next plate.
+            rig.level.removeBlock(rig.handle, false);
+            rig.level.setBlockAndUpdate(rig.frame, ElectricalBlocks.DYNAMO.get().defaultBlockState());
+            rig.level.setBlockAndUpdate(rig.handle, WorkshopMachines.HAND_CRANK.get().defaultBlockState());
+            rig.level.setBlockAndUpdate(rig.frame.south(), ElectricalMachines.ELECTRIC_PRESS.get().defaultBlockState()
+                    .setValue(ElectricPressBlock.FACING, Direction.SOUTH));
+            rig.supply(COPPER_INGOT, 1);
+            var press = (ElectricPressEntity) rig.level.getBlockEntity(rig.frame.south());
+            h.assertTrue(press.feedPort().insertItem(0, rig.take(COPPER_INGOT, 1), false).isEmpty(), "Direct copper");
+        });
+        for (int turn = 0; turn < 8; turn++) h.runAfterDelay(132 + turn * DynamoEntity.COOLDOWN, rig::tap);
+        h.runAfterDelay(201, () -> {
+            var press = (ElectricPressEntity) rig.level.getBlockEntity(rig.frame.south());
+            var dynamo = (DynamoEntity) rig.level.getBlockEntity(rig.frame);
+            h.assertTrue(ItemStack.matches(press.outputPort().extractItem(0, 64, false), COPPER_PRESSED_PLATE.toStack())
+                    && press.needed() == 0 && press.stored() + dynamo.stored() == 0
+                    && rig.hammer.getDamageValue() == 14, "First powered plate balance");
             h.succeed();
         });
     }

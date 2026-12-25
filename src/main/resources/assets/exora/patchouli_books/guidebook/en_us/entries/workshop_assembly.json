@@ -24,7 +24,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)First current$()$(br2)Place the backs of the Dynamo and Electric Press together. Move the crank to the Dynamo. Load one blank in the Electric Press. Eight turns supply one plate.$(br2)A Coal Generator can replace the Dynamo for unattended work. Keep the hand press for repairs."
+      "text": "$(bold)First current$()$(br2)Place the backs of the Dynamo and Electric Press together. Move the crank to the Dynamo. Load an ingot or blank in the Electric Press. Eight turns supply one plate.$(br2)A Coal Generator can replace the Dynamo for unattended work. Keep the hand press for repairs."
     }
   ]
 }

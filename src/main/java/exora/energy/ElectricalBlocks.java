@@ -29,7 +29,7 @@ public final class ElectricalBlocks {
                     .strength(0.8F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<DynamoBlock> DYNAMO =
             BLOCKS.register("dynamo", () -> new DynamoBlock(BlockBehaviour.Properties.of()
-                    .strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)));
+                    .strength(3.5F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DynamoEntity>> DYNAMO_ENTITY =
             ENTITIES.register("dynamo", () -> BlockEntityType.Builder.of(DynamoEntity::new, DYNAMO.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<DynamoMenu>> DYNAMO_MENU =
@@ -81,6 +81,7 @@ public final class ElectricalBlocks {
         ITEMS.registerSimpleBlockItem(INDUSTRIAL_METER);
         ITEMS.registerSimpleBlockItem(INDUSTRIAL_TRUNK);
         ITEMS.registerSimpleBlockItem(STATUS_INDICATOR);
+        ElectricalSound.EVENTS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

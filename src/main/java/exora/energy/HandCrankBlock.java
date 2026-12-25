@@ -8,8 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -99,10 +97,15 @@ public final class HandCrankBlock extends HorizontalDirectionalBlock implements 
                 boolean accepted = receiver.crank(face, player);
                 if (accepted) {
                     level.blockEvent(pos, this, STROKE_EVENT, 0);
-                    if (!(receiver instanceof MechanicalPressEntity))
-                        level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
+                    if (receiver instanceof DynamoEntity)
+                        ElectricalSound.play(server, target, ElectricalSound.WIND, .32f);
                 } else if (receiver instanceof MechanicalPressEntity) {
                     WorkshopSound.play(server, pos, WorkshopSound.STOP, .19f);
+                }
+                if (!accepted && receiver instanceof DynamoEntity dynamo
+                        && dynamo.stored() <= DynamoEntity.CAPACITY - DynamoEntity.STROKE) {
+                    player.displayClientMessage(Component.translatable("dynamo.exora.reset"), true);
+                    return InteractionResult.CONSUME;
                 }
                 player.displayClientMessage(accepted && receiver instanceof MechanicalPressEntity press && press.hasSettledOutput()
                         ? Component.translatable("press.exora.complete") : receiver.status(), true);

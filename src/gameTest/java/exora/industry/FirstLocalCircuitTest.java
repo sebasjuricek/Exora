@@ -137,7 +137,7 @@ public final class FirstLocalCircuitTest {
         rig.level.setBlockAndUpdate(thirdCable, ElectricalBlocks.LOCAL_CABLE.get().defaultBlockState());
         rig.placePress(thirdPress, Direction.EAST);
 
-        rig.load(rig.pressPos, Items.IRON_INGOT, false);
+        rig.load(rig.pressPos, Items.GOLD_INGOT, false);
         rig.load(rig.pressPos, WorkshopMaterials.IRON_METAL_BLANK.get(), true);
         rig.load(branch, WorkshopMaterials.IRON_METAL_BLANK.get(), true);
         rig.load(thirdPress, WorkshopMaterials.IRON_METAL_BLANK.get(), true);
@@ -251,6 +251,121 @@ public final class FirstLocalCircuitTest {
             helper.assertTrue(rig.press().spent() == 64 && rig.press().needed() == PLATE_ENERGY,
                     "Clearing output did not resume with the exact remaining energy");
         }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ingotReservationAndStalePorts(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var press = rig.press();
+        var input = press.feedPort();
+        var output = press.outputPort();
+        var rear = rig.power(rig.pressPos, Direction.WEST);
+        var ingots = new ItemStack(Items.IRON_INGOT, 2);
+        helper.assertTrue(input.insertItem(0, ingots.copy(), true).isEmpty()
+                && input.getStackInSlot(0).isEmpty(), "Ingot simulation mutated queue");
+        input.insertItem(0, ingots.copy(), false);
+        press.slots().setStackInSlot(1, WorkshopMaterials.IRON_PRESSED_PLATE.toStack(64));
+        helper.assertTrue(rear.receiveEnergy(16, false) == 0 && press.condition() == ElectricPressEntity.Condition.BLOCKED,
+                "Full tray accepted power");
+        output.extractItem(0, 1, false);
+        helper.assertTrue(rear.receiveEnergy(7, false) == 7, "Partial supply");
+        helper.startSequence().thenExecuteAfter(2, () -> {
+            helper.assertTrue(press.spent() == 7 && press.needed() == 640 && input.getStackInSlot(0).getCount() == 1,
+                    "Single ingot reservation");
+            press.slots().setStackInSlot(1, WorkshopMaterials.IRON_PRESSED_PLATE.toStack(64));
+            reload(rig.level, rig.pressPos);
+            helper.assertTrue(output.extractItem(0, 64, false).isEmpty() && !input.insertItem(0, ingots, false).isEmpty()
+                    && rear.receiveEnergy(16, false) == 0, "Stale port moved resources");
+            rig.turn(rig.operator);
+        }).thenExecuteAfter(9, () -> {
+            helper.assertTrue(rig.dynamo().stored() == 80 && rig.press().spent() == 7
+                    && rig.press().condition() == ElectricPressEntity.Condition.BLOCKED, "Blocked job consumed FE");
+            rig.press().outputPort().extractItem(0, 64, false);
+        }).thenExecuteAfter(8, () -> {
+            helper.assertTrue(rig.press().spent() == 87 && rig.dynamo().stored() == 0, "Resume lost FE");
+            rig.level.destroyBlock(rig.pressPos, false);
+            int recovered = rig.level.getEntitiesOfClass(ItemEntity.class, new AABB(rig.pressPos).inflate(2)).stream()
+                    .map(ItemEntity::getItem).filter(s -> s.is(Items.IRON_INGOT)).mapToInt(ItemStack::getCount).sum();
+            helper.assertTrue(recovered == 2, "Wrong queued plus reserved ingots");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void cableFollowsTerminals(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var oldRear = rig.power(rig.pressPos, Direction.WEST);
+        var line = rig.power(rig.cable, Direction.WEST);
+        rig.load(rig.pressPos, Items.COPPER_INGOT, true);
+        helper.startSequence().thenExecuteAfter(3, () -> {
+            var state = rig.level.getBlockState(rig.cable);
+            helper.assertTrue(state.getValue(BlockStateProperties.WEST) && state.getValue(BlockStateProperties.EAST)
+                    && !state.getValue(BlockStateProperties.UP), "Wrong cable arms");
+            rig.placePress(rig.pressPos, Direction.SOUTH);
+            helper.assertTrue(oldRear.receiveEnergy(16, false) == 0 && line.receiveEnergy(16, true) == 0,
+                    "Rotated terminal accepted FE");
+        }).thenExecuteAfter(3, () -> {
+            helper.assertFalse(rig.level.getBlockState(rig.cable).getValue(BlockStateProperties.EAST), "Ghost arm");
+            rig.placePress(rig.pressPos, Direction.EAST);
+        }).thenExecuteAfter(3, () -> {
+            helper.assertTrue(rig.level.getBlockState(rig.cable).getValue(BlockStateProperties.EAST)
+                    && line.receiveEnergy(16, true) == 16, "Reconnected terminal");
+            rig.level.removeBlock(rig.cable, false);
+            helper.assertTrue(line.receiveEnergy(16, false) == 0, "Removed cable routed");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void paidIngotSurvivesPackRemoval(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var manager = rig.level.getRecipeManager();
+        var original = List.copyOf(manager.getRecipes());
+        var registries = rig.level.registryAccess();
+        var press = rig.press();
+        rig.load(rig.pressPos, Items.IRON_INGOT, true);
+        rig.load(rig.pressPos, Items.IRON_INGOT, true);
+        rig.power(rig.pressPos, Direction.WEST).receiveEnergy(16, false);
+        press.run(rig.level, press.getBlockState());
+        var saved = press.saveWithFullMetadata(registries);
+        helper.assertTrue(saved.getCompound("Job").getInt("Spent") == 16, "No paid job");
+        // Model a saved order with only one tick remaining. Restore packs before yielding to other tests.
+        saved.getCompound("Job").putInt("Spent", PLATE_ENERGY - 7);
+        var id = saved.getCompound("Job").getString("Recipe");
+        try {
+            manager.replaceRecipes(original.stream().filter(r -> !r.id().toString().equals(id)).toList());
+            rig.level.removeBlockEntity(rig.pressPos);
+            rig.level.setBlockEntity(BlockEntity.loadStatic(rig.pressPos, rig.level.getBlockState(rig.pressPos), saved, registries));
+            var restored = rig.press();
+            helper.assertTrue(rig.power(rig.pressPos, Direction.WEST).receiveEnergy(16, false) == 7, "Overpaid tail");
+            restored.run(rig.level, restored.getBlockState());
+            helper.assertTrue(ItemStack.matches(restored.outputPort().getStackInSlot(0), WorkshopMaterials.IRON_PRESSED_PLATE.toStack())
+                    && restored.condition() == ElectricPressEntity.Condition.INVALID
+                    && restored.feedPort().getStackInSlot(0).getCount() == 1
+                    && rig.power(rig.pressPos, Direction.WEST).receiveEnergy(16, true) == 0, "Repriced or repeated a removed order");
+        } finally {
+            manager.replaceRecipes(original);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ceramicFacesInEveryRotation(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        for (var block : List.of(ElectricalBlocks.DYNAMO.get(), ElectricalMachines.ELECTRIC_PRESS.get())) {
+            for (Direction face : Direction.Plane.HORIZONTAL) {
+                var state = block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, face);
+                level.setBlockAndUpdate(pos, state);
+                var rear = face.getOpposite();
+                var hit = state.getShape(level, pos).clip(pos.relative(rear).getCenter(), pos.getCenter(), pos);
+                helper.assertTrue(hit != null && hit.getDirection() == rear && hit.getLocation().distanceTo(pos.getCenter()) == .5,
+                        "Cannot target ceramic terminal " + rear);
+                for (var side : Direction.values()) {
+                    var power = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
+                    helper.assertTrue((power != null) == (side == rear), "Wrong FE face " + side);
+                }
+            }
+        }
+        helper.succeed();
     }
 
     private static int total(Rig rig, BlockPos branch, BlockPos third) {

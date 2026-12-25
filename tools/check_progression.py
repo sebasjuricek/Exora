@@ -153,7 +153,7 @@ def default_rules():
         ({"exora:fuel_service_port","exora:service_can","fluid:motor_fuel"},{"depot fill"}),
         ({"exora:gas_engine", "exora:works_section", "fluid:industrial_gas"}, {"gas power"}),
         ({"exora:field_engine", "fluid:field_oil"}, {"field power"}),
-        ({"exora:dynamo", "exora:hand_crank", "exora:local_cable"}, {"FE"}),
+        ({"exora:dynamo", "exora:hand_crank"}, {"FE"}),
         ({"exora:coal_generator"}, {"exora:ash"}),
     ]
     # Common steel tags have no vanilla source. Prove the mod can fill each one on its own.
@@ -234,6 +234,11 @@ def default_rules():
 def check():
     rules, count = default_rules()
     check_gas_boundaries()
+    # The first pair can run back-to-back, but cannot make its own starting plates.
+    pair = {"exora:dynamo", "exora:electric_press", "FE"}
+    require(rules, pair, {"exora:local_cable", "exora:coal_generator"}, "direct hand-powered pair")
+    if reachable(rules, {"exora:mechanical_press"}) & pair:
+        raise SystemExit("Powered feed bypassed Workshop plates")
     bypass = require(rules, {"exora:steel_ingot"}, {RECOVERY}, "steel without the second item port")
     if "exora:furnace_slag" in bypass:
         raise SystemExit("Slag reachable with the second item port disabled")

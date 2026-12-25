@@ -43,7 +43,7 @@ Stage blanks above and collect plates below with hoppers. Repeated manual produc
 
 ### II-A — Fundamentals of Electricity
 
-**Implemented through A4** · Electrical Engineering. Test a hand-powered pair before adding a cable run or a battery. [ElectricalMaterials](../src/main/java/exora/materials/ElectricalMaterials.java) · [ElectricalBlocks](../src/main/java/exora/energy/ElectricalBlocks.java) · [ElectricalMachines](../src/main/java/exora/industry/ElectricalMachines.java) · [FirstLocalCircuitTest](../src/gameTest/java/exora/industry/FirstLocalCircuitTest.java)
+**Implemented A1–A5** · Electrical Engineering. [First circuit and powered feed](ELECTRICAL.md). Test a hand-powered pair before adding a cable run or a battery. [ElectricalMaterials](../src/main/java/exora/materials/ElectricalMaterials.java) · [ElectricalBlocks](../src/main/java/exora/energy/ElectricalBlocks.java) · [ElectricalMachines](../src/main/java/exora/industry/ElectricalMachines.java) · [FirstLocalCircuitTest](../src/gameTest/java/exora/industry/FirstLocalCircuitTest.java)
 
 #### II-A1 — Electrical Materials
 
@@ -59,11 +59,11 @@ Align rear ports directly or connect local conductors. Check orientation and sha
 
 #### II-A4 — Electric Manufacturing
 
-The Electric Press powers plate production from Metal Blanks. Cut and reconnect supply mid-job, then recover reserved stock on break. [ElectricPressEntity](../src/main/java/exora/industry/ElectricPressEntity.java) · [ElectricPressRecipe](../src/main/java/exora/industry/ElectricPressRecipe.java) · [Installed recipes](../src/main/resources/data/exora/recipe/electric_pressing)
+The Electric Press powers plate production from Metal Blanks or matching ingots. Cut and reconnect supply mid-job, then recover reserved stock on break. [ElectricPressEntity](../src/main/java/exora/industry/ElectricPressEntity.java) · [ElectricPressRecipe](../src/main/java/exora/industry/ElectricPressRecipe.java) · [Installed recipes](../src/main/resources/data/exora/recipe/electric_pressing)
 
 #### II-A5 — Powered Feed
 
-**Planned.** Direct ingot input should save repetitive blank preparation while conserving metal and accepting the old blank route. The [iron](../src/main/resources/data/exora/recipe/electric_pressing/iron_plate.json) and [copper](../src/main/resources/data/exora/recipe/electric_pressing/copper_plate.json) plate recipes still take blanks. The offhand hammer shortcut belongs to I-A1. **Open Decision** — compare input count, wear, FE, time and blocked recovery against the [Workshop trial](WORKSHOP.md#balance) before setting costs.
+One [iron](../src/main/resources/data/exora/recipe/electric_pressing/iron_plate_from_ingot.json) or [copper](../src/main/resources/data/exora/recipe/electric_pressing/copper_plate_from_ingot.json) ingot makes one plate at the blank recipe’s FE cost. Direct feed saves one hammer use per plate. The Mechanical Press still makes the starting plates. [Measured comparison](ELECTRICAL.md#powered-feed) · [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java)
 
 ### II-B — Electrical Manufacturing and Components
 

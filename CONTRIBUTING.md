@@ -52,6 +52,8 @@ python -B art/foundation/generate.py --check
 python -B art/workshop/generate.py --check
 ~~~
 
+[Electrical captures and restart](docs/ELECTRICAL.md#reproduction) use a disposable world under `run/electrical`. Check the master with `python -B art/electrical/generate.py --check`.
+
 [Workshop capture instructions](docs/WORKSHOP.md#reproduction) use a separate disposable `run/workshop` fixture. Never store player worlds in the fixture directories.
 
 [Foundation capture instructions](docs/FOUNDATIONS.md#reproduce) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.

@@ -1,0 +1,10 @@
+{
+  "type": "exora:electric_pressing",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "result": {
+    "id": "exora:iron_pressed_plate"
+  },
+  "energy": 640
+}

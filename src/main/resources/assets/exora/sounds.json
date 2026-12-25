@@ -46,5 +46,23 @@
     "sounds": [
       "exora:workshop/stop"
     ]
+  },
+  "electrical_wind": {
+    "subtitle": "subtitles.exora.electrical_wind",
+    "sounds": [
+      "exora:electrical/wind"
+    ]
+  },
+  "electrical_motor": {
+    "subtitle": "subtitles.exora.electrical_motor",
+    "sounds": [
+      "exora:electrical/motor"
+    ]
+  },
+  "electrical_stamp": {
+    "subtitle": "subtitles.exora.electrical_stamp",
+    "sounds": [
+      "exora:electrical/stamp"
+    ]
   }
 }

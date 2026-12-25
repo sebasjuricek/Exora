@@ -3,7 +3,9 @@ package exora.industry.client;
 import static exora.materials.WorkshopMaterials.*;
 
 import exora.core.Exora;
+import exora.energy.ElectricalBlocks;
 import exora.equipment.WorkshopEquipment;
+import exora.industry.ElectricalMachines;
 import exora.industry.WorkshopMachines;
 import exora.materials.ElectricalMaterials;
 import net.minecraft.ChatFormatting;
@@ -28,6 +30,10 @@ public final class WorkshopHints {
         else if (stack.is(COPPER_PRESSED_PLATE)) hint = "copper";
         else if (stack.is(WORKSHOP_SHAFT_ASSEMBLY)) hint = "shaft";
         else if (stack.is(ElectricalMaterials.COPPER_WIRE) || stack.is(ElectricalMaterials.CERAMIC_INSULATOR)) hint = "pair";
+        else if (stack.is(ElectricalMaterials.INSULATED_CABLE)) hint = "insulated";
+        else if (stack.is(ElectricalBlocks.LOCAL_CABLE.asItem())) hint = "cable";
+        else if (stack.is(ElectricalBlocks.DYNAMO.asItem())) hint = "dynamo";
+        else if (stack.is(ElectricalMachines.ELECTRIC_PRESS.asItem())) hint = "powered";
         else return;
         for (String line : new String[]{"action", "detail"}) {
             event.getToolTip().add(Component.translatable("press.exora.hint." + hint + "." + line)

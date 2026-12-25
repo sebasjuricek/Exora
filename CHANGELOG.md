@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Electrical A](docs/ELECTRICAL.md) adds direct iron and copper ingot pressing alongside Metal Blanks. One plate still costs 640 FE. Keep the Mechanical Press for startup and unpowered work.
+- Rebuilt the Dynamo, Electric Press and Local Cable with marked rear ports, a working dial, a die that follows paid work, subtitled audio and keyboard port views. Cached ports reject stale transfers. Update clients and server together.
+
 - Added Electrical and Mechanized navigation spreads to the Exora Guidebook. Find field surveying under Electrical and the six oil projects under Mechanized C. The [stage index](docs/PROGRESSION.md) links playable systems and design targets to their source and checks.
 
 - [M3 Workshop · 04a](docs/WORKSHOP.md) adds direct batch forming. Hold ingots and equip the hammer in your offhand to load up to 16 blanks. Tap the crank for one stroke or hold to finish one blank. Release between plates. Recipes, yields and tool costs are unchanged.
