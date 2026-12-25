@@ -1,6 +1,6 @@
 # M3 · Workshop overhaul
 
-**04a** · [Branch changes](https://github.com/sebasjuricek/Exora/compare/d35c08a...codex/exora-2-workshop-overhaul) · [Motion and sound](images/workshop/motion.mp4) · [Production master](../art/workshop/generate.py)
+**04a** · [Merged PR #32](https://github.com/sebasjuricek/Exora/pull/32) · [Current stages](PROGRESSION.md#age-i--workshop) · [Motion and sound](images/workshop/motion.mp4) · [Production master](../art/workshop/generate.py)
 
 | Main after PR #31 | Workshop overhaul |
 | --- | --- |
@@ -123,6 +123,8 @@ python -B art/workshop/encode.py
 The [client driver](../src/gameTest/java/exora/client/WorkshopStudy.java) uses only the marked `Workshop-04a` world in `run/workshop`. Keep that directory disposable. A regular run leaves an interrupted order for the next launch. Captures and measurements land in `run/workshop/studies`. The encoder needs FFmpeg and writes `build/workshop.mp4`. Omit `--check` on the production master to regenerate assets. Review changes and then refresh the census. The baseline captures used PR #31 production sources with a temporary camera and input driver in a detached checkout. Both views use the same yard, time, position, facing, FOV and resolution. The historical driver is outside the distribution.
 
 ## M4 handoff
+
+> Historical recommendations. Pick individual [Electrical stages](PROGRESSION.md#age-ii--electrical) as needed.
 
 Begin with **04b** when authorized. Bring the existing 16-plate test and the exact first-pair bill forward. Compare the blank path with direct powered ingot feed, including hammer wear avoided, idle energy, startup, throughput and blocked recovery. Keep both Dynamo and coal starts viable. Test first contacts, wire, electronics, an empty Level I cell and its charging and recovery before tuning rates. Leave the crank useful for cold starts.
 

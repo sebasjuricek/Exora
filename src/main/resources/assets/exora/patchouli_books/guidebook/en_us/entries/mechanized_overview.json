@@ -19,6 +19,16 @@
     {
       "type": "patchouli:text",
       "text": "Two heats, four rod cuts, a frame and an actuator cost 24,000 FE plus the earlier parts. A full Level I bank with an 8,000 FE reserve can cover that work if no other load draws on it.$(br2)Click a machine's progress bar with JEI installed to see the current recipe list."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "From steel to oil",
+      "text": "$(l:mechanized_furnace)A · Foundry$()$(br)Turn $(l:mechanized_machining)steel into parts$() and add $(l:mechanized_handling)belts$() when useful.$(br2)B · Factory networks and robots are planned. You can supply the oil works by hand.$(br2)$(l:field_survey)Survey a site$() with Electrical gear."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "C · Oil and power",
+      "text": "$(l:first_oil)C1 · First Oil$()$(br)$(l:field_power)Distill and restart$()$(br2)$(l:gathering_lines)C2 · Gathering Lines$()$(br)$(l:gas_house)C3 · Gas House$()$(br)$(l:tower_yard)C4 · Tower Yard$()$(br)$(l:conversion_works)C5 · Conversion Works$()$(br)$(l:power_district)C6 · Power District$()$(br2)Keep a can and charcoal for a manual restart."
     }
   ]
 }

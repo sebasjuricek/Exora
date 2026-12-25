@@ -1,10 +1,10 @@
 # Exora 2.0 · Engineering and art foundations
 
-**M1 and M2 · Ready for review** · Minecraft Java 1.21.1 · NeoForge 21.1.268 · Java 21
+**Historical report · M1 and M2 merged in [PR #31](https://github.com/sebasjuricek/Exora/pull/31)** · Minecraft Java 1.21.1 · NeoForge 21.1.268 · Java 21
 
 ![Enamel press and charging dock in the development yard](images/foundation/enamel.png)
 
-[Watch the four-second motion and sound study](images/foundation/motion.mp4) · [Compare finishes](ASSET_CENSUS.md#finish-decision) · [Browse 1,528 census entries](asset-census.csv)
+[Watch the four-second motion and sound study](images/foundation/motion.mp4) · [Compare finishes](ASSET_CENSUS.md#finish-decision) · [Browse the original 1,528 census entries](https://github.com/sebasjuricek/Exora/blob/d35c08a/docs/asset-census.csv)
 
 ## Assignment and disposition
 

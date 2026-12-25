@@ -2,7 +2,7 @@
   "category": "exora:electrical",
   "name": "Water storage",
   "icon": "exora:water_storage_tank",
-  "sortnum": 12,
+  "sortnum": 13,
   "pages": [
     {
       "type": "patchouli:crafting",

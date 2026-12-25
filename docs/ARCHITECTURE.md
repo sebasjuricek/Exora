@@ -1,6 +1,19 @@
 # Engineering contract for 2.0
 
-The [audit](AUDIT.md) describes existing behavior. The boundaries below guide changes as each feature earns its place. Retain one Java 21 NeoForge artifact, a separate GameTest source set and the existing `exora` root. The first engineering milestone uses the recipe validators and one Assembly Bench to prove the boundaries below. Grow a shared abstraction from demonstrated consumers.
+The [historical audit](AUDIT.md) predates the [bench](#assembly-bench-contract--m1) and [press](#mechanical-press-contract--m3) contracts. Preserve the single Java 21 NeoForge artifact, separate GameTest source set and existing `exora` root. The ownership table includes future systems. A reserved package alone has no runtime behavior.
+
+## Find a feature
+
+Start with a [stage](PROGRESSION.md) and the registry path (for example `steam_boiler`). Search both that ID and the class name with `git grep -n -E 'steam_boiler|BoilerEntity' -- src art`. Omit unrelated paths for a narrow change.
+
+| Follow | Source of truth |
+| --- | --- |
+| Registration and capabilities | [Exora](../src/main/java/exora/core/Exora.java) wires family registrars to the mod bus. Follow the family's deferred blocks, items, entity types, menus, recipe serializers and capability events. Keep IDs stable. |
+| Process and stock | [Recipe data](../src/main/resources/data/exora/recipe) → recipe type and codec → server entity → [inventory](../src/main/java/exora/core/MachineInventory.java), [power](../src/main/java/exora/energy/PowerBuffer.java) or [tanks](../src/main/java/exora/energy/MachineTank.java). Look up the result ID as filenames can differ. Check [tags](../src/main/resources/data), loot and pack overrides. No Gradle data generation run is configured. |
+| Persistence | Read entity save and load together with reservation snapshots, e.g. [PressSave](../src/main/java/exora/industry/PressSave.java) and [AssemblySave](../src/main/java/exora/industry/AssemblySave.java). Item charge, service wear and transfer window use [data components](../src/main/java/exora/equipment/ElectricalEquipment.java). Preserve unknown data and test supported older records. |
+| Control and display | [MachineMenu](../src/main/java/exora/core/MachineMenu.java) and [MenuFields](../src/main/java/exora/core/MenuFields.java) carry shared readings. Follow specialized actions in [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) and [PressActions](../src/main/java/exora/industry/PressActions.java). Start at [ExoraClient](../src/main/java/exora/core/ExoraClient.java) and family client subscribers for screens and renderers. |
+| Appearance and help | [Assets](../src/main/resources/assets/exora) → blockstates → models → textures. Check language keys, sounds and subtitles, [asset census](ASSET_CENSUS.md), [masters](../art), [JEI](../src/main/java/exora/compat/jei) and [guide entries](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries). |
+| Regression | [GameTests](../src/gameTest/java/exora) mirror the domain packages. Search the fixture for the observable behavior. Client studies live in [client](../src/gameTest/java/exora/client). Use [focused validation](../CONTRIBUTING.md#choose-evidence-for-the-change). |
 
 ## Who writes what
 
@@ -21,10 +34,10 @@ Keep [data](../src/main/resources/data), [runtime assets](../src/main/resources/
 
 ## Incremental changes
 
-1. **Verify the source of truth.** Compare the offline graph to decoded recipes. Expose holes such as the dressing rate and slag port. Keep negative pack fixtures. Establish a test with the present machine before changing storage.
-2. **Name one machine snapshot.** Wrap the bench's existing `MachineMenu` fields in an immutable server view with instance, revision, selected recipe ID, port roles, actual draw, work, blocking reason and remedy. Keep `MenuFields` for bounded numbers. Derive the machine face, panel and automation state from the same facts. Add paged payloads only for lists or actions the menu cannot express.
+1. **Verify the source of truth.** Compare the offline graph to decoded recipes. Keep the dressing rate and optional slag port parity tests. Keep negative pack fixtures. Establish a test with the present machine before changing storage.
+2. **Name one machine snapshot.** Follow the bench's existing [named view](../src/main/java/exora/industry/AssemblyView.java) pattern with instance, revision, selected recipe ID, port roles, actual draw, work, blocking reason and remedy. Keep `MenuFields` for bounded numbers. Derive the machine face, panel and automation state from the same facts. Add paged payloads only for lists or actions the menu cannot express.
 3. **Share geometry before placement.** Adapt `FurnaceStructure` first. Check parity with `WorksSection.Role` and `FieldPlan` on a second shape before extracting plan utilities. Keep one controller per formed structure. Verify each family as it moves.
-4. **Admit one ordered batch.** Extend the [foundry snapshot](../src/main/java/exora/industry/FoundryOrder.java) with request/step ID and result disposition. A local machine can still run independently. After the first end-to-end bench job, support another recipe, then a fluid process. Extract process or power logic from `FieldUnit` only under the corresponding regression fixtures.
+4. **Admit one ordered batch.** Extend the [foundry snapshot](../src/main/java/exora/industry/FoundryOrder.java) with request/step ID and result disposition. A local machine can still run independently. After the first end-to-end bench job, support another recipe, then a fluid process. The existing [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) coordinates several device kinds, power, grade selection and persistence. For a change confined to one process, prefer its existing collaborator such as [GasProcess](../src/main/java/exora/industry/GasProcess.java). Extract further behavior only with a concrete second use or isolated failure and matching restart, grade and accounting fixtures. Keep device IDs, port order and save ownership stable.
 
 ## Action and custody rules
 
@@ -54,7 +67,7 @@ Use `LoadedBlocks` for reads and separately require ticking for work. Invalidate
 
 For comparable measurements start with the same seed, JVM and machine with 1, 16 and 64 active cells, then idle equivalents. Warm up, collect at least 1,200 ticks per case, repeat under interrupted power, split/rejoin and chunk churn. Record median and p95 server ms/t, worst queue age, work counts, retained records, packet bytes per viewer and the client frame cost separately. Compare with the unchanged fixture. Investigate a rising idle slope, persistent starvation, unbounded memory or p95 approaching the 50 ms tick interval before raising caps. Profile first. An operation count alone cannot guarantee a time budget.
 
-**Version boundary.** Keep [historical save notes](baseline/SAVE_COMPATIBILITY.md) for diagnosis. Before a breaking release, state supported versions, identify the first incompatible schema, provide backup and fresh-world instructions, and refuse unsupported imports before mutation where detectable. No silent inventory reset. Continue to test within-version restart, missing data and server/client mismatch. New worlds do not excuse duplicate stock.
+**Version boundary.** Keep [historical save notes](baseline/SAVE_COMPATIBILITY.md) for diagnosis. A breaking change needs explicit owner agreement, a migration plan and compatibility tests. State supported versions, identify the first incompatible schema, provide backup and recovery instructions and refuse unsupported imports before mutation where detectable. No silent inventory reset. Continue to test within-version restart, missing data and server/client mismatch. New worlds do not excuse duplicate stock.
 
 ## Assembly Bench contract · M1
 

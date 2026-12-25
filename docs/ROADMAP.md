@@ -1,4 +1,6 @@
-# Implementation roadmap and status
+# Archived implementation roadmap
+
+> **Historical record through the review of [PR #32](https://github.com/sebasjuricek/Exora/pull/32), now merged.** The instructions, statuses and ordering below are retired. Use [Age → Phase → Stage](PROGRESSION.md) to choose work and [the contributor guide](../CONTRIBUTING.md) for validation. Original identifiers and acceptance cases remain here for earlier review links.
 
 **01** landed in [PR #30](https://github.com/sebasjuricek/Exora/pull/30) and **M1–M2** landed in [PR #31](https://github.com/sebasjuricek/Exora/pull/31) at `d35c08a`. [M3 Workshop](WORKSHOP.md) is implemented for review on `codex/exora-2-workshop-overhaul`. The next milestone, M4, awaits separate authorization. The [audit](AUDIT.md) retains its original baseline.
 

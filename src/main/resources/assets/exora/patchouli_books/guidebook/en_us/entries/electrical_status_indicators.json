@@ -2,7 +2,7 @@
   "category": "exora:electrical",
   "name": "Status indicators",
   "icon": "exora:electrical_status_indicator",
-  "sortnum": 13,
+  "sortnum": 14,
   "pages": [
     {
       "type": "patchouli:crafting",
