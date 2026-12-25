@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 public final class MechanicalPressRenderer implements BlockEntityRenderer<MechanicalPressEntity> {
     public static final ModelResourceLocation RAM_MODEL = ModelResourceLocation.standalone(
@@ -21,6 +20,8 @@ public final class MechanicalPressRenderer implements BlockEntityRenderer<Mechan
 
     public static final ModelResourceLocation WHEEL_MODEL = ModelResourceLocation.standalone(
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/mechanical_press_wheel"));
+
+    private final WorkshopPart part = new WorkshopPart();
 
     public MechanicalPressRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -36,17 +37,15 @@ public final class MechanicalPressRenderer implements BlockEntityRenderer<Mechan
         pose.pushPose();
         pose.translate(-0.5F, -0.5F - (motion ? press.ramTravel(partialTick) : 0), -0.5F);
         var layer = RenderType.solid();
-        minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
-                state, minecraft.getModelManager().getModel(RAM_MODEL), 1.0F, 1.0F, 1.0F,
-                light, overlay, ModelData.EMPTY, layer);
+        part.draw(pose.last(), buffers.getBuffer(layer),
+                state, minecraft.getModelManager().getModel(RAM_MODEL), light, overlay, layer);
         pose.popPose();
 
         pose.translate(0, 3.85 / 16, 0);
         if (motion) pose.mulPose(Axis.XP.rotationDegrees(press.wheelAngle(partialTick)));
         pose.translate(-.5, -11.85 / 16, -.5);
-        minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer),
-                state, minecraft.getModelManager().getModel(WHEEL_MODEL), 1, 1, 1,
-                light, overlay, ModelData.EMPTY, layer);
+        part.draw(pose.last(), buffers.getBuffer(layer),
+                state, minecraft.getModelManager().getModel(WHEEL_MODEL), light, overlay, layer);
         pose.popPose();
 
         var stock = press.displayedStock();

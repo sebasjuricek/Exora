@@ -87,18 +87,19 @@ def png(name, atlas):
         path.write_bytes(payload.getvalue())
 
 
-atlas = Image.new("RGB", (256, 128))
-for index, swatch in enumerate(SWATCHES):
-    atlas.paste(tile(index, swatch), (index % 8 * 32, index // 8 * 32))
-png("enamel", atlas)
-png("value", ImageOps.grayscale(atlas).convert("RGB"))
+if __name__ == "__main__":
+    atlas = Image.new("RGB", (256, 128))
+    for index, swatch in enumerate(SWATCHES):
+        atlas.paste(tile(index, swatch), (index % 8 * 32, index // 8 * 32))
+    png("enamel", atlas)
+    png("value", ImageOps.grayscale(atlas).convert("RGB"))
 
 
 def sound(name, y):
     export(name, y, DEST / "sounds/foundation")
 
 
-def strike(name, events):
+def strike(name, events, writer=sound):
     t = np.arange(round(.62 * RATE)) / RATE
     rng = np.random.default_rng(192)
     y = np.zeros_like(t)
@@ -109,13 +110,14 @@ def strike(name, events):
             phase = 2*pi*ratio*fundamental*(x + .0012 * (1 - np.exp(-100*x)))
             tone += np.sin(phase)*np.exp(-x*(decay+n*4))/(1+n*.8)
         y += level*tone*np.minimum(1, x*1700)
-    sound(name, y*np.minimum(1, (t[-1]-t)*100))
+    writer(name, y*np.minimum(1, (t[-1]-t)*100))
 
 
-strike("stroke", [(0, 1, 89, 17), (.012, .56, 244, 24), (.049, .24, 780, 14), (.24, .19, 166, 26)])
-strike("detent", [(0, .45, 540, 48), (.068, .73, 312, 36), (.115, .17, 914, 12)])
-t = np.arange(RATE*2)/RATE
-theta = 2*pi*t
-loop = sum(np.sin(theta*f + .12*np.sin(theta*4))*a
-           for f, a in ((62, 1), (124, .35), (248, .27), (465, .13), (931, .06), (960, .025)))
-sound("spindle", loop*(1+.08*np.cos(7.5*theta)))
+if __name__ == "__main__":
+    strike("stroke", [(0, 1, 89, 17), (.012, .56, 244, 24), (.049, .24, 780, 14), (.24, .19, 166, 26)])
+    strike("detent", [(0, .45, 540, 48), (.068, .73, 312, 36), (.115, .17, 914, 12)])
+    t = np.arange(RATE*2)/RATE
+    theta = 2*pi*t
+    loop = sum(np.sin(theta*f + .12*np.sin(theta*4))*a
+               for f, a in ((62, 1), (124, .35), (248, .27), (465, .13), (931, .06), (960, .025)))
+    sound("spindle", loop*(1+.08*np.cos(7.5*theta)))
