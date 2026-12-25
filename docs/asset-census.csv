@@ -60,11 +60,13 @@ src/main/java/exora/core/ExoraClient.java,core,panel,self: Java,MIT*,unreviewed,
 src/main/java/exora/core/ExoraCreativeTab.java,core,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/core/client/MachinePanel.java,core,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/BoilerEntity.java,energy,audio + particle,self: Java,MIT*,unreviewed,ParticleTypes.CLOUD SoundEvents.FIRE_EXTINGUISH
+src/main/java/exora/energy/DynamoBlock.java,energy,shape,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/DynamoEntity.java,energy,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/ElectricalBlocks.java,energy,audio + light,self: Java,MIT*,unreviewed,SoundType.COPPER SoundType.METAL
+src/main/java/exora/energy/ElectricalSound.java,energy,audio,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/FuseBoxEntity.java,energy,audio,self: Java,MIT*,unreviewed,SoundEvents.COPPER_BULB_TURN_OFF
-src/main/java/exora/energy/HandCrankBlock.java,energy,audio + text + shape,self: Java,MIT*,unreviewed,SoundEvents.ANVIL_PLACE
-src/main/java/exora/energy/LocalCableBlock.java,energy,shape,self: Java,MIT*,unreviewed,
+src/main/java/exora/energy/HandCrankBlock.java,energy,text + shape,self: Java,MIT*,unreviewed,
+src/main/java/exora/energy/LocalCableBlock.java,energy,text + shape,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/LocalPowerGrid.java,energy,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/StatusIndicatorBlock.java,energy,text + shape,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/SteamMachineBlock.java,energy,pose + audio + particle + text + shape,self: Java,MIT*,unreviewed,ParticleTypes.CLOUD ParticleTypes.SMOKE SoundEvents.BUCKET_EMPTY SoundEvents.BUCKET_FILL SoundEvents.LEVER_CLICK
@@ -76,6 +78,7 @@ src/main/java/exora/energy/WorkLightMarker.java,energy,shape,self: Java,MIT*,unr
 src/main/java/exora/energy/client/DockStockRenderer.java,energy,pose + equipment,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/client/DynamoRenderer.java,energy,pose,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/client/DynamoScreen.java,energy,panel + text,self: Java,MIT*,unreviewed,
+src/main/java/exora/energy/client/ElectricalPanel.java,energy,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/client/HandCrankRenderer.java,energy,pose,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/client/SteamMotionRenderer.java,energy,pose,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/client/SteamScreen.java,energy,panel + text,self: Java,MIT*,unreviewed,
@@ -122,6 +125,7 @@ src/main/java/exora/industry/client/MachineScreen.java,industry,panel + text,sel
 src/main/java/exora/industry/client/MechanicalPressRenderer.java,industry,pose + equipment,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/MechanicalPressScreen.java,industry,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/PressGrip.java,industry,audio,self: Java,MIT*,unreviewed,
+src/main/java/exora/industry/client/PressMotor.java,industry,audio,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/TurbineSound.java,industry,audio,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/WorkshopHints.java,industry,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/WorkshopPart.java,industry,client,self: Java,MIT*,unreviewed,
@@ -273,16 +277,17 @@ src/main/resources/assets/exora/models/block/disconnect_switch.json,exora,models
 src/main/resources/assets/exora/models/block/disconnect_switch_closed.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 4 local cuboids
 src/main/resources/assets/exora/models/block/disconnect_switch_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 18 local cuboids
 src/main/resources/assets/exora/models/block/disconnect_switch_open.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 4 local cuboids
-src/main/resources/assets/exora/models/block/dynamo.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 11 local cuboids
-src/main/resources/assets/exora/models/block/dynamo_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 13 local cuboids
-src/main/resources/assets/exora/models/block/dynamo_rotor.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 2 local cuboids
+src/main/resources/assets/exora/models/block/dynamo.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 48 local cuboids
+src/main/resources/assets/exora/models/block/dynamo_item.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 63 local cuboids
+src/main/resources/assets/exora/models/block/dynamo_needle.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 2 local cuboids
+src/main/resources/assets/exora/models/block/dynamo_rotor.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 13 local cuboids
 src/main/resources/assets/exora/models/block/electric_furnace.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
 src/main/resources/assets/exora/models/block/electric_furnace_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
 src/main/resources/assets/exora/models/block/electric_furnace_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
-src/main/resources/assets/exora/models/block/electric_press.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 13 local cuboids
-src/main/resources/assets/exora/models/block/electric_press_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 15 local cuboids
-src/main/resources/assets/exora/models/block/electric_press_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 13 local cuboids
-src/main/resources/assets/exora/models/block/electric_press_ram.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 2 local cuboids
+src/main/resources/assets/exora/models/block/electric_press.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 41 local cuboids
+src/main/resources/assets/exora/models/block/electric_press_item.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 45 local cuboids
+src/main/resources/assets/exora/models/block/electric_press_lit.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 41 local cuboids
+src/main/resources/assets/exora/models/block/electric_press_ram.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 4 local cuboids
 src/main/resources/assets/exora/models/block/electric_pump.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 17 local cuboids
 src/main/resources/assets/exora/models/block/electric_pump_active.json,exora,models/block,self: editable data,MIT*,unreviewed,exora:block/electric_pump 0 local cuboids
 src/main/resources/assets/exora/models/block/electric_pump_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 20 local cuboids
@@ -959,9 +964,9 @@ src/main/resources/assets/exora/models/block/industrial_controller_on.json,found
 src/main/resources/assets/exora/models/block/industrial_flooring.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/cube_bottom_top 0 local cuboids
 src/main/resources/assets/exora/models/block/iron_casing.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/cube_all 0 local cuboids
 src/main/resources/assets/exora/models/block/item_port.json,foundry,models/block,art/foundry/generate.py,MIT*,unreviewed,minecraft:block/block 14 local cuboids
-src/main/resources/assets/exora/models/block/local_cable_arm.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 3 local cuboids
-src/main/resources/assets/exora/models/block/local_cable_hub.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 2 local cuboids
-src/main/resources/assets/exora/models/block/local_cable_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 7 local cuboids
+src/main/resources/assets/exora/models/block/local_cable_arm.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 3 local cuboids
+src/main/resources/assets/exora/models/block/local_cable_hub.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 1 local cuboids
+src/main/resources/assets/exora/models/block/local_cable_item.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 6 local cuboids
 src/main/resources/assets/exora/models/block/mechanical_press.json,workshop,models/block,art/workshop/generate.py,MIT*,prototyped,minecraft:block/block 63 local cuboids
 src/main/resources/assets/exora/models/block/mechanical_press_frame.json,workshop,models/block,art/workshop/generate.py,MIT*,prototyped,minecraft:block/block 39 local cuboids
 src/main/resources/assets/exora/models/block/mechanical_press_ram.json,workshop,models/block,art/workshop/generate.py,MIT*,prototyped,minecraft:block/block 4 local cuboids
@@ -1274,6 +1279,9 @@ src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/workshop
 src/main/resources/assets/exora/sounds.json,exora,sounds.json,self: editable data,MIT*,unreviewed,
 src/main/resources/assets/exora/sounds/converter_gate.ogg,petroleum,sounds,art/petroleum/works_audio.py,MIT*,unreviewed,
 src/main/resources/assets/exora/sounds/diesel_knock.ogg,petroleum,sounds,art/petroleum/works_audio.py,MIT*,unreviewed,
+src/main/resources/assets/exora/sounds/electrical/motor.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/electrical/stamp.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/electrical/wind.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/turbine_run.ogg,petroleum,sounds,art/petroleum/works_audio.py,MIT*,unreviewed,
 src/main/resources/assets/exora/sounds/workshop/finish.ogg,workshop,sounds/workshop,art/workshop/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/workshop/form.ogg,workshop,sounds/workshop,art/workshop/generate.py,MIT*,prototyped,
@@ -1304,6 +1312,15 @@ src/main/resources/assets/exora/textures/block/dock_exchange.png,exora,textures/
 src/main/resources/assets/exora/textures/block/dock_exchange.png.mcmeta,exora,textures/block,self: editable data,MIT*,unreviewed,
 src/main/resources/assets/exora/textures/block/drive_collar.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,32x32 RGB
 src/main/resources/assets/exora/textures/block/dynamo_dial.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/block/electrical/cap.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/coil.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/dial.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/inlet.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/jacket.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/live.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/outlet.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/park.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/electrical/sage.png,electrical,textures/block,art/electrical/generate.py,MIT*,prototyped,32x32 RGB
 src/main/resources/assets/exora/textures/block/electrical_ceramic.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/block/electrical_iron.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/block/field/alternator_dial.png,petroleum,textures/block,art/petroleum/generate.py,MIT*,unreviewed,32x32 RGBA
@@ -1522,7 +1539,7 @@ src/main/resources/assets/exora/textures/item/field_meter_3.png,exora,textures/i
 src/main/resources/assets/exora/textures/item/formed_case.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/furnace_slag.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/fuse_cartridge.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/insulated_cable.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/insulated_cable.png,electrical,textures/item,art/electrical/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/iron_metal_blank.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/iron_pressed_plate.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/level_ii_battery_cell.png,petroleum,textures/item,art/petroleum/generate.py,MIT*,unreviewed,32x32 RGBA

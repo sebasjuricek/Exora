@@ -1,0 +1,10 @@
+{
+  "type": "exora:electric_pressing",
+  "ingredient": {
+    "tag": "c:ingots/copper"
+  },
+  "result": {
+    "id": "exora:copper_pressed_plate"
+  },
+  "energy": 640
+}

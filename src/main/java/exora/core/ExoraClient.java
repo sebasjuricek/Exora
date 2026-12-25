@@ -94,6 +94,7 @@ public final class ExoraClient {
         event.register(MechanicalPressRenderer.RAM_MODEL);
         event.register(MechanicalPressRenderer.WHEEL_MODEL);
         event.register(DynamoRenderer.ROTOR);
+        event.register(DynamoRenderer.NEEDLE);
         event.register(ElectricPressRenderer.RAM);
         event.register(MachineMotionRenderer.FAN);
         event.register(MachineMotionRenderer.DRUM);

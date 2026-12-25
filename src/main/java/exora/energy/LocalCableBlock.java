@@ -4,8 +4,11 @@ import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -16,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -34,6 +38,19 @@ public final class LocalCableBlock extends Block implements LocalPowerGrid.Condu
         ARMS.put(Direction.SOUTH, box(6, 6, 11, 10, 10, 16));
         ARMS.put(Direction.WEST, box(0, 6, 6, 5, 10, 10));
         ARMS.put(Direction.EAST, box(11, 6, 6, 16, 10, 10));
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (player.isSpectator() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+        if (level instanceof ServerLevel server) {
+            int arms = 0;
+            for (var property : CONNECTIONS.values()) if (state.getValue(property)) arms++;
+            player.displayClientMessage(LocalPowerGrid.exceedsLimit(server, pos)
+                    ? Component.translatable("meter.exora.limit_fault")
+                    : Component.translatable("cable.exora.rating", arms, rate), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     private final boolean reinforced;

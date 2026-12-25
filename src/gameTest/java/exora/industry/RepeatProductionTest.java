@@ -380,10 +380,19 @@ public final class RepeatProductionTest {
 
     @GameTest(template = "empty", timeoutTicks = 720)
     public static void workshopPoweredComparison(GameTestHelper helper) {
+        poweredBatch(helper, WorkshopMaterials.IRON_METAL_BLANK.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 720)
+    public static void poweredIngotComparison(GameTestHelper helper) {
+        poweredBatch(helper, Items.IRON_INGOT);
+    }
+
+    private static void poweredBatch(GameTestHelper helper, Item stock) {
         var rig = new Rig(helper);
         rig.place(rig.source, ElectricalBlocks.COAL_GENERATOR.get(), Direction.WEST);
         rig.place(rig.meter, ElectricalMachines.ELECTRIC_PRESS.get(), Direction.EAST);
-        rig.insert(rig.meter, 0, WorkshopMaterials.IRON_METAL_BLANK.get(), 16);
+        rig.insert(rig.meter, 0, stock, 16);
         rig.insert(rig.source, 0, Items.COAL, 2);
         var press = (ElectricPressEntity) rig.level.getBlockEntity(rig.meter);
         var generator = rig.generator();
@@ -394,7 +403,7 @@ public final class RepeatProductionTest {
                     - press.stored() - generator.stored();
             helper.assertTrue(spent == 16 * 640 && press.spent() == 0, "Expected 10240 FE, measured " + spent);
             rig.take(rig.meter, WorkshopMaterials.IRON_PRESSED_PLATE.get(), 16);
-            System.out.println("WORKSHOP coal batch ticks " + (rig.level.getGameTime() - start)
+            System.out.println("WORKSHOP " + stock + " coal batch ticks " + (rig.level.getGameTime() - start)
                     + ", FE spent " + spent + ", burn left " + generator.burnRemaining()
                     + ", stored " + (press.stored() + generator.stored()));
         });

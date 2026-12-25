@@ -6,6 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
@@ -16,6 +17,8 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
     private static final int PLAYER_END = HOTBAR_START + 9;
 
     private final MenuFields view = new MenuFields(5);
+    // Append the preview after both halves of the original five fields.
+    private final MenuFields preview = new MenuFields(2);
     private final ElectricPressEntity press;
     private final ContainerLevelAccess access;
 
@@ -42,6 +45,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
             @Override public void setChanged() { if (press != null) press.inventoryChanged(ElectricPressEntity.FITTING); }
         });
         addDataSlots(view.words());
+        addDataSlots(preview.words());
         refresh();
     }
 
@@ -52,10 +56,14 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
         view.set(2, press.needed());
         view.set(3, press.stored());
         view.set(4, press.runningRate());
+        var product = press.product();
+        preview.set(0, Item.getId(product.getItem()));
+        preview.set(1, product.getCount());
     }
 
     @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
     public ElectricPressEntity.Condition condition() { return ElectricPressEntity.Condition.values()[view.get(0)]; }
+    public ItemStack product() { return new ItemStack(Item.byId(preview.get(0)), preview.get(1)); }
     public int spent() { return view.get(1); }
     public int needed() { return view.get(2); }
     public int stored() { return view.get(3); }
@@ -69,7 +77,7 @@ public final class ElectricPressMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        if (player.containerMenu != this || !stillValid(player) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();

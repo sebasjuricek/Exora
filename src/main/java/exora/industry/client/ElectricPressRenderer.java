@@ -13,11 +13,12 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 public final class ElectricPressRenderer implements BlockEntityRenderer<ElectricPressEntity> {
     public static final ModelResourceLocation RAM = ModelResourceLocation.standalone(
             ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/electric_press_ram"));
+
+    private final WorkshopPart part = new WorkshopPart();
 
     public ElectricPressRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -27,22 +28,19 @@ public final class ElectricPressRenderer implements BlockEntityRenderer<Electric
         var minecraft = Minecraft.getInstance();
         var state = press.getBlockState();
         var layer = RenderType.solid();
-        float travel = 0;
-        if (state.getValue(ElectricPressBlock.LIT) && press.getLevel() != null) {
-            double phase = (Math.floorMod(press.getLevel().getGameTime(), 10) + partialTick) * Math.PI / 5;
-            travel = (float) ((1 - Math.cos(phase)) * 0.145);
-        }
+        if (state.getValue(ElectricPressBlock.LIT)) PressMotor.track(press);
+        float travel = minecraft.options.screenEffectScale().get() == 0 ? 0 : .2f * press.travel(partialTick);
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(ElectricPressBlock.FACING).toYRot()));
         pose.translate(-0.5, -0.5 - travel, -0.5);
-        minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer), state,
-                minecraft.getModelManager().getModel(RAM), 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+        part.draw(pose.last(), buffers.getBuffer(layer), state, minecraft.getModelManager().getModel(RAM),
+                light, overlay, layer);
         pose.popPose();
 
         if (press.displayedStock().isEmpty()) return;
         pose.pushPose();
-        pose.translate(0.5, 0.285, 0.5);
+        pose.translate(0.5, 4.71 / 16, 0.5);
         pose.mulPose(Axis.XP.rotationDegrees(-90));
         pose.scale(0.42F, 0.42F, 0.42F);
         minecraft.getItemRenderer().renderStatic(press.displayedStock(), ItemDisplayContext.FIXED, light, overlay,

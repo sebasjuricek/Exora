@@ -106,12 +106,16 @@ public final class LocalPowerGrid {
         grid.sources.clear();
     }
 
+    // A routed commit already simulates the chosen endpoint. Avoid a second full discovery
+    // for each native push, without changing the simulation contract for foreign devices.
+    private interface LinePort extends IEnergyStorage {}
+
     static int deliver(IEnergyStorage source, IEnergyStorage receiver, int limit) {
         if (receiver == null || !receiver.canReceive()) return 0;
         int budget = source.extractEnergy(limit, true);
         int delivered = 0;
         while (budget > 0) {
-            int offered = receiver.receiveEnergy(budget, true);
+            int offered = receiver instanceof LinePort ? budget : receiver.receiveEnergy(budget, true);
             if (offered <= 0) break;
             int accepted = receiver.receiveEnergy(offered, false);
             if (accepted <= 0) break;
@@ -156,12 +160,20 @@ public final class LocalPowerGrid {
     }
 
     public static IEnergyStorage port(ServerLevel level, BlockPos pos, Direction side) {
-        return new IEnergyStorage() {
+        BlockState original = loadedState(level, pos);
+        if (original == null) return null;
+        return new LinePort() {
+            private boolean present() {
+                var state = loadedState(level, pos);
+                return state != null && state.is(original.getBlock());
+            }
             @Override public int receiveEnergy(int amount, boolean simulate) {
+                if (!present()) return 0;
                 return grid(level).route(level, pos, side, amount, simulate, true, false);
             }
 
             @Override public int extractEnergy(int amount, boolean simulate) {
+                if (!present()) return 0;
                 return grid(level).route(level, pos, side, amount, simulate, false, false);
             }
 
@@ -329,7 +341,7 @@ public final class LocalPowerGrid {
         // Check the full loaded topology even when a bottleneck would hide an oversized component.
         Segment segment = discover(level, root, Map.of());
         if (segment == null) return 0;
-        if (segment.nodes.entrySet().stream().anyMatch(e -> used.getOrDefault(e.getKey(), 0) >= e.getValue().rate))
+        if (!used.isEmpty() && segment.nodes.entrySet().stream().anyMatch(e -> used.getOrDefault(e.getKey(), 0) >= e.getValue().rate))
             segment = discover(level, root, used);
         if (segment == null || segment.boundaries.isEmpty()) return 0;
 

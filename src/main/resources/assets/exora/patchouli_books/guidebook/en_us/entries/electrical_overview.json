@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Use the Mechanical Press to make iron and copper plates. Use a Workshop Hammer to shape copper plates into wire. Smelt clay balls into bricks and shape a brick to make a ceramic insulator. Each forming recipe spends one hammer use."
+      "text": "Make six iron and two copper plates on the Mechanical Press. Turn two iron plates into shafts. Hammer each copper plate into two wires. Fire four clay balls and hammer the bricks into insulators. Keep the crank for the Dynamo."
     },
     {
       "type": "patchouli:crafting",
@@ -25,7 +25,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Fit a Hand Crank to the front of the Dynamo. Connect its rear ceramic terminal to the rear terminal of the Electric Press with Local Cable. With no cable between them, the two rear terminals also connect directly. Use an empty hand on the Dynamo to inspect charge and power output."
+      "text": "Place the machines with their ceramic backs touching or bridge them with Local Cable. Move the Hand Crank to the high copper socket. Open either machine and press P for ports. Use an empty hand on cable to see its connections and shared rating."
     },
     {
       "type": "patchouli:multiblock",
@@ -48,21 +48,21 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Put a copper or iron Metal Blank in the Electric Press. Turn the crank eight times. Each accepted turn makes 80 FE and the press spends 640 FE per plate. Wait for the lamp and ram, then collect the plate from the output slot. The press progress bar opens its recipes when JEI is installed."
+      "text": "Load one iron or copper ingot or a matching Metal Blank. Leave Fit empty. Eight accepted turns at 80 FE each pay for one plate. The die stops if power runs out. Collect the result from the tray. With JEI installed, click the progress bar for recipes."
     },
     {
       "type": "patchouli:text",
-      "text": "An upper hopper feeds blanks and a lower hopper pulls plates. Redstone pauses new jobs. A cut cable leaves work and charge where they are. Reconnect to resume. Cable branches share bandwidth. Use a smaller circuit if the status panel reports more than 256 loaded cables."
+      "text": "Feed above and collect below. Redstone holds new jobs. Clear a full tray or restore rear power to resume. Breaking the press returns queued and held stock. Spent FE is lost. Each Local Cable shares 32 FE/t across branches. Stay within 256 loaded conductors."
     },
     {
       "type": "patchouli:text",
       "title": "Electrical shop",
-      "text": "$(l:electrical_overview)A · First circuit$()$(br)Wire a Dynamo to the press.$(br2)$(l:electrical_repeat_power)B · Coal and meters$()$(br)Set up $(l:electrical_repeat_stock)repeat batches$() and $(l:electrical_components)electronics$().$(br2)$(l:electrical_local_storage)C · Storage$()$(br)Charge a pack and $(l:electrical_branch_service)protect a branch$()."
+      "text": "$(l:electrical_overview)A Â· First circuit$()$(br)Wire a Dynamo to the press.$(br2)$(l:electrical_repeat_power)B Â· Coal and meters$()$(br)Set up $(l:electrical_repeat_stock)repeat batches$() and $(l:electrical_components)electronics$().$(br2)$(l:electrical_local_storage)C Â· Storage$()$(br)Charge a pack and $(l:electrical_branch_service)protect a branch$()."
     },
     {
       "type": "patchouli:text",
       "title": "Beyond the press",
-      "text": "$(l:electrical_steam_drive)D · Steam drive$()$(br)Check $(l:electrical_water_and_venting)water and venting$() before $(l:electrical_ore_crushing)crushing ore$().$(br2)$(l:electrical_engineer_equipment)E · Engineer gear$()$(br)$(l:electrical_equipment_service)Service a tool$() or $(l:field_survey)survey a site$().$(br2)$(l:electrical_water_storage)F · Utilities$()$(br)Add $(l:electrical_status_indicators)indicators$() and $(l:electrical_industrial_construction)building stock$()."
+      "text": "$(l:electrical_steam_drive)D Â· Steam drive$()$(br)Check $(l:electrical_water_and_venting)water and venting$() before $(l:electrical_ore_crushing)crushing ore$().$(br2)$(l:electrical_engineer_equipment)E Â· Engineer gear$()$(br)$(l:electrical_equipment_service)Service a tool$() or $(l:field_survey)survey a site$().$(br2)$(l:electrical_water_storage)F Â· Utilities$()$(br)Add $(l:electrical_status_indicators)indicators$() and $(l:electrical_industrial_construction)building stock$()."
     }
   ]
 }

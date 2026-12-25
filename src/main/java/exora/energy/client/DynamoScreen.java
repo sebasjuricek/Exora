@@ -4,48 +4,57 @@ import exora.core.client.MachinePanel;
 import exora.energy.DynamoEntity;
 import exora.energy.DynamoMenu;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class DynamoScreen extends AbstractContainerScreen<DynamoMenu> {
+public final class DynamoScreen extends ElectricalPanel<DynamoMenu> {
     private static final String[] STATUS = {"empty", "sending", "disconnected", "oversized", "idle"};
 
     public DynamoScreen(DynamoMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
-        imageWidth = 188;
-        imageHeight = 104;
+        super(menu, inventory, title, 125);
     }
 
-    @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.pose().pushPose();
-        graphics.pose().translate(leftPos, topPos, 0);
-        graphics.fill(0, 0, imageWidth, imageHeight, 0xff342d27);
-        graphics.fill(2, 2, imageWidth - 2, imageHeight - 2, 0xffe2d6bf);
-        graphics.fill(12, 30, 176, 82, 0xff3b3731);
-        MachinePanel.gauge(graphics, 19, 52, 150, 11, menu.stored(), DynamoEntity.CAPACITY, MachinePanel.ENERGY);
-        graphics.pose().popPose();
+    @Override protected Component status() {
+        if (menu.condition() == 0 && menu.outputLimit() > DynamoEntity.RATE)
+            return Component.translatable("dynamo.exora.status.cold");
+        return Component.translatable("dynamo.exora.status." + STATUS[menu.condition()]);
     }
 
-    @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 13, 10, 0xff30271f, false);
-        MachinePanel.ports(graphics, font);
-        Component status = Component.translatable("dynamo.exora.status." + STATUS[menu.condition()]);
-        MachinePanel.status(graphics, font, status, 21, menu.output() > 0 ? MachinePanel.LIVE : MachinePanel.CAUTION);
-        graphics.drawString(font, MachinePanel.energy(menu.stored(), DynamoEntity.CAPACITY),
-                20, 38, 0xfff1e4ce, false);
-        graphics.drawString(font, Component.translatable("dynamo.exora.output",
-                MachinePanel.number(menu.output()), MachinePanel.number(menu.outputLimit())),
-                20, 69, 0xfff1e4ce, false);
-        String drive = menu.outputLimit() > DynamoEntity.RATE ? "coupled" : "manual";
-        graphics.drawString(font, Component.translatable("dynamo.exora.drive." + drive), 13, 88, 0xff544439, false);
+    @Override protected Component routing() { return Component.translatable("machine.exora.ports_dynamo"); }
+
+    @Override protected void instruments(GuiGraphics g) {
+        g.fill(8, 41, 184, 97, SLATE);
+        g.fill(12, 46, 79, 92, INK);
+        g.fill(14, 48, 77, 90, PAPER);
+        for (int mark = 0; mark <= 10; mark++) {
+            double angle = (mark-5)*.2;
+            for (int r = mark % 5 == 0 ? 26 : 29; r <= 31; r++) {
+                int x = 45 + (int)Math.round(Math.sin(angle)*r);
+                int y = 84 - (int)Math.round(Math.cos(angle)*r);
+                g.fill(x, y, x+1, y+1, INK);
+            }
+        }
+        double angle = menu.stored() * 2.0 / DynamoEntity.CAPACITY - 1;
+        for (int r = 0; r <= 25; r++) {
+            int x = 45 + (int)Math.round(Math.sin(angle)*r);
+            int y = 84 - (int)Math.round(Math.cos(angle)*r);
+            g.fill(x, y, x+2, y+2, 0xffa83620);
+        }
+        g.fill(42, 82, 50, 87, INK);
     }
 
-    @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        if (isHovering(151, 7, 30, 13, mouseX, mouseY))
-            MachinePanel.tooltip(graphics, font, Component.translatable("machine.exora.ports_dynamo"), mouseX, mouseY);
+    @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
+        super.renderLabels(g, mx, my);
+        line(g, Component.translatable("dynamo.exora.bank"), 131, 46, 96, FAINT);
+        line(g, MachinePanel.energy(menu.stored(), DynamoEntity.CAPACITY), 131, 57, 96, PAPER);
+        line(g, Component.translatable("dynamo.exora.rear"), 131, 72, 96, FAINT);
+        line(g, MachinePanel.rate(menu.output(), menu.outputLimit()), 131, 83, 96, LIVE);
+        boolean steam = menu.outputLimit() > DynamoEntity.RATE;
+        if (ports) {
+            g.drawWordWrap(font, routing(), 12, 101, 169, PAPER);
+        } else {
+            line(g, Component.translatable("dynamo.exora.drive." + (steam ? "coupled" : "manual")), 96, 100, 172, PAPER);
+            line(g, Component.translatable(steam ? "dynamo.exora.steam" : "dynamo.exora.turn"), 96, 111, 172, LIVE);
+        }
     }
 }
