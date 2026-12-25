@@ -3,25 +3,27 @@ package exora.industry.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import exora.core.Exora;
+import exora.energy.ElectricalBlocks;
+import exora.energy.PowerMeterEntity;
 import exora.industry.ProductionBlock;
+import exora.industry.ProductionEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 public final class MachineMotionRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
     public static final ModelResourceLocation FAN = model("coal_generator");
     public static final ModelResourceLocation DRUM = model("wire_mill");
     public static final ModelResourceLocation ACTUATOR = model("electronics_workbench");
     public static final ModelResourceLocation JAW = model("ore_crusher");
-    private final boolean generator;
-
-    public MachineMotionRenderer(boolean generator) { this.generator = generator; }
+    public static final ModelResourceLocation NEEDLE = model("power_meter");
+    private final WorkshopPart part = new WorkshopPart();
 
     private static ModelResourceLocation model(String name) {
         return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "block/" + name + "_moving"));
@@ -29,37 +31,51 @@ public final class MachineMotionRenderer<T extends BlockEntity> implements Block
 
     @Override public void render(T entity, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         var state = entity.getBlockState();
-        var kind = generator ? null : ((ProductionBlock) state.getBlock()).kind();
-        if (kind == ProductionBlock.Kind.FURNACE || entity.getLevel() == null) return;
+        if (entity.getLevel() == null || state.is(ElectricalBlocks.INDUSTRIAL_METER.get())) return;
+        var kind = state.getBlock() instanceof ProductionBlock block ? block.kind() : null;
         boolean lit = state.getValue(BlockStateProperties.LIT);
-        if (kind == ProductionBlock.Kind.CRUSHER && !lit) return;
-        var layer = RenderType.solid();
+        if (kind == ProductionBlock.Kind.FURNACE || kind == ProductionBlock.Kind.CRUSHER && !lit) return;
         var minecraft = Minecraft.getInstance();
-
+        boolean animate = minecraft.options.screenEffectScale().get() != 0;
         pose.pushPose();
-        pose.translate(0.5, 0.5, 0.5);
+        pose.translate(.5, .5, .5);
         pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
-        pose.translate(-0.5, -0.5, -0.5);
+        pose.translate(-.5, -.5, -.5);
         ModelResourceLocation movingPart;
-        if (generator) {
+        if (entity instanceof PowerMeterEntity meter) {
+            movingPart = NEEDLE;
+            rotate(pose, Axis.ZP, -64 + 128 * meter.needle(), .5, 6.4 / 16, 0);
+        } else if (kind == null) {
             movingPart = FAN;
-            if (lit) rotate(pose, Axis.ZP, ticks(entity, partialTick, 12) * 30, 5.10 / 16, 8.18 / 16, 0);
+            if (lit) DriveMotor.track(entity);
+            if (lit && animate) rotate(pose, Axis.ZP, ticks(entity, partialTick, 16) * 22.5f, 4.4 / 16, 8 / 16.0, 0);
         } else if (kind == ProductionBlock.Kind.MILL) {
             movingPart = DRUM;
-            if (lit) rotate(pose, Axis.XP, -ticks(entity, partialTick, 20) * 18, 0, 8.0 / 16, 6.7 / 16);
+            if (lit) DriveMotor.track(entity);
+            double work = animate ? ((ProductionEntity) entity).paidWork(partialTick) : 0;
+            rotate(pose, Axis.XP, (float) (-360 * (work % 160) / 160), 0, 9 / 16.0, 6 / 16.0);
         } else if (kind == ProductionBlock.Kind.CRUSHER) {
             movingPart = JAW;
             double phase = ticks(entity, partialTick, 8) * Math.PI / 4;
-            pose.translate(0, -(1 - Math.cos(phase)) * 0.09, 0);
+            if (animate) pose.translate(0, -(1 - Math.cos(phase)) * .09, 0);
         } else {
             movingPart = ACTUATOR;
-            if (lit) {
-                double phase = ticks(entity, partialTick, 12) * Math.PI / 6;
-                pose.translate(0, -(1 - Math.cos(phase)) * 0.031, 0);
+            var bench = (ProductionEntity) entity;
+            if (!bench.workpiece().isEmpty()) {
+                pose.pushPose();
+                pose.translate(.5, 10.1 / 16, 5.7 / 16);
+                pose.mulPose(Axis.XP.rotationDegrees(-90));
+                pose.scale(.42f, .42f, .42f);
+                minecraft.getItemRenderer().renderStatic(bench.workpiece(), ItemDisplayContext.FIXED,
+                        light, overlay, pose, buffers, entity.getLevel(), 0);
+                pose.popPose();
             }
+            double progress = animate ? bench.fraction(partialTick) : 0;
+            pose.translate(0, -(1 - Math.cos(progress * Math.PI * 4)) * .065, 0);
         }
-        minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer), state,
-                minecraft.getModelManager().getModel(movingPart), 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+        var layer = RenderType.solid();
+        part.draw(pose.last(), buffers.getBuffer(layer), state, minecraft.getModelManager().getModel(movingPart),
+                light, overlay, layer);
         pose.popPose();
     }
 

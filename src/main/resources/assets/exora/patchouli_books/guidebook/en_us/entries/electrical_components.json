@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Power the workbench from the rear. Use the arrows to choose a recipe, then load the trays in the displayed order. Hover over an empty tray to check amounts. A job locks the selector until it finishes. Above and below are hopper input and output."
+      "text": "Select a product with the arrows. Fill the trays from left to right, using the ghost items for counts. Feed above and collect below. Rear FE locks in the parts and recipe. If a pack removes your selection, choose again."
     },
     {
       "type": "patchouli:spotlight",
@@ -30,21 +30,25 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:basic_circuit",
-      "text": "One Ceramic Insulator, one Copper Wire, one Electrical Contact and one redstone make a Basic Circuit for 800 FE. Use it to assemble a relay."
+      "text": "Load ceramic, wire, an Electrical Contact and redstone in order. One Basic Circuit costs 800 FE. At 16 FE/t, allow 50 ticks. Keep the second contact for a relay."
     },
     {
       "type": "patchouli:spotlight",
       "item": "exora:control_relay",
-      "text": "One Basic Circuit, one Wound Coil and one Electrical Contact make a Control Relay for 1,280 FE. Stock it for future electrical controls."
+      "text": "Assemble a Basic Circuit, Wound Coil and Electrical Contact for 1,280 FE. A Control Relay is a component. Supply machine power through cables."
     },
     {
       "type": "patchouli:spotlight",
       "item": "exora:fuse_cartridge",
-      "text": "One Ceramic Insulator, one Electrical Contact, one redstone and one iron nugget make a Fuse Cartridge for 480 FE. It is replacement stock for a future Fuse Box."
+      "text": "A Ceramic Insulator, Electrical Contact, redstone and iron nugget make a Fuse Cartridge for 480 FE. Use it in the Fuse Box."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "exora:electric_motor"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Finish the Electric Motor on a crafting grid. Combine a Wound Coil, Workshop Shaft Assembly and Formed Case. The coil comes from the bench and the case from the Electric Press."
     }
   ]
 }

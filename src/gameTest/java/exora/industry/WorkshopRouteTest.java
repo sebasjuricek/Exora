@@ -1,13 +1,13 @@
 package exora.industry;
 
 import static exora.equipment.WorkshopEquipment.WORKSHOP_HAMMER;
-import static exora.materials.ElectricalMaterials.CERAMIC_INSULATOR;
-import static exora.materials.ElectricalMaterials.COPPER_WIRE;
+import static exora.materials.ElectricalMaterials.*;
 import static exora.materials.WorkshopMaterials.*;
 import static net.minecraft.world.item.Items.*;
 
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
+import exora.energy.CoalGeneratorEntity;
 import exora.energy.DynamoEntity;
 import exora.energy.ElectricalBlocks;
 import java.util.HashMap;
@@ -52,6 +52,36 @@ public final class WorkshopRouteTest {
             player.setPos(frame.getX()+.5, frame.getY()+.81-player.getEyeHeight(), frame.getZ()-1.8);
             player.setYRot(0);
             player.setXRot(0);
+        }
+
+        void connect(net.minecraft.world.level.block.Block machine) {
+            take(machine, 1);
+            level.setBlockAndUpdate(frame.south(), machine.defaultBlockState()
+                    .setValue(ProductionBlock.FACING, Direction.SOUTH));
+        }
+
+        void feed(int slot, ItemLike item, int count) {
+            var port = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    frame.south(), Direction.UP);
+            h.assertTrue(port.insertItem(slot, take(item, count), false).isEmpty(), "Failed to load " + item);
+        }
+
+        void product(ItemLike item, int count) {
+            var port = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    frame.south(), Direction.DOWN);
+            h.assertTrue(ItemStack.matches(port.extractItem(0, 64, false), new ItemStack(item, count)), "Expected " + item);
+            supply(item, count);
+        }
+
+        void assemble(ItemLike result) {
+            var bench = (ProductionEntity) level.getBlockEntity(frame.south());
+            var recipes = ProductionRecipe.workbenchRecipes(level.getRecipeManager());
+            for (int i = 0; i < recipes.size(); i++) {
+                int index = bench.read(5);
+                if (recipes.get(index).value().result().is(result.asItem())) return;
+                h.assertTrue(bench.stepRecipe(1, index), "Selector locked");
+            }
+            throw new AssertionError("Missing assembly " + result);
         }
 
         void mount() {
@@ -121,6 +151,78 @@ public final class WorkshopRouteTest {
 
     @GameTest(template = "press_rig", timeoutTicks = 230)
     public static void vanillaStockToFirstElectricalPair(GameTestHelper h) {
+        firstPair(h, rig -> h.succeed());
+    }
+
+    @GameTest(template = "press_rig", timeoutTicks = 480)
+    public static void firstPlateToFirstCircuit(GameTestHelper h) {
+        firstPair(h, rig -> {
+            // Add only Workshop products and vanilla stock. Keep the first powered copper plate.
+            rig.supply(IRON_PRESSED_PLATE, 9);
+            rig.supply(COPPER_PRESSED_PLATE, 4);
+            rig.supply(IRON_NUGGET, 2);
+            rig.supply(STICK, 2);
+            rig.supply(BRICK, 7);
+            rig.supply(FURNACE, 1);
+            rig.supply(STRING, 1);
+            rig.supply(PAPER, 2);
+            rig.supply(REDSTONE, 1);
+            rig.supply(CHARCOAL, 1);
+            for (int i=0; i<7; i++) rig.craft(CERAMIC_INSULATOR, WORKSHOP_HAMMER, BRICK);
+            for (int i=0; i<2; i++) {
+                rig.craft(COPPER_WIRE, COPPER_PRESSED_PLATE, WORKSHOP_HAMMER);
+                rig.craft(WORKSHOP_SHAFT_ASSEMBLY, IRON_PRESSED_PLATE, STICK, IRON_NUGGET);
+            }
+            rig.craft(INSULATED_CABLE, COPPER_WIRE, STRING, PAPER);
+            rig.craft(ElectricalBlocks.COAL_GENERATOR, CERAMIC_INSULATOR, COPPER_WIRE, CERAMIC_INSULATOR,
+                    IRON_PRESSED_PLATE, WORKSHOP_SHAFT_ASSEMBLY, IRON_PRESSED_PLATE, IRON_PRESSED_PLATE,
+                    FURNACE, IRON_PRESSED_PLATE);
+            rig.take(ElectricalBlocks.COAL_GENERATOR, 1);
+            rig.level.removeBlock(rig.handle, false);
+            rig.level.setBlockAndUpdate(rig.frame, ElectricalBlocks.COAL_GENERATOR.get().defaultBlockState());
+            var generator = (CoalGeneratorEntity) rig.level.getBlockEntity(rig.frame);
+            generator.createMenu(3, rig.player.getInventory(), rig.player).getSlot(0).set(rig.take(CHARCOAL, 1));
+            rig.feed(0, COPPER_PRESSED_PLATE, 2);
+            h.runAfterDelay(125, () -> {
+                rig.product(CONTACT_STRIP, 4);
+                rig.craft(ProductionMachines.WIRE_MILL, CERAMIC_INSULATOR, CONTACT_STRIP, CERAMIC_INSULATOR,
+                        IRON_PRESSED_PLATE, WORKSHOP_SHAFT_ASSEMBLY, IRON_PRESSED_PLATE, null, INSULATED_CABLE);
+                rig.connect(ProductionMachines.WIRE_MILL.get());
+                rig.feed(0, COPPER_PRESSED_PLATE, 1);
+            });
+            h.runAfterDelay(161, () -> {
+                rig.product(COPPER_WIRE, 6);
+                rig.craft(ProductionMachines.ELECTRONICS_WORKBENCH, CERAMIC_INSULATOR, PAPER, CERAMIC_INSULATOR,
+                        COPPER_WIRE, CONTACT_STRIP, COPPER_WIRE, null, IRON_PRESSED_PLATE);
+                rig.connect(ProductionMachines.ELECTRONICS_WORKBENCH.get());
+                rig.assemble(ELECTRICAL_CONTACT);
+                rig.feed(0, CONTACT_STRIP, 1);
+                rig.feed(1, COPPER_WIRE, 1);
+            });
+            h.runAfterDelay(188, () -> {
+                rig.product(ELECTRICAL_CONTACT, 2);
+                rig.assemble(BASIC_CIRCUIT);
+                rig.feed(0, CERAMIC_INSULATOR, 1);
+                rig.feed(1, COPPER_WIRE, 1);
+                rig.feed(2, ELECTRICAL_CONTACT, 1);
+                rig.feed(3, REDSTONE, 1);
+            });
+            h.runAfterDelay(244, () -> {
+                rig.product(BASIC_CIRCUIT, 1);
+                rig.take(BASIC_CIRCUIT, 1);
+                rig.take(COPPER_WIRE, 4);
+                rig.take(ELECTRICAL_CONTACT, 1);
+                rig.take(INSULATED_CABLE, 1);
+                rig.take(CONTACT_STRIP, 1);
+                int debit = (400 - generator.burnRemaining()) * 24 - generator.stored();
+                h.assertTrue(debit == 3520 && rig.stock.values().stream().allMatch(n -> n == 0),
+                        "First circuit stock " + rig.stock + ", debit " + debit);
+                h.succeed();
+            });
+        });
+    }
+
+    private static void firstPair(GameTestHelper h, java.util.function.Consumer<Shop> next) {
         var rig = new Shop(h);
         rig.supply(IRON_INGOT, 9);
         rig.supply(IRON_NUGGET, 5);
@@ -186,7 +288,8 @@ public final class WorkshopRouteTest {
             h.assertTrue(ItemStack.matches(press.outputPort().extractItem(0, 64, false), COPPER_PRESSED_PLATE.toStack())
                     && press.needed() == 0 && press.stored() + dynamo.stored() == 0
                     && rig.hammer.getDamageValue() == 14, "First powered plate balance");
-            h.succeed();
+            rig.supply(COPPER_PRESSED_PLATE, 1);
+            next.accept(rig);
         });
     }
 

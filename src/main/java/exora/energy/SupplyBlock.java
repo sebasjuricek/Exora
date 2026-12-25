@@ -35,8 +35,8 @@ public final class SupplyBlock extends HorizontalDirectionalBlock implements Ent
                     .optionalFieldOf("rate", LocalPowerGrid.REINFORCED_RATE).forGetter(block -> block.rate),
             propertiesCodec()).apply(instance, SupplyBlock::new));
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    private static final VoxelShape METER_X = Shapes.or(box(0, 0, 2, 16, 3, 14), box(1, 3, 4, 15, 12, 12));
-    private static final VoxelShape METER_Z = Shapes.or(box(2, 0, 0, 14, 3, 16), box(4, 3, 1, 12, 12, 15));
+    private static final VoxelShape METER_X = Shapes.or(box(0, 0, 2, 16, 3, 14), box(1, 3, 3, 15, 14, 13), box(0, 5, 5, 16, 11, 11));
+    private static final VoxelShape METER_Z = Shapes.or(box(2, 0, 0, 14, 3, 16), box(3, 3, 1, 13, 14, 15), box(5, 5, 0, 11, 11, 16));
     private static final VoxelShape GENERATOR = Shapes.or(box(0, 0, 0, 16, 3, 16), box(1, 3, 0, 15, 15, 16));
 
     private final boolean meter;
@@ -92,6 +92,15 @@ public final class SupplyBlock extends HorizontalDirectionalBlock implements Ent
         return null;
     }
 
+    @Override public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (meter || !state.getValue(LIT) || random.nextInt(5) != 0) return;
+        Direction facing = state.getValue(FACING);
+        var flue = net.minecraft.world.phys.Vec3.atCenterOf(pos)
+                .relative(facing.getOpposite(), .24).relative(facing.getClockWise(), .28);
+        world.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE,
+                flue.x, pos.getY() + 1.015, flue.z, 0, .035, 0);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isSpectator()) return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MenuProvider menu) player.openMenu(menu);
@@ -99,6 +108,8 @@ public final class SupplyBlock extends HorizontalDirectionalBlock implements Ent
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (replacement.is(this) && state.getValue(FACING) != replacement.getValue(FACING))
+            level.invalidateCapabilities(pos);
         if (!level.isClientSide && !replacement.is(this) && level.getBlockEntity(pos) instanceof CoalGeneratorEntity generator)
             generator.dropContents();
         super.onRemove(state, level, pos, replacement, moved);

@@ -22,7 +22,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:wire_mill",
-      "text": "The mill draws six Copper Wire from a Copper Pressed Plate for 480 FE. It accepts 16 FE/t through the rear. Keep the Workshop Hammer handy for early wire and ceramic insulators."
+      "text": "Draw six Copper Wire from a Copper Pressed Plate for 480 FE. At 16 FE/t that takes 30 ticks. Connect the rear socket, feed above and collect below. Keep the Workshop Hammer for early wire and insulators."
     },
     {
       "type": "patchouli:spotlight",
@@ -31,7 +31,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Insert stock above and pull finished output below. The status and arrow show stalled or active work. Redstone prevents new jobs. A half-finished job resumes when wired again. Dismantling returns the reserved ingredients and any finished stock."
+      "text": "Press P to check the ports. Clear the output and restore power to resume a stalled job. Redstone holds new jobs. Dismantling returns reserved parts and finished stock. Spent FE stays spent."
     }
   ]
 }

@@ -1,12 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "ceramic": "exora:block/electrical_ceramic",
-    "copper": "exora:block/crank_copper",
-    "particle": "exora:block/electrical_iron"
-  },
-  "elements": [
-    {"from": [7.3, 9.9, 8.2], "to": [8.7, 12.7, 9.399999999999999], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
-    {"from": [6.6, 9.3, 7.7], "to": [9.399999999999999, 10.15, 9.95], "faces": {"north": {"texture": "#ceramic"}, "east": {"texture": "#ceramic"}, "south": {"texture": "#ceramic"}, "west": {"texture": "#ceramic"}, "up": {"texture": "#ceramic"}, "down": {"texture": "#ceramic"}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","bright":"exora:block/workshop/bright","steel":"exora:block/workshop/steel","copper":"exora:block/workshop/copper"},"elements":[{"from":[7.72,13.86,5.42],"to":[8.28,15.35,5.98],"faces":{"up":{"texture":"#bright","uv":[0,0,16,16]},"down":{"texture":"#bright","uv":[0,0,16,16]},"west":{"texture":"#bright","uv":[0,0,16,16]},"east":{"texture":"#bright","uv":[0,0,16,16]},"north":{"texture":"#bright","uv":[0,0,16,16]},"south":{"texture":"#bright","uv":[0,0,16,16]}}},{"from":[7,12.9,4.7],"to":[9,13.950000000000001,6.7],"faces":{"up":{"texture":"#steel","uv":[0,0,16,16]},"down":{"texture":"#steel","uv":[0,0,16,16]},"west":{"texture":"#steel","uv":[0,0,16,16]},"east":{"texture":"#steel","uv":[0,0,16,16]},"north":{"texture":"#steel","uv":[0,0,16,16]},"south":{"texture":"#steel","uv":[0,0,16,16]}}},{"from":[7.58,12.37,5.28],"to":[8.42,12.93,6.12],"faces":{"up":{"texture":"#copper","uv":[0,0,16,16]},"down":{"texture":"#copper","uv":[0,0,16,16]},"west":{"texture":"#copper","uv":[0,0,16,16]},"east":{"texture":"#copper","uv":[0,0,16,16]},"north":{"texture":"#copper","uv":[0,0,16,16]},"south":{"texture":"#copper","uv":[0,0,16,16]}}}]}

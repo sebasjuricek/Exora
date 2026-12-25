@@ -3,8 +3,10 @@ package exora.industry;
 import exora.core.LoadedBlocks;
 import exora.core.MachineInventory;
 import exora.core.MachineMenu;
+import exora.energy.ElectricalSound;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
+import exora.energy.RearPort;
 import exora.equipment.EngineerEquipment;
 import exora.industry.ElectricPressEntity.Condition;
 import java.util.ArrayList;
@@ -16,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -34,8 +37,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public final class ProductionEntity extends BlockEntity implements MenuProvider, MachineMenu.View {
     public static final int SMELT_ENERGY = 800;
@@ -44,7 +45,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     private final ProductionBlock.Kind kind;
     private final int output;
     private final PowerBuffer energy;
-    private final ItemStackHandler slots;
+    private final MachineInventory slots;
     private final IItemHandler feedPort;
     private final IItemHandler outputPort;
     private final RecipeManager.CachedCheck<SingleRecipeInput, SmeltingRecipe> smelting;
@@ -65,12 +66,17 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         @Override public boolean canReceive() { return true; }
     };
 
+    private final RearPort terminal = new RearPort(this, rearPort);
     private ResourceLocation selection;
     private Order job;
     private int spent;
     private int runningRate;
     private boolean limited;
     private boolean loading;
+    private int sampleWork, sampleCost, sampleRate;
+    private long sampleTick;
+    private ItemStack piece = ItemStack.EMPTY;
+    private long lastSound = Long.MIN_VALUE;
 
     public ProductionEntity(BlockPos pos, BlockState state) {
         super(ProductionMachines.ENTITY.get(), pos, state);
@@ -90,20 +96,24 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             @Override protected void onContentsChanged(int slot) {
                 if (!loading) {
                     if (slot >= output) setChanged();
-                    else if (level != null) level.blockEntityChanged(worldPosition);
+                    else if (level != null) {
+                        // Pin even the default recipe when stock arrives. Reordering a pack must
+                        // not redirect the hopper's unpaid batch to another compatible recipe.
+                        if (kind == ProductionBlock.Kind.BENCH && selection == null && !getStackInSlot(slot).isEmpty()) {
+                            var selected = selectedRecipe();
+                            if (selected != null) selection = selected.id();
+                        }
+                        level.blockEntityChanged(worldPosition);
+                    }
                 }
             }
         };
-        feedPort = new RangedWrapper(slots, 0, output) {
-            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
-        };
-        outputPort = new RangedWrapper(slots, output, slots.getSlots()) {
-            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
-        };
+        feedPort = slots.port(this, 0, output, true);
+        outputPort = slots.port(this, output, slots.getSlots(), false);
     }
 
     private Direction rear() { return getBlockState().getValue(ProductionBlock.FACING).getOpposite(); }
-    IEnergyStorage energyPort(Direction side) { return side == rear() ? rearPort : null; }
+    IEnergyStorage energyPort(Direction side) { return terminal.get(side); }
     IItemHandler itemPort(Direction side) { return side == Direction.UP ? feedPort : side == Direction.DOWN ? outputPort : null; }
     private boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
 
@@ -124,6 +134,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             var holder = level.getRecipeManager().byKey(selection).orElse(null);
             if (holder != null && holder.value() instanceof ProductionRecipe recipe && recipe.kind() == kind)
                 return new RecipeHolder<>(holder.id(), recipe);
+            return null; // The pack removed this recipe. Never start a different one implicitly.
         }
         var available = ProductionRecipe.workbenchRecipes(level.getRecipeManager());
         return available.isEmpty() ? null : available.getFirst();
@@ -157,11 +168,27 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     }
 
     void run(ServerLevel server, BlockState state) {
+        int previous = runningRate;
+        Order prior = job;
         runningRate = 0;
         process(server);
+        if (isRemoved()) return;
         boolean lit = runningRate > 0;
+        state = getBlockState();
         if (state.getValue(ProductionBlock.LIT) != lit)
             server.setBlock(worldPosition, state.setValue(ProductionBlock.LIT, lit), Block.UPDATE_CLIENTS);
+        if (kind == ProductionBlock.Kind.CRUSHER) return;
+        if (kind != ProductionBlock.Kind.FURNACE && (previous != runningRate || prior != job))
+            server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        if (lit && (kind == ProductionBlock.Kind.MILL ? prior == null : job == null)
+                && (lastSound == Long.MIN_VALUE || server.getGameTime() - lastSound >= 10)) {
+            lastSound = server.getGameTime();
+            ElectricalSound.play(server, worldPosition, switch (kind) {
+                case MILL -> ElectricalSound.DRAW;
+                case BENCH -> ElectricalSound.SEAT;
+                default -> ElectricalSound.QUENCH;
+            }, .38f);
+        }
     }
 
     private void process(ServerLevel server) {
@@ -169,11 +196,18 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         if (order == null || !room(order)) return;
         int request = Math.min(order.energy - spent, kind.rate()) - energy.getEnergyStored();
         int receivable = energy.receiveEnergy(request, true);
-        if (receivable > 0)
-            energy.receiveEnergy(LocalPowerGrid.pullExternal(server, worldPosition, rear(), receivable), false);
+        if (receivable > 0) {
+            terminal.exchange(() -> energy.receiveEnergy(
+                    LocalPowerGrid.pullExternal(server, worldPosition, rear(), receivable), false));
+            if (isRemoved() || !room(order)) return;
+        }
         if (job == null) {
-            if (energy.getEnergyStored() <= 0 || isRemoved() || paused() || !room(order)
-                    || !BatchStock.reserve(slots, order.inputs)) return;
+            if (stored() <= 0 || paused()) return;
+            if (kind == ProductionBlock.Kind.BENCH) {
+                var current = selectedRecipe();
+                if (current == null || !current.id().equals(order.id)) return;
+            }
+            if (!BatchStock.reserve(slots, order.inputs)) return;
             job = order;
             if (kind == ProductionBlock.Kind.BENCH) selection = order.id;
         }
@@ -196,6 +230,40 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             setChanged();
         }
     }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        if (job != null && (kind == ProductionBlock.Kind.BENCH || kind == ProductionBlock.Kind.MILL)) {
+            tag.putInt("Work", spent);
+            tag.putInt("Cost", job.energy);
+            tag.putInt("Rate", runningRate);
+            tag.putLong("Sample", level.getGameTime());
+            if (kind == ProductionBlock.Kind.BENCH)
+                tag.put("Piece", job.inputs.getFirst().copyWithCount(1).saveOptional(registries));
+        }
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        sampleWork = tag.getInt("Work");
+        sampleCost = tag.getInt("Cost");
+        sampleRate = tag.getInt("Rate");
+        sampleTick = tag.getLong("Sample");
+        piece = ItemStack.parseOptional(registries, tag.getCompound("Piece"));
+    }
+
+    @Override public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet,
+            HolderLookup.Provider registries) { handleUpdateTag(packet.getTag(), registries); }
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+
+    /** Hold on the last paid increment when the line stalls, even across a chunk reload. */
+    public double paidWork(float partial) {
+        if (level == null) return 0;
+        double elapsed = Math.max(0d, level.getGameTime() - sampleTick + partial);
+        return Math.clamp(sampleWork + (elapsed - 1) * sampleRate, 0d, sampleCost);
+    }
+    public double fraction(float partial) { return sampleCost > 0 ? paidWork(partial) / sampleCost : 0; }
+    public ItemStack workpiece() { return piece; }
 
     public int spent() { return spent; }
     public int stored() { return energy.getEnergyStored(); }
@@ -235,14 +303,18 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
     private int recipeIndex(List<RecipeHolder<ProductionRecipe>> recipes) {
         for (int i = 0; i < recipes.size(); i++)
             if (recipes.get(i).id().equals(selection)) return i;
-        return recipes.isEmpty() ? -1 : 0;
+        // One past the last row means the selected ID disappeared. Keep the existing
+        // index + direction wire format and require an explicit choice to recover.
+        return recipes.isEmpty() ? -1 : selection == null ? 0 : recipes.size();
     }
 
     @Override public boolean stepRecipe(int direction, int expected) {
         if (job != null || level == null || kind != ProductionBlock.Kind.BENCH) return false;
         var available = ProductionRecipe.workbenchRecipes(level.getRecipeManager());
         int index = recipeIndex(available);
-        if (available.size() < 2 || index != expected) return false;
+        if (index < 0 || index != expected || (direction != -1 && direction != 1)) return false;
+        if (index == available.size()) index = direction > 0 ? -1 : 0;
+        else if (available.size() < 2) return false;
         selection = available.get(Math.floorMod(index + direction, available.size())).id();
         setChanged();
         return true;
@@ -299,6 +371,8 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         loading = true;
         try { slots.deserializeNBT(registries, tag.getCompound("Inventory")); }
         finally { loading = false; }
+        runningRate = 0;
+        limited = false;
         energy.restore(tag.getInt("Energy"));
         selection = ResourceLocation.tryParse(tag.getString("Selection"));
         var active = tag.getCompound("Job");

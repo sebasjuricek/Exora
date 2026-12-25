@@ -76,7 +76,7 @@ def finishes():
     png("item/insulated_cable", im)
 
 
-def model(name, parts):
+def model(name, parts, manufacturing=()):
     materials = {"particle": "exora:block/electrical/sage"}
     elements = []
     for part in parts:
@@ -88,6 +88,8 @@ def model(name, parts):
             if key is None:
                 continue
             family = "workshop" if key in shop["tiles"] and key != "dial" else "electrical"
+            if key in manufacturing:
+                family = "manufacturing"
             materials[key] = f"exora:block/{family}/{key}"
             faces[face] = {"texture": "#"+key, "uv": [0, 0, 16, 16]}
             if face == "down" and lo[1] == 0:

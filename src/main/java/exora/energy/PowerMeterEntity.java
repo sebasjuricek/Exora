@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,7 +25,10 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
     private final int[] directions = new int[RING];
     private long transferTick = Long.MIN_VALUE;
     private int current;
-    private int signed;
+    private int flow;
+    private int dial;
+    private int dialLimit;
+    private float needle;
     private int lastReading;
     private int lastDirection;
     private int peak;
@@ -36,16 +40,16 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
         if (transferTick != now) {
             transferTick = now;
             current = 0;
-            signed = 0;
+            flow = 0;
         }
         boolean right = worldPosition.relative(getBlockState().getValue(SupplyBlock.FACING).getCounterClockWise()).equals(towards);
         current += amount;
-        signed += right ? amount : -amount;
+        flow |= right ? 1 : 2;
         int index = Math.floorMod(now, RING);
         times[index] = now;
         amounts[index] = current;
         lastReading = current;
-        directions[index] = Integer.compare(signed, 0);
+        directions[index] = flow == 3 ? 0 : flow == 1 ? 1 : -1;
         lastDirection = directions[index];
         peak = Math.max(peak, current);
         level.blockEntityChanged(worldPosition);
@@ -87,10 +91,34 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
     public int lastReading() { return lastReading; }
     public int direction() { return lastDirection; }
     void run(Level world, BlockState state) {
-        boolean lit = measured() > 0;
+        int reading = measured();
+        boolean lit = reading > 0;
         if (state.getValue(SupplyBlock.LIT) != lit)
             world.setBlock(worldPosition, state.setValue(SupplyBlock.LIT, lit), Block.UPDATE_CLIENTS);
+        if (rating() == LocalPowerGrid.INDUSTRIAL_RATE || !(world instanceof ServerLevel server)) return;
+        int limit = lit ? LocalPowerGrid.meterLineRate(server, worldPosition, state.getValue(SupplyBlock.FACING)) : 0;
+        if (reading != dial || dialLimit != limit) {
+            dial = reading;
+            dialLimit = limit;
+            server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
     }
+
+    public float needle() { return needle; }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putFloat("Load", dialLimit > 0 ? Math.min(1f, (float) dial / dialLimit) : 0f);
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        needle = tag.getFloat("Load");
+    }
+
+    @Override public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet,
+            HolderLookup.Provider registries) { handleUpdateTag(packet.getTag(), registries); }
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
     @Override public MachineMenu createMenu(int id, Inventory inventory, Player player) {
@@ -121,6 +149,9 @@ public final class PowerMeterEntity extends BlockEntity implements MenuProvider 
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        java.util.Arrays.fill(times, Long.MIN_VALUE);
+        transferTick = Long.MIN_VALUE;
+        dial = dialLimit = 0;
         lastReading = Math.clamp(tag.getInt("LastReading"), 0, rating());
         peak = Math.clamp(tag.getInt("Peak"), lastReading, rating());
         lastDirection = Integer.compare(tag.getInt("LastDirection"), 0);
