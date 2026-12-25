@@ -87,10 +87,17 @@ public final class MechanicalPressBlock extends HorizontalDirectionalBlock imple
         if (!(level.getBlockEntity(pos) instanceof MechanicalPressEntity press))
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide && !press.accessible(player)) return ItemInteractionResult.FAIL;
-        if (hand == InteractionHand.MAIN_HAND && FrameForming.equipped(player)
-                && (held.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON)
-                || held.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_COPPER))) {
-            if (level instanceof ServerLevel server) FrameForming.load(server, press, player);
+        boolean ingot = held.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON)
+                || held.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_COPPER);
+        if (hand == InteractionHand.MAIN_HAND && ingot && (FrameForming.equipped(player)
+                || !press.canPlaceItem(MechanicalPressEntity.INPUT, held))) {
+            if (level instanceof ServerLevel server) {
+                if (FrameForming.equipped(player)) FrameForming.load(server, press, player);
+                else {
+                    WorkshopSound.play(server, pos, WorkshopSound.STOP, .19f);
+                    player.displayClientMessage(Component.translatable("press.exora.need_tool"), true);
+                }
+            }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (!press.canPlaceItem(MechanicalPressEntity.INPUT, held))

@@ -43,7 +43,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
     // Only the reserved blank has material value until the result is committed.
     private record Job(ResourceLocation recipe, UUID operator, ItemStack blank, ItemStack result, int required) {}
     private Job job;
-    private record Turn(UUID key, UUID user, HandCrankBlockEntity handle, long expiry) {}
+    private record Turn(UUID key, UUID user, HandCrankBlockEntity handle, long expiry, boolean retried) {}
     private Turn turn;
     private boolean dismantled;
     private CompoundTag sealed;
@@ -68,8 +68,18 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         if (turn == null || !turn.key.equals(key) || !turn.user.equals(player.getUUID())) return false;
         Turn current = turn;
         turn = null;
-        return crank == current.handle && !crank.isRemoved() && job != null && !isFinished()
-                && accessible(player) && level.getGameTime() >= nextStroke && level.getGameTime() <= current.expiry;
+        if (crank != current.handle || crank.isRemoved() || job == null || isFinished()
+                || !accessible(player) || level.getGameTime() > current.expiry) return false;
+        if (level.getGameTime() >= nextStroke) return true;
+        // The client can run ahead by a tick. Rotate the grant once, never queue work on the server.
+        if (!current.retried && player instanceof ServerPlayer serverPlayer && condition() == Condition.WORKING)
+            offer(serverPlayer, crank, current.expiry, true);
+        return false;
+    }
+
+    private void offer(ServerPlayer player, HandCrankBlockEntity crank, long expiry, boolean retried) {
+        turn = new Turn(UUID.randomUUID(), player.getUUID(), crank, expiry, retried);
+        PacketDistributor.sendToPlayer(player, new PressActions.Turn(crank.getBlockPos(), turn.key));
     }
 
     ItemStack expectedProduct() {
@@ -119,8 +129,7 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         nextStroke = level.getGameTime() + STROKE_INTERVAL_TICKS;
         commitIfReady();
         if (job != null && !isFinished() && operator instanceof ServerPlayer player && player.getMainHandItem().isEmpty()) {
-            turn = new Turn(UUID.randomUUID(), player.getUUID(), crank, nextStroke + 16);
-            PacketDistributor.sendToPlayer(player, new PressActions.Turn(handle, turn.key));
+            offer(player, crank, nextStroke + 16, false);
         }
         setChanged();
         syncDisplay();
@@ -129,6 +138,8 @@ public final class MechanicalPressEntity extends BlockEntity implements WorldlyC
         server.blockEvent(worldPosition, getBlockState().getBlock(), MechanicalPressBlock.STROKE_EVENT, job == null ? 1 : 0);
         return true;
     }
+
+    public boolean hasSettledOutput() { return job == null && !getItem(OUTPUT).isEmpty(); }
 
     private boolean isFinished() {
         return job != null && progress == job.required();

@@ -6,7 +6,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Craft the Mechanical Press and place it with its copper socket facing you. Use the Hand Crank item on that socket. Use the press with an empty hand to see its inventory, or use a Metal Blank directly on the frame to load the input."
+      "text": "Face an open aisle as you place the press. Use the crank on its copper socket. Load blanks directly on the frame, then empty your main hand.$(br2)$(bold)Hold Use on the handle.$() Four strokes make one plate. Release and hold again for the next. Tap to advance one stroke."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "exora:textures/guide/workshop.png"
+      ],
+      "border": false,
+      "text": "Open the frame empty-handed. Take the plate from the tray."
     },
     {
       "type": "patchouli:crafting",
@@ -36,10 +44,6 @@
           "H": "minecraft:hopper[facing=down]"
         }
       }
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Turn the crank four times per standard plate. The ram moves on each accepted stroke. Use the press again and take the plate from the output slot. Keep the crank clear so you can reach it and leave space for the hoppers."
     }
   ]
 }

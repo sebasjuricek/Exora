@@ -223,6 +223,23 @@ public final class WorkshopRouteTest {
     }
 
     @GameTest(template = "press_rig")
+    public static void earlyGripDoesNotScheduleWork(GameTestHelper h) {
+        var rig = new Shop(h);
+        rig.mount();
+        rig.press().setItem(0, IRON_METAL_BLANK.toStack());
+        rig.tap();
+        var early = rig.ticket();
+        h.assertFalse(PressActions.continueTurn(rig.player, early), "Skipped cooldown");
+        var retry = rig.ticket();
+        h.assertTrue(retry.grant() != null && !retry.equals(early), "No fresh grant");
+        h.runAfterDelay(6, () -> {
+            h.assertTrue(rig.press().progress() == 1 && !PressActions.continueTurn(rig.player, early), "Worked on release");
+            h.assertTrue(PressActions.continueTurn(rig.player, retry) && rig.press().progress() == 2, "Retry failed");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "press_rig")
     public static void noWorkFromAbandonedOrDetachedGrips(GameTestHelper h) {
         var rig = new Shop(h);
         rig.mount();

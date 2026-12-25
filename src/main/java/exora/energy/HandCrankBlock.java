@@ -96,14 +96,16 @@ public final class HandCrankBlock extends HorizontalDirectionalBlock implements 
             BlockPos target = pos.relative(face.getOpposite());
             if (LoadedBlocks.loadedState(server, target) != null && server.mayInteract(player, target) && server.getBlockEntity(target) instanceof CrankReceiver receiver
                     && receiver.acceptsCrank(face)) {
-                if (receiver.crank(face, player)) {
+                boolean accepted = receiver.crank(face, player);
+                if (accepted) {
                     level.blockEvent(pos, this, STROKE_EVENT, 0);
                     if (!(receiver instanceof MechanicalPressEntity))
                         level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.28F, 1.3F);
                 } else if (receiver instanceof MechanicalPressEntity) {
                     WorkshopSound.play(server, pos, WorkshopSound.STOP, .19f);
                 }
-                player.displayClientMessage(receiver.status(), true);
+                player.displayClientMessage(accepted && receiver instanceof MechanicalPressEntity press && press.hasSettledOutput()
+                        ? Component.translatable("press.exora.complete") : receiver.status(), true);
             } else {
                 player.displayClientMessage(Component.translatable("crank.exora.no_machine"), true);
             }

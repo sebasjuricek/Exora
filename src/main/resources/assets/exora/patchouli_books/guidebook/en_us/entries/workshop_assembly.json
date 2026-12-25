@@ -6,11 +6,25 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Craft an Iron Pressed Plate with a stick and an iron nugget. The Workshop Shaft Assembly is a reusable component for planned machinery. Keep stock for future machines or share it with other builders."
+      "text": "Craft a shaft from an iron plate, stick and iron nugget. Make two shafts and save four more iron plates.$(br2)Hammer two copper plates into four wires. Smelt four clay balls and hammer each brick for an insulator. Split these parts between the two machines."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "exora:workshop_shaft_assembly"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:copper_wire",
+      "recipe2": "exora:ceramic_insulator"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:dynamo",
+      "recipe2": "exora:electric_press"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)First current$()$(br2)Place the backs of the Dynamo and Electric Press together. Move the crank to the Dynamo. Load one blank in the Electric Press. Eight turns supply one plate.$(br2)A Coal Generator can replace the Dynamo for unattended work. Keep the hand press for repairs."
     }
   ]
 }

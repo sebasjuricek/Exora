@@ -23,7 +23,11 @@ public final class HandCrankBlockEntity extends BlockEntity {
         countdown = TICKS_PER_STROKE;
     }
 
-    public void disarm() { next = null; }
+    public boolean disarm() {
+        boolean interrupted = next != null;
+        next = null;
+        return interrupted;
+    }
 
     public UUID takeTurn() {
         if (next == null || countdown-- > 0) return null;

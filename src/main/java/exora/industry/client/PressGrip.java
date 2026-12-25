@@ -56,7 +56,11 @@ public final class PressGrip {
                 || !mc.player.getMainHandItem().isEmpty() || mc.player.isUsingItem() || !mc.player.isAlive()
                 || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
                 || !grip.getBlockPos().equals(hit.getBlockPos()) || !mc.player.canInteractWithBlock(grip.getBlockPos(), 0)) {
-            grip.disarm();
+            if (grip.disarm() && mc.level != null && grip.getLevel() == mc.level && !grip.isRemoved()) {
+                var pos = grip.getBlockPos();
+                mc.level.playLocalSound(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5,
+                        exora.industry.WorkshopSound.STOP.get(), net.minecraft.sounds.SoundSource.BLOCKS, .12f, 1.2f, false);
+            }
             grip = null;
             return;
         }
