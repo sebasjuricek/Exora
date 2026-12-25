@@ -62,7 +62,32 @@ public final class ElectricalStudy {
     private static int tick;
     private static final ArrayList<CompletableFuture<Void>> frames = new ArrayList<>();
 
-    private static void frame(Minecraft mc, int n) {
+    static boolean open(Minecraft mc, String directory, String worldName) throws IOException {
+        Files.createDirectories(OUTPUT);
+        Path marker = OUTPUT.resolve("fixture");
+        Path world = Path.of("saves", worldName);
+        boolean restart = Files.exists(world);
+        if (!Path.of("").toRealPath().endsWith(Path.of("run", directory))
+                || restart && (!Files.exists(marker) || !Files.readString(marker).equals(worldName) || Files.isSymbolicLink(world)))
+            throw new IllegalStateException("Expected the isolated study directory");
+        mc.options.pauseOnLostFocus = false;
+        mc.options.fov().set(48);
+        mc.options.hideGui = true;
+        if (restart) mc.createWorldOpenFlows().openWorld(worldName, mc::stop);
+        else {
+            Files.writeString(marker, worldName);
+            var settings = new LevelSettings(worldName, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                    new GameRules(), WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel(worldName, settings, new WorldOptions(121020L, false, false),
+                    reg -> reg.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT)
+                            .createWorldDimensions(), mc.screen);
+        }
+        return restart;
+    }
+
+    static void awaitFrames() { frames.forEach(CompletableFuture::join); }
+
+    static void frame(Minecraft mc, int n) {
         var pixels = Screenshot.takeScreenshot(mc.getMainRenderTarget());
         frames.add(CompletableFuture.runAsync(() -> {
             try (pixels) {
@@ -95,26 +120,7 @@ public final class ElectricalStudy {
         if (!started) {
             if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null) return;
             started = true;
-            Files.createDirectories(OUTPUT);
-            Path marker = OUTPUT.resolve("fixture");
-            Path world = Path.of("saves", WORLD);
-            boolean restart = Files.exists(world);
-            if (!Path.of("").toRealPath().endsWith(Path.of("run", "electrical"))
-                    || restart && (!Files.exists(marker) || !Files.readString(marker).equals(WORLD) || Files.isSymbolicLink(world)))
-                throw new IllegalStateException("Expected the isolated Electrical directory");
-            restore = restart && Files.exists(RECEIPT);
-            mc.options.pauseOnLostFocus = false;
-            mc.options.fov().set(48);
-            mc.options.hideGui = true;
-            if (restart) mc.createWorldOpenFlows().openWorld(WORLD, mc::stop);
-            else {
-                Files.writeString(marker, WORLD);
-                var settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                        new GameRules(), WorldDataConfiguration.DEFAULT);
-                mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(121020L, false, false),
-                        reg -> reg.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT)
-                                .createWorldDimensions(), mc.screen);
-            }
+            restore = open(mc, "electrical", WORLD) && Files.exists(RECEIPT);
             return;
         }
         if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null || mc.getOverlay() != null) return;
@@ -208,7 +214,7 @@ public final class ElectricalStudy {
             capture("reserve");
             mc.player.closeContainer();
             if (!"guide".equals(MODE)) {
-                frames.forEach(CompletableFuture::join);
+                awaitFrames();
                 mc.options.hideGui = true;
                 mc.options.screenEffectScale().set(0.0);
                 server.submit(() -> {
@@ -265,7 +271,7 @@ public final class ElectricalStudy {
         }
     }
 
-    private static void use(ServerPlayer player, BlockPos pos) {
+    static void use(ServerPlayer player, BlockPos pos) {
         var level = player.serverLevel();
         level.getBlockState(pos).useWithoutItem(level, player,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false));

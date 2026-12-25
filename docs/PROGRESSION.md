@@ -67,15 +67,15 @@ One [iron](../src/main/resources/data/exora/recipe/electric_pressing/iron_plate_
 
 ### II-B — Electrical Manufacturing and Components
 
-**Implemented** · Electrical Engineering, Electronics. Generation, contact surfaces and conductors deliver power. Circuits and relays provide control. [Repeat production](baseline/ages/02-electrical.md#phase-b-repeat-production) · [ProductionMachines](../src/main/java/exora/industry/ProductionMachines.java) · [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java)
+**Implemented B1–B5** · Electrical Engineering and Electronics. [First circuit board, operating limits and captures](MANUFACTURING.md) · [ProductionMachines](../src/main/java/exora/industry/ProductionMachines.java) · [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java)
 
 #### II-B1 — Combustion Generation
 
-A Coal Generator starts directly from Workshop parts and a furnace. Feed coal or charcoal and clear Ash. Test a full ash tray and restart. [CoalGeneratorEntity](../src/main/java/exora/energy/CoalGeneratorEntity.java)
+A Coal Generator starts directly from Workshop parts and a furnace. Supply coal or charcoal above. A full 400-tick burn supplies 9,600 FE and leaves one Ash below. [CoalGeneratorEntity](../src/main/java/exora/energy/CoalGeneratorEntity.java)
 
 #### II-B2 — Electrical Instrumentation
 
-Put a Power Meter in line to see actual FE/t. Compare committed flow with conductor limits under competing loads. [PowerMeterEntity](../src/main/java/exora/energy/PowerMeterEntity.java) · [RouteLoadTest](../src/gameTest/java/exora/energy/RouteLoadTest.java)
+Put a Power Meter in line to see actual FE/t. Read load against the lower adjacent rating. Opposing flows share capacity. [PowerMeterEntity](../src/main/java/exora/energy/PowerMeterEntity.java) · [RouteLoadTest](../src/gameTest/java/exora/energy/RouteLoadTest.java)
 
 #### II-B3 — Industrial Forming
 
@@ -83,7 +83,7 @@ Press [Formed Cases](../src/main/resources/data/exora/recipe/electric_pressing/f
 
 #### II-B4 — Powered Processing
 
-Draw wire in the Wire Mill, run smelting recipes in the Electric Furnace and use Reinforced Cable for higher loads. [ProductionEntity](../src/main/java/exora/industry/ProductionEntity.java) · [Wire drawing](../src/main/resources/data/exora/recipe/wire_drawing) · [Reinforced Cable](../src/main/resources/data/exora/recipe/reinforced_cable.json)
+Draw six wire per plate, run smelting recipes at 800 FE per item and use Reinforced Cable for 128 FE/t sections. [ProductionEntity](../src/main/java/exora/industry/ProductionEntity.java) · [Wire drawing](../src/main/resources/data/exora/recipe/wire_drawing) · [Reinforced Cable](../src/main/resources/data/exora/recipe/reinforced_cable.json)
 
 #### II-B5 — Electronics Manufacturing
 

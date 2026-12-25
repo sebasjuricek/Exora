@@ -4,7 +4,7 @@
 
 **[Find a technology](PROGRESSION.md)** → follow its stage to the owning spec, Java classes, recipes and tests → [validate the change](../CONTRIBUTING.md). For example, jump to [II-D2 · Steam Generation](PROGRESSION.md#ii-d2--steam-generation) or [III-C4 · Tower Yard](PROGRESSION.md#iii-c4--tower-yard). One requested behavior can be a complete PR.
 
-**Current baseline.** [PR #31](https://github.com/sebasjuricek/Exora/pull/31) established [bench and recipe contracts](FOUNDATIONS.md). [PR #32](https://github.com/sebasjuricek/Exora/pull/32) merged the [Workshop overhaul](WORKSHOP.md). Electrical, foundry and all six petroleum stages are playable with the exceptions marked in the index. Local stock links, the shared plan and setter, networks, robots and vehicles are design targets.
+**Current baseline.** [PR #31](https://github.com/sebasjuricek/Exora/pull/31) established [bench and recipe contracts](FOUNDATIONS.md). [PR #32](https://github.com/sebasjuricek/Exora/pull/32) merged the [Workshop overhaul](WORKSHOP.md). [PR #34](https://github.com/sebasjuricek/Exora/pull/34) merged [Electrical A](ELECTRICAL.md). Continue through [Electrical B](MANUFACTURING.md). Electrical, foundry and all six petroleum stages are playable with the exceptions marked in the index. Local stock links, the shared plan and setter, networks, robots and vehicles are design targets.
 
 ## Where decisions live
 

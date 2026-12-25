@@ -32,6 +32,8 @@ Start with a [stage](PROGRESSION.md) and the registry path (for example `steam_b
 
 Keep [data](../src/main/resources/data), [runtime assets](../src/main/resources/assets), [editable masters](../art), [offline checks](../tools) and [GameTests](../src/gameTest) separate. Use registry IDs, tagged ingredients and validated recipe codecs. Reject unknown grades, invalid faces, impossible counts, nonpositive rates, unbounded component payloads and overflows before publication. Rebuild derived catalogs on reload. Snapshot paid orders. A changed recipe invalidates an unpaid quote with a visible reason.
 
+[Electrical production](MANUFACTURING.md) keeps fuel and burn credit on the generator, paid stock in the machine and committed throughput in the local grid. Use the same rear terminal guard for pushes and pulls. Clients receive a motion sample when draw or order changes. The meter retains its last transfer and peak across saves and starts a fresh live window.
+
 ## Incremental changes
 
 1. **Verify the source of truth.** Compare the offline graph to decoded recipes. Keep the dressing rate and optional slag port parity tests. Keep negative pack fixtures. Establish a test with the present machine before changing storage.
