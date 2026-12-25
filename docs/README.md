@@ -1,24 +1,25 @@
-# Exora 2.0 · Design guide
+# Exora · Developer guide
 
 **Start by making one part by hand. Finish by designing the factory that can make it while you are away at the next workbench.** The reward for a new machine should be a new project, a decision about layout or relief from a task the player already understands. A good early factory is worth keeping when the player comes home from the Moon.
 
-**Status** · The game runs through Power District. [M1 and M2](FOUNDATIONS.md) landed in PR #31. [M3 Workshop](WORKSHOP.md) implements 04a for review. Preserve the cost of the first tools. Let players prepare stock on the frame and finish one blank per hold, keeping the power-free route for repairs. The first production family uses enamel, a visible stock path and a panel that explains the next action. [Roadmap](ROADMAP.md) · [Asset census](ASSET_CENSUS.md) · [Assignment format](ASSIGNMENTS.md)
+**[Find a technology](PROGRESSION.md)** → follow its stage to the owning spec, Java classes, recipes and tests → [validate the change](../CONTRIBUTING.md). For example, jump to [II-D2 · Steam Generation](PROGRESSION.md#ii-d2--steam-generation) or [III-C4 · Tower Yard](PROGRESSION.md#iii-c4--tower-yard). One requested behavior can be a complete PR.
+
+**Current baseline.** [PR #31](https://github.com/sebasjuricek/Exora/pull/31) established [bench and recipe contracts](FOUNDATIONS.md). [PR #32](https://github.com/sebasjuricek/Exora/pull/32) merged the [Workshop overhaul](WORKSHOP.md). Electrical, foundry and all six petroleum stages are playable with the exceptions marked in the index. Local stock links, direct powered ingot feed, the shared plan and setter, networks, robots and vehicles are design targets.
 
 ## Where decisions live
 
-| Question | Owner |
+| Question | Start here |
 | --- | --- |
-| What actually exists, what hurts and how do we know? | [Audit of main at 1e3ce30](AUDIT.md) and subsequent [changelog](../CHANGELOG.md) entries |
-| Which features carry forward, including elective and deferred families? | [Feature scope register](SCOPE.md) |
-| What can I make next, and from what? | [Survival route and bootstrap tests](PROGRESSION.md) |
-| Who owns a part, a transfer or a job? | [Architecture, persistence and budgets](ARCHITECTURE.md) |
-| How do I find, learn and operate a machine? | [Art, sound and interaction standard](ART_AND_UX.md) |
-| How do I build, supply and automate a factory? | [Construction](CONSTRUCTION.md) · [Factory and storage](FACTORY.md) · [Robots](ROBOTICS.md) |
-| What should change in this PR? | [Roadmap and status](ROADMAP.md) · [agent instructions](../AGENTS.md) · [validation](../CONTRIBUTING.md) |
+| What exists and what can I build first? | [Stages and implementation](PROGRESSION.md) · [Supply paths and proposals](ROUTE.md) · [Retained and elective families](SCOPE.md) |
+| How do I change, build and test one feature? | [Source map](ARCHITECTURE.md#find-a-feature) · [Dependencies and optional mods](DEPENDENCIES.md) · [Contributor checks](../CONTRIBUTING.md) |
+| What must survive a change? | [Authority, saves and performance](ARCHITECTURE.md) · [Art, sound and interaction](ART_AND_UX.md) · [Asset census](ASSET_CENSUS.md) |
+| How will automation fit together? | [Construction](CONSTRUCTION.md) · [Factory and storage](FACTORY.md) · [Robots](ROBOTICS.md) |
+| Where do I resume? | [Examples and handoff](ASSIGNMENTS.md) · [Agent rules](../AGENTS.md) · [Changelog](../CHANGELOG.md) |
+| Where is older evidence? | [Audit at 1e3ce30](AUDIT.md) · [Retired roadmap](ROADMAP.md) · [Baseline library](baseline/README.md) |
 
 The [baseline library](baseline/README.md) preserves operating instructions, reviews, catalogs and earlier designs in their original vocabulary. Archived specifications remain historical evidence. Their feature families keep their recorded status. Consult [feature scope](SCOPE.md) before dropping or replacing a family. Where no change is recorded, retain the original intent for later review. In particular, old B1–B6 are today's playable oil projects, assigned to **III-C** in 2.0. Old C becomes III-D and old D becomes III-B. Test names, screenshots, IDs and saved games have not been relabeled.
 
-Use source and reproducible tests for current behavior. Use this decision log and the owning page above for the target. Record a departure here with reason, affected owners and proof required. Keep proposed tuning values on their owning page until measured. A design target is never a shipped feature.
+Use source and reproducible tests for current behavior. Use this decision log and the owning page above for the target. Record significant decisions here with the reason, affected systems, alternatives where useful and compatibility implications. The owner decides consequential mechanics, balance, dependencies between technologies and creative direction. Keep proposed tuning values on their owning page until measured. A design target is never a shipped feature.
 
 ## Design for a survival player
 
@@ -38,9 +39,11 @@ Use source and reproducible tests for current behavior. Use this decision log an
 | 2.0-04 | Make a connected inventory as easy to use as a chest. Keep industrial layout meaningful. | The powered item bus supports ordinary inventory and crafting at any authorized local terminal. Physical stores and digital folios own stock. Delivery tickets serve kits and destinations. Fluids and FE have their own routes. |
 | 2.0-05 | Teach the build in the world. Spend resources on labor, never on finding out how to build. | One plan drives free previews, manual repair, the powered setter and a supervised builder. Robots reuse ordinary operating rights. Mining uses paid regional expeditions. |
 | 2.0-06 | Give each age a recognizable character. Keep actions and warnings understandable across different interfaces. | Reconsider every asset family, including Workshop and Electrical. Use evidence from representative prototypes. Presentation choices remain open across all families. |
-| 2.0-07 | Preserve recoverable work without forcing every earlier schema into the redesign. | 2.0 may require a fresh world. Declare the first break before use, protect the original save and test restart within every supported version. |
+| 2.0-07 | Preserve recoverable work without forcing every earlier schema into the redesign. | The original design allowed a fresh world. Preserve supported saves. A future incompatible change requires an explicit owner decision, a migration strategy, protected backups and compatibility tests before adoption. |
 | 2.0-08 | Make useful civilian projects the route to the Nexus. | Road collections, field systems, military themes and extra destinations remain elective. Keep combat and exotic processes fictional, configurable and playable on peaceful servers. |
-| 2.0-09 | Authorize a meaningful milestone and keep smaller checks traceable. | Codex can complete related work, fix failures and adapt details without new conversations. Respect the user’s boundaries and never merge without explicit authorization. |
+| 2.0-09 | Historical delivery model, superseded by 2.0-11. Related steps were grouped to reduce handoffs. | Codex can complete related work, fix failures and adapt details without new conversations. Respect the user’s boundaries and never merge without explicit authorization. |
 | 2.0-10 | Keep the factory safe today and extensible tomorrow. | Preserve authority, bounded work, recovery and conservation. Tune numerical limits and storage density from evidence without hard-coding the first site size as the final one. |
+| 2.0-11 | Scope work to an age, phase, stage or individual technology so a focused change can be reviewed on its own. Technical dependencies determine what else needs attention. | Replaces the old delivery sequence. Keep its evidence. All 27 named Electrical stages are retained. Stage references are editorial, with no change to player access, registry or save IDs. |
+| 2.0-12 | Preserve a hand-supplied first oil route alongside the planned factory. An earlier proposal called for a clip and coupler on the pump for readout. | Keep the existing Pumpjack recipe and early power route. Leave a future readout fitting for owner review. The desk and robots need no petroleum, and oil needs neither. |
 
-These decisions supersede conflicting phase order, preservation requirements and preliminary recipes in the [original record](baseline/DECISIONS.md). The precise game names, budgets, costs and art samples in active pages are working choices for testing.
+These decisions supersede conflicting phase order, preservation requirements and preliminary recipes in the [original record](baseline/DECISIONS.md). Treat trial values and art samples as proposals. Preserve live recipes, equipment, costs and behavior until an approved change replaces them.

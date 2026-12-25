@@ -1,33 +1,48 @@
 # Contributing to Exora
 
-Start at the [2.0 guide](docs/README.md) and identify the authorized [milestone and its checkpoints](docs/ROADMAP.md). Follow [AGENTS.md](AGENTS.md) and the [assignment card](docs/ASSIGNMENTS.md#standard-assignment-card). Keep historical operating notes in [the baseline library](docs/baseline/README.md) available for comparison. Put new requirements in their owning specification.
+## Add or change one technology
+
+1. Find the [age, phase and stage](docs/PROGRESSION.md) or search for the machine. Define the observable outcome, physical inputs, consumers and failure case. Check the linked source and tests. If the technology is new, agree the consequential design with the owner. Add a stage only for a distinct capability. Keep related parts together.
+2. Branch from updated `main` or resume the existing review. Use the [source map](docs/ARCHITECTURE.md#find-a-feature) to find an analogous registrar, codec, menu, machine, fixture and asset master. Reuse them where they fit. Keep implementation in its domain package. Check [dependencies](docs/DEPENDENCIES.md) before introducing a library.
+3. Implement the smallest complete change. Keep authority on the server and client presentation separate. Preserve registry, pack, save and network contracts. Trace materials, FE and fluids through interruption and recovery. Protect the manual route. Use [original art, motion, sound and readable feedback](docs/ART_AND_UX.md). Update applicable JEI displays and Patchouli help.
+4. Check the change below. Link one owning spec, implementation and regression from the stage. Maintain recipes and numbers at their source. Record proposals and owner decisions separately from implemented behavior. Update [scope](docs/SCOPE.md) only when a family changes.
 
 ## Choose evidence for the change
 
-**Documentation only.** Check `git diff --check` against the base, local links, image paths and heading anchors. Check historical claims against their pinned source. Run inexpensive relevant validators when a document relies on their results. No Gradle or client run is needed for prose alone.
+Start with the smallest check that can catch the regression. Inspect a failure before repeating an expensive run. Use JDK 21 and the wrapper (`.\gradlew.bat` on Windows). Python checks below use Python 3.10+ unless specified.
 
-**Implementation.** Keep focused checks close to each change, fix regressions and repeat affected cases. Combine expensive checks at meaningful integration points and before delivery. Record evidence by step and across the milestone. Use JDK 21 and `./gradlew build`. On Windows use `.\gradlew.bat`. A build compiles GameTests. Run affected behavior on the dedicated GameTest server as well. Add a regression fixture for the important failure case. Test a representative clean start, restart and data reload. Record which optional integrations and client/server versions were present.
+| Change | Start here | Expand when relevant |
+| --- | --- | --- |
+| Prose and navigation | `git diff --check` and `python -B tools/check_docs.py` for local files, images, heading anchors and book references | Compare status and physical claims with installed code and data. No game launch for prose alone. |
+| Small Java fix | `./gradlew compileJava gameTestClasses` and the affected regression | For a machine run the named tests in a disposable development world or use the dedicated task below. Compilation alone does not run them. |
+| Machine, recipe or menu | Test the matching rig, including successful use, loss of supply, full output, recovery and reload | Cover restart, denied actions, competing users, hoppers, pack changes and client presentation where affected. Verify supported save layouts on a copy. |
+| Shared contract or integration | `./gradlew build`, affected offline checks and the relevant dedicated variants below | Exercise all consumers, native fallbacks and both client and server sides. Change one flag at a time to isolate a failure. |
+| Release candidate | Full [CI matrix](.github/workflows/ci.yml), clean build, installed JAR and applicable asset checks | Verify packaged clients, optional combinations, dedicated startup, real multiplayer, data reload, upgrade and restart. Record limits. |
+
+The dedicated task runs the Exora namespace. It does not select a single Java test class. Use the stage's named method or fixture to investigate failures. Choose the commands that exercise the change.
 
 ~~~sh
 ./gradlew runGameTestServer
 ./gradlew runGameTestServer -PwithoutGeckoLib
+./gradlew runGameTestServer -PwithJei
+./gradlew runGameTestServer -PwithPatchouli
 ./gradlew runGameTestServer -PwithPatchouli -PwithJei
 ./gradlew runClient -PwithPatchouli -PwithJei
 ~~~
 
-Use the relevant configurations locally and the [CI matrix](.github/workflows) for integration. Launch a plain client for required fallbacks. For live multiplayer use `runServer` on an isolated local test world with matching builds. Check the EULA and server configuration first. Test two simultaneous users, denied actions and disconnect where applicable. Keep offline development profiles bound to loopback.
+Use the relevant configurations locally and the [CI matrix](.github/workflows) for integration. Use `./gradlew runClient -PwithoutGeckoLib` for a client without optional mods. For guide changes open the affected entries and check links and diagrams in game. For live multiplayer use `runServer` on an isolated local test world with matching builds. Check the EULA and server configuration first. Test two simultaneous users, denied actions and disconnect where applicable. Keep offline development profiles bound to loopback.
 
-**Recipes, industry and power.** From the root use Python 3.10+ for the standard-library checks. Verify survival both with and without optional automation. Reconcile quantities and rates separately from reachability. Include a changed pack, a rejected input and a blocked output when they affect the change.
+**Recipes, industry and power.** Verify survival both with and without optional automation. Reconcile quantities and rates separately from reachability. Include a changed pack, a rejected input and a blocked output when they affect the change.
 
 ~~~sh
 python -B tools/check_progression.py
 python -B tools/check_petroleum.py
-python -B art/test_meter/generate.py --check
 ~~~
 
 **Art and interaction.** Use the [standard](docs/ART_AND_UX.md) and reproduce affected masters. For the existing production checks use an isolated CPython 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. The district rig checks rotor clearance without an editor. [Historical export instructions](docs/baseline/ASSETS.md) and [district rig](docs/baseline/POWER_DISTRICT.md) describe the optional studies.
 
 ~~~sh
+python -B art/test_meter/generate.py --check
 python -B art/foundry/generate.py --check
 python -B art/petroleum/generate.py --check
 python -B art/petroleum/works_audio.py --check
@@ -45,4 +60,4 @@ Regenerate only intended outputs. Review in the editor and client when changing 
 
 ## Delivery
 
-Identify the base and head, player impact, acceptance evidence, exact checks and skipped checks, breaking changes, known risks and next milestone. Link the changed specification and update the [changelog](CHANGELOG.md). Use verified results within the same milestone without a separate review per step. For another branch’s prerequisite, confirm its actual revision is present. Follow the requested delivery scope and leave review branches unmerged unless explicitly instructed otherwise.
+Make coherent commits. Describe player impact, checks performed, gaps, compatibility risks and owner decisions. Update the [changelog](CHANGELOG.md) for player-facing changes. Open or update the requested PR against the verified base and leave it unmerged. Respect local-only and review-only requests. If work spans sessions, leave a [short handoff](docs/ASSIGNMENTS.md#resume-unfinished-work) and reuse verified results for unchanged behavior.
