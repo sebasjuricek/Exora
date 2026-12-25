@@ -34,7 +34,10 @@ python -B art/petroleum/works_audio.py --check
 python -B art/petroleum/district_rig.py
 python -B tools/asset_census.py --check
 python -B art/foundation/generate.py --check
+python -B art/workshop/generate.py --check
 ~~~
+
+[Workshop capture instructions](docs/WORKSHOP.md#reproduction) use a separate disposable `run/workshop` fixture. Never store player worlds in the fixture directories.
 
 [Foundation capture instructions](docs/FOUNDATIONS.md#reproduce) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
 

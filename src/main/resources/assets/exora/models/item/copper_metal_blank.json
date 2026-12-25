@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "exora:item/copper_metal_blank"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"exora:item/copper_metal_blank"}}

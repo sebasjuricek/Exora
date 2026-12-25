@@ -2,7 +2,7 @@
 
 **Start by making one part by hand. Finish by designing the factory that can make it while you are away at the next workbench.** The reward for a new machine should be a new project, a decision about layout or relief from a task the player already understands. A good early factory is worth keeping when the player comes home from the Moon.
 
-**Status** · The game runs through Power District. [M1 and M2](FOUNDATIONS.md) align recipe checks, harden the Assembly Bench and establish development-only presentation studies. See the [roadmap](ROADMAP.md), [asset census](ASSET_CENSUS.md) and [assignment format](ASSIGNMENTS.md) before starting the Workshop.
+**Status** · The game runs through Power District. [M1 and M2](FOUNDATIONS.md) landed in PR #31. [M3 Workshop](WORKSHOP.md) implements 04a for review. Preserve the cost of the first tools. Let players prepare stock on the frame and finish one blank per hold, keeping the power-free route for repairs. The first production family uses enamel, a visible stock path and a panel that explains the next action. [Roadmap](ROADMAP.md) · [Asset census](ASSET_CENSUS.md) · [Assignment format](ASSIGNMENTS.md)
 
 ## Where decisions live
 

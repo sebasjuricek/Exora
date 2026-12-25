@@ -74,7 +74,7 @@ public final class WorkshopPressTest {
 
         MechanicalPressMenu menu(FakePlayer viewer) {
             viewer.setPos(Vec3.atCenterOf(pos));
-            var menu = new MechanicalPressMenu(1, viewer.getInventory(), press(), ContainerLevelAccess.create(level, pos));
+            var menu = new MechanicalPressMenu(1, viewer.getInventory(), press());
             viewer.containerMenu = menu;
             return menu;
         }
@@ -130,6 +130,7 @@ public final class WorkshopPressTest {
     public static void pauseReloadAndShareCrank(GameTestHelper helper) {
         var rig = new Rig(helper);
         var helperPlayer = new FakePlayer(rig.level, new GameProfile(UUID.randomUUID(), "OtherSmith"));
+        helperPlayer.setPos(Vec3.atCenterOf(rig.pos));
         var crank = rig.level.getBlockState(rig.handle);
         helper.assertTrue(crank.canSurvive(rig.level, rig.handle), "Socket must support the crank");
         helper.assertTrue(rig.level.getBlockEntity(rig.handle) instanceof HandCrankBlockEntity, "Crank has no block entity");
@@ -251,10 +252,11 @@ public final class WorkshopPressTest {
         var ownerView = rig.menu(rig.player);
         var guestView = rig.menu(guest);
         helper.assertTrue(ownerView.canCancel() && !guestView.canCancel(), "Shared menus exposed the wrong permissions");
-        helper.assertFalse(guestView.clickMenuButton(guest, MechanicalPressMenu.CANCEL_JOB), "Guest used cancel button");
-        helper.assertFalse(ownerView.clickMenuButton(guest, MechanicalPressMenu.CANCEL_JOB), "Foreign menu click was accepted");
-        helper.assertTrue(ownerView.clickMenuButton(rig.player, MechanicalPressMenu.CANCEL_JOB), "Owner could not cancel");
-        helper.assertFalse(ownerView.clickMenuButton(rig.player, MechanicalPressMenu.CANCEL_JOB), "Cancellation repeated");
+        var request = ownerView.recovery();
+        helper.assertFalse(guestView.recover(guest, request), "Guest used cancel button");
+        helper.assertFalse(ownerView.recover(guest, request), "Foreign menu click was accepted");
+        helper.assertTrue(ownerView.recover(rig.player, request), "Owner could not cancel");
+        helper.assertFalse(ownerView.recover(rig.player, request), "Cancellation repeated");
         helper.assertTrue(rig.player.getInventory().countItem(WorkshopMaterials.IRON_METAL_BLANK.get()) == 1
                 && !rig.press().saveWithoutMetadata(rig.level.registryAccess()).contains("Job"), "Cancellation did not settle once");
         helper.succeed();

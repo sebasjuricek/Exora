@@ -18,7 +18,7 @@ Try a recurring detail such as a maker's plate with a cut corner. Repeat it on t
 
 | Family | Form, finish and movement | Interface and audible character |
 | --- | --- | --- |
-| I · Workshop | Open hardwood bench, blackened iron shoes, bright worn die and long crank. A clamped blank stays visible. | Punched paper job card with stroke marks. Ratchet, short impact and a separate release. |
+| I · [Workshop production](WORKSHOP.md#art-and-interaction) | Oxidized enamel bridge, graphite shoes, working steel, copper flywheel and a red hand grip. Keep the die and stock visible. | Teal header and four marks echo the press. Warm input and mint output have text labels and flow arrows. Separate the ratchet, impact, completion ring and stop. |
 | II · Electrical | Folded sage enamel case, cream ceramic feet, copper winding behind a vent and a real disconnect lever. | Moving-coil dial with numeric reading, relay flag and engraved terminal map. Low hum follows draw. One click on trip. |
 | III-A · Foundry | Deep graphite bed, replaceable refractory bricks, machined rails and guarded ochre drives. | Work order clipped above two trays. Show spent heat separately. Feed, cut, withdraw and silence on hold. |
 | III-B · Factory | Pale steel uprights, blue-green shelf tags, frosted glass readers and a visible parcel latch. Robot tools change silhouette. | A dispatch board tracks deliveries while the crafting grid stays available. Brief latch and dock chime. |

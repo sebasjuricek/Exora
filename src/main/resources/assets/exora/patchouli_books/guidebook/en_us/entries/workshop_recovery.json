@@ -6,15 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "If the panel says output blocked, make space in the output. A lever beside the press pauses strokes until switched off. No crank means the drive is missing or misplaced. The press keeps its reserved blank and work through pauses and restarts."
+      "text": "$(bold)Need a break?$()$(br2)Release Use or look away. Your blank stays in the die. Any operator can finish it. A redstone signal pauses the drive. A missing crank fits back on the copper face.$(br2)If the tray is blocked, clear it. Finished work will settle on its own."
     },
     {
       "type": "patchouli:text",
-      "text": "The job starter can cancel and reclaim the reserved blank. Queued blanks remain in the input slot. Sneak-use with an empty hand to unload queued blanks. Mining the press with a pickaxe returns the press and its contents and detaches the crank."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Point a hopper down into the press to feed it. A hopper below takes plates. A comparator measures the output slot. Look up Mechanical Pressing in JEI to see the available materials and stroke counts."
+      "text": "$(bold)Changing stock$()$(br2)Sneak-use the frame empty-handed to take out queued blanks. Only the starter can recover the blank in the die. Confirm in the panel to return it and lose its strokes.$(br2)A hopper above feeds blanks. One below takes plates. A comparator reads the tray."
     }
   ]
 }

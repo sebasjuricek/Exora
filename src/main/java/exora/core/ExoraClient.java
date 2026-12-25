@@ -92,6 +92,7 @@ public final class ExoraClient {
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(HandCrankRenderer.ARM_MODEL);
         event.register(MechanicalPressRenderer.RAM_MODEL);
+        event.register(MechanicalPressRenderer.WHEEL_MODEL);
         event.register(DynamoRenderer.ROTOR);
         event.register(ElectricPressRenderer.RAM);
         event.register(MachineMotionRenderer.FAN);

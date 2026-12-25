@@ -378,6 +378,28 @@ public final class RepeatProductionTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 720)
+    public static void workshopPoweredComparison(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.source, ElectricalBlocks.COAL_GENERATOR.get(), Direction.WEST);
+        rig.place(rig.meter, ElectricalMachines.ELECTRIC_PRESS.get(), Direction.EAST);
+        rig.insert(rig.meter, 0, WorkshopMaterials.IRON_METAL_BLANK.get(), 16);
+        rig.insert(rig.source, 0, Items.COAL, 2);
+        var press = (ElectricPressEntity) rig.level.getBlockEntity(rig.meter);
+        var generator = rig.generator();
+        long start = rig.level.getGameTime();
+        helper.succeedWhen(() -> {
+            helper.assertTrue(press.outputPort().getStackInSlot(0).getCount() == 16, "Waiting for sixteen plates");
+            int spent = (2 * CoalGeneratorEntity.BURN_TICKS - generator.burnRemaining()) * CoalGeneratorEntity.RATE
+                    - press.stored() - generator.stored();
+            helper.assertTrue(spent == 16 * 640 && press.spent() == 0, "Expected 10240 FE, measured " + spent);
+            rig.take(rig.meter, WorkshopMaterials.IRON_PRESSED_PLATE.get(), 16);
+            System.out.println("WORKSHOP coal batch ticks " + (rig.level.getGameTime() - start)
+                    + ", FE spent " + spent + ", burn left " + generator.burnRemaining()
+                    + ", stored " + (press.stored() + generator.stored()));
+        });
+    }
+
     private static final class Rig {
         final GameTestHelper helper;
         final ServerLevel level;

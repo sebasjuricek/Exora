@@ -1,41 +1,42 @@
 package exora.industry;
 
 import exora.core.MenuFields;
+import java.util.UUID;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class MechanicalPressMenu extends AbstractContainerMenu {
-    public static final int CANCEL_JOB = 0;
     private static final int PLAYER_START = 2;
     private static final int HOTBAR_START = PLAYER_START + 27;
     private static final int PLAYER_END = HOTBAR_START + 9;
     private static final int CONDITION = 0, PROGRESS = 1, REQUIRED = 2, CAN_CANCEL = 3;
 
-    private final MenuFields view = new MenuFields(4);
-    private final ContainerLevelAccess access;
+    private static final int RESULT = 4, COUNT = 5, KEY = 6;
+    private final MenuFields view = new MenuFields(KEY + 4);
+    private Object observed;
+    private UUID confirmation;
     private final MechanicalPressEntity press;
     private final Player viewer;
 
     public MechanicalPressMenu(int id, Inventory inventory) {
-        this(id, inventory, new SimpleContainer(2), null, ContainerLevelAccess.NULL);
+        this(id, inventory, new SimpleContainer(2), null);
     }
 
-    MechanicalPressMenu(int id, Inventory inventory, MechanicalPressEntity press, ContainerLevelAccess access) {
-        this(id, inventory, press, press, access);
+    MechanicalPressMenu(int id, Inventory inventory, MechanicalPressEntity press) {
+        this(id, inventory, press, press);
     }
 
-    private MechanicalPressMenu(int id, Inventory inventory, Container slots, MechanicalPressEntity press,
-            ContainerLevelAccess access) {
+    private MechanicalPressMenu(int id, Inventory inventory, Container slots, MechanicalPressEntity press) {
         super(WorkshopMachines.PRESS_MENU.get(), id);
         this.press = press;
-        this.access = access;
         this.viewer = inventory.player;
         addSlot(new Slot(slots, MechanicalPressEntity.INPUT, 29, 54) {
             @Override
@@ -60,13 +61,37 @@ public final class MechanicalPressMenu extends AbstractContainerMenu {
         view.set(CONDITION, press.condition().ordinal());
         view.set(PROGRESS, press.progress());
         view.set(REQUIRED, press.required());
-        view.set(CAN_CANCEL, press.ownsJob(viewer) ? 1 : 0);
+        var result = press.expectedProduct();
+        view.set(RESULT, result.isEmpty() ? 0 : Item.getId(result.getItem()));
+        view.set(COUNT, result.getCount());
+        if (observed != press.reservation()) {
+            observed = press.reservation();
+            confirmation = press.ownsJob(viewer) ? UUID.randomUUID() : null;
+            view.set(CAN_CANCEL, confirmation == null ? 0 : 1);
+            long hi = confirmation == null ? 0 : confirmation.getMostSignificantBits();
+            long lo = confirmation == null ? 0 : confirmation.getLeastSignificantBits();
+            view.set(KEY, (int)(hi >>> 32));
+            view.set(KEY+1, (int)hi);
+            view.set(KEY+2, (int)(lo >>> 32));
+            view.set(KEY+3, (int)lo);
+        }
     }
 
     @Override
     public void broadcastChanges() {
+        if (press != null && !stillValid(viewer)) return;
         refresh();
         super.broadcastChanges();
+    }
+
+    public ItemStack expectedProduct() {
+        return new ItemStack(Item.byId(view.get(RESULT)), view.get(COUNT));
+    }
+
+    public PressActions.Recover recovery() {
+        long hi = ((long)view.get(KEY) << 32) | Integer.toUnsignedLong(view.get(KEY+1));
+        long lo = ((long)view.get(KEY+2) << 32) | Integer.toUnsignedLong(view.get(KEY+3));
+        return new PressActions.Recover(containerId, new UUID(hi, lo));
     }
 
     public int progress() { return view.get(PROGRESS); }
@@ -87,9 +112,10 @@ public final class MechanicalPressMenu extends AbstractContainerMenu {
         };
     }
 
-    @Override
-    public boolean clickMenuButton(Player player, int button) {
-        if (button != CANCEL_JOB || press == null || player.containerMenu != this || !stillValid(player)) return false;
+    boolean recover(Player player, PressActions.Recover request) {
+        if (request.menu() != containerId || press == null || player.containerMenu != this || !stillValid(player)
+                || confirmation == null || !confirmation.equals(request.confirmation())
+                || press.reservation() != observed) return false;
         ItemStack returned = press.cancelJob(player);
         if (returned.isEmpty()) return false;
         player.getInventory().placeItemBackInInventory(returned);
@@ -99,12 +125,16 @@ public final class MechanicalPressMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return player == viewer && !player.isSpectator() && stillValid(access, player, WorkshopMachines.MECHANICAL_PRESS.get())
-                && (press == null || access.evaluate((level, pos) -> level.getBlockEntity(pos) == press, false));
+        return player == viewer && !player.isSpectator() && (press == null || press.accessible(player));
+    }
+
+    @Override public void clicked(int slot, int button, ClickType type, Player player) {
+        if (player.containerMenu == this && stillValid(player)) super.clicked(slot, button, type, player);
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
+        if (player.containerMenu != this || !stillValid(player) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();

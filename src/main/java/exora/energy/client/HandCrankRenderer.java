@@ -15,7 +15,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import exora.industry.client.WorkshopPart;
 
 /**
  * Draws the rotating arm and handle. The mount and axle remain part of the block model, so the
@@ -28,6 +28,8 @@ public final class HandCrankRenderer implements BlockEntityRenderer<HandCrankBlo
     // The axle centre in model pixels: x = 8, y = 13.
     private static final float PIVOT_X = 8.0F / 16.0F;
     private static final float PIVOT_Y = 13.0F / 16.0F;
+
+    private final WorkshopPart part = new WorkshopPart();
 
     public HandCrankRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -46,21 +48,11 @@ public final class HandCrankRenderer implements BlockEntityRenderer<HandCrankBlo
         poseStack.translate(-0.5F, -0.5F, -0.5F);
         // Turn the arm around the axle, which stays on the block's vertical centre line.
         poseStack.translate(PIVOT_X, PIVOT_Y, 0.5F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(crank.angle(partialTick)));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(Minecraft.getInstance().options.screenEffectScale().get() == 0 ? 0 : crank.angle(partialTick)));
         poseStack.translate(-PIVOT_X, -PIVOT_Y, -0.5F);
 
-        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(
-                poseStack.last(),
-                buffer.getBuffer(RenderType.cutout()),
-                state,
-                arm,
-                1.0F,
-                1.0F,
-                1.0F,
-                packedLight,
-                packedOverlay,
-                ModelData.EMPTY,
-                RenderType.cutout());
+        part.draw(poseStack.last(), buffer.getBuffer(RenderType.cutout()), state, arm,
+                packedLight, packedOverlay, RenderType.cutout());
         poseStack.popPose();
     }
 }
