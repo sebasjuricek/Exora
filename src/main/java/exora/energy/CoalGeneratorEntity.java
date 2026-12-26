@@ -21,8 +21,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public final class CoalGeneratorEntity extends BlockEntity implements MenuProvider, LocalPowerGrid.Source {
     public static final int RATE = 24;
@@ -37,7 +35,7 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
     private final IEnergyStorage output = new IEnergyStorage() {
         @Override public int receiveEnergy(int amount, boolean simulate) { return 0; }
         @Override public int extractEnergy(int amount, boolean simulate) {
-            int moved = paused() ? 0 : reserve.extractEnergy(amount, simulate);
+            int moved = !dispatching && paused() ? 0 : reserve.extractEnergy(amount, simulate);
             if (!simulate && moved > 0) {
                 long tick = level.getGameTime();
                 if (outputTick != tick) lastOutput = 0;
@@ -51,16 +49,17 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
         @Override public boolean canReceive() { return false; }
         @Override public boolean canExtract() { return true; }
     };
-    private final ItemStackHandler slots = new MachineInventory(2) {
+    private final MachineInventory slots = new MachineInventory(2) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
             return slot == FUEL && (stack.is(Items.COAL) || stack.is(Items.CHARCOAL));
         }
         @Override protected void onContentsChanged(int slot) { setChanged(); }
     };
-    private final RangedWrapper feed = new RangedWrapper(slots, FUEL, FUEL + 1) {
-        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
-    };
-    private final RangedWrapper ash = new RangedWrapper(slots, ASH, ASH + 1);
+    private final RearPort terminal = new RearPort(this, output);
+    private final IItemHandler feed = slots.port(this, FUEL, FUEL + 1, true);
+    private final IItemHandler ash = slots.port(this, ASH, ASH + 1, false);
+    private boolean dispatching;
+    private final ItemStack residue = ElectricalMaterials.ASH.toStack();
     private int burn;
     private long outputTick = Long.MIN_VALUE;
     private int lastOutput;
@@ -69,13 +68,14 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
 
     public CoalGeneratorEntity(BlockPos pos, BlockState state) { super(ElectricalBlocks.GENERATOR_ENTITY.get(), pos, state); }
     private Direction rear() { return getBlockState().getValue(SupplyBlock.FACING).getOpposite(); }
-    IEnergyStorage port(Direction side) { return side == rear() ? output : null; }
+    IEnergyStorage port(Direction side) { return terminal.get(side); }
     IItemHandler items(Direction side) { return side == Direction.UP ? feed : side == Direction.DOWN ? ash : null; }
     private boolean paused() { return level instanceof ServerLevel server && LoadedBlocks.hasNeighborSignal(server, worldPosition); }
 
     private boolean ashRoom() {
         ItemStack stack = slots.getStackInSlot(ASH);
-        return stack.isEmpty() || (stack.is(ElectricalMaterials.ASH.get()) && stack.getCount() < stack.getMaxStackSize());
+        return stack.isEmpty() || (ItemStack.isSameItemSameComponents(stack, residue)
+                && stack.getCount() < stack.getMaxStackSize());
     }
 
     void run(ServerLevel server, BlockState state) {
@@ -85,13 +85,15 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
                 if (burn == 0 && slots.isItemValid(FUEL, slots.getStackInSlot(FUEL))) {
                     slots.extractItem(FUEL, 1, false);
                     burn = BURN_TICKS;
+                    ElectricalSound.play(server, worldPosition, ElectricalSound.IGNITE, .55f);
                 }
                 if (burn > 0) {
                     reserve.addGenerated(RATE);
                     lit = true;
                     if (--burn == 0) {
+                        ElectricalSound.play(server, worldPosition, ElectricalSound.SIFT, .38f);
                         int count = slots.getStackInSlot(ASH).getCount() + 1;
-                        slots.setStackInSlot(ASH, new ItemStack(ElectricalMaterials.ASH.get(), count));
+                        slots.setStackInSlot(ASH, residue.copyWithCount(count));
                     }
                 }
             }
@@ -102,8 +104,15 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
     }
 
     @Override public void distribute(ServerLevel server) {
-        Direction side = rear();
-        LocalPowerGrid.deliver(output, LocalPowerGrid.endpoint(server, worldPosition.relative(side), side.getOpposite()), RATE);
+        if (isRemoved() || paused() || stored() == 0) return;
+        terminal.exchange(() -> {
+            Direction side = rear();
+            // Once offered, honour accepted FE even if the receiver changes a redstone signal.
+            dispatching = true;
+            try {
+                LocalPowerGrid.deliver(output, LocalPowerGrid.endpoint(server, worldPosition.relative(side), side.getOpposite()), RATE);
+            } finally { dispatching = false; }
+        });
     }
 
     private void reserveChanged() {
@@ -170,5 +179,7 @@ public final class CoalGeneratorEntity extends BlockEntity implements MenuProvid
         reserve.restore(tag.getInt("Reserve"));
         burn = Math.clamp(tag.getInt("Burn"), 0, BURN_TICKS);
         lastSignal = signal();
+        outputTick = Long.MIN_VALUE;
+        lit = false;
     }
 }

@@ -49,7 +49,11 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run/client')
-            if (providers.gradleProperty('electricalStudy').isPresent()) {
+            if (providers.gradleProperty('manufacturingStudy').isPresent()) {
+                gameDirectory = project.file('run/manufacturing')
+                systemProperty 'exora.manufacturing', providers.gradleProperty('manufacturingStudy').get()
+                programArguments.addAll('--width', '1440', '--height', '900')
+            } else if (providers.gradleProperty('electricalStudy').isPresent()) {
                 gameDirectory = project.file('run/electrical')
                 systemProperty 'exora.electrical', providers.gradleProperty('electricalStudy').get()
                 programArguments.addAll('--width', '1440', '--height', '900')
@@ -89,7 +93,7 @@ neoForge {
     }
 }
 
-def study = ['electrical', 'workshop', 'foundation'].find { providers.gradleProperty(it + 'Study').isPresent() }
+def study = ['manufacturing', 'electrical', 'workshop', 'foundation'].find { providers.gradleProperty(it + 'Study').isPresent() }
 if (study) {
     def studyOptions = layout.projectDirectory.file("run/$study/options.txt").asFile
     tasks.named('runClient') {

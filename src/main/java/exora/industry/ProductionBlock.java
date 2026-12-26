@@ -105,6 +105,8 @@ public final class ProductionBlock extends HorizontalDirectionalBlock implements
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (replacement.is(this) && state.getValue(FACING) != replacement.getValue(FACING))
+            level.invalidateCapabilities(pos);
         if (!level.isClientSide && !replacement.is(this) && level.getBlockEntity(pos) instanceof ProductionEntity machine)
             machine.dropContents();
         super.onRemove(state, level, pos, replacement, moved);

@@ -68,7 +68,8 @@ final class PoweredRecipeCategory<T extends Recipe<?>> extends AbstractRecipeCat
     @Override public void draw(RecipeHolder<T> holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         arrow.draw(graphics, secondary.apply(holder.value()).isEmpty() ? 87 : 68, 5);
         var font = Minecraft.getInstance().font;
-        var cost = Component.translatable("jei.exora.powered_cost", energy.applyAsInt(holder.value()), rate);
-        graphics.drawString(font, cost, (WIDTH - font.width(cost)) / 2, 29, 0xff404040, false);
+        int total = energy.applyAsInt(holder.value());
+        var cost = Component.translatable("jei.exora.powered_cost", total, rate, Math.ceilDiv(total, rate));
+        exora.core.client.MachinePanel.reading(graphics, font, cost, WIDTH / 2, 29, WIDTH - 4, 0xff404040);
     }
 }

@@ -28,7 +28,7 @@ public final class ElectricPressRenderer implements BlockEntityRenderer<Electric
         var minecraft = Minecraft.getInstance();
         var state = press.getBlockState();
         var layer = RenderType.solid();
-        if (state.getValue(ElectricPressBlock.LIT)) PressMotor.track(press);
+        if (state.getValue(ElectricPressBlock.LIT)) DriveMotor.track(press);
         float travel = minecraft.options.screenEffectScale().get() == 0 ? 0 : .2f * press.travel(partialTick);
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);

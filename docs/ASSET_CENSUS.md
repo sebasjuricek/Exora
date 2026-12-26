@@ -1,5 +1,7 @@
 # 03a · Asset inventory
 
+**Electrical B.** The [manufacturing master](../art/manufacturing/generate.py) owns the five devices, Reinforced Cable, nine sprites, six surface finishes and six mono cues. It shares Electrical and Workshop fittings and uses the same review status. [Client captures](MANUFACTURING.md) sit outside the census.
+
 **Electrical A.** The [Electrical master](../art/electrical/generate.py) owns the Dynamo, Electric Press, Local Cable, insulated sprite, new finishes and three cues. It reuses Workshop metals, wire and ceramic work. [Review captures](ELECTRICAL.md) stay outside the CSV. Generated work is marked prototyped pending owner review.
 
 **Workshop snapshot.** The [current CSV](asset-census.csv) has 1,553 rows. There are 1,420 production files, 84 Java surfaces, four meter exports, three test rigs and 42 historical images. Of 1,004 generated outputs, 44 now belong to the [Workshop master](../art/workshop/generate.py). These are installed and marked `prototyped` pending review. Eight sprites now have editable masters. The remaining 140 flattened maps and 280 hand-authored data files stay in the queue. New [Workshop captures](WORKSHOP.md) are evidence outside this count. Run `python -B art/workshop/generate.py --check` before the census.

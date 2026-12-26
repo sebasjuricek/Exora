@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Electrical B](docs/MANUFACTURING.md) adds a live load dial, moving reel and assembly tool, firing and heating chambers, cable and component art, spatial cues and keyboard port views. JEI shows minimum processing time. The guide walks through the first circuit board.
+- Stale automation handles stop transferring. The workbench waits for a new selection if a pack removes its recipe. Paid batches retain their saved inputs, cost and output. Existing recipes, yields and generation rates remain unchanged.
+
 - [Electrical A](docs/ELECTRICAL.md) adds direct iron and copper ingot pressing alongside Metal Blanks. One plate still costs 640 FE. Keep the Mechanical Press for startup and unpowered work.
 - Rebuilt the Dynamo, Electric Press and Local Cable with marked rear ports, a working dial, a die that follows paid work, subtitled audio and keyboard port views. Cached ports reject stale transfers. Update clients and server together.
 

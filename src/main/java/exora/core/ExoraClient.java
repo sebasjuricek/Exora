@@ -97,6 +97,7 @@ public final class ExoraClient {
         event.register(DynamoRenderer.NEEDLE);
         event.register(ElectricPressRenderer.RAM);
         event.register(MachineMotionRenderer.FAN);
+        event.register(MachineMotionRenderer.NEEDLE);
         event.register(MachineMotionRenderer.DRUM);
         event.register(MachineMotionRenderer.ACTUATOR);
         event.register(MachineMotionRenderer.JAW);
@@ -133,8 +134,9 @@ public final class ExoraClient {
         event.registerBlockEntityRenderer(WorkshopMachines.PRESS_ENTITY.get(), MechanicalPressRenderer::new);
         event.registerBlockEntityRenderer(ElectricalBlocks.DYNAMO_ENTITY.get(), DynamoRenderer::new);
         event.registerBlockEntityRenderer(ElectricalMachines.PRESS_ENTITY.get(), ElectricPressRenderer::new);
-        event.registerBlockEntityRenderer(ElectricalBlocks.GENERATOR_ENTITY.get(), context -> new MachineMotionRenderer<>(true));
-        event.registerBlockEntityRenderer(ProductionMachines.ENTITY.get(), context -> new MachineMotionRenderer<>(false));
+        event.registerBlockEntityRenderer(ElectricalBlocks.GENERATOR_ENTITY.get(), context -> new MachineMotionRenderer<>());
+        event.registerBlockEntityRenderer(ElectricalBlocks.METER_ENTITY.get(), context -> new MachineMotionRenderer<>());
+        event.registerBlockEntityRenderer(ProductionMachines.ENTITY.get(), context -> new MachineMotionRenderer<>());
         event.registerBlockEntityRenderer(UtilityBlocks.DOCK_ENTITY.get(), DockStockRenderer::new);
         event.registerBlockEntityRenderer(SteamWorks.ENGINE_ENTITY.get(),
                 context -> new SteamMotionRenderer<>(SteamMotionRenderer.FLYWHEEL, 8.25, 12));

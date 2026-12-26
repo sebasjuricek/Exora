@@ -128,6 +128,10 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.COAL_GENERATOR.get()), Component.translatable("jei.exora.coal_generator.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.POWER_METER.get()), Component.translatable("jei.exora.power_meter.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalBlocks.REINFORCED_CABLE.get()), Component.translatable("jei.exora.reinforced_cable.info"));
+        registration.addItemStackInfo(ProductionMachines.ELECTRONICS_WORKBENCH.toStack(),
+                Component.translatable("jei.exora.electronics_workbench.info"));
+        registration.addItemStackInfo(ElectricalMaterials.CONTACT_STRIP.toStack(),
+                Component.translatable("jei.exora.contact_strip.info"));
         registration.addItemStackInfo(new ItemStack(ElectricalMaterials.ASH.get()), Component.translatable("jei.exora.ash.info"));
         utilityInfo(registration, ElectricalBlocks.INDUSTRIAL_TRUNK.get(), "industrial_trunk");
         utilityInfo(registration, ElectricalBlocks.INDUSTRIAL_METER.get(), "industrial_meter");

@@ -35,11 +35,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Coal and charcoal supply 400 working ticks at 24 FE/t. One full burn leaves one Ash. Insert fuel from above and remove ash below. A full reserve preserves the remaining burn, and redstone pauses both heat and export."
+      "text": "Load coal or charcoal above. Take Ash below. A full burn gives 9,600 FE over 400 working ticks and one Ash. The fire stops at a full reserve or blocked tray. Redstone also stops export."
     },
     {
       "type": "patchouli:text",
-      "text": "The meter reports actual FE/t, flow direction, a one-second average and peak. With full outputs or no stock, transfer falls to zero and the last reading stays visible. A generator can share its 24 FE/t among several jobs."
+      "text": "Face the dial. The needle shows actual flow on the last tick against the lower adjacent line rating. A 24 FE/t load uses 75% of a Local Cable. Open the meter for direction, 20-tick average, peak and last transfer."
     },
     {
       "type": "patchouli:crafting",

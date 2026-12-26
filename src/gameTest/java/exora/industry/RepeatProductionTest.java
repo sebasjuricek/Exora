@@ -229,6 +229,89 @@ public final class RepeatProductionTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void mixedMeterFlowIsGrossAndExpires(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.meter, ElectricalBlocks.POWER_METER.get(), Direction.NORTH);
+        rig.place(rig.source, ProductionMachines.ELECTRIC_FURNACE.get(), Direction.WEST);
+        rig.place(rig.junction, ProductionMachines.WIRE_MILL.get(), Direction.EAST);
+        rig.insert(rig.source, 0, Items.CLAY_BALL, 1);
+        rig.insert(rig.junction, 0, WorkshopMaterials.COPPER_PRESSED_PLATE.get(), 1);
+        var left = rig.power(rig.meter, Direction.WEST);
+        var right = rig.power(rig.meter, Direction.EAST);
+        helper.assertTrue(left.receiveEnergy(6, false) == 6 && right.receiveEnergy(14, false) == 14,
+                "Competing transfers did not commit");
+        var meter = rig.meter();
+        helper.assertTrue(meter.direction() == 0 && meter.lastReading() == 20, "Mixed flow was netted");
+        helper.runAfterDelay(2, () -> helper.assertTrue(meter.averageTenths() == 10, "Wrong rolling sample"));
+        helper.runAfterDelay(23, () -> {
+            helper.assertTrue(meter.averageTenths() == 0 && meter.measured() == 0 && meter.peakReading() == 20,
+                    "Meter live window or retained peak is wrong");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void withdrawnAssemblyRequiresExplicitReselection(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.north, ProductionMachines.ELECTRONICS_WORKBENCH.get(), Direction.NORTH);
+        var bench = rig.production(rig.north);
+        var choices = ProductionRecipe.workbenchRecipes(rig.level.getRecipeManager());
+        var first = choices.getFirst().value();
+        var feed = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.UP);
+        var stock = first.parts().getFirst().examples().getFirst();
+        helper.assertTrue(feed.insertItem(0, stock, true).isEmpty()
+                && !bench.saveWithoutMetadata(rig.level.registryAccess()).contains("Selection"), "Simulation pinned a recipe");
+        helper.assertTrue(feed.insertItem(0, stock, false).isEmpty(), "Default stock rejected");
+        var tag = bench.saveWithoutMetadata(rig.level.registryAccess());
+        helper.assertTrue(choices.getFirst().id().toString().equals(tag.getString("Selection")),
+                "Default selection did not follow the stock into the save");
+        tag.putString("Selection", "pack:withdrawn");
+        bench.loadWithComponents(tag, rig.level.registryAccess());
+        var menu = bench.createMenu(3, rig.player.getInventory(), rig.player);
+        for (int i = 1; i < first.parts().size(); i++)
+            menu.getSlot(i).set(first.parts().get(i).examples().getFirst());
+        var power = rig.power(rig.north, Direction.SOUTH);
+        helper.assertTrue(power.receiveEnergy(16, false) == 0 && menu.value(5) == choices.size(),
+                "Removed recipe silently switched to the first match");
+        int next = 2 * menu.value(5) + 1;
+        helper.assertTrue(menu.clickMenuButton(rig.player, next) && menu.value(5) == 0
+                && !menu.clickMenuButton(rig.player, next) && power.receiveEnergy(16, true) == 16,
+                "Could not recover selection or replayed a stale click");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void cachedManufacturingPortsAndNamedAsh(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        rig.place(rig.source, ElectricalBlocks.COAL_GENERATOR.get(), Direction.WEST);
+        rig.place(rig.north, ProductionMachines.ELECTRIC_FURNACE.get(), Direction.NORTH);
+        rig.insert(rig.source, 0, Items.CHARCOAL, 1);
+        rig.insert(rig.north, 0, Items.CLAY_BALL, 1);
+        var oldPower = rig.power(rig.north, Direction.SOUTH);
+        rig.place(rig.north, ProductionMachines.ELECTRIC_FURNACE.get(), Direction.EAST);
+        helper.assertTrue(oldPower.receiveEnergy(20, false) == 0
+                && rig.power(rig.north, Direction.WEST).receiveEnergy(20, false) == 20, "Rotated power port");
+        var menu = rig.generator().createMenu(0, rig.player.getInventory(), rig.player);
+        var named = ElectricalMaterials.ASH.toStack();
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Reference"));
+        menu.getSlot(1).set(named);
+        var ash = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.source, Direction.DOWN);
+        var feed = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, rig.north, Direction.UP);
+        helper.assertTrue(ash.extractItem(0, -1, false).isEmpty() && ItemStack.matches(named, ash.getStackInSlot(0)),
+                "Invalid extraction mutated ash");
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(rig.generator().condition() == CoalGeneratorEntity.Condition.ASH_BLOCKED
+                    && rig.generator().burnRemaining() == 0, "Different ash components allowed a burn");
+            rig.reload(rig.source);
+            rig.reload(rig.north);
+            helper.assertTrue(ash.extractItem(0, 1, false).isEmpty()
+                    && !feed.insertItem(0, new ItemStack(Items.CLAY_BALL), false).isEmpty(), "Stale item ports");
+            rig.take(rig.source, ElectricalMaterials.ASH.get(), 1);
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", timeoutTicks = 85)
     public static void benchReservationRetriesWithTwoViewers(GameTestHelper helper) {
         var rig = new Rig(helper);

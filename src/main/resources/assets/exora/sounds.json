@@ -64,5 +64,41 @@
     "sounds": [
       "exora:electrical/stamp"
     ]
+  },
+  "electrical_ignite": {
+    "subtitle": "subtitles.exora.electrical_ignite",
+    "sounds": [
+      "exora:manufacturing/ignite"
+    ]
+  },
+  "electrical_sift": {
+    "subtitle": "subtitles.exora.electrical_sift",
+    "sounds": [
+      "exora:manufacturing/sift"
+    ]
+  },
+  "electrical_drive": {
+    "subtitle": "subtitles.exora.electrical_drive",
+    "sounds": [
+      "exora:manufacturing/drive"
+    ]
+  },
+  "electrical_draw": {
+    "subtitle": "subtitles.exora.electrical_draw",
+    "sounds": [
+      "exora:manufacturing/draw"
+    ]
+  },
+  "electrical_quench": {
+    "subtitle": "subtitles.exora.electrical_quench",
+    "sounds": [
+      "exora:manufacturing/quench"
+    ]
+  },
+  "electrical_seat": {
+    "subtitle": "subtitles.exora.electrical_seat",
+    "sounds": [
+      "exora:manufacturing/seat"
+    ]
   }
 }

@@ -71,7 +71,7 @@ src/main/java/exora/energy/LocalPowerGrid.java,energy,text,self: Java,MIT*,unrev
 src/main/java/exora/energy/StatusIndicatorBlock.java,energy,text + shape,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/SteamMachineBlock.java,energy,pose + audio + particle + text + shape,self: Java,MIT*,unreviewed,ParticleTypes.CLOUD ParticleTypes.SMOKE SoundEvents.BUCKET_EMPTY SoundEvents.BUCKET_FILL SoundEvents.LEVER_CLICK
 src/main/java/exora/energy/SteamWorks.java,energy,audio + light,self: Java,MIT*,unreviewed,SoundType.COPPER SoundType.METAL
-src/main/java/exora/energy/SupplyBlock.java,energy,shape,self: Java,MIT*,unreviewed,
+src/main/java/exora/energy/SupplyBlock.java,energy,pose + particle + shape,self: Java,MIT*,unreviewed,ParticleTypes.SMOKE
 src/main/java/exora/energy/UtilityBlock.java,energy,audio + text + shape,self: Java,MIT*,unreviewed,SoundEvents.LEVER_CLICK
 src/main/java/exora/energy/UtilityBlocks.java,energy,audio + light,self: Java,MIT*,unreviewed,SoundType.COPPER SoundType.LANTERN
 src/main/java/exora/energy/WorkLightMarker.java,energy,shape,self: Java,MIT*,unreviewed,
@@ -113,6 +113,7 @@ src/main/java/exora/industry/ServiceCan.java,industry,text + equipment,self: Jav
 src/main/java/exora/industry/WorksSection.java,industry,shape,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/WorkshopMachines.java,industry,audio,self: Java,MIT*,unreviewed,SoundType.METAL SoundType.WOOD
 src/main/java/exora/industry/WorkshopSound.java,industry,audio,self: Java,MIT*,unreviewed,
+src/main/java/exora/industry/client/DriveMotor.java,industry,audio,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/ElectricPressRenderer.java,industry,pose + equipment,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/ElectricPressScreen.java,industry,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/FieldRenderer.java,industry,pose + light,self: Java,MIT*,unreviewed,
@@ -120,12 +121,11 @@ src/main/java/exora/industry/client/FieldScreen.java,industry,panel + text,self:
 src/main/java/exora/industry/client/FoundryRenderer.java,industry,pose + integration,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/FoundryScreen.java,industry,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/GeckoLathe.java,industry,pose + integration,self: Java,MIT*,unreviewed,
-src/main/java/exora/industry/client/MachineMotionRenderer.java,industry,pose,self: Java,MIT*,unreviewed,
+src/main/java/exora/industry/client/MachineMotionRenderer.java,industry,pose + equipment,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/MachineScreen.java,industry,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/MechanicalPressRenderer.java,industry,pose + equipment,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/MechanicalPressScreen.java,industry,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/PressGrip.java,industry,audio,self: Java,MIT*,unreviewed,
-src/main/java/exora/industry/client/PressMotor.java,industry,audio,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/TurbineSound.java,industry,audio,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/WorkshopHints.java,industry,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/client/WorkshopPart.java,industry,client,self: Java,MIT*,unreviewed,
@@ -267,10 +267,10 @@ src/main/resources/assets/exora/models/block/charging_dock.json,exora,models/blo
 src/main/resources/assets/exora/models/block/charging_dock_active.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 1 local cuboids
 src/main/resources/assets/exora/models/block/charging_dock_idle.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 1 local cuboids
 src/main/resources/assets/exora/models/block/charging_dock_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 18 local cuboids
-src/main/resources/assets/exora/models/block/coal_generator.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 26 local cuboids
-src/main/resources/assets/exora/models/block/coal_generator_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 30 local cuboids
-src/main/resources/assets/exora/models/block/coal_generator_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 26 local cuboids
-src/main/resources/assets/exora/models/block/coal_generator_moving.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 4 local cuboids
+src/main/resources/assets/exora/models/block/coal_generator.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 33 local cuboids
+src/main/resources/assets/exora/models/block/coal_generator_item.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 39 local cuboids
+src/main/resources/assets/exora/models/block/coal_generator_lit.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 33 local cuboids
+src/main/resources/assets/exora/models/block/coal_generator_moving.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 6 local cuboids
 src/main/resources/assets/exora/models/block/conveyor_cleat.json,foundry,models/block,art/foundry/generate.py,MIT*,unreviewed,minecraft:block/block 4 local cuboids
 src/main/resources/assets/exora/models/block/copper_panel.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/cube_all 0 local cuboids
 src/main/resources/assets/exora/models/block/disconnect_switch.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 15 local cuboids
@@ -281,9 +281,9 @@ src/main/resources/assets/exora/models/block/dynamo.json,electrical,models/block
 src/main/resources/assets/exora/models/block/dynamo_item.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 63 local cuboids
 src/main/resources/assets/exora/models/block/dynamo_needle.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 2 local cuboids
 src/main/resources/assets/exora/models/block/dynamo_rotor.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 13 local cuboids
-src/main/resources/assets/exora/models/block/electric_furnace.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
-src/main/resources/assets/exora/models/block/electric_furnace_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
-src/main/resources/assets/exora/models/block/electric_furnace_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
+src/main/resources/assets/exora/models/block/electric_furnace.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 31 local cuboids
+src/main/resources/assets/exora/models/block/electric_furnace_item.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 31 local cuboids
+src/main/resources/assets/exora/models/block/electric_furnace_lit.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 31 local cuboids
 src/main/resources/assets/exora/models/block/electric_press.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 41 local cuboids
 src/main/resources/assets/exora/models/block/electric_press_item.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 45 local cuboids
 src/main/resources/assets/exora/models/block/electric_press_lit.json,electrical,models/block,art/electrical/generate.py,MIT*,prototyped,minecraft:block/block 41 local cuboids
@@ -298,10 +298,10 @@ src/main/resources/assets/exora/models/block/electrical_status_indicator_machine
 src/main/resources/assets/exora/models/block/electrical_status_indicator_power_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,exora:block/electrical_status_indicator 0 local cuboids
 src/main/resources/assets/exora/models/block/electrical_status_indicator_redstone.json,exora,models/block,self: editable data,MIT*,unreviewed,exora:block/electrical_status_indicator 0 local cuboids
 src/main/resources/assets/exora/models/block/electrical_status_indicator_redstone_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,exora:block/electrical_status_indicator 0 local cuboids
-src/main/resources/assets/exora/models/block/electronics_workbench.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 26 local cuboids
-src/main/resources/assets/exora/models/block/electronics_workbench_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 28 local cuboids
-src/main/resources/assets/exora/models/block/electronics_workbench_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 26 local cuboids
-src/main/resources/assets/exora/models/block/electronics_workbench_moving.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 2 local cuboids
+src/main/resources/assets/exora/models/block/electronics_workbench.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 35 local cuboids
+src/main/resources/assets/exora/models/block/electronics_workbench_item.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 38 local cuboids
+src/main/resources/assets/exora/models/block/electronics_workbench_lit.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 35 local cuboids
+src/main/resources/assets/exora/models/block/electronics_workbench_moving.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 3 local cuboids
 src/main/resources/assets/exora/models/block/field/alarm_bolt.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 1 local cuboids
 src/main/resources/assets/exora/models/block/field/alarm_burner.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 1 local cuboids
 src/main/resources/assets/exora/models/block/field/alarm_field_oil.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 1 local cuboids
@@ -978,13 +978,14 @@ src/main/resources/assets/exora/models/block/ore_crusher_item.json,exora,models/
 src/main/resources/assets/exora/models/block/ore_crusher_moving.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 6 local cuboids
 src/main/resources/assets/exora/models/block/power_lathe.json,foundry,models/block,art/foundry/generate.py,MIT*,unreviewed,minecraft:block/block 40 local cuboids
 src/main/resources/assets/exora/models/block/power_lathe_on.json,foundry,models/block,art/foundry/generate.py,MIT*,unreviewed,minecraft:block/block 28 local cuboids
-src/main/resources/assets/exora/models/block/power_meter.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 11 local cuboids
-src/main/resources/assets/exora/models/block/power_meter_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 11 local cuboids
-src/main/resources/assets/exora/models/block/power_meter_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 11 local cuboids
+src/main/resources/assets/exora/models/block/power_meter.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 23 local cuboids
+src/main/resources/assets/exora/models/block/power_meter_item.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 24 local cuboids
+src/main/resources/assets/exora/models/block/power_meter_lit.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 23 local cuboids
+src/main/resources/assets/exora/models/block/power_meter_moving.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 1 local cuboids
 src/main/resources/assets/exora/models/block/refractory_casing.json,foundry,models/block,art/foundry/generate.py,MIT*,unreviewed,minecraft:block/block 10 local cuboids
-src/main/resources/assets/exora/models/block/reinforced_cable_arm.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 4 local cuboids
-src/main/resources/assets/exora/models/block/reinforced_cable_hub.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 2 local cuboids
-src/main/resources/assets/exora/models/block/reinforced_cable_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 10 local cuboids
+src/main/resources/assets/exora/models/block/reinforced_cable_arm.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 3 local cuboids
+src/main/resources/assets/exora/models/block/reinforced_cable_hub.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 1 local cuboids
+src/main/resources/assets/exora/models/block/reinforced_cable_item.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 6 local cuboids
 src/main/resources/assets/exora/models/block/relief_valve.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 10 local cuboids
 src/main/resources/assets/exora/models/block/relief_valve_open.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 10 local cuboids
 src/main/resources/assets/exora/models/block/spindle.json,foundry,models/block,art/foundry/generate.py,MIT*,unreviewed,minecraft:block/block 6 local cuboids
@@ -1004,10 +1005,10 @@ src/main/resources/assets/exora/models/block/water_pipe_arm.json,exora,models/bl
 src/main/resources/assets/exora/models/block/water_pipe_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 8 local cuboids
 src/main/resources/assets/exora/models/block/water_storage_tank.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 13 local cuboids
 src/main/resources/assets/exora/models/block/water_storage_tank_level.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 1 local cuboids
-src/main/resources/assets/exora/models/block/wire_mill.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/wire_mill_item.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 33 local cuboids
-src/main/resources/assets/exora/models/block/wire_mill_lit.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/wire_mill_moving.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 10 local cuboids
+src/main/resources/assets/exora/models/block/wire_mill.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 31 local cuboids
+src/main/resources/assets/exora/models/block/wire_mill_item.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 36 local cuboids
+src/main/resources/assets/exora/models/block/wire_mill_lit.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 31 local cuboids
+src/main/resources/assets/exora/models/block/wire_mill_moving.json,manufacturing,models/block,art/manufacturing/generate.py,MIT*,prototyped,minecraft:block/block 5 local cuboids
 src/main/resources/assets/exora/models/block/work_light_marker.json,exora,models/block,self: editable data,MIT*,unreviewed,minecraft:block/block 9 local cuboids
 src/main/resources/assets/exora/models/item/aluminum_stock.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
 src/main/resources/assets/exora/models/item/ash.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
@@ -1282,6 +1283,12 @@ src/main/resources/assets/exora/sounds/diesel_knock.ogg,petroleum,sounds,art/pet
 src/main/resources/assets/exora/sounds/electrical/motor.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/electrical/stamp.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/electrical/wind.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/manufacturing/draw.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/manufacturing/drive.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/manufacturing/ignite.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/manufacturing/quench.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/manufacturing/seat.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/manufacturing/sift.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/turbine_run.ogg,petroleum,sounds,art/petroleum/works_audio.py,MIT*,unreviewed,
 src/main/resources/assets/exora/sounds/workshop/finish.ogg,workshop,sounds/workshop,art/workshop/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/workshop/form.ogg,workshop,sounds/workshop,art/workshop/generate.py,MIT*,prototyped,
@@ -1417,6 +1424,12 @@ src/main/resources/assets/exora/textures/block/industrial_gas.png,petroleum,text
 src/main/resources/assets/exora/textures/block/iron_casing.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGB
 src/main/resources/assets/exora/textures/block/lamp_idle.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/block/lamp_live.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/block/manufacturing/batten.png,manufacturing,textures/block,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/manufacturing/braid.png,manufacturing,textures/block,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/manufacturing/embers.png,manufacturing,textures/block,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/manufacturing/kiln.png,manufacturing,textures/block,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/manufacturing/phenolic.png,manufacturing,textures/block,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/manufacturing/scale.png,manufacturing,textures/block,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGB
 src/main/resources/assets/exora/textures/block/metal_grating.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/block/metal_grating_side.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/block/meter_dial.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
@@ -1472,18 +1485,18 @@ src/main/resources/assets/exora/textures/gui/steam_panel.png,exora,textures/gui,
 src/main/resources/assets/exora/textures/gui/utility_panel.png,exora,textures/gui,gap: flattened sprite only,MIT*,unreviewed,192x202 RGBA
 src/main/resources/assets/exora/textures/guide/workshop.png,workshop,textures/guide,art/workshop/generate.py,MIT*,prototyped,256x256 RGB
 src/main/resources/assets/exora/textures/item/aluminum_stock.png,petroleum,textures/item,art/petroleum/generate.py,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/ash.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/basic_circuit.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/ash.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/basic_circuit.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/battery_cell.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/battery_cell_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/battery_cell_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/battery_cell_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/bauxite.png,petroleum,textures/item,art/petroleum/generate.py,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/capacitor.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/capacitor.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/ceramic_insulator.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
-src/main/resources/assets/exora/textures/item/contact_strip.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/contact_strip.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/control_assembly.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/control_relay.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/control_relay.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/copper_metal_blank.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/copper_pressed_plate.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/copper_wire.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
@@ -1491,8 +1504,8 @@ src/main/resources/assets/exora/textures/item/crushed_copper.png,exora,textures/
 src/main/resources/assets/exora/textures/item/crushed_iron.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/driven_axle.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/drivetrain_assembly.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/electric_motor.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/electrical_contact.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/electric_motor.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/electrical_contact.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/engineer_armor_panel.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
 src/main/resources/assets/exora/textures/item/engineer_axe.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
 src/main/resources/assets/exora/textures/item/engineer_axe_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
@@ -1536,7 +1549,7 @@ src/main/resources/assets/exora/textures/item/field_meter.png,exora,textures/ite
 src/main/resources/assets/exora/textures/item/field_meter_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/field_meter_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/field_meter_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
-src/main/resources/assets/exora/textures/item/formed_case.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/formed_case.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/furnace_slag.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/fuse_cartridge.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/insulated_cable.png,electrical,textures/item,art/electrical/generate.py,MIT*,prototyped,32x32 RGBA
@@ -1565,7 +1578,7 @@ src/main/resources/assets/exora/textures/item/steel_rod.png,foundry,textures/ite
 src/main/resources/assets/exora/textures/item/tailings.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/workshop_hammer.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/workshop_shaft_assembly.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
-src/main/resources/assets/exora/textures/item/wound_coil.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/wound_coil.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/models/armor/engineer_layer_1.png,exora,textures/models,gap: flattened sprite only,MIT*,unreviewed,64x32 RGBA
 src/main/resources/assets/exora/textures/models/armor/engineer_layer_2.png,exora,textures/models,gap: flattened sprite only,MIT*,unreviewed,64x32 RGBA
 src/main/resources/assets/exora/textures/object/power_lathe.png,foundry,textures/object,art/foundry/generate.py,MIT*,unreviewed,32x64 RGBA
