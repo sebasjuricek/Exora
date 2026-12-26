@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:basic_circuit"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "exora:copper_wire"
+    }
+  ],
+  "result": {
+    "id": "exora:filtered_transfer_clip",
+    "count": 2
+  },
+  "category": "misc"
+}

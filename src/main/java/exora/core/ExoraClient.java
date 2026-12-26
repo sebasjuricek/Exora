@@ -123,6 +123,7 @@ public final class ExoraClient {
         event.register(SteamWorks.ENGINE_MENU.get(), SteamScreen::new);
         event.register(SteamWorks.PUMP_MENU.get(), SteamScreen::new);
         event.register(SteamWorks.WATER_TANK_MENU.get(), SteamScreen::new);
+        event.register(UtilityBlocks.STOCK_MENU.get(), exora.energy.client.StockScreen::new);
         event.register(UtilityBlocks.BANK_MENU.get(), UtilityScreen::new);
         event.register(UtilityBlocks.DOCK_MENU.get(), UtilityScreen::new);
         event.register(UtilityBlocks.FUSE_MENU.get(), UtilityScreen::new);

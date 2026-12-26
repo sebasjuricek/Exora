@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "exora:copper_wire"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "exora:ceramic_insulator"
+    }
+  ],
+  "result": {
+    "id": "exora:insulated_item_link",
+    "count": 8
+  },
+  "category": "misc"
+}

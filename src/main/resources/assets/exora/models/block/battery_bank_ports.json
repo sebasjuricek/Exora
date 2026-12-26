@@ -1,11 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "exora:block/electrical_iron",
-    "in": "exora:block/utility_flow_in"
-  },
-  "elements": [
-    {"from": [1.07, 4.63, 1.0], "to": [2.72, 6.28, 1.0], "faces": {"north": {"texture": "#in", "uv": [0, 0, 16, 16]}}},
-    {"from": [13.28, 4.63, 1.0], "to": [14.93, 6.28, 1.0], "faces": {"north": {"texture": "#in", "uv": [0, 0, 16, 16]}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","inlet":"exora:block/electrical/inlet","outlet":"exora:block/electrical/outlet"},"elements":[{"from":[12,6,1.65],"to":[14.4,8.4,2.0],"faces":{"up":{"texture":"#inlet","uv":[0,0,16,16]},"down":{"texture":"#inlet","uv":[0,0,16,16]},"west":{"texture":"#inlet","uv":[0,0,16,16]},"east":{"texture":"#inlet","uv":[0,0,16,16]},"north":{"texture":"#inlet","uv":[0,0,16,16]},"south":{"texture":"#inlet","uv":[0,0,16,16]}}},{"from":[1.6,6,1.65],"to":[4.0,8.4,2.0],"faces":{"up":{"texture":"#outlet","uv":[0,0,16,16]},"down":{"texture":"#outlet","uv":[0,0,16,16]},"west":{"texture":"#outlet","uv":[0,0,16,16]},"east":{"texture":"#outlet","uv":[0,0,16,16]},"north":{"texture":"#outlet","uv":[0,0,16,16]},"south":{"texture":"#outlet","uv":[0,0,16,16]}}}]}

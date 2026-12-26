@@ -19,10 +19,11 @@ public final class DockStockRenderer implements BlockEntityRenderer<ChargingDock
         if (stock.isEmpty()) return;
         var state = dock.getBlockState();
         pose.pushPose();
-        pose.translate(0.5, 0.42, 0.5);
+        boolean cradle = state.is(exora.energy.UtilityBlocks.DOCK.get());
+        pose.translate(0.5, cradle ? 0.585 : 0.42, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(UtilityBlock.FACING).toYRot()));
         pose.translate(0, 0, -0.04);
-        pose.mulPose(Axis.XP.rotationDegrees(-60));
+        pose.mulPose(Axis.XP.rotationDegrees(cradle ? 35 : -60));
         pose.scale(0.56F, 0.56F, 0.56F);
         Minecraft.getInstance().getItemRenderer().renderStatic(stock, ItemDisplayContext.FIXED, light, overlay, pose,
                 buffers, dock.getLevel(), 0);

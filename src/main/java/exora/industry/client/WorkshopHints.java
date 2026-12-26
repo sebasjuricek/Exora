@@ -4,6 +4,8 @@ import static exora.materials.WorkshopMaterials.*;
 
 import exora.core.Exora;
 import exora.energy.ElectricalBlocks;
+import exora.energy.UtilityBlocks;
+import exora.equipment.ElectricalEquipment;
 import exora.equipment.WorkshopEquipment;
 import exora.industry.ElectricalMachines;
 import exora.industry.WorkshopMachines;
@@ -34,6 +36,16 @@ public final class WorkshopHints {
         else if (stack.is(ElectricalBlocks.LOCAL_CABLE.asItem())) hint = "cable";
         else if (stack.is(ElectricalBlocks.DYNAMO.asItem())) hint = "dynamo";
         else if (stack.is(ElectricalMachines.ELECTRIC_PRESS.asItem())) hint = "powered";
+        else if (stack.is(UtilityBlocks.BANK.asItem())) hint = "bank";
+        else if (stack.is(UtilityBlocks.DOCK.asItem())) hint = "dock";
+        else if (stack.is(UtilityBlocks.SWITCH.asItem())) hint = "blade";
+        else if (stack.is(UtilityBlocks.FUSE_BOX.asItem())) hint = "box";
+        else if (stack.is(ElectricalMaterials.FUSE_CARTRIDGE)) hint = "fuse";
+        else if (stack.is(ElectricalEquipment.PORTABLE_BATTERY)) hint = "pack";
+        else if (stack.is(ElectricalEquipment.BATTERY_CELL)) hint = "cell";
+        else if (stack.is(UtilityBlocks.CLIP.asItem())) hint = "clip";
+        else if (stack.is(UtilityBlocks.LINK.asItem())) hint = "link";
+        else if (stack.is(UtilityBlocks.READER.asItem())) hint = "reader";
         else return;
         for (String line : new String[]{"action", "detail"}) {
             event.getToolTip().add(Component.translatable("press.exora.hint." + hint + "." + line)

@@ -38,7 +38,6 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     private final PowerBuffer reserve;
     private long lastMoveTick = Long.MIN_VALUE;
     private int lastMove, lastInput;
-    private boolean exchanging;
 
     public BatteryBankEntity(BlockPos pos, BlockState state) {
         this(UtilityBlocks.BANK_ENTITY.get(), pos, state, state.is(UtilityBlocks.BANK_II.get()) ? MECHANIZED : ELECTRICAL);
@@ -62,14 +61,18 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
         return state.getValue(UtilityBlock.REVERSED) ? left.getOpposite() : left;
     }
 
+    IEnergyStorage external(Direction side) {
+        return guarded(port(side), () -> UtilityBlock.onAxis(getBlockState(), side));
+    }
+
     IEnergyStorage port(Direction side) {
         if (!UtilityBlock.onAxis(getBlockState(), side)) return null;
         return new IEnergyStorage() {
             @Override public int receiveEnergy(int amount, boolean simulate) {
-                return side == input() && !paused() ? transfer(amount, simulate, true) : 0;
+                return side == input() ? transfer(amount, simulate, true) : 0;
             }
             @Override public int extractEnergy(int amount, boolean simulate) {
-                if (side == input() || paused()) return 0;
+                if (side == input()) return 0;
                 return transfer(Math.min(amount, Math.max(0, stored() - neutralReserve())), simulate, false);
             }
             @Override public int getEnergyStored() { return stored(); }
@@ -80,7 +83,7 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     }
 
     private int transfer(int amount, boolean simulate, boolean charge) {
-        if (isRemoved() || exchanging) return 0;
+        if (isRemoved()) return 0;
         int moved = charge ? reserve.receiveEnergy(amount, simulate) : reserve.extractEnergy(amount, simulate);
         if (moved > 0 && !simulate && level != null) {
             long tick = level.getGameTime();
@@ -94,12 +97,13 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
 
     @Override void run(ServerLevel server) {
         if (!paused()) {
-            // Rotate equivalent cell trays. Local exchange shares both terminals' transfer budget.
-            int first = Math.floorMod(server.getGameTime(), slots.getSlots());
-            for (int i = 0; i < slots.getSlots(); i++) exchangePack((first + i) % slots.getSlots());
-            int space = transfer(rating.lineRate(), true, true);
-            if (space > 0) transfer(LocalPowerGrid.pullExternal(server, worldPosition, input(), space), false, true);
-            if (stored() > neutralReserve()) LocalPowerGrid.scheduleSource(server, worldPosition);
+            exchange(() -> {
+                int first = Math.floorMod(server.getGameTime(), slots.getSlots());
+                for (int i = 0; i < slots.getSlots(); i++) exchangePack((first + i) % slots.getSlots());
+                int space = transfer(rating.lineRate(), true, true);
+                if (space > 0) transfer(LocalPowerGrid.pullExternal(server, worldPosition, input(), space), false, true);
+            });
+            if (!isRemoved() && stored() > neutralReserve()) LocalPowerGrid.scheduleSource(server, worldPosition);
         }
         BlockState state = getBlockState();
         boolean lit = recentTransfer() > 0;
@@ -107,9 +111,10 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
     }
 
     private void syncCasing(ServerLevel server, BlockState state, boolean lit) {
-        int fill = (int) Math.ceilDiv(4L * stored(), rating.capacity());
+        int fill = rating == MECHANIZED ? (int) Math.ceilDiv(4L * stored(), rating.capacity())
+                : UtilityBlock.gauge(stored(), rating.capacity());
         var next = state.setValue(UtilityBlock.LIT, lit).setValue(UtilityBlock.CHARGE_LEVEL, fill);
-        if (state != next) server.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
+        if (state != next && live()) server.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
     }
 
     private void exchangePack(int slot) {
@@ -119,29 +124,39 @@ public final class BatteryBankEntity extends UtilityDevice implements LocalPower
         int limit = ChargingDockEntity.socketLimit(stack, chargePacks, chargePacks ? rating.packCharge() : rating.packDischarge());
         int available = transfer(limit, true, !chargePacks);
         if (available <= 0) return;
-        exchanging = true;
-        int moved;
-        try {
-            moved = chargePacks ? storage.receiveEnergy(available, false) : storage.extractEnergy(available, false);
-        } finally {
-            exchanging = false;
-        }
+        int moved = exora.equipment.ElectricalEquipment.socketTransfer(stack, storage, available, false, chargePacks);
         if (moved > 0) transfer(moved, false, !chargePacks);
     }
 
     @Override public boolean backup() { return true; }
 
     @Override public void distribute(ServerLevel server) {
-        Direction output = input().getOpposite();
-        LocalPowerGrid.deliver(port(output), LocalPowerGrid.endpoint(server, worldPosition.relative(output), input()), rating.lineRate());
+        if (paused()) return;
+        exchange(() -> {
+            Direction output = input().getOpposite();
+            LocalPowerGrid.deliver(port(output), LocalPowerGrid.endpoint(server, worldPosition.relative(output), input()),
+                    rating.lineRate());
+        });
     }
 
     @Override int signal() { return (int) (stored() * 15L / rating.capacity()); }
     public int stored() { return reserve.getEnergyStored(); }
     public int capacity() { return rating.capacity(); }
+    public static int reserveSetting(int capacity, int value) {
+        return (capacity == MECHANIZED.capacity() ? MECHANIZED : ELECTRICAL).reserves().indexOf(value);
+    }
     public int neutralReserve() { return rating.reserves().get(reserveIndex); }
     private int recentTransfer() {
         return level == null || lastMoveTick == Long.MIN_VALUE || level.getGameTime() - lastMoveTick > 1 ? 0 : lastMove;
+    }
+
+    @Override int setting(int id) {
+        return switch (id) {
+            case 0 -> read(3);
+            case 1 -> reserveIndex;
+            case 2 -> read(2);
+            default -> -1;
+        };
     }
 
     @Override public boolean control(int id) {

@@ -52,6 +52,14 @@
     {
       "type": "patchouli:text",
       "text": "A hopper above a dock inserts chargeable items. The bottom hopper waits for a full charge by default. Select any charge for partial export. You can always retrieve the item by hand. The charge goes with the item."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Press P for ports. Compare In and Out with Free to see how much of the shared rate remains. The notch on the gauge marks your reserve. Drain packs puts their charge into the bank. Drain the bank before moving it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The upper lamp on the bank tracks actual flow. Four bars mean full. The dock chimes once at full charge. Service tools can accept charge without returning it. In Grid supply, fit a pack or cell instead. Redstone pauses both modes."
     }
   ]
 }

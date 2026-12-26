@@ -44,6 +44,16 @@ public final class ElectricalEquipment {
     public static final DeferredItem<RechargeableItem> FIELD_METER =
             ITEMS.register("field_meter", () -> new RechargeableItem(RechargeableItem.Use.METER, 4_000, 0, 20, properties()));
 
+    /** The Level I socket allowance follows the stack through tray changes. Ordinary
+     * item capability calls retain their existing contract. Level II meters itself. */
+    public static int socketTransfer(net.minecraft.world.item.ItemStack stack,
+            net.neoforged.neoforge.energy.IEnergyStorage storage, int request, boolean simulate, boolean charging) {
+        if (request <= 0 || stack.getCount() != 1) return 0;
+        if (storage instanceof ItemCharge charge && !stack.is(PACK_II.get()) && !stack.is(CELL_II.get()))
+            return charge.socket(request, simulate, charging);
+        return charging ? storage.receiveEnergy(request, simulate) : storage.extractEnergy(request, simulate);
+    }
+
     private ElectricalEquipment() {}
     private static Item.Properties properties() { return new Item.Properties().stacksTo(1).component(CHARGE.get(), 0); }
 
