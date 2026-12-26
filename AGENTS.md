@@ -5,7 +5,7 @@ Exora is an industrial technology mod for Minecraft Java 1.21.1, NeoForge and Ja
 ## Start with the requested outcome
 
 1. Check Git status, base, head and any existing PR. Preserve unrelated edits. Resume the named branch when given, otherwise branch from current `main`. Respect review-only and local-only requests.
-2. Find the feature in [Age → Phase → Stage → Technology / Feature](docs/PROGRESSION.md). Read its linked spec, source, resources and tests. Check only the dependencies the change touches. The [survival route](docs/ROUTE.md) contains design trials. Trust code and tests for current behavior. Archived oil B1–B6 is now III-C1–C6.
+2. Find the feature in [Age → Phase → Stage → Technology / Feature](docs/PROGRESSION.md). Read its linked spec, source, resources and tests. Check only the dependencies the change touches. Trust registrations, installed data and tests for current behavior. Check [decisions](docs/DECISIONS.md) for intent and [roadmap](docs/ROADMAP.md) for delivery. Distinguish playable features from overhaul progress.
 3. Work on that outcome and its necessary supporting changes. A single machine or behavior is enough. Independent stages can proceed in parallel. No assignment card, phase-wide audit or standing implementation queue.
 
 ## Keep the contracts
@@ -18,6 +18,8 @@ Exora is an industrial technology mod for Minecraft Java 1.21.1, NeoForge and Ja
 
 ## Verify and finish
 
-Choose [focused checks](CONTRIBUTING.md#choose-evidence-for-the-change) first. Investigate the failing case before expanding coverage. Update the owning spec, stage status, player help and changelog only where affected. Record durable decisions [once](docs/README.md#decision-log). Use a [short handoff](docs/ASSIGNMENTS.md#resume-unfinished-work) only for unfinished work.
+Choose [focused checks](CONTRIBUTING.md#choose-evidence-for-the-change) first. Investigate the failing case before expanding coverage. Update the owning spec, stage status, player help and changelog only where affected. Record durable decisions [once](docs/DECISIONS.md). Use a [short handoff](CONTRIBUTING.md#resume-unfinished-work) only for unfinished work.
+
+Follow [How to Update Documentation](docs/README.md#how-to-update-documentation). Maintain one page per subject, one progression status hierarchy and one roadmap. Edit in place and use Git for history. Do not add archives, duplicate specifications or dated replacements. Run `python -B tools/check_docs.py` for documentation changes. Treat open PRs as proposals until merged.
 
 Make coherent commits. Open or update the appropriate PR for implementation work within the requested delivery scope. Report changes, actual checks, remaining work, risks or decisions and the PR link. Stop at the requested boundary. Never merge without explicit authorization.

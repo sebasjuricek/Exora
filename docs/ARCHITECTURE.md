@@ -1,6 +1,8 @@
-# Engineering contract for 2.0
+# Architecture
 
-The [historical audit](AUDIT.md) predates the [bench](#assembly-bench-contract--m1) and [press](#mechanical-press-contract--m3) contracts. Preserve the single Java 21 NeoForge artifact, separate GameTest source set and existing `exora` root. The ownership table includes future systems. A reserved package alone has no runtime behavior.
+Preserve one Java 21 NeoForge JAR, `exora` IDs and the separate GameTest source set. Read [dependencies](DEPENDENCIES.md) for version pins and [progression](PROGRESSION.md) for current implementation. Package roles below describe both installed and future responsibilities. Empty packages reserve names only.
+
+[Find a feature](#find-a-feature) · [Package owners](#who-writes-what) · [Transactions](#action-and-custody-rules) · [Route limits](#installed-bounds) · [Save support](#save-support) · [Bench](#assembly-bench-contract) · [Press](#mechanical-press-contract)
 
 ## Find a feature
 
@@ -12,7 +14,7 @@ Start with a [stage](PROGRESSION.md) and the registry path (for example `steam_b
 | Process and stock | [Recipe data](../src/main/resources/data/exora/recipe) → recipe type and codec → server entity → [inventory](../src/main/java/exora/core/MachineInventory.java), [power](../src/main/java/exora/energy/PowerBuffer.java) or [tanks](../src/main/java/exora/energy/MachineTank.java). Look up the result ID as filenames can differ. Check [tags](../src/main/resources/data), loot and pack overrides. No Gradle data generation run is configured. |
 | Persistence | Read entity save and load together with reservation snapshots, e.g. [PressSave](../src/main/java/exora/industry/PressSave.java) and [AssemblySave](../src/main/java/exora/industry/AssemblySave.java). Item charge, service wear and transfer window use [data components](../src/main/java/exora/equipment/ElectricalEquipment.java). Preserve unknown data and test supported older records. |
 | Control and display | [MachineMenu](../src/main/java/exora/core/MachineMenu.java) and [MenuFields](../src/main/java/exora/core/MenuFields.java) carry shared readings. Follow specialized actions in [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) and [PressActions](../src/main/java/exora/industry/PressActions.java). Start at [ExoraClient](../src/main/java/exora/core/ExoraClient.java) and family client subscribers for screens and renderers. |
-| Appearance and help | [Assets](../src/main/resources/assets/exora) → blockstates → models → textures. Check language keys, sounds and subtitles, [asset census](ASSET_CENSUS.md), [masters](../art), [JEI](../src/main/java/exora/compat/jei) and [guide entries](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries). |
+| Appearance and help | [Assets](../src/main/resources/assets/exora) → blockstates → models → textures. Check language keys, sounds and subtitles, [asset census](ART_AND_UX.md#asset-inventory), [masters](../art), [JEI](../src/main/java/exora/compat/jei) and [guide entries](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries). |
 | Regression | [GameTests](../src/gameTest/java/exora) mirror the domain packages. Search the fixture for the observable behavior. Client studies live in [client](../src/gameTest/java/exora/client). Use [focused validation](../CONTRIBUTING.md#choose-evidence-for-the-change). |
 
 ## Who writes what
@@ -32,7 +34,7 @@ Start with a [stage](PROGRESSION.md) and the registry path (for example `steam_b
 
 Keep [data](../src/main/resources/data), [runtime assets](../src/main/resources/assets), [editable masters](../art), [offline checks](../tools) and [GameTests](../src/gameTest) separate. Use registry IDs, tagged ingredients and validated recipe codecs. Reject unknown grades, invalid faces, impossible counts, nonpositive rates, unbounded component payloads and overflows before publication. Rebuild derived catalogs on reload. Snapshot paid orders. A changed recipe invalidates an unpaid quote with a visible reason.
 
-[Electrical production](MANUFACTURING.md) keeps fuel and burn credit on the generator, paid stock in the machine and committed throughput in the local grid. Use the same rear terminal guard for pushes and pulls. Clients receive a motion sample when draw or order changes. The meter retains its last transfer and peak across saves and starts a fresh live window.
+[Electrical production](ELECTRICAL.md#phase-b--manufacturing-and-components) keeps fuel and burn credit on the generator, paid stock in the machine and committed throughput in the local grid. Use the same rear terminal guard for pushes and pulls. Clients receive a motion sample when draw or order changes. The meter retains its last transfer and peak across saves and starts a fresh live window.
 
 ## Incremental changes
 
@@ -65,13 +67,53 @@ When a second facility actually needs a link, start with a named source and dest
 
 ## Bounded work and proof
 
-Use `LoadedBlocks` for reads and separately require ticking for work. Invalidate on port, topology, plan, permission and chunk changes. Suspend dirty routes immediately, then coalesce by owner. Never load distant chunks to satisfy a query. Use the [existing route bounds](AUDIT.md) as a comparison point. For new services trial **per level per tick** 256 new graph visits, eight plan rechecks and 32 transfer attempts across all sites, with rotating queues and a reserved share for recovery. Count failures against limits. Publish queue age and backpressure. These figures bound a scheduling turn. A factory may span many turns. Profile with existing FE and pipe workloads. Revise legacy limits only alongside tests for saturation, splits and recovery. No whole-world scan on tick, join or menu refresh.
+Use `LoadedBlocks` for reads and separately require ticking for work. Invalidate on port, topology, plan, permission and chunk changes. Suspend dirty routes immediately, then coalesce by owner. Never load distant chunks to satisfy a query. Use the [installed bounds](#installed-bounds) as a comparison point. For new services trial **per level per tick** 256 new graph visits, eight plan rechecks and 32 transfer attempts across all sites, with rotating queues and a reserved share for recovery. Count failures against limits. Publish queue age and backpressure. These figures bound a scheduling turn. A factory may span many turns. Profile with existing FE and pipe workloads. Revise legacy limits only alongside tests for saturation, splits and recovery. No whole-world scan on tick, join or menu refresh.
 
 For comparable measurements start with the same seed, JVM and machine with 1, 16 and 64 active cells, then idle equivalents. Warm up, collect at least 1,200 ticks per case, repeat under interrupted power, split/rejoin and chunk churn. Record median and p95 server ms/t, worst queue age, work counts, retained records, packet bytes per viewer and the client frame cost separately. Compare with the unchanged fixture. Investigate a rising idle slope, persistent starvation, unbounded memory or p95 approaching the 50 ms tick interval before raising caps. Profile first. An operation count alone cannot guarantee a time budget.
 
-**Version boundary.** Keep [historical save notes](baseline/SAVE_COMPATIBILITY.md) for diagnosis. A breaking change needs explicit owner agreement, a migration plan and compatibility tests. State supported versions, identify the first incompatible schema, provide backup and recovery instructions and refuse unsupported imports before mutation where detectable. No silent inventory reset. Continue to test within-version restart, missing data and server/client mismatch. New worlds do not excuse duplicate stock.
+### Installed bounds
 
-## Assembly Bench contract · M1
+| Owner | Contract | Check |
+| --- | --- | --- |
+| [LoadedBlocks](../src/main/java/exora/core/LoadedBlocks.java) | Use `getChunkNow` for inspection. Loaded state can disappear before an unload event. Check ticking and current identity before work. | [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) |
+| [LocalPowerGrid](../src/main/java/exora/energy/LocalPowerGrid.java) | 256 loaded conductors per connected search. Local, reinforced and industrial sections share 32, 128 and 256 FE/t respectively across branches. Recheck the narrowest allowance under mixed traffic. | [IndustrialPowerTest](../src/gameTest/java/exora/energy/IndustrialPowerTest.java), [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java) |
+| [FluidRoutes](../src/main/java/exora/energy/FluidRoutes.java) | 128 connected pipes, 256 cached roots, dispatch every four ticks. Invalidate topology on chunk and connection changes. Check current availability before reuse. Keep a separate budget per medium. | [SteamAndOreTest](../src/gameTest/java/exora/energy/SteamAndOreTest.java), [GatheringTest](../src/gameTest/java/exora/industry/GatheringTest.java) |
+| [MachineTank](../src/main/java/exora/energy/MachineTank.java) and [BatchStock](../src/main/java/exora/industry/BatchStock.java) | Check every signed tank change and both output trays before publishing a conversion. Simulated space can change. Reject reentry and account for partial acceptance. | [InfrastructureTest](../src/gameTest/java/exora/energy/InfrastructureTest.java) |
+| [MenuFields](../src/main/java/exora/core/MenuFields.java) | Keep a logical signed integer as two signed words. Widen multiplication before scaling a gauge. Work values can exceed 32,767. Keep field order and menu layouts matched on both sides. | [WideOrderTest](../src/gameTest/java/exora/industry/WideOrderTest.java) |
+
+Profile with `EXORA_PROFILE_ROUTES=1` and the dedicated GameTest task without GeckoLib. [RouteLoadTest](../src/gameTest/java/exora/energy/RouteLoadTest.java) compares loaded planes with shared receivers. At 128 nodes a previous [routing study](https://github.com/sebasjuricek/Exora/commit/25be53c2a3191b0b9ecf5869f78aaeb86a4cafb2) measured 24.25 µs per simulated electrical search, 2.25 µs for cached water and 29.12 µs with a rebuild. Treat these as single-machine comparisons. Measure saturation, churn and full tick cost before raising limits.
+
+## Save support
+
+Back up the entire stopped world, matching packs, configs and mods before an upgrade. Validate on a disposable copy and update clients and server together. A breaking change requires explicit agreement, tested migration and recovery. Unsupported records require diagnosis. Do not edit version numbers to bypass a reader. Downgrades can discard unknown blocks, components and orders.
+
+The removed Research Bench and original Electrical starter grid have no migration. Recover stock in the previous build first. Minecraft can discard obsolete placements, inventory and FE. Preserve the unused `exora_workshop.dat` when backing up. Packs with orders above 32,767 FE need the wide codecs until those orders finish.
+
+### Machine and item records
+
+- [MachineInventory](../src/main/java/exora/core/MachineInventory.java) restores the declared fixed slot count. In-range slot IDs keep their stacks. An old `Size` cannot resize a port, but skipped slots are not a migration. Reordering or shrinking a layout needs a conversion.
+- The Electric Press retains input and output indices, a separate fitting and a paid snapshot. `Blank` contains the real input, including ingots, count and components. Manufacturing jobs retain cost, reserved stacks and results through pack reload. If a selected bench recipe disappears, require a fresh choice for unpaid work. [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java) covers both selection and reservation.
+- The generator owns remaining burn, stored FE and ash. A meter retains its last reading and peak. Live windows, path caches and tick allowances are transient. Water and steam retain IDs, tank amounts and the legacy steam flag reader. Boilers save active heat, engines save fractional credit, and pumps own their FE and water. A pipe holds no fluid. Drain placed storage before removal.
+- Level I charge and reserve settings retain their meaning. Level II adds storage version 1, preserving tray mode and inventory. Drain stationary FE before moving a bank. Portable stock keeps its own charge. The dock remembers mode and stack. A fuse retains settings, timer, cartridge and latched trip. Missing `exora:service_wear` means zero. Preserve names, components and enchantments during service.
+- The furnace uses slots 0–2 for iron, carbon and fuel, 3 for steel and 4 for slag. Lathe and bench use feeds 0–3 and output 4. A paid job stores exact refundable inputs, outputs, cost and spent work. Furnace heat is spent. A conveyor and gate save actual cargo, entry and travel. A gate's comparison sample is never a second drop. Crates keep stock and reserve preference.
+
+### Reserves and petroleum
+
+[Reserves](../src/main/java/exora/worlds/Reserves.java) owns per-dimension `exora_reserves.dat` with schema and placement version 1. Preserve signed region keys, discovered sites, original grade and controller claims across profile changes. The Overworld scanner works in explored chunks. Bauxite ore generation applies to new terrain only. Unknown versions suspend access while preserving data.
+
+[FieldSave](../src/main/java/exora/industry/FieldSave.java) checks field schema 1, unit kind, grades and credit before publishing state. On invalid data preserve the raw record and hold automation. A normally dismantled occupied controller seals actual stock and converts unfinished reservations to recoverable feed. A replacement requires review. Never refund spent heat or FE. A broken fitting pauses the owner.
+
+| Record | Compatibility requirement |
+| --- | --- |
+| Gathering | Keep `gathering=1`, mill serial, paid transfers, isolated receipts, both crossing chambers, valve floors and switch latches. |
+| Heat and processing | A legacy still starts with empty gas storage, charcoal and crude. Paid older jobs retain yield and heat. Save feed, heat choice and each product separately. Preserve the silo's grade and floor. |
+| Tower and depot | Preserve three outlets, reserved feed, paid FE and heat, inserted can, request and delivered volume. The generator owns fractional credit. |
+| Conversion | Preserve process version 1 and drum can slot 0. Initialize the new fitting empty on an older drum. Station Oil requires the physical head. Seal both converter feeds independently. Preserve governor version, mode, ratio, both buffers and remainder. |
+| District | Preserve the isolation mask, common gas and FE credit, shaft phase and relay latch. Resume recovered equipment held. Resample the bank on load. |
+
+Use [the stage tests](PROGRESSION.md#iii-c--petroleum-and-industrial-power) for real device behavior. A normal restart must restore one owner. Chunk files, player saves and dimension data are separate disk writes. Test forced termination independently. On conflicting evidence, suspend and recover against a backup. A future deferred transfer needs a durable receipt and idempotent reconciliation.
+
+## Assembly Bench contract
 
 The existing bench remains a shared, local machine. Its [view](../src/main/java/exora/industry/AssemblyView.java) names the current ID, facing, feed and product roles, reason, remedy, actual draw, buffer, paid FE, cost and completed count. Rear and bottom discharge. Other faces feed. Menu words 3 and 4 carry facing and batches here only. The remaining wide words and slot positions are unchanged. The old index is diagnostic. A client may briefly have no binding on open.
 
@@ -83,7 +125,7 @@ Back up the stopped world's complete directory, mod set, configs and data packs 
 
 Unknown versions or invalid local records suspend operation, deny access and retain the data for recovery. A normal bench loot drop carries the suspended record. Creative removal, explosions and modified loot can destroy evidence. Leave the block in place, stop the server, preserve that save separately and restore the complete supported backup with its matching packs and mod versions. In a copy, reopen the bench and compare owner UUID, selection, queued counts and paid work before resuming. Never strip the schema tag to force a downgrade. This boundary covers local save/reload and normal interruption. It makes no claim about corrupt region files, copied administrative NBT, cross-chunk crash atomicity or arbitrary external handlers.
 
-## Mechanical Press contract · M3
+## Mechanical Press contract
 
 The [press](../src/main/java/exora/industry/MechanicalPressEntity.java) owns two trays and at most one reservation. Admission consumes exactly one blank and snapshots recipe ID, operator, result and work. A change of recipes affects the next admission. A full or incompatible tray retains completed work. On output change or load a scheduled tick retries settlement without advancing progress. This keeps slot probes and hopper transactions separate from completion. The comparator observes committed output. No background work timer runs.
 
@@ -92,3 +134,20 @@ The first turn uses ordinary block interaction. The version 1 [Workshop payloads
 Any player in reach can continue the job. Only its starter can return it, including a finished but blocked blank. The [menu](../src/main/java/exora/industry/MechanicalPressMenu.java) ties a recovery UUID to the live viewer, open menu and reserved object. The original numerical button no longer cancels. The panel previews the output item type and count. The full item components remain authoritative in the job. Menu actions and access to trays require the original live press.
 
 **Upgrade.** Back up the entire stopped world and its matching mods, configs and packs. Upgrade both ends together. [PressSave](../src/main/java/exora/industry/PressSave.java) accepts the unversioned PR #31 layout and `PressSchema` 1. The cooldown, trays and job persist. A hand grip never persists. Unsupported schemas or unreadable trays or jobs suspend access and keep the raw record for resave. Normal loot preserves a suspended record on a dropped press when a press item drops. Leave it in place and restore a verified complete backup. Creative deletion, missing loot, explosions and modified drops can destroy evidence. Downgrade and mixed versions are unsupported. No separate world conversion is required.
+
+## Data owners and editable scope
+
+| Definition | Likely source | Validation or policy |
+| --- | --- | --- |
+| Materials and part equivalence | Item and fluid tags, recipe data | Preserve semantic differences between interchangeable ingredient families, materials with different quality and evidence. |
+| Recipes and support requirements | Recipe manager or a scoped data reload | Validate a positive duration, available outputs, typed transfer operations and reproducible conditions. Persist a recoverable definition or settlement for jobs active during a change. |
+| Bodies, biomes and site rules | Minecraft world data and Exora environment definitions | Default unknown local conditions predictably. Provision a travel and recovery path for each required destination. |
+| Limits and authority | Server config and durable world ownership | Bound route search, sync size, participant limits, tickets and active jobs. Keep access changes auditable where they affect another player. |
+
+## Client, pack and server boundaries
+
+Client code renders synchronized samples and interpolates motion. Keep optional adapters behind presence and version checks. Only the server settles work. Send bounded state changes to interested players and a full snapshot on open or resync. Revalidate every action on the game thread. For asynchronous computation, copy immutable inputs, check revisions before applying a result and discard stale work.
+
+Recipe and profile overrides must keep stable names, valid tags, signed deltas, allowed ports and positive costs. Reject invalid data before use. Rebuild caches on reload without rewriting paid terms. Test [gas codec parity](../src/gameTest/java/exora/industry/GasContractTest.java) against the [shared manifest](../src/gameTest/resources/exora/gas_orders.json). Require a second furnace item port for slag in reachability checks. Verify both successful and rejected operations.
+
+Use [focused validation](../CONTRIBUTING.md#choose-evidence-for-the-change) on disposable worlds. A fresh development `runServer` properties file binds to loopback. Existing files retain their settings. Inspect them before running offline profiles.

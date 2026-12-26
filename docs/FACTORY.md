@@ -1,8 +1,8 @@
 # Factory networks, storage and computing
 
-[II-C4 local links](PROGRESSION.md#ii-c4--local-logistics) and [III-B networks](PROGRESSION.md#iii-b--factory-networks-and-robotics) are planned. The desk replaces the separate controller-first sequence in the [earlier storage proposal](baseline/systems/digital-storage.md). The desk, racks and terminals share one inventory.
+[II-C4 local links](PROGRESSION.md#ii-c4--local-logistics) and [III-B networks](PROGRESSION.md#iii-b--factory-networks-and-robotics) are planned. Start with one powered desk and an ordinary chest. See [first-build constraints](MECHANIZED.md#first-builds). The desk, racks and terminals share one inventory.
 
-**III-B design.** Walk up to a powered dispatch desk, type “iron”, take a stack and craft a shaft. Put the leftovers back with shift-click. Later, ask the same desk to make two actuators and send a kit to a loading bay. The first interaction should feel as familiar as opening a chest. The second gives the factory a job.
+**Design target.** Walk up to a powered dispatch desk, type “iron”, take a stack and craft a shaft. Put the leftovers back with shift-click. Later, ask the same desk to make two actuators and send a kit to a loading bay. The first interaction should feel as familiar as opening a chest. The second gives the factory a job.
 
 ## What a player builds
 
@@ -58,7 +58,7 @@ Copper wire        4 ready    Folio 2
 Machine work       9,600 FE   plus handling                  1 turn, 2 fits
 ~~~
 
-Using the baseline [turning](../src/main/resources/data/exora/recipe/turning/01_steel_rod.json) and [assembly](../src/main/resources/data/exora/recipe/mechanized_assembly/02_linear_actuator.json) recipes, spend one ingot and 1,920 FE on two rods, then two shafts, two plates, four wire, both rods and 7,680 FE on two fits. If only one result fits after a concurrent change, show “1 delivered · 1 waiting at bench · clear Kit tray.” Resume the delivery without ordering another pair.
+Using the installed [turning](../src/main/resources/data/exora/recipe/turning/01_steel_rod.json) and [assembly](../src/main/resources/data/exora/recipe/mechanized_assembly/02_linear_actuator.json) recipes, spend one ingot and 1,920 FE on two rods, then two shafts, two plates, four wire, both rods and 7,680 FE on two fits. If only one result fits after a concurrent change, show “1 delivered · 1 waiting at bench · clear Kit tray.” Resume the delivery without ordering another pair.
 
 ### What the server handles
 
@@ -74,3 +74,24 @@ Discover loaded endpoints by wiring. Branch and loop freely, visiting each endpo
 Compare a starter desk and a crowded works under simultaneous use. Profile incremental indexing, changed-slot updates, paged search, handler polling and response time before fixing any capacity, cable, machine or queue limit. Preserve the ability to partition a larger works or add authorized remote access later. A distant status view and a paid inter-site shipment are separate capabilities. See [scaling principles](ARCHITECTURE.md).
 
 **Proof.** From a bare chest and desk, deposit, search, withdraw and craft without ever opening a logistics tab. Repeat with mixed storage, a full inventory and two users. Test competing claims on the last plate, changed recipes, stale screens, duplicate handles, partial returns, command replay and a split after the first actuator. Verify refill stops, blocked byproducts, heater priority and cold restart. Reconcile exact components and mB across each interruption.
+
+## Connections to other systems
+
+Local belts and redstone holds belong to [the steel shop](MECHANIZED.md#run-a-local-line). The factory can request work from a [dock](ROBOTICS.md) but the dock owns movement, charge and cargo. A petroleum order must account for actual heat, output grades and blocked co-products. An item receipt cannot substitute for a fluid transfer. Preserve the [manual commissioning path](PETROLEUM.md#commissioning).
+
+### Proposed expansion
+
+Keep ordinary stock access available locally. A later compute rack may assist several recipes, a lab or a telemetry dashboard. Charge an explicit service cost, expose busy or missing inputs and pause on disconnect. A wireless view must check identity, permissions and reach on every mutation. An inter-site shipment needs a destination reservation, durable receipt and exactly one owner during recovery. [Architecture](ARCHITECTURE.md#action-and-custody-rules) governs those invariants.
+
+### Later applications
+
+| Age | Capability | Purpose |
+| --- | --- | --- |
+| III · Factory Networks and Robotics | Local Industrial Controller templates, readable alarms and the Crafting Terminal's first pattern | Steel and Electrical parts supply the desk before petroleum. One common design can replenish an Assembly Bench, request an actuator run and show the returned parts. |
+| IV · Aerospace | Powered Wireless Access near a loaded site, repeated work requests and Flight Console | Check materials from a nearby fabrication floor. Run recurring spare-part batches. Flight Console reads real flight, crew, reserve and recovery state. |
+| V · Atomic | Local instruments and alarm adapters | View exposure samples or reactor condition and request an approved pause. Keep protective limits and controls with the reactor and its explicitly allowed local interface. |
+| VI · Fusion | Compute Rack for parallel fabrication, bounded planning and more advanced diagnostics | Trade sustained FE for more work queues or a meaningful scheduling or scientific capability. The rack does not manufacture evidence or output by itself. |
+| VII · Orbital and Planetary | Paired relay endpoints, remote status and known request templates | View an established outpost and request a legitimate job. Distinguish unreachable, site offline, admission pending and expired. Physical inventory, power consumption and jobs remain local. |
+| VIII · Cosmic Engineering | Nexus coordination and Phase Link freight service | Couple approved requests to local fabrication and funded transfer endpoints. Consolidate views while preserving separate buffers and owners. |
+
+Radio range and line of sight may matter to optional field and flight instruments. Do not require calculating them before normal nearby Wireless Access can be used; the access point can show range and a clear link state. Outpost relays pair simple named site endpoints. They expose one common read/operate sharing model. A remote craft request targets exactly one owner and has a showable age. Physical item delivery uses its own route/transfer receipt and cannot be substituted with a remote command. [Storage](#physical-storage-and-digital-folios) · [Logistics](#production-and-logistics) · [Aerospace](AEROSPACE.md)
