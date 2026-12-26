@@ -26,7 +26,7 @@ Search by item or use the family links below. [Progression](PROGRESSION.md) owns
 | Local and connected storage | Reader, transfer clips, crafting desk, couplers, terminals, rack, removable folios, requests and machine interfaces | [Factory](FACTORY.md) |
 | Building and mobile labor | Free plan, setter, builder, Robot Dock, Utility Robot, farming, courier and expedition fittings | [Construction](CONSTRUCTION.md) and [Robotics](ROBOTICS.md) |
 | Ground transport | Vehicle Works, Juniper, Facet, Relay, sports and utility models, collector variants, loader and excavator | [Vehicles](VEHICLES.md#mechanized-fleets) |
-| Elective scenarios | Handheld and range gear, fictional effects, Scout Tank and later variants | [Field Systems](FIELD_SYSTEMS.md) |
+| Elective scenarios | Gate, radar, drones, sentries, missiles, artillery, sidearms, longarms, sniper rifles, armor, APCs and tanks | [Field Systems](FIELD_SYSTEMS.md) |
 | Light fabrication and travel | Composites, instruments, aircraft, Launch Propellant, Exploration Suit, lander, Selenite | [Aerospace](AEROSPACE.md#products) |
 | Laboratory and protection | Calibration, chemistry, Field Ceramic, Shield, Expedition and Phase frames, Cinder Ferrite, optional reactor | [Atomic](ATOMIC.md#products) |
 | Precision production | Field Coil, advanced compute, Nanofabricator, fusion plant, deep-range refit | [Fusion](FUSION.md#products) |

@@ -142,3 +142,19 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Composite Weave | Survey overlay | Light harness and tether slot | Agility on access ladders | Controlled landing aid |
+
+## Optional defense
+
+[Field policy and inherited limits](FIELD_SYSTEMS.md#rules-that-protect-multiplayer-worlds) · Proposed elective extension
+
+Commission a separate aviation command desk after the civilian Hangar, Flight Drive, sensor and rated flight reserve work. Bring E2 sensing, E6 operator leases, E4 practice stock and D crew recovery. Use the following optional flight fits. Nothing here can issue a Survey Rocket launch or spend its descent reserve.
+
+| Flight | First fit and role | Cost of choosing it |
+| --- | --- | --- |
+| Skylark recon aircraft and Kite High aerial drone | Lightweight frame, Survey Drone sensor and an authorized observation pod. Return a dated contact strip. | Lose cargo and range to sensor draw. Return on lost link. |
+| Harrier Vale helicopter | Rotor Hub, cooled drive and support pod. Hover to winch a marked supply crate or cover an evacuation prop. | Low transit speed and high hover cost. |
+| Rampway transport | Reinforced Cairn freight floor, troop benches or field pallets. | Choose seats or supply capacity. Validate each landing transfer. |
+| Peregrine Fighter and Needle interceptor | Heat-rated jet and range socket for course combat or Catchlight practice interception. | Give up payload for turn response or a short response window. |
+| Nightjar Bomber | Larger reinforced bay for Marker Bomb challenges. | Slower approach and declared arena lane. No surface destruction. |
+
+Fit air defense with an upgraded Sweep radar and aerospace sensor, sharing only authorized tracks. Test a stale air contact, abort an approach, deny a cross-zone command and recover an unarmed aircraft after command loss. Prove a civilian Moon return with the branch absent.
