@@ -32,7 +32,7 @@ The pinned JEI JAR declares Minecraft `[1.21, 1.21.1)`. The resolved FML 4.0.45 
 
 **Patchouli.** [Book definition](../src/main/resources/data/exora/patchouli_books/guidebook/book.json) · [Chapters and entries](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us) · [Guide recipe](../src/main/resources/data/exora/recipe/guidebook.json) · [GuidebookRecipeTest](../src/gameTest/java/exora/equipment/GuidebookRecipeTest.java). The mod-loaded condition omits the book recipe without Patchouli. Removing it from an existing test world can log an unknown `exora:guidebook` when Minecraft prunes learned recipes. The tutorial is optional. Keep operation, construction and recovery understandable in-world.
 
-**Needs Revision** — the development client still warns that Patchouli cannot locate JEI keybindings. Search directly in JEI if book shortcuts fail. The press gauge and standalone book open independently. Retest the [known shortcut issue](baseline/DEPENDENCIES.md#active-integrations) on a packaged client before changing either pin.
+**Unresolved** — the development client still warns that Patchouli cannot locate JEI keybindings. Search directly in JEI if book shortcuts fail. The press gauge and standalone book open independently. Retest the book shortcut on a packaged client before changing either pin.
 
 ## Platform transitives and tools
 
@@ -47,10 +47,10 @@ These come through the platform or development tooling. Do not add them to a pla
 | JetBrains annotations 24.1.0, Authlib 6.0.54, Mojang Logging 1.2.7 | Platform compile annotations, including [LoadedBlocks](../src/main/java/exora/core/LoadedBlocks.java). Minecraft supplies player profiles for GameTests and logging for save diagnostics and tests. The development client studies also use JDK management APIs for measurements. |
 | Python 3.10+ | Development and CI only. Standard library for [navigation](../tools/check_docs.py), [recipe reachability](../tools/check_progression.py), [petroleum](../tools/check_petroleum.py) and [meter](../art/test_meter/generate.py) checks. |
 | CPython 3.13, Pillow 13.0.0, NumPy 2.5.5, SoundFile 0.14.0 | Reproduction environment for [art](../art), [audio](../art/petroleum/works_audio.py) and [census](../tools/asset_census.py), outside Gradle. SoundFile uses CFFI and native libsndfile for Ogg. Native builds vary by environment. Compare exports before changing tools. |
-| Blender / bpy 5.2.5, Blockbench with GeckoLib plugin, FFmpeg | Optional authoring and review only. [Rig instructions](baseline/ASSETS.md), [district check](../art/petroleum/district_rig.py), [foundation](../art/foundation/encode.py) and [Workshop](../art/workshop/encode.py) capture encoders. Editor, plugin and FFmpeg builds are unpinned. Workshop video uses libx264 and AAC. |
+| Blender / bpy 5.2.5, Blockbench with GeckoLib plugin, FFmpeg | Optional authoring and review only. [Rig instructions](ART_AND_UX.md#reproduce-the-bench-meter), [district check](../art/petroleum/district_rig.py), [foundation](../art/foundation/encode.py) and [Workshop](../art/workshop/encode.py) capture encoders. Editor, plugin and FFmpeg builds are unpinned. Workshop video uses libx264 and AAC. |
 | GitHub Actions | [CI only](../.github/workflows/ci.yml), Ubuntu latest, checkout v6, setup-java v5, setup-gradle v5 and upload-artifact v4.6.2 pinned by commit. |
 
-## Reproduce the audit
+## Check resolved versions
 
 Gradle Plugin Portal and NeoForge supply plugin resolution. ModDevGradle supplies platform repositories. [Project repositories](../build.gradle) add group-filtered Cloudsmith for GeckoLib and BlameJared for JEI and Patchouli. Inspect resolved graphs for the exact platform, native and plugin transitives instead of maintaining a second lockfile in prose.
 
@@ -61,4 +61,12 @@ Gradle Plugin Portal and NeoForge supply plugin resolution. ModDevGradle supplie
 ./gradlew dependencyInsight --configuration compileClasspath --dependency mixinextras
 ~~~
 
-Inspect `compileClasspath`, `runtimeClasspath`, `gameTestCompileClasspath` and the run-specific classpaths. Compare resolved JAR metadata and nested JARs with expanded `META-INF/neoforge.mods.toml` in `build/libs`. Check the [integration matrix](../CONTRIBUTING.md#choose-evidence-for-the-change), including dedicated startup, before accepting upgrades. Preserve [Exora's license](../LICENSE) and third-party notices. Keep third-party code, tools and assets separate. Check redistribution and attribution terms before copying anything. The [candidate survey](baseline/DEPENDENCIES.md) is historical, including the deferred Valkron proposal.
+Inspect `compileClasspath`, `runtimeClasspath`, `gameTestCompileClasspath` and the run-specific classpaths. Compare resolved JAR metadata and nested JARs with expanded `META-INF/neoforge.mods.toml` in `build/libs`. Check the [integration matrix](../CONTRIBUTING.md#choose-evidence-for-the-change), including dedicated startup, before accepting upgrades. Preserve [Exora's license](../LICENSE) and third-party notices. Keep third-party code, tools and assets separate. Check redistribution and attribution terms before copying anything.
+
+## Integration policy
+
+Keep foundational behavior inside Exora. Before accepting a dependency, identify the player benefit, exact loader and game version, side, maintained API, license and distribution terms. Measure startup, compatibility and runtime cost. Record the native fallback, removal path and tests with the library present and absent. Recheck assumptions on upgrades.
+
+Alternate recipe viewers, overlays, extra equipment slots, scripting, physics engines and loader bridges remain deferred. Reviewing another project creates no runtime requirement. Borrow design lessons such as separate environmental queries, bounded vehicle inputs and server-validated equipment actions. Use original implementation, branding and assets. Recheck rights at the precise upstream revision before reuse.
+
+The proposed [Valkron collection](COSMIC_ENGINEERING.md#valkron-collection) requires documented permission, separate identifiers, tested coexistence and a recoverable migration plan. The current build has no Valkron dependency.

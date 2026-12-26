@@ -7,13 +7,19 @@
 3. Implement the smallest complete change. Keep authority on the server and client presentation separate. Preserve registry, pack, save and network contracts. Trace materials, FE and fluids through interruption and recovery. Protect the manual route. Use [original art, motion, sound and readable feedback](docs/ART_AND_UX.md). Update applicable JEI displays and Patchouli help.
 4. Check the change below. Link one owning spec, implementation and regression from the stage. Maintain recipes and numbers at their source. Record proposals and owner decisions separately from implemented behavior. Update [scope](docs/SCOPE.md) only when a family changes.
 
+## Maintain the owning page
+
+Start with [How to Update Documentation](docs/README.md#how-to-update-documentation). A new independent subject needs an index link and a clear boundary. Keep history in Git. Edit the owning section and affected references in place. Update status only when evidence changes and roadmap priorities only when delivery changes. Avoid duplicate status tables, archives and replacement editions.
+
+For example, to check a blocked tower outlet, open [III-C4](docs/PROGRESSION.md#iii-c4--tower-yard), trace the D port through the plan, screen, recipe and renderer, then run the linked rotation and obstruction cases. Check a second machine only if it shares the affected contract.
+
 ## Choose evidence for the change
 
 Start with the smallest check that can catch the regression. Inspect a failure before repeating an expensive run. Use JDK 21 and the wrapper (`.\gradlew.bat` on Windows). Python checks below use Python 3.10+ unless specified.
 
 | Change | Start here | Expand when relevant |
 | --- | --- | --- |
-| Prose and navigation | `git diff --check` and `python -B tools/check_docs.py` for local files, images, heading anchors and book references | Compare status and physical claims with installed code and data. No game launch for prose alone. |
+| Prose and navigation | `git diff --check` and `python -B tools/check_docs.py` for index coverage, subject names, local files, images, heading anchors and book references | Compare status and physical claims with installed code and data. No game launch for prose alone. |
 | Small Java fix | `./gradlew compileJava gameTestClasses` and the affected regression | For a machine run the named tests in a disposable development world or use the dedicated task below. Compilation alone does not run them. |
 | Machine, recipe or menu | Test the matching rig, including successful use, loss of supply, full output, recovery and reload | Cover restart, denied actions, competing users, hoppers, pack changes and client presentation where affected. Verify supported save layouts on a copy. |
 | Shared contract or integration | `./gradlew build`, affected offline checks and the relevant dedicated variants below | Exercise all consumers, native fallbacks and both client and server sides. Change one flag at a time to isolate a failure. |
@@ -39,7 +45,9 @@ python -B tools/check_progression.py
 python -B tools/check_petroleum.py
 ~~~
 
-**Art and interaction.** Use the [standard](docs/ART_AND_UX.md) and reproduce affected masters. For the existing production checks use an isolated CPython 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. The district rig checks rotor clearance without an editor. [Historical export instructions](docs/baseline/ASSETS.md) and [district rig](docs/baseline/POWER_DISTRICT.md) describe the optional studies.
+The petroleum command checks current bills. Its optional `--compare-study` mode also prints a separate four-product experiment that never shipped. Use only the installed calculations for live costs.
+
+**Art and interaction.** Use the [standard](docs/ART_AND_UX.md) and reproduce affected masters. For the existing production checks use an isolated CPython 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. The district rig checks rotor clearance without an editor. [Export instructions](docs/ART_AND_UX.md#mechanized-steel-shop) and [district rig](docs/PETROLEUM.md#power-district-asset-sources) describe the optional studies.
 
 ~~~sh
 python -B art/test_meter/generate.py --check
@@ -50,16 +58,22 @@ python -B art/petroleum/district_rig.py
 python -B tools/asset_census.py --check
 python -B art/foundation/generate.py --check
 python -B art/workshop/generate.py --check
+python -B art/electrical/generate.py --check
+python -B art/manufacturing/generate.py --check
 ~~~
 
-[Electrical captures and restart](docs/ELECTRICAL.md#reproduction) use a disposable world under `run/electrical`. Check the master with `python -B art/electrical/generate.py --check`.
+[Electrical captures and restart](docs/ELECTRICAL.md#reproduction) use a disposable world under `run/electrical`. [Manufacturing checks](docs/ELECTRICAL.md#manufacturing-fixture) use `run/manufacturing`.
 
 [Workshop capture instructions](docs/WORKSHOP.md#reproduction) use a separate disposable `run/workshop` fixture. Never store player worlds in the fixture directories.
 
-[Foundation capture instructions](docs/FOUNDATIONS.md#reproduce) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
+[Foundation capture instructions](docs/ART_AND_UX.md#reproduce-the-study) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
 
 Regenerate only intended outputs. Review in the editor and client when changing presentation. Include comparable captures or audio evidence, licensing and exact reproduction steps. Keep third-party notices and record new dependencies. [License](LICENSE)
 
+## Resume unfinished work
+
+Use the open PR description or one local note. Record the branch, base and relevant files, what changed, actual checks and configurations, remaining evidence, unresolved decisions and next action. Compare the note with Git before resuming. Record lasting decisions [once](docs/DECISIONS.md).
+
 ## Delivery
 
-Make coherent commits. Describe player impact, checks performed, gaps, compatibility risks and owner decisions. Update the [changelog](CHANGELOG.md) for player-facing changes. Open or update the requested PR against the verified base and leave it unmerged. Respect local-only and review-only requests. If work spans sessions, leave a [short handoff](docs/ASSIGNMENTS.md#resume-unfinished-work) and reuse verified results for unchanged behavior.
+Make coherent commits. Describe player impact, checks performed, gaps, compatibility risks and owner decisions. Update the [changelog](CHANGELOG.md) for player-facing changes. Open or update the requested PR against the verified base and leave it unmerged. Respect local-only and review-only requests. If work spans sessions, leave a [short handoff](#resume-unfinished-work) and reuse verified results for unchanged behavior.

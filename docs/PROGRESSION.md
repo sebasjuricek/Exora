@@ -7,15 +7,22 @@ Find a machine by name or jump to its phase. An **Age** is an era, a **Phase** g
 | [I · Workshop](#age-i--workshop) | [A · Traditional Manufacturing](#i-a--traditional-manufacturing) |
 | [II · Electrical](#age-ii--electrical) | [A · Fundamentals](#ii-a--fundamentals-of-electricity) · [B · Manufacturing](#ii-b--electrical-manufacturing-and-components) · [C · Storage and infrastructure](#ii-c--energy-storage-and-electrical-infrastructure) · [D · Steam and ores](#ii-d--steam-power-and-resource-processing) · [E · Equipment](#ii-e--engineer-equipment) · [F · Utilities and construction](#ii-f--electrical-utilities-and-construction) |
 | [III · Mechanized](#age-iii--mechanized) | [A · Foundry](#iii-a--materials-and-foundry) · [B · Factory and robotics](#iii-b--factory-networks-and-robotics) · [C · Petroleum and power](#iii-c--petroleum-and-industrial-power) · [D · Roads](#iii-d--road-mobility) · [E · Field systems](#iii-e--field-systems) |
-| [IV–VIII](#ages-iv-to-viii) | [Aerospace](baseline/ages/04-aerospace.md) · [Atomic](baseline/ages/05-atomic.md) · [Fusion](baseline/ages/06-fusion.md) · [Orbital and Planetary](baseline/ages/07-orbital-and-planetary.md) · [Cosmic Engineering](baseline/ages/08-cosmic-engineering.md) |
+| [IV–VIII](#ages-iv-to-viii) | [Aerospace](AEROSPACE.md) · [Atomic](ATOMIC.md) · [Fusion](FUSION.md) · [Orbital and Planetary](ORBITAL_AND_PLANETARY.md) · [Cosmic Engineering](COSMIC_ENGINEERING.md) |
 
-**Read status separately from scope.** The agreed hierarchy and retained direction are **Established Design**. **Implemented** marks **Implemented Behavior** supported by source, data or tests. **Planned** marks a design target with no working feature yet. **Proposed Design** covers candidate solutions or tuning. **Needs Revision** flags a known gap. An **Open Decision** belongs to the owner. Read each phase status as the default for its stages. Individual stages flag exceptions.
+**Age → Phase → Stage → Technology / Feature.** The age structure is established design. Status refers to the feature, separately from its [scope](SCOPE.md) and [overhaul schedule](ROADMAP.md). A phase label applies to its stages unless a stage says otherwise.
 
-[Physical dependencies and first builds](ROUTE.md) · [Feature scope](SCOPE.md) · [Trace a feature through the code](ARCHITECTURE.md#find-a-feature) · [Art, motion, sound and controls](ART_AND_UX.md) · [Focused checks](../CONTRIBUTING.md)
+- **Implemented** means supported by current registration, code, data and relevant tests. It does not certify every operating condition or a release.
+- **Planned** identifies an accepted capability awaiting implementation.
+- **Proposed** describes a candidate mechanic, cost or design detail.
+- **Unresolved** marks a choice awaiting evidence or owner direction.
+
+For an implemented stage, follow the phase links for shared registrations and tests, then its specific links. Use the [catalog](CATALOG.md) for a product name.
+
+[First builds](MECHANIZED.md#first-builds) · [Feature scope](SCOPE.md) · [Trace a feature through the code](ARCHITECTURE.md#find-a-feature) · [Art, motion, sound and controls](ART_AND_UX.md) · [Focused checks](../CONTRIBUTING.md)
 
 ## Age I — Workshop
 
-*Traditional Crafting and Mechanical Manufacturing.* Turn vanilla stock into reusable parts without FE or storage. Keep this small shop useful for repairs even after electrification. [Workshop operation and captures](WORKSHOP.md) · [Crafts](baseline/catalog/01-workshop.md)
+*Traditional Crafting and Mechanical Manufacturing.* Turn vanilla stock into reusable parts without FE or storage. Keep this small shop useful for repairs even after electrification. [Workshop operation and captures](WORKSHOP.md) · [Crafts](WORKSHOP.md#balance)
 
 ### I-A — Traditional Manufacturing
 
@@ -39,11 +46,11 @@ Stage blanks above and collect plates below with hoppers. Repeated manual produc
 
 ## Age II — Electrical
 
-*Electricity, Manufacturing, and Applied Engineering.* Spend FE to replace repeated work, power a small shop and take equipment into the field. [Operating notes](baseline/ages/02-electrical.md) and [inventory](baseline/catalog/02-electrical.md) predate the new stages. Their completion labels apply only to that snapshot.
+*Electricity, Manufacturing, and Applied Engineering.* Spend FE to replace repeated work, power a small shop and take equipment into the field. [Electrical operations and service](ELECTRICAL.md). The overhaul covers A and B. C–F retain earlier functionality, with II-C4, II-F3 and II-F4 still planned.
 
 ### II-A — Fundamentals of Electricity
 
-**Implemented A1–A5** · Electrical Engineering. [First circuit and powered feed](ELECTRICAL.md). Test a hand-powered pair before adding a cable run or a battery. [ElectricalMaterials](../src/main/java/exora/materials/ElectricalMaterials.java) · [ElectricalBlocks](../src/main/java/exora/energy/ElectricalBlocks.java) · [ElectricalMachines](../src/main/java/exora/industry/ElectricalMachines.java) · [FirstLocalCircuitTest](../src/gameTest/java/exora/industry/FirstLocalCircuitTest.java)
+**Implemented** · A1–A5 · Electrical Engineering. [First circuit and powered feed](ELECTRICAL.md). Test a hand-powered pair before adding a cable run or a battery. [ElectricalMaterials](../src/main/java/exora/materials/ElectricalMaterials.java) · [ElectricalBlocks](../src/main/java/exora/energy/ElectricalBlocks.java) · [ElectricalMachines](../src/main/java/exora/industry/ElectricalMachines.java) · [FirstLocalCircuitTest](../src/gameTest/java/exora/industry/FirstLocalCircuitTest.java)
 
 #### II-A1 — Electrical Materials
 
@@ -67,7 +74,7 @@ One [iron](../src/main/resources/data/exora/recipe/electric_pressing/iron_plate_
 
 ### II-B — Electrical Manufacturing and Components
 
-**Implemented B1–B5** · Electrical Engineering and Electronics. [First circuit board, operating limits and captures](MANUFACTURING.md) · [ProductionMachines](../src/main/java/exora/industry/ProductionMachines.java) · [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java)
+**Implemented** · B1–B5 · Electrical Engineering and Electronics. [First circuit board, operating limits and captures](ELECTRICAL.md#phase-b--manufacturing-and-components) · [ProductionMachines](../src/main/java/exora/industry/ProductionMachines.java) · [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java)
 
 #### II-B1 — Combustion Generation
 
@@ -91,7 +98,7 @@ The [Electronics Workbench](../src/main/resources/data/exora/recipe/electronics_
 
 ### II-C — Energy Storage and Electrical Infrastructure
 
-**Implemented through C3** · Electrical Engineering, Industrial Automation. Buffer variable supply and service a branch without shutting down the shop. [UtilityBlocks](../src/main/java/exora/energy/UtilityBlocks.java) · [ElectricalEquipment](../src/main/java/exora/equipment/ElectricalEquipment.java) · [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) · [InfrastructureTest](../src/gameTest/java/exora/energy/InfrastructureTest.java)
+**Implemented** · C1–C3 · Electrical Engineering, Industrial Automation. Buffer variable supply and service a branch without shutting down the shop. [UtilityBlocks](../src/main/java/exora/energy/UtilityBlocks.java) · [ElectricalEquipment](../src/main/java/exora/equipment/ElectricalEquipment.java) · [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) · [InfrastructureTest](../src/gameTest/java/exora/energy/InfrastructureTest.java)
 
 #### II-C1 — Energy Storage
 
@@ -107,11 +114,11 @@ Protect a branch with a Fuse Box and Fuse Cartridge. Isolate it with a Disconnec
 
 #### II-C4 — Local Logistics
 
-**Planned.** A local stock reader should show chest contents. Filtered transfer clips and insulated item links should route stock between nearby chests. Test reserves, full destination, competing extraction and a cut line. Keep chests usable without power. [Short-range design](FACTORY.md#what-a-player-builds) · [Pre-steel parts](ROUTE.md#first-build-proofs-to-require). No factory controller required.
+**Planned.** A local stock reader should show chest contents. Filtered transfer clips and insulated item links should route stock between nearby chests. Test reserves, full destination, competing extraction and a cut line. Keep chests usable without power. [Short-range design](FACTORY.md#what-a-player-builds) · [Pre-steel parts](MECHANIZED.md#first-builds). No factory controller required.
 
 ### II-D — Steam Power and Resource Processing
 
-**Implemented** · Steam Power, Mechanical Engineering. Keep steam competitive as a sustained power source. [Plant layout and rates](baseline/ages/02-electrical.md#phase-d-steam-drive-and-ore-production) · [SteamWorks](../src/main/java/exora/energy/SteamWorks.java) · [SteamAndOreTest](../src/gameTest/java/exora/energy/SteamAndOreTest.java)
+**Implemented** · Steam Power, Mechanical Engineering. Keep steam competitive as a sustained power source. [Plant layout and rates](ELECTRICAL.md#phase-d-steam-drive-and-ore-production) · [SteamWorks](../src/main/java/exora/energy/SteamWorks.java) · [SteamAndOreTest](../src/gameTest/java/exora/energy/SteamAndOreTest.java)
 
 #### II-D1 — Water Handling
 
@@ -138,7 +145,7 @@ Power the Ore Crusher to double raw copper or iron into crushed ore. Smelt it an
 
 ### II-E — Engineer Equipment
 
-**Implemented** · Electrical Engineering, Applied Science. Press heads and panels, assemble a drive, then fit the piece in the grid. Keep the [equipment inventory and recipes](baseline/ages/02-electrical.md#engineers-equipment). [EngineerEquipment](../src/main/java/exora/equipment/EngineerEquipment.java) · [EngineerEquipmentTest](../src/gameTest/java/exora/equipment/EngineerEquipmentTest.java)
+**Implemented** · Electrical Engineering, Applied Science. Press heads and panels, assemble a drive, then fit the piece in the grid. Keep the [equipment inventory and recipes](ELECTRICAL.md#engineers-equipment). [EngineerEquipment](../src/main/java/exora/equipment/EngineerEquipment.java) · [EngineerEquipmentTest](../src/gameTest/java/exora/equipment/EngineerEquipmentTest.java)
 
 #### II-E1 — Powered Tools
 
@@ -158,7 +165,7 @@ Use an empty cell to craft the [Geological Scanner](../src/main/resources/data/e
 
 ### II-F — Electrical Utilities and Construction
 
-**Implemented through F2** · Electrical Engineering, Industrial Automation. Make plant state readable and reuse byproducts. [Utilities](baseline/ages/02-electrical.md#phase-f-workshop-utilities) · [StatusIndicatorAndConstructionTest](../src/gameTest/java/exora/energy/StatusIndicatorAndConstructionTest.java)
+**Implemented** · F1–F2 · Electrical Engineering, Industrial Automation. Make plant state readable and reuse byproducts. [Utilities](ELECTRICAL.md#phase-f-workshop-utilities) · [StatusIndicatorAndConstructionTest](../src/gameTest/java/exora/energy/StatusIndicatorAndConstructionTest.java)
 
 #### II-F1 — Fluid and Status Utilities
 
@@ -174,17 +181,17 @@ Use Ash and Tailings aggregates alongside Workshop stock for industrial construc
 
 #### II-F4 — Assisted Construction
 
-**Planned.** A rechargeable Level I Construction Setter assists placement and alignment. Keep its [first build](ROUTE.md#first-build-proofs-to-require) free of steel. Verify interruption, denied placement and retry against actual item and charge debits. **Open Decision** — cost and pace after comparing manual builds. The first Industrial Furnace must always be buildable by hand.
+**Planned.** A rechargeable Level I Construction Setter assists placement and alignment. Keep its [first build](MECHANIZED.md#first-builds) free of steel. Verify interruption, denied placement and retry against actual item and charge debits. **Unresolved** — cost and pace after comparing manual builds. The first Industrial Furnace must always be buildable by hand.
 
 ## Age III — Mechanized
 
 *Metallurgy, Automation, Petroleum, and Transportation.* Build a steel shop, automate repeated work or take its products straight to an oil field.
 
-**Archive key** — [original III](baseline/ages/03-mechanized.md) A stays A, D becomes B, B1–B6 become C1–C6, C becomes D and E stays E. The factory can be built before oil in the design. The playable oil line already works without a factory.
+[Phase boundaries and future revision](MECHANIZED.md#phase-boundaries) · [First builds](MECHANIZED.md#first-builds). Existing steel and oil installations can operate without a network.
 
 ### III-A — Materials and Foundry
 
-**Implemented** · Metallurgy, Mechanical Engineering. [Build a steel shop](baseline/ages/03-mechanized.md#a--materials-and-foundry) · [Machine orders](baseline/catalog/03-mechanized.md#machine-orders) · [FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) · [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) · [Models and animation](../art/foundry)
+**Implemented** · Metallurgy, Mechanical Engineering. [Build a steel shop](MECHANIZED.md#a--materials-and-foundry) · [Machine orders](MECHANIZED.md#machine-orders) · [FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) · [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) · [Models and animation](../art/foundry)
 
 #### III-A1 — Industrial Metallurgy
 
@@ -208,7 +215,7 @@ Move visible items by Belt Conveyor through a Filter Gate to a Buffer Crate. Use
 
 ### III-B — Factory Networks and Robotics
 
-**Planned** · Industrial Automation, Computing, Robotics. Steel, electronics, ceramic and Level I power support all seven stages. [Factory](FACTORY.md) owns the stationary network. [Robotics](ROBOTICS.md) owns mobile work. The role names below map the [earlier digital proposal](baseline/systems/digital-storage.md) onto **one** desk-first system. They do not imply separate blocks for each role.
+**Planned** (current grouping, pending the [Factory-only revision](MECHANIZED.md#phase-boundaries)) · Industrial Automation, Computing, Robotics. Steel, electronics, ceramic and Level I power support all seven stages. [Factory](FACTORY.md) owns the stationary network. [Robotics](ROBOTICS.md) owns mobile work. The role names below map the [storage design](FACTORY.md#physical-storage-and-digital-folios) onto **one** desk-first system. They do not imply separate blocks for each role.
 
 #### III-B1 — Local Factory Desk
 
@@ -216,7 +223,7 @@ The factory crafting desk includes the Network Controller role, searchable inven
 
 #### III-B2 — Digital Storage
 
-Extend the same view over an item bus (Data Cable) to an Access Terminal. A rack fills the Storage Drive role and removable folios the Storage Module role. Preserve exact components and single custody on ejection. **Open Decision** — measure folio capacity, latency and recovery before adopting limits.
+Extend the same view over an item bus (Data Cable) to an Access Terminal. A rack fills the Storage Drive role and removable folios the Storage Module role. Preserve exact components and single custody on ejection. **Unresolved** — measure folio capacity, latency and recovery before adopting limits.
 
 #### III-B3 — Crafting and Stock Control
 
@@ -240,38 +247,38 @@ The builder fitting uses II-F3 plans and II-F4 placement checks. Resume around m
 
 ### III-C — Petroleum and Industrial Power
 
-**Implemented** · Petrochemical Engineering, Electrical Engineering. Preserve [typed fluids, fuel grades and bills](baseline/catalog/petroleum.md) and the [six projects and startup constraints](ROUTE.md#commission-the-refinery-in-six-projects). Future factory supply is optional. Trace devices through [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), shapes through [FieldPlan](../src/main/java/exora/industry/FieldPlan.java), state through [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) and [FieldSave](../src/main/java/exora/industry/FieldSave.java), and grades through [Petroleum](../src/main/java/exora/materials/Petroleum.java). [Asset masters](../art/petroleum) · [Finite supply checks](../tools/check_petroleum.py)
+**Implemented** · Petrochemical Engineering, Electrical Engineering. Preserve [typed fluids, fuel grades and bills](PETROLEUM.md#fabrication-stock) and the [six projects and startup constraints](PETROLEUM.md#commissioning). Future factory supply is optional. Trace devices through [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), shapes through [FieldPlan](../src/main/java/exora/industry/FieldPlan.java), state through [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) and [FieldSave](../src/main/java/exora/industry/FieldSave.java), and grades through [Petroleum](../src/main/java/exora/materials/Petroleum.java). [Asset masters](../art/petroleum) · [Finite supply checks](../tools/check_petroleum.py)
 
 #### III-C1 — First Oil
 
-Use the [II-E4 Survey Kit](#ii-e4--field-surveying), manually staged steel assemblies and earlier FE. Run the [Pumpjack](../src/main/resources/data/exora/recipe/mechanized_assembly/pumpjack.json) and charcoal-heated Field Still before fueling a Field Engine. Carry the first batch in a Service Can or fit Storage Tank and typed Line Pipe. No petroleum parts, robots or digital storage required. [Field setup](baseline/FIRST_OIL.md) · [StillRecipe](../src/main/java/exora/industry/StillRecipe.java) · [FirstOilTest](../src/gameTest/java/exora/industry/FirstOilTest.java)
+Use the [II-E4 Survey Kit](#ii-e4--field-surveying), manually staged steel assemblies and earlier FE. Run the [Pumpjack](../src/main/resources/data/exora/recipe/mechanized_assembly/pumpjack.json) and charcoal-heated Field Still before fueling a Field Engine. Carry the first batch in a Service Can or fit Storage Tank and typed Line Pipe. No petroleum parts, robots or digital storage required. [Field setup](PETROLEUM.md#c1--first-oil) · [StillRecipe](../src/main/java/exora/industry/StillRecipe.java) · [FirstOilTest](../src/gameTest/java/exora/industry/FirstOilTest.java)
 
 #### III-C2 — Gathering Lines
 
-Feed Still Bottoms to the Grease Mill. Use grease for Journal Bearings and Bitumen for Asphalt. Add transfer lines, valves, metering and pumping to gather multiple sites. [Layout](baseline/GATHERING_LINES.md) · [Orders](../src/main/resources/data/exora/recipe/grease_mill) · [Gathering](../src/main/java/exora/industry/Gathering.java) · [GatheringTest](../src/gameTest/java/exora/industry/GatheringTest.java)
+Feed Still Bottoms to the Grease Mill. Use grease for Journal Bearings and Bitumen for Asphalt. Add transfer lines, valves, metering and pumping to gather multiple sites. [Layout](PETROLEUM.md#c2--gathering-lines) · [Orders](../src/main/resources/data/exora/recipe/grease_mill) · [Gathering](../src/main/java/exora/industry/Gathering.java) · [GatheringTest](../src/gameTest/java/exora/industry/GatheringTest.java)
 
 #### III-C3 — Gas House
 
-Run the Separator and Gas Dresser for gas and condensate. Reserve heat before running a Gas Engine. Blend condensate with Field Oil in the Blend Drum. Make Polymer and Synthetic Rubber in the Materials Processor before tower seals. Header Pipe and Storage Silo handle larger flows. [Gas plant](baseline/GAS_HOUSE.md) · [Orders](../src/main/resources/data/exora/recipe/gas_house) · [GasProcess](../src/main/java/exora/industry/GasProcess.java) · [GasHouseTest](../src/gameTest/java/exora/industry/GasHouseTest.java)
+Run the Separator and Gas Dresser for gas and condensate. Reserve heat before running a Gas Engine. Blend condensate with Field Oil in the Blend Drum. Make Polymer and Synthetic Rubber in the Materials Processor before tower seals. Header Pipe and Storage Silo handle larger flows. [Gas plant](PETROLEUM.md#c3--gas-house) · [Orders](../src/main/resources/data/exora/recipe/gas_house) · [GasProcess](../src/main/java/exora/industry/GasProcess.java) · [GasHouseTest](../src/gameTest/java/exora/industry/GasHouseTest.java)
 
 #### III-C4 — Tower Yard
 
-Build the [Fractionating Tower](baseline/TOWER_YARD.md#build-a-working-column) with Tray Bundles, sealed fittings and heat. Split Settled Oil into Naphtha, Field Oil and Still Bottoms. Clear all three outlets. Blend Motor Fuel for the Fuel Service Port or Motor Generator, or divert the light cut to materials. Earlier power can start the tower.
+Build the [Fractionating Tower](PETROLEUM.md#build-a-working-column) with Tray Bundles, sealed fittings and heat. Split Settled Oil into Naphtha, Field Oil and Still Bottoms. Clear all three outlets. Blend Motor Fuel for the Fuel Service Port or Motor Generator, or divert the light cut to materials. Earlier power can start the tower.
 
-- [Controller craft](../src/main/resources/data/exora/recipe/mechanized_assembly/fractionating_tower.json) · [Cuts, blends and liner](../src/main/resources/data/exora/recipe/tower_yard) · [GasRecipe](../src/main/java/exora/industry/GasRecipe.java) · [GasProcess](../src/main/java/exora/industry/GasProcess.java) · [FuelService](../src/main/java/exora/industry/FuelService.java). Check the [industrial feeder](baseline/TOWER_YARD.md#commission-an-industrial-feeder), Industrial Trunk, Industrial Meter, Feeder Breaker and Level II batteries via [LocalPowerGrid](../src/main/java/exora/energy/LocalPowerGrid.java) and [FieldPower](../src/main/java/exora/energy/FieldPower.java).
+- [Controller craft](../src/main/resources/data/exora/recipe/mechanized_assembly/fractionating_tower.json) · [Cuts, blends and liner](../src/main/resources/data/exora/recipe/tower_yard) · [GasRecipe](../src/main/java/exora/industry/GasRecipe.java) · [GasProcess](../src/main/java/exora/industry/GasProcess.java) · [FuelService](../src/main/java/exora/industry/FuelService.java). Check the [industrial feeder](PETROLEUM.md#commission-an-industrial-feeder), Industrial Trunk, Industrial Meter, Feeder Breaker and Level II batteries via [LocalPowerGrid](../src/main/java/exora/energy/LocalPowerGrid.java) and [FieldPower](../src/main/java/exora/energy/FieldPower.java).
 - Match the D outlet to [FieldScreen](../src/main/java/exora/industry/client/FieldScreen.java), [FieldRenderer](../src/main/java/exora/industry/client/FieldRenderer.java), [models](../src/main/resources/assets/exora/models/block/field), [master](../art/petroleum/tower_yard.py), [guide](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/tower_yard.json) and [FieldCategory](../src/main/java/exora/compat/jei/FieldCategory.java). Exercise rotations, obstructed descent, depot and cancellation in [TowerYardTest](../src/gameTest/java/exora/industry/TowerYardTest.java), power budgets in [IndustrialPowerTest](../src/gameTest/java/exora/energy/IndustrialPowerTest.java) and codec rejection in [GasContractTest](../src/gameTest/java/exora/industry/GasContractTest.java).
 
 #### III-C5 — Conversion Works
 
-Use liners before the Compression Block and Residue Converter. Convert residue to alternative products including Carbon Inserts. Fit a Bulk Head to blend Station Oil. Use the Load Governor to pair the Station Diesel with a Gas Engine. [Conversion and dispatch](baseline/CONVERSION_WORKS.md) · [Orders](../src/main/resources/data/exora/recipe/conversion_works) · [LoadGovernor](../src/main/java/exora/industry/LoadGovernor.java) · [ConversionWorksTest](../src/gameTest/java/exora/industry/ConversionWorksTest.java)
+Use liners before the Compression Block and Residue Converter. Convert residue to alternative products including Carbon Inserts. Fit a Bulk Head to blend Station Oil. Use the Load Governor to pair the Station Diesel with a Gas Engine. [Conversion and dispatch](PETROLEUM.md#c5--conversion-works) · [Orders](../src/main/resources/data/exora/recipe/conversion_works) · [LoadGovernor](../src/main/java/exora/industry/LoadGovernor.java) · [ConversionWorksTest](../src/gameTest/java/exora/industry/ConversionWorksTest.java)
 
 #### III-C6 — Power District
 
-Use Carbon Inserts for the Turbine Rotor. Run the Gas Turbine Hall on independent feeders with Reserve Relay automatic standby. Check load management, black start and blocked byproducts. [District operation](baseline/POWER_DISTRICT.md) · [DistrictTest](../src/gameTest/java/exora/industry/DistrictTest.java) · [DistrictDutyTest](../src/gameTest/java/exora/industry/DistrictDutyTest.java)
+Use Carbon Inserts for the Turbine Rotor. Run the Gas Turbine Hall on independent feeders with Reserve Relay automatic standby. Check load management, black start and blocked byproducts. [District operation](PETROLEUM.md#c6--power-district) · [DistrictTest](../src/gameTest/java/exora/industry/DistrictTest.java) · [DistrictDutyTest](../src/gameTest/java/exora/industry/DistrictDutyTest.java)
 
 ### III-D — Road Mobility
 
-**Planned** · Transportation. Use steel assemblies, controls, rubber and polymer with Motor Fuel or a compatible pack. Prove one recoverable vehicle before expanding the [fleet](baseline/catalog/vehicle-families.md). [Handling and service proposals](baseline/systems/vehicles.md)
+**Planned** · Transportation. Use steel assemblies, controls, rubber and polymer with Motor Fuel or a compatible pack. Prove one recoverable vehicle before expanding the [fleet](VEHICLES.md#mechanized-fleets). [Handling and service proposals](VEHICLES.md)
 
 #### III-D1 — Vehicle Engineering
 
@@ -297,11 +304,11 @@ Sports cars, luxury cars, SUVs, performance vehicles and collectible variants re
 
 Optional loader, excavator and specialized service vehicles need distinct work and safe recovery.
 
-**Open Decision** — owner review of driving feel, range, load behavior and fleet scope after the first playable vehicle.
+**Unresolved** — owner review of driving feel, range, load behavior and fleet scope after the first playable vehicle.
 
 ### III-E — Field Systems
 
-**Planned and wholly elective** · Applied Science, Transportation. Keep the [fictional field equipment](baseline/systems/combat.md) independently configurable. Civilian, industrial, scientific and aerospace play must work with combat disabled.
+**Planned** · Elective. These five working headings precede the [eight-stage revision](MECHANIZED.md#phase-boundaries). Keep the [fictional field equipment](FIELD_SYSTEMS.md) independently configurable. Civilian, industrial, scientific and aerospace play must work with combat disabled.
 
 #### III-E1 — Field Equipment
 
@@ -323,16 +330,18 @@ Scout Tank with tracked chassis and independently operated turret. Reuse vehicle
 
 Verify server configuration, protected areas, recovery and optional combat settings across reconnects.
 
-**Open Decision** — owner sets the elective content and defaults. Keep industry independent and test the peaceful route.
+**Unresolved** — owner sets the elective content and defaults. Keep industry independent and test the peaceful route.
 
 ## Ages IV to VIII
 
-**Established direction, planned systems.** The specifications below retain their existing subdivisions, including elective projects. Catalog details are proposed unless adopted. Early Bauxite sampling and [aluminum stock](../src/main/resources/data/exora/recipe/aluminum_stock.json) already exist. [Cross-age supply and return checks](ROUTE.md#beyond-mechanized-industry) · [Additional equipment, locations and deferred options](SCOPE.md#vehicles-science-and-exploration)
+**Planned** · Each age retains its own projects and physical requirements. Detailed builds, ratings and recipes are **Proposed** unless adopted. Bauxite sampling and Aluminum Stock already work. The [independent supply trial](PETROLEUM.md#independent-age-iv-manifest) ends with materials, before aircraft or launch.
 
-| Age and specification | First useful capability and physical limits | Catalog and systems |
+| Age and owner | Phases or projects | Physical dependency and first useful result |
 | --- | --- | --- |
-| [IV — Aerospace](baseline/ages/04-aerospace.md) | Aluminum, composites and instruments support aircraft and flight, then rocketry, life support and a Moon return. Reserve return supplies before launch. | [Inventory](baseline/catalog/04-aerospace.md) · [Flight](baseline/systems/aerospace.md) |
-| [V — Atomic](baseline/ages/05-atomic.md) | Advanced scientific processing and ceramics supply protective equipment for Cinder. Keep fictional atomic power elective and build first protection without Ferrite. | [Inventory](baseline/catalog/05-atomic.md) · [Science](baseline/systems/science.md) |
-| [VI — Fusion](baseline/ages/06-fusion.md) | Ferrite and ceramics feed advanced coils, precision manufacturing, computing and nanofabrication. Use earlier power for fusion startup and prepare deep-range engineering. | [Inventory](baseline/catalog/06-fusion.md) · [Computing](baseline/systems/computing.md) |
-| [VII — Orbital and Planetary](baseline/ages/07-orbital-and-planetary.md) | Orbital infrastructure, habitats and resource logistics sustain planetary exploration. Pack shelter locally for Nacre before fitting out for Prism. | [Inventory](baseline/catalog/07-orbital-and-planetary.md) · [Destinations](baseline/catalog/destinations.md) · [Worlds](baseline/systems/worlds.md) |
-| [VIII — Cosmic Engineering](baseline/ages/08-cosmic-engineering.md) | Prism optics and advanced materials support the Field Lattice, phase technologies, large-scale engineering and the Exora Nexus. Prove safe local fallback at both sites. | [Inventory](baseline/catalog/08-cosmic-engineering.md) · [Frontiers](baseline/systems/frontiers.md) |
+| [IV · Aerospace](AEROSPACE.md) | A Light fabrication and instruments · B Flight and survey · C Aviation collection and drones · D Lunar round trip | Earlier aluminum, polymer, rubber, fuel and feedstock support composites, sensing and a protected Moon return with Selenite. Reserve air and fuel before departure. |
+| [V · Atomic](ATOMIC.md) | V-1 Calibration · V-2 Characterization · V-3 Field Ceramic · V-4 Shield suit · V-5 Cinder | Earlier power and optics support measurement and ceramics. Make first heat protection before obtaining Cinder Ferrite. The reactor is elective. |
+| [VI · Fusion](FUSION.md) | VI-1 Field Coil · VI-2 Precision fabrication · VI-3 Reactor startup · VI-4 Useful power | Ferrite, ceramic and earlier power enable advanced coils, nanofabrication and a deep-range refit independent of Nacre. |
+| [VII · Orbital and Planetary](ORBITAL_AND_PLANETARY.md) | VII-1 Deep routes · VII-2 Shelter · VII-3 Local industry · VII-4 Restock | Pack the first shelter and return reserves locally. Nacre Alloy enables the Prism fitting. Bring Prism Crystal home. |
+| [VIII · Cosmic Engineering](COSMIC_ENGINEERING.md) | VIII-1 Stable Lattice · VIII-2 Phase Link · VIII-3 Stellar Supply · VIII-4 Nexus | Verify metered exchange and two autonomous facilities before phase travel and the Nexus. Preserve local operation on link loss. |
+
+Roman-numbered projects retain their existing design identifiers where a finer phase or stage breakdown is unresolved. A flight trial, purchased vehicle, automated factory or military project never authorizes access.

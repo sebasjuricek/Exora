@@ -1,6 +1,6 @@
-# Robots that take a shift
+# Robotics
 
-**[Planned for III-B5 through B7](PROGRESSION.md#iii-b5--factory-robotics).** Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](ROUTE.md#first-build-proofs-to-require). Add a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
+**Planned** · [Current grouping](PROGRESSION.md#iii-b5--factory-robotics) · Future placement is [unresolved](MECHANIZED.md#phase-boundaries). Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](MECHANIZED.md#first-builds). Consider a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
 
 ## Teach by doing
 
@@ -34,3 +34,13 @@ At departure the loaded dock admits one bounded profile job through Worlds. Limi
 - Compare yield per active minute, FE and micromanagement with manual mining and ordinary ore doubling. Tune common supply for tending a small workshop. Keep targeted exploration faster for a specific scarce material.
 
 **Demonstrate** a power loss midway through a delivery, two tenders targeting one crop, a newly protected cell, a blocked return path, partial manual construction, a duplicated trip message, a full berth on reload and a removed dock. Every case must show where the chassis, charge, goods and next legal action are. Run a dock without a desk and then with a desk observing the same job.
+
+## Later roles and reuse
+
+| First age | Capability | Dependency and reason |
+| --- | --- | --- |
+| IV · Aerospace | Survey Drone and flight dock | Lightweight Flight Frame, sensors and flight reserve add bounded overhead survey, terrain or hazard reporting and short loaded paths. Return to the same dock with recorded observations. |
+| V · Atomic | Protected inspection attachment | Insulated sampler and exposure detector return a real reading from an approved loaded site. A specialized extraction profile is optional only with suitable later fittings and a defined material need. |
+| VI · Fusion | Precision grippers and expedition fittings | Replace a workcell head for accurate handling or fit a more focused extraction profile. Read physical fixtures and fed stock for bounded fabrication. Existing farms and arms remain useful. |
+| VII · Orbital and Planetary | Environment-rated expedition and orbital service attachments | A surface dock works an identified local reserve. A tethered attachment inspects an authorized station fixture. Output is determined by the actual destination's profiles and local power. |
+| VIII · Cosmic Engineering | Planner-controlled prototype placement | A compatible mechanism may place approved components from a supplied blueprint, with explicit scope and one stored receipt for each committed operation. Nexus-scale factory control shares queues and budgets. |

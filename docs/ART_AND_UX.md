@@ -4,13 +4,15 @@
 
 **Creative direction.** The owner chooses significant changes to each family’s visual and sound identity. Within that direction, use original or explicitly licensed models, textures, motion, panels, illustrations and cues. Compare alternatives in the world. Judge them by character, physical credibility, clarity during play, family resemblance and measured cost. The examples below are starting points. An earlier asset, prototype or sample value sets no permanent constraint.
 
-## Foundation study decision
+[Age identity](#a-family-resemblance-across-eight-ages) · [Interaction](#interaction-grammar) · [Asset inventory](#asset-inventory) · [Client studies](#interface-studies) · [Authoring](#author-a-production-model) · [Petroleum masters](#petroleum-masters)
 
-Use the [inventory and trials](ASSET_CENSUS.md) and [production Workshop](WORKSHOP.md#art-and-interaction) as references. The Workshop uses oxidized enamel, graphite feet, bright working steel, brass collars and a narrow copper stock path. Keep the maker plate small. Reserve diagonal bands for pinch points. Let silhouette, level and text carry the signal in monochrome. Test movement against real stock and installed neighboring blocks before adopting a model.
+## Workshop material standard
 
-Follow the [bench and tower studies](FOUNDATIONS.md#art-and-interaction) for hierarchy. Keep item and inventory positions stable. Show the result and the immediate obstacle together. Offer a separate Ports view with a keyboard equivalent. Structures may use a side sheet to keep the marked fitting visible. Wrap recovery text before positioning controls. Put limits, current contents and pending amounts on distinct lines. Confirm destructive operations separately. The prototype shortcut letters are local trials, subject to rebinding and localization.
+Use the [inventory and trials](ART_AND_UX.md#asset-inventory) and [production Workshop](WORKSHOP.md#art-and-interaction) as references. The Workshop uses oxidized enamel, graphite feet, bright working steel, brass collars and a narrow copper stock path. Keep the maker plate small. Reserve diagonal bands for pinch points. Let silhouette, level and text carry the signal in monochrome. Test movement against real stock and installed neighboring blocks before adopting a model.
 
-Bake shells and static fittings into the chunk mesh. Spend live vertices on working links, gauges and held stock. Measure those passes separately with culling and effects disabled. Use the [measured study](FOUNDATIONS.md#cost) as a comparison, never as a guaranteed budget for a populated factory.
+Follow the [bench and tower studies](ART_AND_UX.md#interface-studies) for hierarchy. Keep item and inventory positions stable. Show the result and the immediate obstacle together. Offer a separate Ports view with a keyboard equivalent. Structures may use a side sheet to keep the marked fitting visible. Wrap recovery text before positioning controls. Put limits, current contents and pending amounts on distinct lines. Confirm destructive operations separately. The prototype shortcut letters are local trials, subject to rebinding and localization.
+
+Bake shells and static fittings into the chunk mesh. Spend live vertices on working links, gauges and held stock. Measure those passes separately with culling and effects disabled. Use the [measured study](ART_AND_UX.md#rendering-cost) as a comparison, never as a guaranteed budget for a populated factory.
 
 ## A family resemblance across eight ages
 
@@ -63,8 +65,187 @@ Use translated text, legible numerals, shape and words for each condition, keybo
 
 ## Production and acceptance
 
-1. **Inventory every family.** For every block, variant, component, tool, armor, cable, pipe, fluid, vehicle, fitting, world prop and test fixture record ID or glob, owner, source master, generated outputs, license and state. Include runtime poses, animations, panels, JEI, Patchouli diagrams, illustrations, icons, particles, light, sounds, subtitles and public captures. Track each as unreviewed, prototyped, accepted or retired with evidence. Historical captures stay historical. No implemented age gets an automatic exemption.
+1. **Inventory every family.** For every block, variant, component, tool, armor, cable, pipe, fluid, vehicle, fitting, world prop and test fixture record ID or glob, owner, source master, generated outputs, license and state. Include runtime poses, animations, panels, JEI, Patchouli diagrams, illustrations, icons, particles, light, sounds, subtitles and public captures. Track each as unreviewed, prototyped, accepted or retired with evidence. Label comparison captures by the behavior they demonstrate. No implemented age gets an automatic exemption.
 2. **Block out.** Choose an editable master and tools suited to the family. Blender can test swept clearance and assemblies. Blockbench can check UVs, item transforms and rig hierarchy. A script can derive variants from shared geometry. Record units, facing, pivots and axis conversion. Verify an asymmetric detail in the game. Match selection, collision, service reach, neighboring clearance and multiblock plan cells in every rotation.
 3. **Paint and export.** Choose resolution and detail for the viewing distance and hardware cost. Compare adjacent parts in the same scene. Check seams, transparency, overlapping faces and mip bleed. Keep stable runtime names and paths under the mod namespace. Store masters and intermediate studies outside runtime resources. Document tool and plugin versions, inputs, export settings and a [clean reproduction check](../CONTRIBUTING.md).
 4. **Animate and mix.** Let the mechanism suggest the motion and sound. Tie operating cues to accepted strokes, actual flow and committed work. A coasting wheel must still communicate a stop. Interpolate on the client and restore the current pose on rejoin. Provide a static reduced-motion view, readable status with effects off and a native fallback for optional GeckoLib. Record source, processing, loop points and subtitles for audio. Respect volume controls. Bound nearby loops, moving parts and particles by distance and activity. Stop sounds on unload.
 5. **Review in context.** Before rollout compare a press, charging dock, lathe, mixed utility crossing and blocked tower D panel. Repeat the same camera in daylight, darkness and torchlight across idle, working and stalled states. Test all facings, grayscale, expanded text, motion and sound off, and optional integrations present and absent. Compare frame time, allocations, active loops and server sync for 1, 16 and 64 visible instances against a static scene. Record hardware, settings and regressions. Ask a new player to find the feed, diagnose a stop and recover the batch without a wiki. When storage arrives, repeat with a deposit, search, withdrawal and direct craft before introducing dispatch. Record wrong turns and resolve them before multiplying variants.
+
+## Asset inventory
+
+The generated [asset census](asset-census.csv) identifies outputs, source masters, gaps and review states. Derive counts from the current CSV. Production art for Workshop, Electrical and manufacturing uses dedicated generators. The foundation study and newer client captures live outside the CSV. Earlier captures, flattened images and structures with no authoring scene still need provenance review. Preserve original files and attribution. A generated match verifies reproducibility only.
+
+**How to read the CSV.** Paths are exact outputs or the code owning the runtime effect. `self` denotes editable checked-in source. `gap` means the original production source could not be located. `MIT*` means the repository declares MIT for Exora work. It does not grant rights to Minecraft, captured third-party visuals, vanilla sounds, fonts or dependencies. Those remain with their authors. Verify provenance before independently redistributing historical images. Inventorying an export supplies no new license.
+
+## Reproduction
+
+Use the [pinned environment](../CONTRIBUTING.md). From the repository root run `python -B tools/asset_census.py --check`. The script reads the generator manifests for foundry, petroleum, the test meter, Workshop, Electrical and manufacturing. It verifies installed files and inspects PNG and JSON outputs. It also identifies the meter and audio paths. Run their separate byte checks and the district clearance check in CONTRIBUTING. Omit `--check` on the census command to refresh only the CSV and review its diff. The Java scan is a conservative index of matching classes and literal calls. It cannot infer every conditional effect from source. Inspect the listed renderers in play.
+
+The study code and resources live in `src/gameTest`. Rebuild with `python -B art/foundation/generate.py` and compare using `--check`. These scripts use original procedural artwork and synthesized waveforms. Shared Ogg page canonicalization is in the petroleum audio module. No downloaded textures, recordings or additional runtime dependencies.
+
+## Finish decision
+
+| A · Oxidized enamel | B · Warm porcelain |
+| --- | --- |
+| ![Teal trial on the press and charging dock](images/foundation/enamel.png) | ![Warm trial from the same position](images/foundation/limestone.png) |
+
+Keep **A** for the working shop. The dark saturated bridge frames the bright ram. Brass locates the guides and clamp against teal, and the porcelain terminal ribs remain distinct from their housing. B is legible against the brick wall, but the housing competes with the meter and terminals, and red appears on healthy equipment. Reserve pale housings for later instrument trials. Keep red for hazards and the hand grip, give copper to conductive or worked stock, put wear on sliding faces and leave a strong value boundary around every control. Both trials use identical geometry, lights, distance and pose with one atlas. Their submission cost is the same.
+
+Compare [the stroke](images/foundation/stroke.png), [value-only materials](images/foundation/values.png), [night](images/foundation/night.png), [night fault](images/foundation/night-stop.png), [torchlight](images/foundation/torch.png) and [torchlit fault](images/foundation/torch-stop.png). The pilot remains easy to locate in darkness. Keep the dial legible without relying on its glow.
+
+## Interface studies
+
+The following [motion and sound study](images/foundation/motion.mp4) and panel comparisons are development fixtures. They illustrate visual targets. The production renderers and menus remain the reference for installed behavior.
+
+| Spindle, carriage and tailstock | Separate service paths |
+| --- | --- |
+| ![Working lathe](images/foundation/lathe.png) | ![Keyed power line passing above a flanged pipe](images/foundation/crossing.png) |
+| A three-jaw chuck turns with the work. A supported slide travels under the tool. Inspect the [right](images/foundation/side-1.png), [back](images/foundation/side-2.png) and [left](images/foundation/side-3.png). | Square clamps and ribbed insulators carry FE. A lower blue pipe uses collars and bolts. An air gap and separate supports prevent the crossing from reading as a branch. |
+
+### One task per panel
+
+| Live Assembly Bench | Ports on the same menu |
+| --- | --- |
+| ![Bench with JEI and paused linear actuator](images/foundation/flow.png) | ![Port roles beside the existing slots](images/foundation/ports.png) |
+
+The [installed screen](images/foundation/bench.png) retains existing behavior with ID-based selection. The trial above uses the real synchronized view, item slots and server selector. Follow the inputs to the result and read actual draw separately from paid FE. **P** toggles ports without moving any slot. The next choice is unavailable during a reservation. JEI stayed beside the inventory at the measured scale.
+
+![Rear outlet D and the interactive fault sheet](images/foundation/outlet.png)
+
+**D** marks the matching rear fitting on a scaled nine-level tower. The sheet shows the next three products together. A 4,000 mB tank holding 4,000 mB needs 200 mB drained before the next Still Bottoms output can fit. The plate, level, warning flag, letter and remedy survive [grayscale and expanded text](images/foundation/expanded.png). The first long-text run overlapped the locate control. The final layout measures wrapped lines and moves the button and case together. The tower uses a scripted [Tower Yard](PETROLEUM.md#c4--tower-yard) case. It issues no live plant command.
+
+### Editable masters
+
+- [Solid model and pose source](../src/gameTest/java/exora/client/StudyModels.java) uses a 32-unit block with bottom Y and centered X/Z. The camera sees +Z. Rotate 180° around Y for a north-facing production export. Wheel, chuck, pointer, crank and tool move around local pivots. The tower is a miniature elevation. It does not define a replacement collision shape.
+- [Material and audio master](../art/foundation/generate.py) builds paired 256 × 128 atlases of 32-pixel tiles. It synthesizes a metal strike with delayed return, a two-stage detent and a two-second periodic spindle loop at 44.1 kHz mono. [Subtitles](../src/gameTest/resources/assets/exora_study/lang/en_us.json) and block-category playback accompany the cues. The demo caps simultaneous spindle loops at four and releases them at scene changes. These are scripted auditions. Production cues must follow actual accepted work and unload.
+- The motion clip uses actual Minecraft frames at fixed pose steps and a separately timed mix of the three masters. It contains no desktop or microphone recording. Production should bake static housings, preserve the native fallback and interpolate the moving subassemblies from authoritative state. Keep the silhouettes and controls readable with effects off.
+
+## Rendering cost
+
+[64-instance scene](images/foundation/sixty-four.png) · [Native CSV](images/foundation/native.csv) · [Optional integrations CSV](images/foundation/optional.csv)
+
+Windows 11, Core i9-13950HX and RTX 4070 Laptop GPU. 1440 × 900, GUI scale 3, FOV 52, five-chunk view and simulation distances, VSync off. One run per configuration. Each case discards 60 frames and samples 180 consecutive render-thread intervals. Numbers are median / 95th percentile in milliseconds. Allocation covers the whole render thread. Server figures in the CSV are rolling integrated tick averages and include adjacent scenes.
+
+| Submitted lathes | Active loops | Native ms | GeckoLib + JEI + Patchouli ms | Optional bytes/frame |
+| --- | ---: | ---: | ---: | ---: |
+| Empty yard | 0 | 0.439 / 0.860 | 0.428 / 0.869 | 60,374 |
+| 1 still | 0 | 0.513 / 0.885 | 0.467 / 0.873 | 64,908 |
+| 1 working | 1 | 0.510 / 0.874 | 0.490 / 0.925 | 64,870 |
+| 16 still | 0 | 0.969 / 1.341 | 1.382 / 2.046 | 117,747 |
+| 16 working | 4 | 0.973 / 1.394 | 1.229 / 1.446 | 117,355 |
+| 64 still | 0 | 2.919 / 4.085 | 3.632 / 4.588 | 288,672 |
+| 64 working | 4 | 2.761 / 3.660 | 3.609 / 4.615 | 288,377 |
+| 64 effects off, quiet | 0 | 2.936 / 3.894 | 3.637 / 4.656 | 288,311 |
+
+**Implication.** With optional integrations, 64 working lathes added about 3.18 ms median and 228 KB of allocation per frame over the empty yard. Static submission was nearly as costly. The first priority is baking and culling shells. The small differences between still and moving cases do not isolate audio cost. Both runs used the same native study renderer. The benchmark created zero extra synchronized machines by design. It measures presentation, not 64 operating server entities or network throughput. The bench binding is sent on change. No packet bandwidth claim is made.
+
+## Reproduce the study
+
+The [client harness](../src/gameTest/java/exora/client/FoundationStudy.java) owns `run/foundation`. Use an isolated checkout. It creates a marked disposable world, runs a fresh or restart assertion, writes captures under `studies` and exits. Preserve copies between configurations because later runs reuse the filenames. Motion uses a second world under the same isolated game directory. The optional encoder uses FFmpeg on PATH, tested with FFmpeg 9.0.2.
+
+~~~sh
+./gradlew runClient -PfoundationStudy=pair -PwithJei -PwithPatchouli
+./gradlew runClient -PfoundationStudy=review -PwithoutGeckoLib
+./gradlew runClient -PfoundationStudy=review -PwithJei -PwithPatchouli
+./gradlew runClient -PfoundationStudy=motion
+python -B art/foundation/encode.py
+~~~
+
+## Mechanized steel shop
+
+The original [foundry master](../art/foundry/generate.py), [pixel art](../art/foundry/paint.py) and [motion tracks](../art/foundry/rig.py) generate 91 runtime exports. They include the ten block designs, eight item icons, active states, native moving pieces and the GeckoLib lathe. Run in an isolated Python 3.13 environment with Pillow 13.0.0. Add bpy 5.2.5 for the optional Blender study. The scripts below assume the build directory exists.
+
+~~~sh
+python -B art/foundry/generate.py --check
+python -B art/foundry/generate.py --check --blockbench build/power_lathe.bbmodel
+python -B art/foundry/generate.py --check --blend build/power_lathe.blend
+~~~
+
+Omit `--check` to regenerate. The Blockbench project embeds its atlas. The Blender scene verifies the tool withdrawal at frame 73. Both derive from the same cuboids and pivots at 16 pixels per block, front toward negative Z. Edit the masters to preserve changes. Generated editor files stay outside the JAR.
+
+The two-second `animation.power_lathe.turn` clip drives the spindle, carriage, tool post and handwheel. GeckoLib 4.9.6 clients share the visual cycle. A native renderer follows the same feed, withdrawal and return without GeckoLib. The bench moves its head vertically. Idle mechanisms use baked models. The furnace lights the heat band during accepted work. Belts move staged goods and a cleat together, with a sample on the gate. Set Screen Effects to zero for fixed poses. Minecraft block sounds and particles mark work and completion.
+
+## Reproduce the bench meter
+
+The [generator](../art/test_meter/generate.py) is the editable master of this test fixture. It produces three views of the same cuboids and pivots. The Blender scene is a scale and motion study, the Blockbench project is an editable rig and the checked-in GeckoLib export is the client input. Editor changes do not automatically flow back into the script.
+
+From the repository root with Python 3.10+ and Java 21, create `build/` if necessary and run the following commands.
+
+~~~sh
+python art/test_meter/generate.py --check
+python art/test_meter/generate.py --check --blockbench build/test_meter.bbmodel
+./gradlew runClient -PanimationDemo
+~~~
+
+On Windows use `py -3.13` and `.\gradlew.bat`. Omit `--check` to regenerate the four game exports after editing the script. Save editor copies outside the repository or under ignored `build/`. The standard library handles the JSON, atlas, mask and Blockbench project. For the Blender study, use a fresh process in the repository root.
+
+~~~sh
+blender --background --factory-startup --python art/test_meter/generate.py -- --check --blend build/test_meter.blend
+~~~
+
+Alternatively run the script with `--check --blend build/test_meter.blend` in an isolated Python 3.13 environment with `bpy==5.2.5`. The script inserts the pivot keys at 24 fps and checks the angle at frame 13. Open the **Exora meter** scene. The blockout uses solid material colors. Use Blockbench for UV work and final playback.
+
+Open the generated project with the [GeckoLib plugin](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-%28Blockbench%29/229388b193c06a0d91015d4a7bf34de8409601f6) enabled. Select Animate and play `animation.test_meter.sweep`. The 19 cuboids form a charcoal case, copper handle, ceramic dial, pointer and amber pilot light. Only the needle rotates. Check center at 0, 1 and 2 seconds and opposite 48° extremes at 0.5 and 1.5. The [preview](../src/gameTest/java/exora/client/AnimationDemo.java) opens once at the title screen. Space stops or resumes the sweep. Esc returns to the menu. The lamp identifies an energized bench in both modes. The switch is a simulated input. There is no placed block, item, packet or registry entry.
+
+![The original Electrical bench meter in the Minecraft development client](images/animation-meter.png)
+
+## Author a production model
+
+1. **Choose a master.** Keep editable files and an authorship or permission note alongside the responsible master in `art/<family>/`. Record editor and plugin versions, units, facing, pivots, clip names and the export command or menu. Track original source assets once. Exclude autosaves, caches and intermediate bakes. Put only game-ready files under `src/main/resources/assets/exora/`. This fixture uses `src/gameTest/resources/assets/exora/` so it stays out of the release JAR.
+2. **Block out in Blender.** Use one Blender unit per block. For this fixture Bedrock pixel coordinates map to Blender as `(-x, z, y) / 16`. Up is Blender +Z and the front is −Y. Use a centered ground origin, apply scale, place rotation origins on physical shafts and keep each rigid part separate. Script repeated wheels, rails and hinge positions with [Blender Python](https://docs.blender.org/api/current/info_quickstart.html). Render or export orthographic guides. Rebuild complex surfaces as boxes in Blockbench. A Blender armature, shader graph or arbitrary mesh does not become a GeckoLib rig by renaming a file.
+3. **Rig in Blockbench.** Create a GeckoLib Animated Model with the correct subtype. Use 16 pixels per block, +Y up, −Z forward and a floor-centered root. Verify with an asymmetric left-side detail. Keep a stable `root`, then a body or frame and named moving children. Parent a wheel to its steering knuckle, a tool to its wrist and a door to its hinge. Orient the root once. Keep gameplay seats, ports, collisions and reach in common code. Avoid bone scaling that shifts child pivots.
+4. **Paint and export.** Follow all eight [palette and silhouette specifications](#a-family-resemblance-across-eight-ages). Use box UVs or deliberate per-face islands with padding. Bake simple directional highlights, fasteners and wear into the atlas. Keep port markings independent of paint variants. Export GeckoLib geometry and animation JSON separately and save the PNG. With a defaulted model, place them in `geo/<type>/<id>.geo.json`, `animations/<type>/<id>.animation.json` and `textures/<type>/<id>.png`. Use `entity`, `block` or `item` as appropriate. The preview uses `object`.
+5. **Check emissive pixels.** Use [AutoGlowingGeoLayer](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-%28Geckolib4%29) with a matching `<id>_glowmask.png`. Clear unlit pixels to RGBA zero, including RGB. The 4.9.6 loader treats any nonzero pixel as selected. The object preview skips the redundant second translation on the glow pass. Check both passes after upgrades. Use a separate off-state design for unpowered indicators. Test daylight, darkness and resource reload without shaders.
+
+## Drive and budget motion
+
+Keep renderer registration on the physical client. Use the matching Geo block, item or entity adapter. Cache one animation manager per instance or a stable instance ID for shared items. Define clips once. Give independent controllers disjoint bones. Keep the base pose first and short overlays last. Use a small transition and a real rest pose. Send compact state changes, a sequence number and start tick for approved one-shots. Rebuild sustained poses from a tracking snapshot on join or reload. Discard older events. Suppress repeated sounds on reconnect. Animation callbacks never spend FE, deliver stock or advance simulation.
+
+Start a small mechanism near this fixture's two bones, one controller and one atlas. For a first vehicle, review complexity at 128 cuboids, 24 moving bones, a 256² atlas or a second material pass. These are review points, not measured limits. Compare frame time and allocations at 1, 16 and 64 visible instances with a static control. Check culling at oblique angles, passengers, reduced motion and distant idle cost. Cut hidden faces and distant layers before increasing budgets. Keep a native item icon and share immutable baked geometry. Profile large rigs separately before approving a fleet.
+
+## Petroleum masters
+
+Use the [petroleum generator](../art/petroleum/generate.py), [audio source](../art/petroleum/works_audio.py) and [rotor clearance check](../art/petroleum/district_rig.py). Check motion against the [fixed plans](PETROLEUM.md#fixed-plans). Preserve the relationship between actual paid work, moving hardware and port markings.
+
+1. Block out a head, one bay of line, a valve, the still and a small engine against a lathe. Test all four facings with asymmetric marks. Check the stroke envelope, head contact, service reach, culling bounds and silhouette at 4, 16 and 48 blocks. Repeat with tower downpipes, two adjoining galleries and alternator clearance before painting.
+2. For every machine prepare idle and active body states, separately readable unpowered and blocked indicators, item icon, interaction outline, control legend, port diagrams and sound/subtitle mapping. Include the incomplete section and each fitted role. Share rigid geometry by section. Bake pipes by connected face, sleeve and icon, with ordinary block rendering even in a long corridor. No ticker for a welded joint.
+3. Use one moving root per controller. For the beam author crank → pitman linkage and separately pivoted walking beam → head, keeping rod travel vertical. Sample a shared constrained cycle into rigid tracks and compare both rendering paths at quarters and stop/resume. Native single-axis wheels, sliders, needles and stepped gauges suffice elsewhere. Try GeckoLib only for coordinated links or cylinder banks. Keep a native fallback for every clip and no dependency from common code on either renderer.
+4. Sync incarnation, sequence, pose, phase, start tick and quantized load on transitions. Trial at most four sustained corrections per second per active tracked controller. Reconstruct mid-cycle on join. Ignore stale events. Screen Effects zero fixes poses and suppresses optional particles. Trial full motion within 24 blocks, simplified shafts through 48, then static state. Keep block silhouettes and status independent of animated draw distance. Trial four audible loops and eight brief particle events per second near the viewer. No effects for hidden or distant machinery.
+5. Require deterministic export checks, padded UVs and off-state emissive checks as above. Compare daylight, darkness, oblique views, multiple GUI scales, grayscale, reduced motion, resource reload, late tracking and no optional mods. Measure 1/16/64 controllers plus a long static line against the same scene idle. See [acceptance criteria](#production-and-acceptance).
+
+### Paint and connection vocabulary
+
+Keep gunmetal `#363E45` on mass, brushed steel `#929DA3` on wear faces, industrial orange `#E27532` on grips and service lines and signal orange `#FFAB64` only on active details. From [foundry paint](../art/foundry/paint.py) retain edge `#CCDBDF`, alloy `#596773`, rim `#242B32`, shadow `#141B22`, oxide `#90462B`, ceramic `#F7E3C6`, brick `#74493A` and belt `#29333A`. Use the existing half-block weld pitch and shallow steel grain. Welded vertical seams on vessels, short dark streaks below fill necks, a polished arc on the handwheel, soot confined to the brick heater. Keep broad faces quiet. Use the assembly's edge for highlights. Never outline an entire tower in luminous orange.
+
+Read from the operator side. Inputs have a pale inward arrow and two-digit number. Products carry an orange outward arrow and letter. Heat has a brick brow and flame. FE has ceramic lugs, a bolt and on Level II a double notch. In-line meters repeat flow arrows. Use a plain round collar for oils, angular double rim for gas, a ribbed collar for material cuts. Run matching stripes through elbows and place a label plate at junctions. Keep the pipe spine thin enough for a second parallel grade to read. A header has a visibly heavier sleeve. Avoid a text label on every block.
+
+| Plain oil | Gas | Material and service |
+| --- | --- | --- |
+| Crude Oil · solid drop | Wet Gas · bubble and drop | Bottoms · three low bars |
+| Settled Oil · divided drop | Industrial Gas · paired bubbles | Bitumen · paving tile |
+| Field Oil · drop and tool | — | Condensate · small drop under arch |
+| Motor Fuel · wheel | — | Feedstock · folded sheet |
+| Station Oil · piston | — | Naphtha · open diamond |
+
+A port tooltip gives full name, accepted grade, direction, held quantity, rated access and committed last-second rate. A dry socket still shows the expected type. Keep markings independent of resource-pack dye. Validate monochrome signs from several blocks away and icons at inventory size.
+
+### Movement sheet
+
+Each row is an asset and interaction request. Match the fixed plans. Interpolate accepted progress between updates. Completion and flow indications follow settlement. A sound is local feedback, never the only signal.
+
+| Build and silhouette | What moves and why | Operator cue, sound and particles |
+| --- | --- | --- |
+| 1 · Scanner and stake | Fold-up ceramic viewer, weighted needle turns to the last confirmed bearing. Pin extends the sight. | One dry tick on a paid scan, two at a pin. Text shows distance band and grade even with motion off. |
+| 1 · Pumpjack | Five-block open trestle, asymmetric horsehead, offset crank and narrow vertical rod. Advance a full beam cycle per 120 mB accepted, roughly 3/1.5/1 s across grades. Tie crank, connecting link, beam and polished rod to one phase. | Stroke total at base, last grant under the dial. Counterweight clack on a completed visible cycle, no liquid spray. Mid-stroke hold fixes the crank. |
+| 1 · Field Still | Squat brick belly, offset steel pot, folded return tube, two visible sight slits. Shutter opens on paid heat. Two catches drop together on settlement. | Small heat band during paid work. One muffled latch and a brief heat mote. A stopped heat retains a mechanical token, not a live glow. |
+| 1 · Field Engine | Guarded spoked flywheel proud of a short skid. Piston pin follows the crank with revolutions proportional to FE delivered. | Thud in short groups under load. A raised flag exposes the stop lever when isolated. |
+| 2 · Mill and transfer | Low paired rollers and open grease chute, parallel plunger and check disk on the pump. Mill nip closes during paid work. Plunger follows actual internal lift. | Tray flap only on product. Two scales distinguish stock lifted from stock delivered. A click on meeting a parcel target. |
+| 2–3 · Tank farm | Local tank with outside float, silo with faceted shoulders, welded bands, vertical sight ladder and a sliding pointer. Wheel spokes show isolation. | Pointer follows owned stock in sixteenths. Show exact amount on use. Shallow meter swing on real transfers. Silence for passive pipes. |
+| 3 · Separator and Gas Dresser | Low horizontal drum in saddles beside two upright cans. Guarded eccentric follows paid separation. Twin vanes turn toward separate dresser receivers at commit. | Low rolling sound, then two short valve taps. A protruding letter tab indicates the full side. No vent plume for stored gas. |
+| 3 · Gas Engine | Paired narrow cylinders and shared rocker above a long base. Alternate strokes with actual delivered FE. | Softer paired beats than the Field Engine. The intake pointer reaches zero on a closed supply. |
+| 3 · Drum and processor | Angled paddle shaft under a split lid. A small bearing cap becomes a broad collar with Bulk Head installed. Processor uses a framed moving platen and visible selected die. | Drum motion follows paid blend. A single press, retract and tray slide span a mold order. Show the real committed stack at the end. |
+| 4 · Tower | Square service plinth, nine-block stepped column with two exposed takeoffs and a narrow cap. Use static bands and an occasional half-turn linkage at each takeoff. | Three work bands climb with paid progress. Product flags latch together at settlement. Only then pulse outlet needles on delivery. A distant single release note and two brief heater motes. |
+| 4 · Depot and Motor Generator | Short covered block with orange belt guard. Reel handle lifts with an inserted can. A near-side counter tracks actual delivery. | Refill clink once per completed request. Fitted reserve flag on the generator. Stop the belt when no FE leaves. |
+| 5 · Converter and Diesel | Low arched paired chambers with indexed return gate. Taller bank of cylinder covers, side rods and heavy ribbed generator housings on the Diesel. | The gate points to the selected order before work. Carbon ejection only on commit. Diesel gives a slow loaded knock and a thin heat wisp. |
+| 6 · Turbine and distribution | Long split shell, exposed guarded shaft window, two alternator ends. Turbine spins with combined draw. Separate needle on each end. Bank uses a visible rack with twin notches. | One rising tone under load. Opening one breaker drops only its needle. Relay flag and pack tray show actual mode. |
+| All · optional detailing | Hand-operated gate hinge, ladder hoops, kick strips, capped hoses, bolted beam ends. | One latch when a gate is used. Keep a clear line of sight to the working machinery. |

@@ -1,4 +1,5 @@
-"""Check the live III-C1–C6 construction bill, then replay the historical pre-B design study."""
+"""Check installed III-C1–C6 costs and the independent Aerospace supply manifest."""
+import argparse
 from collections import Counter
 import json
 from math import ceil, hypot
@@ -7,7 +8,9 @@ from statistics import median
 
 from check_progression import OPTIONAL, RECIPES, default_rules, require
 
-# All quantities below are existing stock. Each line covers the whole named installation.
+GRADES = [(2, 16), (4, 20), (6, 24)]
+
+# Inputs to the optional historical comparison only. These are not installed recipes.
 SCANNER = Counter(battery_cell=1, basic_circuit=1, copper_wire=2, glass=1)
 PUMP = Counter(steel_frame=1, linear_actuator=1, control_assembly=1, drivetrain_assembly=1, iron_pressed_plate=2)
 REFINERY = Counter(steel_frame=2, control_assembly=1, electric_motor=1, ceramic_insulator=4,
@@ -18,7 +21,6 @@ PROCESSOR = Counter(steel_frame=1, basic_circuit=1, electric_motor=1, iron_press
 FIRST = SCANNER + PUMP + REFINERY + FITTINGS
 WORKS = FIRST + GENERATOR + PROCESSOR
 CUTS = {"motor": 350, "gas": 250, "feed": 300, "bitumen": 100}
-GRADES = [(2, 16), (4, 20), (6, 24)]
 
 
 def stock_cost(bill, *, direct_ingots=True):
@@ -78,7 +80,7 @@ def stock_cost(bill, *, direct_ingots=True):
     return raw, +costs
 
 
-def bootstrap():
+def study_bootstrap():
     # Prospective rules are isolated from the proof of what's playable. Heat and fluids have separate keys.
     rules, _ = default_rules()
     stock = {"exora:" + name for name in WORKS if name not in {"glass", "brick"}}
@@ -103,7 +105,7 @@ def bootstrap():
             raise ValueError(f"Failed to reject {extra} in first pump")
 
 
-def distances():
+def study_distances():
     # Offline layout experiment, no game RNG or world data. One guaranteed cell per 512-block square.
     distances = []
     for seed in range(16):
@@ -126,7 +128,7 @@ def distances():
           round(median(distances)), round(distances[ceil(.95*len(distances))-1]), round(max(distances)))
 
 
-def check_dispatch(pump_ticks, draw, expected_cost):
+def study_dispatch(pump_ticks, draw, expected_cost):
     """Test the recurring five-station duty cycle after the first charcoal batch, with free outlets."""
     credit = peak = 0
     period, cycles = 580, 100
@@ -220,13 +222,19 @@ def check():
     assert fees.total() == 134_560, fees
     print("Turbine, fittings and reserve relay", stock, fees.total(), "FE")
     independent_manifest()
-    print("Historical pre-B comparison follows")
-    bootstrap()
-    distances()
-    assert sum(CUTS.values()) == 1000
     shop = Counter(furnace_controller=1, fuel_hatch=1, refractory_casing=9, item_port=1,
                    power_lathe=1, assembly_bench=1, steel_frame=1, linear_actuator=1)
-    for name, bill, expected in [("Phase A shop", shop, 46_400), ("First batch", FIRST, 95_200),
+    _, shop_costs = stock_cost(shop, direct_ingots=False)
+    assert shop_costs.total() == 46_400, shop_costs
+    print("Hand-fed III-A shop from blanks", shop_costs.total(), "FE")
+
+
+def compare_study():
+    print("Historical four-cut model only. Do not use these figures for installed recipes.")
+    study_bootstrap()
+    study_distances()
+    assert sum(CUTS.values()) == 1000
+    for name, bill, expected in [("First batch", FIRST, 95_200),
                                  ("Working line", WORKS, 129_120)]:
         raw, costs = stock_cost(bill, direct_ingots=False)
         assert costs.total() == expected, f"{name} component costs changed. Recheck the construction budget."
@@ -240,7 +248,7 @@ def check():
         startup = ticks * draw + 300 * 48
         assert startup <= 24_000 and draw <= 24
         cost = startup + 300 * 4 + process
-        check_dispatch(ticks, draw, cost)
+        study_dispatch(ticks, draw, cost)
         net = gas * 512 - cost
         assert net > 0
         gas_period = max(ticks, 300, 2 * gas)
@@ -253,4 +261,10 @@ def check():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compare-study", action="store_true",
+                        help="also replay the unshipped four-cut model for comparison")
+    args = parser.parse_args()
     check()
+    if args.compare_study:
+        compare_study()
