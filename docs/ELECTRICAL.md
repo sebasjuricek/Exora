@@ -75,15 +75,53 @@ Back up the world and update both sides together. Registry names, inventory slot
 
 ## Phase C local utility and storage
 
+[II-C1–C4](PROGRESSION.md#ii-c--energy-storage-and-electrical-infrastructure) · [Reproduce the client captures](#utility-fixture)
+
+![Battery Bank, closed disconnect, fitted Fuse Box and a pack charging through the rear cable](images/utility/live.png)
+
+### C1 · Store a surplus
+
 Make a Battery Bank and a Charging Dock using your Phase B shop. Mount the bank so its left and right ceramic sockets sit inline, with the front gauge facing the aisle. Send generator power to the indicated input and connect the separate output to a load. Swap the two ports in the bank menu. The bank holds 32,000 FE and shares 64 FE/t across the line and two pack trays. Set a reserve of 0, 1,600, 4,000 or 8,000 FE to keep a local supply for the trays, then select Charge packs or Drain packs. The comparator reads stationary charge. Redstone pauses all transfer.
+
+Press **P** for ports. The bank shows actual movement into and out of stationary storage, including its trays. **Free** is the unused part of the shared allowance. The gauge notch marks the reserve. One bar means some charge, two mean at least half, three mean at least three quarters and all four mean full. The small lamp indicates recent transfer. Drain the bank before moving it.
+
+| Bank supplying the branch | Service at the dock |
+| --- | --- |
+| ![32 FE/t out, 32 FE/t free and a 1,600 FE reserve](images/utility/bank-live.png) | ![Fitted pack, measured flow and hopper controls](images/utility/dock-live.png) |
+
+### C2 · Service a portable load
 
 At the Electronics Workbench, assemble a Formed Case, Capacitor, Ceramic Insulator and Electrical Contact into an empty 4,000 FE Battery Cell for 960 FE. Use two empty cells, a Formed Case and an Insulated Cable to craft a sealed 8,000 FE Portable Battery. Carry the pack to a Charging Dock with a powered rear port. The dock charges one compatible FE item at up to 32 FE/t. In Grid supply mode a battery can feed a remote machine from the same port at up to 16 FE/t. An upper hopper inserts, a lower hopper waits until full by default, and the panel allows partial export. Redstone pauses charging and supply. Manual retrieval keeps the exact charge.
 
+The dock chimes on reaching full charge. The pack and cell sprites show empty, some charge, at least half and full. Use the tooltip for exact FE. Engineer gear and field tools accept charge but cannot feed the line. Use a cell or battery for supply. Moving one through another tray during a tick does not renew its socket allowance. See [storage levels](#storage-levels) for larger equipment.
+
+### C3 · Protect one branch
+
 A Disconnect Switch isolates its two side terminals. Lower its copper blade with an empty hand to connect the line. Install a Fuse Cartridge in a Fuse Box and set the supply side, threshold (16, 32, 64 or 128 FE/t) and consecutive delay (10, 20 or 40 ticks). The fuse caps traffic at the threshold. It monitors requested load on the other side before cable capacity is applied. The trip timer runs only while supply is available and demand exceeds the threshold. A trip consumes one cartridge, opens the line and sets the comparator to 15. Fit a replacement and press Reset. Choose an inline branch without a bypass when placing a control. Existing cable intersections are sufficient for Phase C.
+
+| Raised blade, isolated branch | Cartridge consumed |
+| --- | --- |
+| ![The open switch leaves a visible gap between the contacts](images/utility/isolated.png) | ![The latched panel shows the demand limit, delay and empty cartridge seat](images/utility/trip.png) |
+
+With the blade down, check the source side if the lamp stays dark. A fitted cartridge sits between the two clips. The timing flag rises on overload and a striped tab latches on trip. Correct the cause first. The panel enables **Reset** only after a replacement is fitted. The switch isolates its own path immediately, even while its handle is moving. Stored power on the load side can still run equipment.
 
 Use the Work Light on a face next to air to set a level-12 beacon for 20 seconds for 200 FE. The light expires automatically. Sneak-use the Field Meter on an electrical port or conductor for a local reading at 20 FE. Both tools hold 4,000 FE and recharge at the dock. Ineffective tool actions leave charge intact. JEI exposes the cell, devices and equipment recipes. Patchouli documents wiring, battery handling, setup, reset and field use.
 
-The proposed [local stock links](FACTORY.md#what-a-player-builds) build on this service. Ordinary chests, hand loading and hoppers remain usable without the links.
+### C4 · Local logistics
+
+![One short line between two ordinary chests, with a stock reader on the left](images/utility/links.png)
+
+1. Sneak-place a [Local Stock Reader](../src/main/resources/data/exora/recipe/local_stock_reader.json) against the side of an ordinary chest. Open it to see the live slots and total without power. Take items at the chest. A double chest counts as one inventory.
+2. Make a [pair of clips](../src/main/resources/data/exora/recipe/filtered_transfer_clip.json) and [eight links](../src/main/resources/data/exora/recipe/insulated_item_link.json) on a crafting grid. Sneak-place one clip per chest and connect them with **1–8** insulated links. A line may bend. A split, loop or extra clip stops the route.
+3. Use a matching item on the source clip, then the same sample on the receiver. Keep the sample. The filter matches the item and its components, including names and charge. Feed FE above or below the source. Each delivery moves one item for **4 FE**. A continuously supplied run can deliver four per second.
+4. Open the source empty-handed. **Keep 8** leaves eight matches at home. **To 4** fills the destination to four matches. **Fill** removes the target. Cycle through 0, 1, 4, 8, 16, 32 and 64. These rules govern this link only. Manual handling and hoppers stay available.
+5. Redstone at either clip holds delivery. Keep both lids clear and the owner online in the same dimension. Locked, unopened loot, trapped and third-party chests are unsupported. Clear space, restore access or repair a cut to resume. For a new sample, replacement chest or changed double chest, use **Unpair** and set up again. Clear each end separately if disconnected.
+
+| Exact filter and reserves | Stock without power |
+| --- | --- |
+| ![Copper Wire only, keep eight and fill to 32](images/utility/filter.png) | ![Read-only chest slots](images/utility/reader.png) |
+
+The clip stores at most one delivery's FE. A cut can leave that credit in the source, with no items in transit. A busy level serves up to 24 routes per tick in queue order. Full destinations, missing links and unavailable inventories leave items in the source. [Factory networks](FACTORY.md) own the later desk, shared stock and order planning. The first steel shop still accepts hand loading.
 
 ## Phase D steam drive and ore production
 
@@ -252,3 +290,15 @@ python -B art/electrical/encode.py --manufacturing
 ~~~
 
 The [MIT master](../art/manufacturing/generate.py) uses sixteenths with north front and Y up. The [encoder](../art/electrical/encode.py) combines 120 client frames at 20 fps with a timed mix of original mono cues. Stills land in `run/manufacturing/studies` and the clip in `build/manufacturing.mp4`.
+
+### Utility fixture
+
+Run the [isolated study](../src/gameTest/java/exora/client/UtilityStudy.java) in order. It uses the marked disposable world under `run/utility`, including the player's inventory. Keep personal saves elsewhere. The [MIT master](../art/utility/generate.py) reuses Workshop and Electrical finishes in sixteenths, north front and Y up. The copper blade rotates about (4, 8, 5.5) around Z. Five baked poses keep the end states visible without an animation library. The three mono cues are synthesized with the foundation strike generator.
+
+~~~sh
+python -B art/utility/generate.py --check
+./gradlew runClient -PutilityStudy=capture -PwithoutGeckoLib
+./gradlew runClient -PutilityStudy=restore -PwithJei -PwithPatchouli
+~~~
+
+The rig stages a 24,600 FE bank and 4,132 FE pack. A 16 FE/t fuse trips after 20 ticks with a 32 FE/t dock. It saves the latched trip, cut item line and balances under `run/utility/studies`. The next launch checks stationary and portable FE and both wire counts, restores the protected branch at 32 FE/t, reconnects the item line and opens the book. Check [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) for survival production, remote power, competing extraction and exact transfer costs. [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java) exercises callbacks during settlement.

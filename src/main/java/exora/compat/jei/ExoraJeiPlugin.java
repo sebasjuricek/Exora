@@ -144,6 +144,10 @@ public final class ExoraJeiPlugin implements IModPlugin {
         utilityInfo(registration, UtilityBlocks.DOCK.get(), "charging_dock");
         utilityInfo(registration, UtilityBlocks.SWITCH.get(), "disconnect_switch");
         utilityInfo(registration, UtilityBlocks.FUSE_BOX.get(), "fuse_box");
+        utilityInfo(registration, ElectricalMaterials.FUSE_CARTRIDGE.get(), "fuse_cartridge");
+        utilityInfo(registration, UtilityBlocks.READER.get(), "local_stock_reader");
+        utilityInfo(registration, UtilityBlocks.CLIP.get(), "filtered_transfer_clip");
+        utilityInfo(registration, UtilityBlocks.LINK.get(), "insulated_item_link");
         for (var piece : EngineerEquipment.PIECES) utilityInfo(registration, piece.get(), "engineer_equipment");
         utilityInfo(registration, ElectricalEquipment.BATTERY_CELL.get(), "battery_cell");
         utilityInfo(registration, ElectricalEquipment.PORTABLE_BATTERY.get(), "portable_battery");

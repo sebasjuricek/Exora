@@ -372,6 +372,177 @@ public final class LocalUtilityTest {
         }).thenSucceed();
     }
 
+    @GameTest(template = "empty")
+    public static void socketBudgetFollowsPackAndDetachedPortsStayDead(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var here = rig.center;
+        var next = here.east();
+        rig.place(here, UtilityBlocks.DOCK.get(), Direction.NORTH);
+        rig.place(next, UtilityBlocks.DOCK.get(), Direction.NORTH);
+        var feed = rig.items(here, Direction.UP);
+        var take = rig.items(here, Direction.DOWN);
+        var terminal = rig.power(here, Direction.SOUTH);
+        feed.insertItem(0, ElectricalEquipment.PORTABLE_BATTERY.toStack(), false);
+        var first = rig.dock(here);
+        first.control(1);
+        helper.assertTrue(terminal.receiveEnergy(19, false) == 19, "Short charge");
+        rig.items(next, Direction.UP).insertItem(0, take.extractItem(0, 1, false), false);
+        var second = rig.power(next, Direction.SOUTH);
+        helper.assertTrue(second.receiveEnergy(40, true) == 13 && second.receiveEnergy(40, false) == 13
+                && second.getEnergyStored() == 32, "Moving a pack reset the socket cap");
+        feed.insertItem(0, ElectricalEquipment.FIELD_METER.toStack(), false);
+        helper.assertTrue(terminal.receiveEnergy(32, false) == 13, "Changing stock reset the dock");
+        var a = first.createMenu(1, rig.player.getInventory(), rig.player);
+        var b = first.createMenu(2, rig.player.getInventory(), rig.player);
+        helper.assertTrue(a.clickMenuButton(rig.player, 0) && !b.clickMenuButton(rig.player, 0),
+                "Stale mode change toggled a peer's selection");
+        rig.reload(here);
+        helper.assertTrue(take.extractItem(0, 1, false).isEmpty() && feed.getStackInSlot(0).isEmpty()
+                && terminal.getEnergyStored() == 0 && !a.stillValid(rig.player), "Detached dock leaked inventory");
+        var tool = rig.items(here, Direction.DOWN).extractItem(0, 1, false);
+        helper.assertTrue(tool.is(ElectricalEquipment.FIELD_METER.get()) && energy(tool).getEnergyStored() == 13,
+                "Partial equipment service lost charge on reload");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 130)
+    public static void localClipsHoldNoCargoAcrossCutsAndContention(GameTestHelper helper) {
+        var r = new Rig(helper);
+        var level = r.level;
+        var owner = helper.makeMockServerPlayerInLevel();
+        owner.teleportTo(r.center.getX() + .5, r.center.getY(), r.center.getZ() + 1.5);
+        var left = r.center.west();
+        var right = r.center.east();
+        r.set(left.west(), Blocks.CHEST);
+        r.set(right.east(), Blocks.CHEST);
+        var source = (net.minecraft.world.Container) level.getBlockEntity(left.west());
+        var dest = (net.minecraft.world.Container) level.getBlockEntity(right.east());
+        var sample = new ItemStack(Items.PAPER, 10);
+        sample.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("A"));
+        source.setItem(0, new ItemStack(Items.PAPER, 40));
+        source.setItem(1, sample.copy());
+        for (int i = 0; i < 27; i++) dest.setItem(i, new ItemStack(Items.CLAY_BALL, 64));
+        r.place(left, UtilityBlocks.CLIP.get(), Direction.EAST);
+        r.place(right, UtilityBlocks.CLIP.get(), Direction.WEST);
+        r.set(r.center, UtilityBlocks.LINK.get());
+        var start = (LocalStockEntity) level.getBlockEntity(left);
+        var end = (LocalStockEntity) level.getBlockEntity(right);
+        helper.assertTrue(start.sample(owner, sample) == LocalStockEntity.State.PAIR
+                && end.sample(owner, new ItemStack(Items.PAPER)) == LocalStockEntity.State.DIFFERENT
+                && end.sample(owner, sample) == LocalStockEntity.State.RECEIVE && sample.getCount() == 10,
+                "Sample identity, pairing or sample consumption");
+        var menu = start.createMenu(1, owner.getInventory(), owner);
+        helper.assertTrue(!start.accessible(r.player) && !menu.clickMenuButton(r.player, 0), "Unauthorized setup");
+        for (int i = 0; i < 3; i++) helper.assertTrue(menu.clickMenuButton(owner, menu.action(0)), "Minimum");
+        helper.assertTrue(menu.setting(0) == 8 && !menu.clickMenuButton(owner, 0)
+                && menu.clickMenuButton(owner, 1), "Reserve or stale edit");
+        var feed = r.power(left, Direction.DOWN);
+        helper.startSequence().thenExecuteAfter(7, () -> {
+            helper.assertTrue(start.status() == LocalStockEntity.State.FULL && feed.receiveEnergy(10, false) == 0,
+                    "Full destination charged or moved");
+            dest.setItem(26, ItemStack.EMPTY);
+        }).thenExecuteAfter(6, () -> {
+            helper.assertTrue(start.status() == LocalStockEntity.State.POWER && feed.receiveEnergy(8, true) == 4
+                    && feed.receiveEnergy(8, false) == 4, "Expected one item of credit");
+            r.set(r.center, Blocks.AIR);
+            r.reload(left);
+        }).thenExecuteAfter(7, () -> {
+            var restored = (LocalStockEntity) level.getBlockEntity(left);
+            helper.assertTrue(restored.status() == LocalStockEntity.State.PATH && restored.energy() == 4
+                    && feed.receiveEnergy(1, false) == 0 && source.getItem(1).getCount() == 10, "Cut lost credit or stock");
+            r.set(r.center, UtilityBlocks.LINK.get());
+            r.set(r.center.above(), UtilityBlocks.LINK.get());
+        }).thenExecuteAfter(6, () -> {
+            helper.assertTrue(dest.getItem(26).isEmpty(), "Fork transferred");
+            r.set(r.center.above(), Blocks.AIR);
+            r.set(right.above(), Blocks.REDSTONE_BLOCK);
+        }).thenExecuteAfter(6, () -> {
+            helper.assertTrue(dest.getItem(26).isEmpty(), "Redstone hold transferred");
+            r.set(right.above(), Blocks.AIR);
+        }).thenExecuteAfter(11, () -> {
+            var restored = (LocalStockEntity) level.getBlockEntity(left);
+            helper.assertTrue(restored.status() == LocalStockEntity.State.TARGET && restored.energy() == 0
+                    && ItemStack.matches(dest.getItem(26), sample.copyWithCount(1))
+                    && source.getItem(1).getCount() == 9 && source.getItem(0).getCount() == 40,
+                    "Exact match or target failed");
+            dest.removeItem(26, 1);
+        }).thenExecuteAfter(6, () -> {
+            helper.assertTrue(r.power(left, Direction.UP).receiveEnergy(4, false) == 4, "No second credit");
+            source.removeItem(1, 1);
+        }).thenExecuteAfter(6, () -> {
+            var restored = (LocalStockEntity) level.getBlockEntity(left);
+            helper.assertTrue(restored.status() == LocalStockEntity.State.KEEP && restored.energy() == 4
+                    && source.getItem(1).getCount() == 8 && dest.getItem(26).isEmpty(), "Competing take bypassed reserve");
+            // Restore a continuous native supply after the contested take.
+            var settings = restored.createMenu(2, owner.getInventory(), owner);
+            settings.clickMenuButton(owner, settings.action(1)); // to four
+            source.setItem(1, sample.copyWithCount(14));
+            var supply = left.below();
+            r.place(supply.west(), UtilityBlocks.BANK.get(), Direction.SOUTH);
+            r.power(supply.west(), Direction.WEST).receiveEnergy(64, false);
+            r.set(supply, ElectricalBlocks.LOCAL_CABLE.get());
+        }).thenExecuteAfter(20, () -> {
+            var restored = (LocalStockEntity) level.getBlockEntity(left);
+            var battery = (BatteryBankEntity) level.getBlockEntity(left.below().west());
+            helper.assertTrue(source.getItem(1).getCount() == 10 && dest.getItem(26).getCount() == 4
+                    && battery.stored() + restored.energy() + 16 == 68,
+                    "One item per five ticks, four FE per item including prepaid credit");
+            r.set(right.east(), Blocks.AIR);
+            r.set(right.east(), Blocks.CHEST);
+            source.setItem(1, sample.copy());
+        }).thenExecuteAfter(6, () -> {
+            helper.assertTrue(((LocalStockEntity) level.getBlockEntity(left)).status() == LocalStockEntity.State.ACCESS
+                    && source.getItem(1).getCount() == 10, "Replaced chest inherited authority");
+            level.getServer().getPlayerList().remove(owner);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void readerOnlyMirrorsAvailableChest(GameTestHelper helper) {
+        var r = new Rig(helper);
+        r.set(r.center.north(), Blocks.CHEST);
+        r.place(r.center, UtilityBlocks.READER.get(), Direction.SOUTH);
+        var chest = (net.minecraft.world.Container) r.level.getBlockEntity(r.center.north());
+        chest.setItem(0, new ItemStack(Items.IRON_INGOT, 19));
+        var reader = (LocalStockEntity) r.level.getBlockEntity(r.center);
+        var view = reader.createMenu(1, r.player.getInventory(), r.player);
+        view.clicked(0, 0, ClickType.PICKUP, r.player);
+        helper.assertTrue(view.count() == 19 && view.size() == 27 && view.getCarried().isEmpty()
+                && view.quickMoveStack(r.player, 0).isEmpty() && view.getSlot(0).getItem() != chest.getItem(0),
+                "Reader exposed a live stack");
+        r.set(r.center.north().above(), Blocks.STONE);
+        helper.runAfterDelay(6, () -> {
+            view.broadcastChanges();
+            helper.assertTrue(view.size() == 0 && view.getSlot(0).getItem().isEmpty()
+                    && chest.getItem(0).getCount() == 19, "Blocked chest leaked stock");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void doubleChestIsOneOwnerAcrossBothFaces(GameTestHelper helper) {
+        var r = new Rig(helper);
+        var state = Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.TYPE,
+                net.minecraft.world.level.block.state.properties.ChestType.LEFT);
+        var side = net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state);
+        var other = r.center.relative(side);
+        r.level.setBlockAndUpdate(r.center, state);
+        r.level.setBlockAndUpdate(other, state.setValue(net.minecraft.world.level.block.ChestBlock.TYPE,
+                net.minecraft.world.level.block.state.properties.ChestType.RIGHT));
+        var a = ChestAccess.at(r.level, r.center, r.player);
+        var b = ChestAccess.at(r.level, other, r.player);
+        helper.assertTrue(a != null && b != null && a.stock().getContainerSize() == 54, "Broken double chest");
+        var filter = new ItemStack(Items.IRON_INGOT);
+        a.stock().setItem(1, filter.copyWithCount(3));
+        a.stock().setItem(45, filter.copyWithCount(6));
+        helper.assertTrue(b.scan(filter).count() == 9, "Count did not cover both halves exactly once");
+        r.place(r.center.south(), UtilityBlocks.CLIP.get(), Direction.SOUTH);
+        r.place(other.south(), UtilityBlocks.CLIP.get(), Direction.SOUTH);
+        helper.assertTrue(!a.exclusive(r.level, r.center.south()) && !b.exclusive(r.level, other.south()),
+                "Second clip on one inventory could build a return loop");
+        helper.succeed();
+    }
+
     private static List<ItemStack> packGrid(ItemStack first, ItemStack second) {
         return List.of(ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
                 first, ElectricalMaterials.FORMED_CASE.toStack(), second,

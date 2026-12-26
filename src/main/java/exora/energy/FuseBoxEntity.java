@@ -6,8 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -19,6 +17,7 @@ public final class FuseBoxEntity extends UtilityDevice {
     private int overload;
     private int requested;
     private boolean tripped;
+    private boolean powered;
     private long lastForwardTick = Long.MIN_VALUE;
 
 
@@ -26,6 +25,8 @@ public final class FuseBoxEntity extends UtilityDevice {
 
     @Override boolean accepts(ItemStack stack) { return stack.is(ElectricalMaterials.FUSE_CARTRIDGE.get()); }
     private boolean hasFuse() { return accepts(slots.getStackInSlot(0)); }
+    public static int limitSetting(int value) { return java.util.Arrays.binarySearch(LIMITS, value); }
+    public static int delaySetting(int value) { return java.util.Arrays.binarySearch(DELAYS, value); }
     public int limit() { return LIMITS[selectedLimit]; }
     public int delay() { return DELAYS[selectedDelay]; }
     public boolean tripped() { return tripped; }
@@ -51,7 +52,10 @@ public final class FuseBoxEntity extends UtilityDevice {
         Direction supply = lineIn();
         requested = LocalPowerGrid.branchDemand(server, worldPosition, supply.getOpposite(), limit() + 1);
         boolean recentlyPowered = lastForwardTick >= server.getGameTime() - 1;
-        if (requested <= limit() || (!recentlyPowered && !LocalPowerGrid.hasSupply(server, worldPosition, supply))) {
+        // Preserve the per-tick overload check. Sample idle upstream wiring at 4 Hz.
+        if (recentlyPowered || requested > limit() || Math.floorMod(server.getGameTime() + worldPosition.asLong(), 5) == 0)
+            powered = recentlyPowered || LocalPowerGrid.hasSupply(server, worldPosition, supply);
+        if (requested <= limit() || !powered) {
             if (overload > 0) {
                 overload = 0;
                 setChanged();
@@ -62,7 +66,7 @@ public final class FuseBoxEntity extends UtilityDevice {
             tripped = true;
             slots.extractItem(0, 1, false);
             updateOpen();
-            server.playSound(null, worldPosition, SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS, 0.65F, 0.65F);
+            ElectricalSound.play(server, worldPosition, ElectricalSound.TRIP, .65f);
         }
         setChanged();
     }
@@ -70,13 +74,19 @@ public final class FuseBoxEntity extends UtilityDevice {
     private void updateOpen() {
         BlockState state = getBlockState();
         var next = state.setValue(UtilityBlock.OPEN, open()).setValue(UtilityBlock.LIT, tripped);
-        if (state != next) UtilityBlock.updateConnection(level, worldPosition, next);
+        next = next.setValue(UtilityBlock.CHARGE_LEVEL, !hasFuse() ? 0 : tripped ? 4 : overload > 0 ? 3 : powered ? 2 : 1);
+        if (state.getValue(UtilityBlock.OPEN) != open()) UtilityBlock.updateConnection(level, worldPosition, next);
+        else if (state != next) level.setBlock(worldPosition, next, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         updateSignal();
     }
 
     @Override void inventoryChanged() {
         super.inventoryChanged();
         if (level instanceof ServerLevel) {
+            if (!hasFuse()) {
+                powered = false;
+                lastForwardTick = Long.MIN_VALUE;
+            }
             if (!hasFuse() && !tripped) {
                 overload = 0;
                 requested = 0;
@@ -87,6 +97,16 @@ public final class FuseBoxEntity extends UtilityDevice {
 
     @Override int signal() { return tripped ? 15 : 0; }
 
+    @Override int setting(int id) {
+        return switch (id) {
+            case 0 -> selectedLimit;
+            case 1 -> selectedDelay;
+            case 2 -> tripped && hasFuse() ? 1 : -1;
+            case 3 -> read(5);
+            default -> -1;
+        };
+    }
+
     @Override public boolean control(int id) {
         switch (id) {
             case 0 -> selectedLimit = (selectedLimit + 1) % LIMITS.length;
@@ -94,6 +114,7 @@ public final class FuseBoxEntity extends UtilityDevice {
             case 2 -> {
                 if (!tripped || !hasFuse()) return false;
                 tripped = false;
+                ElectricalSound.play(level, worldPosition, ElectricalSound.KNIFE, .32f);
                 updateOpen();
             }
             case 3 -> UtilityBlock.updateConnection(level, worldPosition, getBlockState().cycle(UtilityBlock.REVERSED));
@@ -101,6 +122,7 @@ public final class FuseBoxEntity extends UtilityDevice {
         }
         requested = 0;
         overload = 0;
+        powered = false;
         lastForwardTick = Long.MIN_VALUE;
         setChanged();
         return true;
@@ -113,6 +135,7 @@ public final class FuseBoxEntity extends UtilityDevice {
             case 2 -> requested;
             case 3 -> overload;
             case 4 -> tripped ? 2 : hasFuse() ? 1 : 0;
+            case 6 -> !open() && powered ? 1 : 0;
             case 5 -> getBlockState().getValue(UtilityBlock.REVERSED) ? 1 : 0;
             default -> 0;
         };

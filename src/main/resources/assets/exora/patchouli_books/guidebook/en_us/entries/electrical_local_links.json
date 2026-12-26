@@ -1,0 +1,52 @@
+{
+  "category": "exora:electrical",
+  "name": "Local stock links",
+  "icon": "exora:filtered_transfer_clip",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "exora:local_stock_reader",
+      "text": "Sneak-place a reader against the side of an ordinary chest. Open the reader to inspect up to 54 slots without power. Open the chest itself to take stock. Keep the lid clear."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:local_stock_reader",
+      "recipe2": "exora:filtered_transfer_clip"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:insulated_item_link",
+      "text": "Fit one clip to each chest. Join them with 1 to 8 insulated item links. Bends work. Avoid branches and loops."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Two chest run",
+      "enable_visualize": false,
+      "text": "Sample the source then the receiver. Feed FE above or below the source.",
+      "multiblock": {
+        "pattern": [
+          [
+            "CS0DC"
+          ]
+        ],
+        "mapping": {
+          "C": "minecraft:chest[facing=south]",
+          "S": "exora:filtered_transfer_clip[facing=east,role=1]",
+          "0": "exora:insulated_item_link[west=true,east=true]",
+          "D": "exora:filtered_transfer_clip[facing=west,role=2]"
+        }
+      }
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Keep a reserve",
+      "text": "Open the source empty-handed. Set Keep 8 and To 4 to leave eight matching items at home and top up the other chest to four. Fill removes the target. Exact components matter. Each delivery costs 4 FE. A short line moves up to four items per second."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Restore service",
+      "text": "Redstone holds either end. A full chest, blocked lid, cut link or unloaded section stops delivery. The owner must be online in this dimension. Clear the fault to resume. For a new chest or sample use Unpair, then sample both clips again. If disconnected, clear each end."
+    }
+  ]
+}

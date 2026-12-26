@@ -25,6 +25,10 @@
     {
       "type": "patchouli:text",
       "text": "Correct the branch by reducing demand or selecting a suitable limit. Fit a fresh cartridge and use Reset. An ordinary cable bottleneck still limits transfer. A comparator reads 15 while the fuse box is tripped."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Check the supply side if the cartridge is in place but the lamp is dark. Above the limit the timer advances only with supply. Remove the overload and the timer clears. An open switch cuts the circuit immediately. Keep other cables from bridging the cut."
     }
   ]
 }

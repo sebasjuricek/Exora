@@ -57,6 +57,79 @@ public final class ExternalPowerTest {
     }
 
     @GameTest(template = "empty")
+    public static void bankAndDockSettleEvenIfReceiverLocksThem(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var bankPos = helper.absolutePos(new BlockPos(1, 2, 2));
+        var dockPos = bankPos.east(2);
+        level.setBlockAndUpdate(bankPos, UtilityBlocks.BANK.get().defaultBlockState()
+                .setValue(UtilityBlock.FACING, Direction.EAST));
+        level.setBlockAndUpdate(dockPos, UtilityBlocks.DOCK.get().defaultBlockState()
+                .setValue(UtilityBlock.FACING, Direction.SOUTH));
+        var bank = (BatteryBankEntity) level.getBlockEntity(bankPos);
+        var dock = (ChargingDockEntity) level.getBlockEntity(dockPos);
+        bank.port(Direction.SOUTH).receiveEnergy(64, false);
+        dock.slots.setStackInSlot(0, exora.equipment.ElectricalEquipment.PORTABLE_BATTERY.toStack());
+        dock.port(Direction.NORTH).receiveEnergy(32, false);
+        dock.control(0);
+        dock.control(1);
+        helper.runAfterDelay(2, () -> {
+            for (var pos : java.util.List.of(bankPos, dockPos)) {
+                var terminal = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.NORTH);
+                int before = terminal.getEnergyStored();
+                var sink = new EnergyStorage(9) {
+                    @Override public int receiveEnergy(int amount, boolean simulate) {
+                        if (!simulate) {
+                            helper.assertTrue(terminal.extractEnergy(1, false) == 0, "Reentrant draw");
+                            if (pos.equals(dockPos)) helper.assertTrue(dock.itemPort(Direction.DOWN)
+                                    .extractItem(0, 1, false).isEmpty(), "Hopper took pack during debit");
+                            level.setBlockAndUpdate(pos.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                        }
+                        return super.receiveEnergy(amount, simulate);
+                    }
+                };
+                SUPPLIES.put(pos.north(), sink);
+                try {
+                    level.setBlockAndUpdate(pos.north(), Blocks.IRON_BLOCK.defaultBlockState());
+                    ((LocalPowerGrid.Source) level.getBlockEntity(pos)).distribute(level);
+                    helper.assertTrue(sink.getEnergyStored() == 9 && terminal.getEnergyStored() + 9 == before,
+                            "Accepted FE was not debited exactly once");
+                } finally { SUPPLIES.remove(pos.north()); }
+            }
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void removingDockDuringReceiptDropsTheSettledPack(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(pos, UtilityBlocks.DOCK.get().defaultBlockState()
+                .setValue(UtilityBlock.FACING, Direction.SOUTH));
+        var dock = (ChargingDockEntity) level.getBlockEntity(pos);
+        var pack = exora.equipment.ElectricalEquipment.PORTABLE_BATTERY.toStack();
+        pack.set(exora.equipment.ElectricalEquipment.CHARGE.get(), 40);
+        dock.slots.setStackInSlot(0, pack);
+        dock.control(0);
+        var receiver = new EnergyStorage(16) {
+            @Override public int receiveEnergy(int amount, boolean simulate) {
+                if (!simulate) level.destroyBlock(pos, false);
+                return super.receiveEnergy(amount, simulate);
+            }
+        };
+        SUPPLIES.put(pos.north(), receiver);
+        try {
+            level.setBlockAndUpdate(pos.north(), Blocks.IRON_BLOCK.defaultBlockState());
+            dock.distribute(level);
+            var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(pos).inflate(1));
+            helper.assertTrue(receiver.getEnergyStored() == 16 && drops.size() == 1
+                    && drops.getFirst().getItem().getCapability(Capabilities.EnergyStorage.ITEM).getEnergyStored() == 24,
+                    "Dropped stock duplicated the received FE");
+        } finally { SUPPLIES.remove(pos.north()); }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void externalPullCombinesSourcesWithinCableLimit(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos root = helper.absolutePos(new BlockPos(1, 2, 1));

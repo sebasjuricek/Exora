@@ -57,7 +57,7 @@
     {
       "type": "patchouli:text",
       "title": "Electrical shop",
-      "text": "$(l:electrical_overview)A · First circuit$()$(br)Wire a Dynamo to the press.$(br2)$(l:electrical_repeat_power)B · Coal and meters$()$(br)Set up $(l:electrical_repeat_stock)repeat batches$() and $(l:electrical_components)electronics$().$(br2)$(l:electrical_local_storage)C · Storage$()$(br)Charge a pack and $(l:electrical_branch_service)protect a branch$()."
+      "text": "$(l:electrical_overview)A · First circuit$()$(br)Wire a Dynamo to the press.$(br2)$(l:electrical_repeat_power)B · Coal and meters$()$(br)Set up $(l:electrical_repeat_stock)repeat batches$() and $(l:electrical_components)electronics$().$(br2)$(l:electrical_local_storage)C · Storage$()$(br)Charge a pack and $(l:electrical_branch_service)protect a branch$(). Add $(l:electrical_local_links)local links$()."
     },
     {
       "type": "patchouli:text",

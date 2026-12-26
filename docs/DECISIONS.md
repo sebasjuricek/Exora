@@ -18,6 +18,7 @@ Keep the applicable choice and its reason here. Update a changed decision in pla
 | 2.0-11 | Scope work to an age, phase, stage or individual technology so a focused change can be reviewed on its own. Technical dependencies determine what else needs attention. | All 27 named Electrical stages are retained. Stage references are editorial, with no change to player access, registry or save IDs. |
 | 2.0-12 | Preserve a hand-supplied first oil route alongside the planned factory. Requiring factory parts would create a dependency on automation. | Keep the existing Pumpjack recipe and early power route. An optional monitor reads a published status face. The desk and robots need no petroleum, and oil needs neither. |
 | 2.0-13 | Let the [Electric Press](ELECTRICAL.md) form ingots directly to save repeated blank preparation. | Keep the Workshop startup bill, blank recipes, metal yield and power rates. The original press remains the unpowered route. |
+| 2.0-14 | Keep [local links](ELECTRICAL.md#c4--local-logistics) optional before steel. One clip per ordinary chest prevents return loops and makes the source reserve enforceable without a network controller. | The reader is passive. A paired line pays per delivery and checks the configuring player's access in the same dimension. The grid recipes use Electrical stock. No shared inventory, job queue or factory prerequisite. |
 
 ## Materials, energy and exploration
 

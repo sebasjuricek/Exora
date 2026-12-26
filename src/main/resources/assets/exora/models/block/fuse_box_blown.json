@@ -1,10 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "exora:block/electrical_iron",
-    "tripped": "exora:block/utility_tripped"
-  },
-  "elements": [
-    {"from": [6.8, 10.65, 3.15], "to": [9.2, 11.87, 3.15], "faces": {"north": {"texture": "#tripped", "uv": [0, 0, 16, 16]}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","red":"exora:block/workshop/red","chevron":"exora:block/workshop/chevron"},"elements":[{"from":[6,9.3,2.1],"to":[10,11.4,3.1],"faces":{"up":{"texture":"#red","uv":[0,0,16,16]},"down":{"texture":"#red","uv":[0,0,16,16]},"west":{"texture":"#red","uv":[0,0,16,16]},"east":{"texture":"#red","uv":[0,0,16,16]},"north":{"texture":"#chevron","uv":[0,0,16,16]},"south":{"texture":"#red","uv":[0,0,16,16]}}}]}

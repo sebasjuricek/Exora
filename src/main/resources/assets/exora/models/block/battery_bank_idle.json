@@ -1,10 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "exora:block/electrical_iron",
-    "off": "exora:block/utility_standby"
-  },
-  "elements": [
-    {"from": [7.14, 7.5, 0.83], "to": [8.86, 8.24, 0.83], "faces": {"north": {"texture": "#off", "uv": [0, 0, 16, 16]}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","park":"exora:block/electrical/park"},"elements":[{"from":[2.2,8.9,0.81],"to":[3.8000000000000003,10.5,1.11],"faces":{"up":{"texture":"#park","uv":[0,0,16,16]},"down":{"texture":"#park","uv":[0,0,16,16]},"west":{"texture":"#park","uv":[0,0,16,16]},"east":{"texture":"#park","uv":[0,0,16,16]},"north":{"texture":"#park","uv":[0,0,16,16]},"south":{"texture":"#park","uv":[0,0,16,16]}}}]}

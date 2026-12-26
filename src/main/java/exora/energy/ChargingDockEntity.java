@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public final class ChargingDockEntity extends UtilityDevice implements LocalPowerGrid.Source {
     public static final int RATE = 32;
@@ -27,18 +26,28 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     private int transferred;
     private ItemStack displayed = ItemStack.EMPTY;
 
-    private final IItemHandler feed = new RangedWrapper(slots, 0, 1) {
-        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
-    };
-    private final IItemHandler retrieval = new RangedWrapper(slots, 0, 1) {
-        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
+    private final IItemHandler feed = new Tray(true);
+    private final IItemHandler retrieval = new Tray(false);
+
+    private final class Tray implements IItemHandler {
+        private final IItemHandler port;
+        Tray(boolean input) { port = slots.port(ChargingDockEntity.this, 0, 1, input); }
+        @Override public int getSlots() { return 1; }
+        @Override public int getSlotLimit(int slot) { return port.getSlotLimit(slot); }
+        @Override public ItemStack getStackInSlot(int slot) { return port.getStackInSlot(slot); }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return port.isItemValid(slot, stack); }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return slotUnlocked(slot) && live() ? port.insertItem(slot, stack, simulate) : stack;
+        }
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (slot != 0 || !slotUnlocked(slot) || !live()) return ItemStack.EMPTY;
             var storage = item();
             return partialExport || (storage != null && storage.getMaxEnergyStored() > 0
                     && storage.getEnergyStored() >= storage.getMaxEnergyStored())
-                    ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+                    ? port.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
         }
-    };
+    }
+
     private final IEnergyStorage terminal = new IEnergyStorage() {
         @Override public int receiveEnergy(int amount, boolean simulate) {
             return canReceive() ? transact(amount, simulate, true) : 0;
@@ -67,6 +76,7 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     }
     private IEnergyStorage item() { return slots.getStackInSlot(0).getCapability(Capabilities.EnergyStorage.ITEM); }
     private Direction rear() { return getBlockState().getValue(UtilityBlock.FACING).getOpposite(); }
+    IEnergyStorage external(Direction side) { return guarded(port(side), () -> side == rear()); }
     IEnergyStorage port(Direction side) { return side == rear() ? terminal : null; }
     IItemHandler itemPort(Direction side) { return side == Direction.UP ? feed : side == Direction.DOWN ? retrieval : null; }
 
@@ -81,47 +91,53 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     }
 
     private int transact(int amount, boolean simulate, boolean charging) {
-        if (isRemoved() || paused() || level == null) return 0;
+        if (level == null || amount <= 0 || isRemoved() && (!settling() || simulate)) return 0;
         var storage = item();
         if (storage == null || !(charging ? storage.canReceive() : storage.canExtract())) return 0;
         long tick = level.getGameTime();
         int spent = tick == transferTick ? transferred : 0;
         int limit = socketLimit(slots.getStackInSlot(0), charging, charging ? chargeRate : supplyRate);
         int request = Math.clamp(amount, 0, Math.max(0, limit - spent));
-        int moved = charging ? storage.receiveEnergy(request, simulate) : storage.extractEnergy(request, simulate);
+        int moved = ElectricalEquipment.socketTransfer(slots.getStackInSlot(0), storage, request, simulate, charging);
         if (!simulate && moved > 0) {
             transferred = spent + moved;
             transferTick = tick;
             inventoryChanged();
+            if (charging && storage.getEnergyStored() == storage.getMaxEnergyStored())
+                ElectricalSound.play(level, worldPosition, ElectricalSound.READY, .35f);
         }
         return moved;
     }
 
     @Override void run(ServerLevel server) {
-        if (supply) {
-            if (terminal.extractEnergy(1, true) > 0) LocalPowerGrid.scheduleSource(server, worldPosition);
-        } else {
-            int room = terminal.receiveEnergy(chargeRate, true);
-            if (room > 0) terminal.receiveEnergy(LocalPowerGrid.pullExternal(server, worldPosition, rear(), room), false);
-        }
+        if (!paused()) exchange(() -> {
+            if (supply) {
+                if (terminal.extractEnergy(1, true) > 0) LocalPowerGrid.scheduleSource(server, worldPosition);
+            } else {
+                int room = terminal.receiveEnergy(chargeRate, true);
+                if (room > 0) terminal.receiveEnergy(LocalPowerGrid.pullExternal(server, worldPosition, rear(), room), false);
+            }
+        });
         BlockState state = getBlockState();
-        boolean lit = recentTransfer() > 0;
-        if (state.getValue(UtilityBlock.LIT) != lit)
-            server.setBlock(worldPosition, state.setValue(UtilityBlock.LIT, lit), Block.UPDATE_CLIENTS);
+        var next = state.setValue(UtilityBlock.LIT, recentTransfer() > 0);
+        if (state.is(UtilityBlocks.DOCK.get())) next = next.setValue(UtilityBlock.REVERSED, supply)
+                .setValue(UtilityBlock.CHARGE_LEVEL, UtilityBlock.gauge(terminal.getEnergyStored(), terminal.getMaxEnergyStored()));
+        if (next != state && live()) server.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
     }
 
     @Override public boolean backup() { return true; }
 
     @Override public void distribute(ServerLevel server) {
-        Direction side = rear();
-        LocalPowerGrid.deliver(terminal, LocalPowerGrid.endpoint(server, worldPosition.relative(side), side.getOpposite()), supplyRate);
+        if (!supply || paused()) return;
+        exchange(() -> LocalPowerGrid.deliver(terminal,
+                LocalPowerGrid.endpoint(server, worldPosition.relative(rear()), rear().getOpposite()), supplyRate));
     }
 
     public ItemStack displayedItem() { return displayed; }
 
     @Override void inventoryChanged() {
         super.inventoryChanged();
-        if (!(level instanceof ServerLevel server)) return;
+        if (isRemoved() || !(level instanceof ServerLevel server)) return;
         ItemStack current = slots.getStackInSlot(0);
         // The block renderer only needs appearance. Update at four charge steps rather than every FE transfer.
         boolean changedType = !ItemStack.isSameItem(current, displayed);
@@ -132,10 +148,14 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
     }
 
     private static int modelStep(ItemStack stack) {
+        if (stack.is(ElectricalEquipment.BATTERY_CELL.get()) || stack.is(ElectricalEquipment.PORTABLE_BATTERY.get())) {
+            var cell = (exora.equipment.RechargeableItem) stack.getItem();
+            int charge = cell.charge(stack);
+            return charge == 0 ? 0 : charge == cell.capacity() ? 3 : charge >= cell.capacity() / 2 ? 2 : 1;
+        }
         if (EngineerEquipment.isPiece(stack)) return EngineerEquipment.gaugeStep(stack);
         var energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
-        return energy == null || energy.getMaxEnergyStored() <= 0 ? 0
-                : (int) (4L * energy.getEnergyStored() / energy.getMaxEnergyStored());
+        return energy == null ? 0 : UtilityBlock.gauge(energy.getEnergyStored(), energy.getMaxEnergyStored());
     }
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
@@ -158,6 +178,8 @@ public final class ChargingDockEntity extends UtilityDevice implements LocalPowe
         int max = terminal.getMaxEnergyStored();
         return max <= 0 ? 0 : (int) ((long) terminal.getEnergyStored() * 15 / max);
     }
+
+    @Override int setting(int id) { return read(id); }
 
     @Override public boolean control(int id) {
         switch (id) {

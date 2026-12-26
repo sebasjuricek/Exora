@@ -100,5 +100,23 @@
     "sounds": [
       "exora:manufacturing/seat"
     ]
+  },
+  "electrical_knife": {
+    "subtitle": "subtitles.exora.electrical_knife",
+    "sounds": [
+      "exora:utility/knife"
+    ]
+  },
+  "electrical_trip": {
+    "subtitle": "subtitles.exora.electrical_trip",
+    "sounds": [
+      "exora:utility/trip"
+    ]
+  },
+  "electrical_ready": {
+    "subtitle": "subtitles.exora.electrical_ready",
+    "sounds": [
+      "exora:utility/ready"
+    ]
   }
 }

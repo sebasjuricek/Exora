@@ -1,16 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "exora:block/electrical_iron",
-    "armed": "exora:block/utility_armed",
-    "beam": "exora:block/press_iron",
-    "copper": "exora:block/crank_copper",
-    "wood": "exora:block/press_timber"
-  },
-  "elements": [
-    {"from": [4.3, 8.55, 7.42], "to": [12.0, 9.1, 8.58], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
-    {"from": [7.8, 8.85, 7.08], "to": [10.6, 10.03, 8.92], "faces": {"north": {"texture": "#wood"}, "east": {"texture": "#wood"}, "south": {"texture": "#wood"}, "west": {"texture": "#wood"}, "up": {"texture": "#wood"}, "down": {"texture": "#wood"}}},
-    {"from": [8.1, 10.03, 7.16], "to": [10.3, 10.38, 8.81], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}},
-    {"from": [7.15, 4.39, 3.9], "to": [8.85, 5.71, 3.9], "faces": {"north": {"texture": "#armed", "uv": [0, 0, 16, 16]}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","copper":"exora:block/workshop/copper","red":"exora:block/workshop/red","bright":"exora:block/workshop/bright"},"elements":[{"from":[3.65,7.5,5],"to":[12.55,8.55,6],"faces":{"up":{"texture":"#copper","uv":[0,0,16,16]},"down":{"texture":"#copper","uv":[0,0,16,16]},"west":{"texture":"#copper","uv":[0,0,16,16]},"east":{"texture":"#copper","uv":[0,0,16,16]},"north":{"texture":"#copper","uv":[0,0,16,16]},"south":{"texture":"#copper","uv":[0,0,16,16]}}},{"from":[9,7.07,4.4],"to":[11.65,8.97,6.4],"faces":{"up":{"texture":"#red","uv":[0,0,16,16]},"down":{"texture":"#red","uv":[0,0,16,16]},"west":{"texture":"#red","uv":[0,0,16,16]},"east":{"texture":"#red","uv":[0,0,16,16]},"north":{"texture":"#red","uv":[0,0,16,16]},"south":{"texture":"#red","uv":[0,0,16,16]}}},{"from":[3.49,7.49,4.7],"to":[4.51,8.51,5.05],"faces":{"up":{"texture":"#bright","uv":[0,0,16,16]},"down":{"texture":"#bright","uv":[0,0,16,16]},"west":{"texture":"#bright","uv":[0,0,16,16]},"east":{"texture":"#bright","uv":[0,0,16,16]},"north":{"texture":"#bright","uv":[0,0,16,16]},"south":{"texture":"#bright","uv":[0,0,16,16]}}}]}

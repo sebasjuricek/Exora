@@ -1,6 +1,6 @@
 # Factory networks, storage and computing
 
-[II-C4 local links](PROGRESSION.md#ii-c4--local-logistics) and [III-B networks](PROGRESSION.md#iii-b--factory-networks) are planned. Start with one powered desk and an ordinary chest. See [first-build constraints](MECHANIZED.md#first-builds). The desk, racks and terminals present one view of separately owned inventories.
+[II-C4 local links](ELECTRICAL.md#c4--local-logistics) work independently. [III-B networks](PROGRESSION.md#iii-b--factory-networks) are planned. Start with one powered desk and an ordinary chest. See [first-build constraints](MECHANIZED.md#first-builds). The desk, racks and terminals present one view of separately owned inventories.
 
 **Design target.** Walk up to a powered dispatch desk, type “iron”, take a stack and craft a shaft. Put the leftovers back with shift-click. Later, ask the same desk to make two actuators and send a kit to a loading bay. The first interaction should feel as familiar as opening a chest. The second gives the factory a job.
 
@@ -8,7 +8,7 @@
 
 | Build | First useful action | What can wait |
 | --- | --- | --- |
-| II · Local stock | Put a reader on a chest to see its contents. Connect two clips with an insulated item line. Touch the source with a sample, then the destination. It supplies matching items while there is room and FE. | Optional “keep 8 here, leave 4 there”, redstone hold and last transfer. Trial four items per second over a short run, powered from the source clip. The chest still works with power off. |
+| II · Local stock | Put a reader on a chest to see its contents. Connect two clips with an insulated item line. Touch the source with a sample, then the destination. It supplies matching items while there is room and FE. | Set a [reserve and refill target](ELECTRICAL.md#c4--local-logistics) or hold either end with redstone. The chest still works with power off. |
 | III-A · Moving parts | Feed a line with belts, a filter gate and a reserve crate. Inspect a jam or pause it at the local Industrial Controller. | No desk upkeep. A visible belt or dedicated clip can keep working independently of a later network. |
 | III-B · First desk | Place the desk against a shelf coupler on an existing chest and supply FE. The desk includes a site controller, storage terminal and crafting grid. Attaching the coupler enrolls that allowed face. The desk opens to **Stock**. | Add more stores or access terminals anywhere on the same powered item bus. Add a rack for digital capacity. No tray, rule, ticket, channel arithmetic, rack or second cable is needed to use the chest from the desk. |
 

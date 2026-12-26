@@ -76,6 +76,9 @@ public final class ExoraCreativeTab {
                         output.accept(UtilityBlocks.DOCK.get());
                         output.accept(UtilityBlocks.SWITCH.get());
                         output.accept(UtilityBlocks.FUSE_BOX.get());
+                        output.accept(UtilityBlocks.READER.get());
+                        output.accept(UtilityBlocks.CLIP.get());
+                        output.accept(UtilityBlocks.LINK.get());
                         output.accept(ElectricalBlocks.STATUS_INDICATOR.get());
                         output.accept(ElectricalEquipment.WORK_LIGHT.get());
                         output.accept(ElectricalEquipment.FIELD_METER.get());

@@ -25,6 +25,23 @@ public final class UtilityBlocks {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Exora.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Exora.MOD_ID);
 
+    public static final DeferredBlock<LocalStockBlock> READER = BLOCKS.register("local_stock_reader",
+            () -> new LocalStockBlock(fitting()));
+    public static final DeferredBlock<LocalStockBlock> CLIP = BLOCKS.register("filtered_transfer_clip",
+            () -> new LocalStockBlock(fitting()));
+    public static final DeferredBlock<ItemLinkBlock> LINK = BLOCKS.register("insulated_item_link",
+            () -> new ItemLinkBlock(fitting()));
+
+    private static BlockBehaviour.Properties fitting() {
+        return BlockBehaviour.Properties.of().strength(1.5f).noOcclusion().sound(SoundType.COPPER)
+                .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK);
+    }
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LocalStockEntity>> STOCK_ENTITY =
+            ENTITIES.register("local_stock", () -> BlockEntityType.Builder.of(LocalStockEntity::new, READER.get(), CLIP.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<StockMenu>> STOCK_MENU = MENUS.register("local_stock",
+            () -> new MenuType<>(StockMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     public static final DeferredBlock<UtilityBlock> BANK_II = block("level_ii_battery_bank", UtilityBlock.Kind.BANK);
     public static final DeferredBlock<UtilityBlock> DOCK_II = block("level_ii_charging_dock", UtilityBlock.Kind.DOCK);
     public static final DeferredBlock<UtilityBlock> BREAKER = block("feeder_breaker", UtilityBlock.Kind.SWITCH);
@@ -77,6 +94,9 @@ public final class UtilityBlocks {
     }
 
     public static void register(IEventBus bus) {
+        ITEMS.registerSimpleBlockItem(READER);
+        ITEMS.registerSimpleBlockItem(CLIP);
+        ITEMS.registerSimpleBlockItem(LINK);
         ITEMS.registerSimpleBlockItem(BANK);
         ITEMS.registerSimpleBlockItem(BANK_II);
         ITEMS.registerSimpleBlockItem(DOCK_II);
@@ -89,8 +109,9 @@ public final class UtilityBlocks {
         ENTITIES.register(bus);
         MENUS.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
-            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BANK_ENTITY.get(), BatteryBankEntity::port);
-            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, DOCK_ENTITY.get(), ChargingDockEntity::port);
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, STOCK_ENTITY.get(), LocalStockEntity::port);
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BANK_ENTITY.get(), BatteryBankEntity::external);
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, DOCK_ENTITY.get(), ChargingDockEntity::external);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DOCK_ENTITY.get(), ChargingDockEntity::itemPort);
             event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, entity, side) ->
                     level instanceof ServerLevel server && UtilityBlock.onAxis(state, side)
