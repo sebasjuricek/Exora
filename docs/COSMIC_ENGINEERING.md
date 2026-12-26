@@ -222,3 +222,9 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Prism-Lattice | Show permitted phase markers | Field fixture and reserve warning | Stabilize short movements near surveyed sites | Spend charge to steady a low-gravity landing |
+
+## Optional cosmic defense and megastructures
+
+**Planned** · Use exotic laminates and stellar power to build a shield segment and a local control station. Route reserve capacity to a vulnerable site or to a strategic shipyard servicing advanced capital ships. A planetary shield needs overlapping powered segments. A defensive ring can keep a corridor open while another segment is isolated for maintenance. A dark segment reports loss of coverage and leaves civilian traffic usable.
+
+**Proposed** · Link cosmic stations through a bounded interplanetary warning network. A phase freight endpoint accepts paid spare parts and returns an exact delivery receipt. A Nexus observer can publish permitted status to the ring. It cannot arm a device, divert the finale reserve or veto civilian completion. Test a broken endpoint, failed stellar feed and revoked operator during transfer. The two-site Exora Nexus must complete with the entire extension disabled.

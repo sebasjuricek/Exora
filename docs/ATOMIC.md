@@ -192,3 +192,9 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Field Ceramic | Replaceable dust and residue filter | Thermal lining | Insulated kneeling and handling panels | Heat-resistant soles |
+
+## Optional atomic strategic systems
+
+**Planned** · Use Field Ceramic, graded shielding, protected power and the laboratory's monitoring tools to harden a warning station. Let an operator compare an alert with local radiation readings, close a shelter and stage protective supplies. Funding long-range detection and interception competes with laboratory availability. Preserve the independent shield suit, laboratory and Cinder expedition.
+
+**Proposed** · A sealed fictional Echo Token authorizes one temporary marked-zone event at an approved strategic missile range. A command console pairs an opt-in site with an inert test marker. Offer warning, interception and an environmental response drill to remove the marker. Servers independently control availability, target eligibility and terrain effects, all disabled initially. Deny an expired or interrupted order without replay. Never infer field authority from access to a reactor or factory.

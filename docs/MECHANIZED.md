@@ -6,11 +6,17 @@ Steel changes the scale of work. Make precision parts in a hand-fed shop. Use be
 
 ## Phase boundaries
 
-The current progression and [in-game guide](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/mechanized_overview.json) group Factory Networks and Robotics in B. These are design targets. The foundry and local handling in A and the six petroleum projects in C are playable. Road vehicles and field scenarios are design work.
+[Progression](PROGRESSION.md#age-iii--mechanized) gives the order of capabilities. The shop can split immediately into stationary manufacturing and a hand-served oil field. On a peaceful server, export the [flight manifest](PETROLEUM.md#independent-age-iv-manifest) from the tower yard. Neither driving nor combat gates flight.
 
-Older release discussions called today's oil projects B1–B6, roads C and the connected factory D. Those references correspond to III-C1–C6, III-D and III-B respectively. Phase letters are editorial. Keep registry names, recipes, test identities and save records independent of them.
+| Phase | First installation and input | Repeat and expand | Failure, fallback and acceptance |
+| --- | --- | --- | --- |
+| III-A — Materials and Foundry | Earlier plate, refractory and circuit stock build a furnace. Iron, carbon, heat and Level I FE make steel. | Turn rods and axles. Assemble frames, drives, actuators and controls for all later phases. Add slag capture and local handling. | Restore missing cells and power, clear trays and resume paid work. Hand-feed two heats and build both a desk and a Pumpjack without either installation. |
+| III-B — [Factory Networks](FACTORY.md) | Steel frame, controls, circuits and wire at the bench. Power a desk touching one chest. | Search, craft and stage orders. Add cables, folios and minimum stock to supply other shops. | Lose a cable or FE, then reopen or use the chest directly. Verify exact returns and real paid output. |
+| III-C — [Petroleum and Industrial Power](PETROLEUM.md) | Survey a well, build the pump and still, and carry crude with earlier FE and charcoal. | Separate gas, mold stock and blend motor fuel. Route co-products to storage, conversion and district generation. Export rubber, polymer, fuel and feedstock. | Clear typed outlets, restore heat and restart on earlier power. Prove the manual flight supply trial. |
+| III-D — [Road Mobility](VEHICLES.md) | Fabricate running gear and chassis from A and C. Supply Vehicle Works, fitting and FE. | Build and service a freight or passenger vehicle. Deliver parts and reuse the chassis in E. | Clear the bay, service by can or pack, unload and recover with a hammer. Test a loaded round trip and redeployment. |
+| III-E — [Field Systems](FIELD_SYSTEMS.md) | Fit steel and controls to a gate. Add powered detection, local command and optional defense. | Resupply a defended yard. Export observation and protective equipment concepts to later ages. | Inhibit, disarm and repair locally. Verify denial and zero combat use in peaceful mode. No mandatory export. |
 
-**Forthcoming revision** · The requested organization keeps A Materials and Foundry here, gives B exclusively to [Factory Networks](FACTORY.md), and assigns C [Petroleum and Industrial Power](PETROLEUM.md), D [Road Mobility](VEHICLES.md) and E [Field Systems](FIELD_SYSTEMS.md). The eight Field Systems stages and the future placement of [Robotics](ROBOTICS.md) await separate design work. Keep the current stage references until that revision is adopted.
+[Mobile robotics](ROBOTICS.md) serves field applications. A conveyor stays a local machine. The desk only handles stationary work. Phase names never enter recipes or saves.
 
 ## A · Materials and Foundry
 
@@ -69,21 +75,9 @@ Use the [steelmaking](../src/main/resources/data/exora/recipe/steelmaking), [tur
 
 ## First builds
 
-The installed shop must reach the existing Pumpjack and Field Still with no network, robots or petroleum-derived parts. The trials below constrain the **proposed** pre-oil factory. Their bills remain adjustable.
+Make the [Factory Desk](../src/main/resources/data/exora/recipe/mechanized_assembly/factory_desk.json) from a Steel Frame, Control Assembly, two Basic Circuits and four Copper Wire. Stage the [Pumpjack](../src/main/resources/data/exora/recipe/mechanized_assembly/pumpjack.json) separately from a frame, actuator, controls and drivetrain. Both orders use existing bench trays. Further proposed builds such as local transfer clips, removable folios and autonomous service fittings must preserve these two independent starts.
 
-| Make first | Obtain without the product being made | Deliberately excluded |
-| --- | --- | --- |
-| Local reader, pair of transfer clips, insulated line | Electrical bench or grid with iron, basic circuits, wire, redstone, paper, string and ceramic. Connect existing chests. | Steel crate, software, robot, motor fuel |
-| Rechargeable setter | Grid with motor, iron plate, shaft, basic circuit and empty Level I cell. Charge on a normal dock. | Building a multiblock, a powered setter or a high-tier charger |
-| Furnace, lathe and bench | Reserve two four-steel heats. Two ingots for the lathe, one for the bench’s two rods and two for its body leave three. Turn those into six rods. Spend four on a frame and one on an actuator. A third heat provides steel for controls and an axle. The spare rod goes into the drivetrain. | Automated delivery, journal bearing, alloy from off-world |
-| Desk, shelf coupler and item bus | Frame and Control Assembly for the desk with built-in crafting. Clip and steel for a coupler. Insulated wire and contacts extend the bus. Use an ordinary chest for immediate stock access. | Folio, remote terminal or powered transport route |
-| Rack, folio, access terminal and transfer fittings | Rods and motor for a rack. Contact strips, circuit, glass and ceramic for a folio. Reuse glass, circuit and contacts for a terminal. A clip and relay make an import or export fitting. Use a crate and clip for a landing tray. Hand-feed all first builds. | Storage module, digital-only template, petroleum plastic or rubber |
-| Recipe interface, simple workcell, dock and robot | Actuator, relay, steel frame, dry shaft, circuit and motor. Fit Level I pack and charge locally. Farm, courier, prospector and builder fittings use seeds or ordinary tools, crate, scanner or setter respectively. | Autocrafting, expedition loot, Level II, road chassis, flight sensors |
-| First oil installation | Use the [installed bills](PETROLEUM.md#c1--first-oil), electrical controls and hand-fed steel assemblies. Optional future staging may use clips and couplers. | Oil-derived grease, wet seals, new power source, factory hardware or successful robot mission |
-
-A clip and coupler are proposed for an optional readout. They are absent from the [Pumpjack recipe](../src/main/resources/data/exora/recipe/mechanized_assembly/pumpjack.json). Keep the same independence in reverse. A working desk and a basic dock should need neither oil nor successful automated production.
-
-**Energy.** Trial the minimal desk with one rack and one active link at up to 8 FE/t combined. A 24 FE/t coal source leaves 16 FE/t for a bench on a 32 FE/t run. A 3,840 FE order at that sustained remainder takes at least 240 ticks. Machine ratings are ceilings. Test partial supply and time-sliced charging without a perpetual brownout. A Level I bank can charge between jobs. A 48 FE/t bench at full rate needs stronger supply and wiring. Keep II's batteries at Level I. III-C introduces Level II from molded stock, then IV–VIII introduce III–VII. A battery level does not guarantee a route rate.
+The desk charges per successful transfer. At the bench 48 FE/t is a ceiling. Use a bank or accept slower processing on an earlier supply. An idle bench, lathe or furnace keeps its default recipe through restart. Check [two saves and external staging](../src/gameTest/java/exora/computing/FactoryTest.java) alongside the manual cases below.
 
 ## Verify the shop
 

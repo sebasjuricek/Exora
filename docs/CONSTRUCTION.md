@@ -1,6 +1,6 @@
 # Engineering and construction
 
-[II-F3 guidance](PROGRESSION.md#ii-f3--construction-guidance), [II-F4 setter](PROGRESSION.md#ii-f4--assisted-construction) and the [builder under the current III-B7 grouping](PROGRESSION.md#iii-b7--construction-automation) are planned. Preserve the [manual furnace](MECHANIZED.md#form-the-industrial-furnace) and its existing validation.
+[II-F3 guidance](PROGRESSION.md#ii-f3--construction-guidance), [II-F4 setter](PROGRESSION.md#ii-f4--assisted-construction) and the [mobile builder for III-D logistics](ROBOTICS.md) are planned. Preserve the [manual furnace](MECHANIZED.md#form-the-industrial-furnace) and its existing validation.
 
 **Target experience.** Open the free Plans action from Exora's built-in inventory control or a rebindable key. Choose *Industrial Furnace*, pin its front against the aisle and rotate the translucent footprint. The panel says **12 cells · 9 casings · 1 hatch · 1 controller · 1 item port**. Select *Recover slag* and watch the bill change to eight casings and two ports. Build by hand, with a charged tool or later with a builder. No guide mod, consumable blueprint, FE, XP or discovery flag is required to inspect any plan.
 

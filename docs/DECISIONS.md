@@ -16,7 +16,7 @@ Keep the applicable choice and its reason here. Update a changed decision in pla
 | 2.0-08 | Make useful civilian projects the route to the Nexus. | Road collections, field systems, military themes and extra destinations remain elective. Keep combat and exotic processes fictional, configurable and playable on peaceful servers. |
 | 2.0-10 | Keep the factory safe today and extensible tomorrow. | Preserve authority, bounded work, recovery and conservation. Tune numerical limits and storage density from evidence without hard-coding the first site size as the final one. |
 | 2.0-11 | Scope work to an age, phase, stage or individual technology so a focused change can be reviewed on its own. Technical dependencies determine what else needs attention. | All 27 named Electrical stages are retained. Stage references are editorial, with no change to player access, registry or save IDs. |
-| 2.0-12 | Preserve a hand-supplied first oil route alongside the planned factory. Requiring factory parts would create a dependency on automation. | Keep the existing Pumpjack recipe and early power route. An optional readout fitting remains unresolved. The desk and robots need no petroleum, and oil needs neither. |
+| 2.0-12 | Preserve a hand-supplied first oil route alongside connected manufacturing. Requiring factory parts would create a dependency on automation. | Keep the existing Pumpjack recipe and early power route. An optional readout fitting remains unresolved. The desk and robots need no petroleum, and oil needs neither. |
 | 2.0-13 | Let the [Electric Press](ELECTRICAL.md) form ingots directly to save repeated blank preparation. | Keep the Workshop startup bill, blank recipes, metal yield and power rates. The original press remains the unpowered route. |
 
 ## Materials, energy and exploration
@@ -31,4 +31,8 @@ Keep the applicable choice and its reason here. Update a changed decision in pla
 | EX-015 | Give automation a distinct use without destructive distant simulation. | Factory stock is real inventory. Resource robots use paid, bounded expeditions. Existing wells support fuel, materials and flight supply independently. |
 | EX-016 | Prioritize useful installations and exploration. | No NPC administration, economy simulation or mandatory freight paperwork. Preserve civilian access through the Nexus. |
 
-The [Age III revision boundary](MECHANIZED.md#phase-boundaries) records the requested separation of stationary factory design from mobile work. Robot placement and detailed Field Systems stages await design review.
+## Mechanized integration
+
+- **III-01** · [Factory Networks](FACTORY.md) cover stationary computing only. Place mobile equipment with its applications and keep shared behavior in [Robotics](ROBOTICS.md). A local control, desk and security command are three separate authorities.
+- **III-02** · Preserve the existing machine as the sole owner of a batch. A minimum-stock instruction can be cancelled without attempting to roll back processed inputs. Orders already admitted remain locally recoverable.
+- **III-03** · Model civilian and armored transport with the same service and persistence contracts. Keep [the eight Field Systems stages](FIELD_SYSTEMS.md) optional. Start with combat disabled, no player targeting and no terrain damage. Extend into later ages only as a separate use of civilian infrastructure.

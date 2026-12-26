@@ -6,7 +6,7 @@ Find a machine by name or jump to its phase. An **Age** is an era, a **Phase** g
 | --- | --- |
 | [I · Workshop](#age-i--workshop) | [A · Traditional Manufacturing](#i-a--traditional-manufacturing) |
 | [II · Electrical](#age-ii--electrical) | [A · Fundamentals](#ii-a--fundamentals-of-electricity) · [B · Manufacturing](#ii-b--electrical-manufacturing-and-components) · [C · Storage and infrastructure](#ii-c--energy-storage-and-electrical-infrastructure) · [D · Steam and ores](#ii-d--steam-power-and-resource-processing) · [E · Equipment](#ii-e--engineer-equipment) · [F · Utilities and construction](#ii-f--electrical-utilities-and-construction) |
-| [III · Mechanized](#age-iii--mechanized) | [A · Foundry](#iii-a--materials-and-foundry) · [B · Factory and robotics](#iii-b--factory-networks-and-robotics) · [C · Petroleum and power](#iii-c--petroleum-and-industrial-power) · [D · Roads](#iii-d--road-mobility) · [E · Field systems](#iii-e--field-systems) |
+| [III · Mechanized](#age-iii--mechanized) | [A · Foundry](#iii-a--materials-and-foundry) · [B · Factory Networks](#iii-b--factory-networks) · [C · Petroleum and power](#iii-c--petroleum-and-industrial-power) · [D · Roads](#iii-d--road-mobility) · [E · Field systems](#iii-e--field-systems) |
 | [IV–VIII](#ages-iv-to-viii) | [Aerospace](AEROSPACE.md) · [Atomic](ATOMIC.md) · [Fusion](FUSION.md) · [Orbital and Planetary](ORBITAL_AND_PLANETARY.md) · [Cosmic Engineering](COSMIC_ENGINEERING.md) |
 
 **Age → Phase → Stage → Technology / Feature.** The age structure is established design. Status refers to the feature, separately from its [scope](SCOPE.md) and [overhaul schedule](ROADMAP.md). A phase label applies to its stages unless a stage says otherwise.
@@ -185,19 +185,19 @@ Use Ash and Tailings aggregates alongside Workshop stock for industrial construc
 
 ## Age III — Mechanized
 
-*Metallurgy, Automation, Petroleum, and Transportation.* Build a steel shop, automate repeated work or take its products straight to an oil field.
+*Metallurgy, factory computing, petroleum, transport and elective defense.* Build a steel shop, automate repeated work or take its products straight to an oil field.
 
-[Phase boundaries and future revision](MECHANIZED.md#phase-boundaries) · [First builds](MECHANIZED.md#first-builds). Existing steel and oil installations can operate without a network.
+[Phase boundaries](MECHANIZED.md#phase-boundaries) · [First builds](MECHANIZED.md#first-builds). Existing steel and oil installations can operate without a network.
 
 ### III-A — Materials and Foundry
 
 **Implemented** · Metallurgy, Mechanical Engineering. [Build a steel shop](MECHANIZED.md#a--materials-and-foundry) · [Machine orders](MECHANIZED.md#machine-orders) · [FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) · [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) · [Models and animation](../art/foundry)
 
-#### III-A1 — Industrial Metallurgy
+#### III-A1 — Industrial Materials and Metallurgy
 
 Hand-build the Industrial Furnace with Refractory Casing, Furnace Controller, Fuel Hatch and Item Port. Check facing and overlap from the aisle before connecting power. [FurnaceStructure](../src/main/java/exora/industry/FurnaceStructure.java) · [FurnacePort](../src/main/java/exora/industry/FurnacePort.java)
 
-#### III-A2 — Steel Production
+#### III-A2 — Industrial Foundry
 
 Process iron with both coal inputs and earlier FE. A second port allows optional slag recovery. Check heat interruption, backpressure and dismantling. [Steel recipe](../src/main/resources/data/exora/recipe/steelmaking/steel_ingot.json) · [FoundryEntity](../src/main/java/exora/industry/FoundryEntity.java) · [FoundryRecipe](../src/main/java/exora/industry/FoundryRecipe.java)
 
@@ -209,45 +209,41 @@ Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindl
 
 Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Drivetrain Assembly orders. Preserve selected recipe identity and paid work through reload. [Recipes](../src/main/resources/data/exora/recipe/mechanized_assembly) · [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) · [AssemblyView](../src/main/java/exora/industry/AssemblyView.java) · [AssemblySave](../src/main/java/exora/industry/AssemblySave.java) · [AssemblyContractTest](../src/gameTest/java/exora/industry/AssemblyContractTest.java)
 
-#### III-A5 — Mechanical Logistics
+#### III-A5 — Mechanical Handling and Factory Preparation
 
 Move visible items by Belt Conveyor through a Filter Gate to a Buffer Crate. Use the Industrial Controller for local hold. Keep hand feeding and independent operation. [Handling](../src/main/java/exora/logistics/Handling.java) · [ConveyorEntity](../src/main/java/exora/logistics/ConveyorEntity.java) · [BufferCrateEntity](../src/main/java/exora/logistics/BufferCrateEntity.java) · [HandlingTest](../src/gameTest/java/exora/logistics/HandlingTest.java)
 
-### III-B — Factory Networks and Robotics
+### III-B — Factory Networks
 
-**Planned** (current grouping, pending the [Factory-only revision](MECHANIZED.md#phase-boundaries)) · Industrial Automation, Computing, Robotics. Steel, electronics, ceramic and Level I power support all seven stages. [Factory](FACTORY.md) owns the stationary network. [Robotics](ROBOTICS.md) owns mobile work. The role names below map the [storage design](FACTORY.md#physical-storage-and-digital-folios) onto **one** desk-first system. They do not imply separate blocks for each role.
+Stationary industrial computing. [First desk and operating limits](FACTORY.md) · [Server transactions](../src/main/java/exora/computing) · [FactoryTest](../src/gameTest/java/exora/computing/FactoryTest.java). All installed stages run on steel shop parts and Level I power.
 
-#### III-B1 — Local Factory Desk
+#### III-B1 — Network Foundations
 
-The factory crafting desk includes the Network Controller role, searchable inventory and grid. Couple one chest to gain immediate local stock access. Prove insertion and withdrawal without tickets or digital media.
+**Implemented** · Place one [Factory Desk](../src/main/resources/data/exora/recipe/mechanized_assembly/factory_desk.json) beside a single chest. Supply FE, search, take an exact stack, craft with it and store leftovers. Check offline chest use.
 
-#### III-B2 — Digital Storage
+#### III-B2 — Unified Network Storage
 
-Extend the same view over an item bus (Data Cable) to an Access Terminal. A rack fills the Storage Drive role and removable folios the Storage Module role. Preserve exact components and single custody on ejection. **Unresolved** — measure folio capacity, latency and recovery before adopting limits.
+**Implemented** · Connect barrels, Buffer Crates and fixed digital Folio Racks using Data Cable. Split the line and reconnect. Verify counts and components across save. **Planned** · Removable folios.
 
-#### III-B3 — Crafting and Stock Control
+#### III-B3 — Crafting and Inventory Management
 
-Extend the built-in grid to a Crafting Terminal. Import Interface and Export Interface fittings apply filters and material reserve rules. Test two users taking the last available item and safe return of crafting remainders. [Inventory rules](FACTORY.md#one-inventory-view)
+**Implemented** · Name, ID and tag search, sorting, session pins, a shared-stock view and a personal 3×3 grid. Test remainders and competing takes. **Planned** · Craftable filters and stock rules.
 
-#### III-B4 — Automated Processing
+#### III-B4 — Automated Manufacturing
 
-A Processing Interface supplies machines for batch requests and recovers outputs. Settle actual receipts once. Test an interrupted actuator order on the existing bench. Keep FE and fluids on their own routes. [Job flow](FACTORY.md#production-and-logistics)
+**Implemented** · Set a machine recipe, preview parts and FE, stage batches, power the machine and collect real results. Test stale recipes, incomplete power and full trays. **Planned** · Chained requests and automatic delivery.
 
-#### III-B5 — Factory Robotics
+#### III-B5 — Advanced Factory Logistics
 
-Use a Robot Dock, Utility Robot and interchangeable Farm Module or courier fitting. A local route can work without a desk. Preserve cargo, return charge and permissions if a path closes. A fixed arm remains a proposal. Test homeward charge, blocked return and recall before extending range.
+**Implemented** · Multiple powered desks and processing endpoints, physical reserves, local routing via crates and belts. **Planned** · Priorities, filtered ports and demand scheduling. Prove bounded throughput and reconnect before scaling.
 
-#### III-B6 — Resource Expeditions
+#### III-B6 — Factory Control and Industrial Computing
 
-A prospector's Expedition Module uses surveyed mineral profiles and energy-funded, bounded resource collection. Verify one paid return across recall and reload. Preserve manual mining. [Off-screen limits](ROBOTICS.md#the-one-off-screen-exception)
-
-#### III-B7 — Construction Automation
-
-The builder fitting uses II-F3 plans and II-F4 placement checks. Resume around manually finished cells. Denial must leave materials and FE recoverable. [Placement rules](CONSTRUCTION.md#server-side-placement-and-recovery)
+**Implemented** · Inspect stores, machine state, shortages, energy and handled count. Owners may enable team access. **Planned** · Profiles, role delegation, queue history and power forecasts. Test revocation during an order.
 
 ### III-C — Petroleum and Industrial Power
 
-**Implemented** · Petrochemical Engineering, Electrical Engineering. Preserve [typed fluids, fuel grades and bills](PETROLEUM.md#fabrication-stock) and the [six projects and startup constraints](PETROLEUM.md#commissioning). Future factory supply is optional. Trace devices through [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), shapes through [FieldPlan](../src/main/java/exora/industry/FieldPlan.java), state through [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) and [FieldSave](../src/main/java/exora/industry/FieldSave.java), and grades through [Petroleum](../src/main/java/exora/materials/Petroleum.java). [Asset masters](../art/petroleum) · [Finite supply checks](../tools/check_petroleum.py)
+**Implemented** · Petrochemical Engineering, Electrical Engineering. Preserve [typed fluids, fuel grades and bills](PETROLEUM.md#fabrication-stock) and the [six projects and startup constraints](PETROLEUM.md#commissioning). [Desk supply and monitoring](PETROLEUM.md#desk-service) are optional. [Industrial inspection](ROBOTICS.md) is planned. Trace devices through [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), shapes through [FieldPlan](../src/main/java/exora/industry/FieldPlan.java), state through [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) and [FieldSave](../src/main/java/exora/industry/FieldSave.java), and grades through [Petroleum](../src/main/java/exora/materials/Petroleum.java). [Asset masters](../art/petroleum) · [Finite supply checks](../tools/check_petroleum.py)
 
 #### III-C1 — First Oil
 
@@ -278,59 +274,67 @@ Use Carbon Inserts for the Turbine Rotor. Run the Gas Turbine Hall on independen
 
 ### III-D — Road Mobility
 
-**Planned** · Transportation. Use steel assemblies, controls, rubber and polymer with Motor Fuel or a compatible pack. Prove one recoverable vehicle before expanding the [fleet](VEHICLES.md#mechanized-fleets). [Handling and service proposals](VEHICLES.md)
+[Vehicle Works and driving](VEHICLES.md) · [Shared chassis](../src/main/java/exora/vehicles) · [Profiles](../src/main/resources/data/exora/vehicle) · [FleetTest](../src/gameTest/java/exora/vehicles/FleetTest.java). Only manufacturing, service stock and an open route are needed.
 
 #### III-D1 — Vehicle Engineering
 
-Build chassis, drivetrain, wheel assemblies and controls at Vehicle Works. Keep physical clearance readable.
+**Implemented** · Combine driven axles and bearings with rubber for Running Gear. Add steel, polymer and drivetrain parts for a Road Chassis.
 
-#### III-D2 — Vehicle Servicing
+#### III-D2 — Vehicle Manufacturing
 
-Plan repair, charging and refueling at a Charge Bay, Fuel Service Port and Loading Bay. The implemented C4 depot currently serves cans.
+**Implemented** · Select a design at Vehicle Works. Check the fitting, chassis, clear footprint and FE. A rejected deployment retains the bill.
 
-#### III-D3 — First Road Vehicle
+#### III-D3 — Passenger Vehicles
 
-Prove Juniper Hatchback driving, parking, persistence and recovery after depletion, blocked parking and restart.
+**Implemented** · Fuel a Juniper Hatchback and drive it home. Try the Facet pickup on battery power. **Planned** · Passenger seating and broader body families.
 
-#### III-D4 — Utility Vehicles
+#### III-D4 — Performance Vehicles
 
-Compare the Facet electric pickup and Relay Cabover for cargo handling, range and load response.
+**Implemented** · Compare Kestrel RS acceleration and road clearance against Juniper on the same fuel. **Proposed** · Track variants and specialist electrics.
 
-#### III-D5 — Expanded Vehicle Families
+#### III-D5 — Commercial and Industrial Vehicles
 
-Sports cars, luxury cars, SUVs, performance vehicles and collectible variants remain elective.
+**Implemented** · Haul freight in Relay Cabover or Facet. Compare loaded acceleration. **Planned** · Depot transfers, [mobile logistics and assisted building](ROBOTICS.md), with optional specialist machines.
 
-#### III-D6 — Industrial Vehicles
+#### III-D6 — Service and Infrastructure
 
-Optional loader, excavator and specialized service vehicles need distinct work and safe recovery.
-
-**Unresolved** — owner review of driving feel, range, load behavior and fleet scope after the first playable vehicle.
+**Implemented** · Park, unload, repaint, repair and recover via Vehicle Cradle. Redeploy and check fuel and damage. **Planned** · Direct service connections and garage bays.
 
 ### III-E — Field Systems
 
-**Planned** · Elective. These five working headings precede the [eight-stage revision](MECHANIZED.md#phase-boundaries). Keep the [fictional field equipment](FIELD_SYSTEMS.md) independently configurable. Civilian, industrial, scientific and aerospace play must work with combat disabled.
+Elective on every route. [Equipment, policy and acceptance](FIELD_SYSTEMS.md) · [Access and targeting](../src/main/java/exora/security) · [OutpostTest](../src/gameTest/java/exora/security/OutpostTest.java). Industry has no command rights. Keep the civilian [Age IV supply trial](PETROLEUM.md#independent-age-iv-manifest) independent.
 
-#### III-E1 — Field Equipment
+#### III-E1 — Fortification and Access Security
 
-Handheld utility equipment and range equipment with clear controls and feedback.
+**Implemented** · Security Gate with private, team and operator access. Test automatic closure and unauthorized entry.
 
-#### III-E2 — Projectile Systems
+#### III-E2 — Surveillance, Detection, and Early Warning
 
-Fictional sidearm, carbine, scattergun and marksman roles for optional play.
+**Implemented** · Watch Post and redstone alarm. Verify line of sight and exclusions. **Planned** · Camera networks.
 
-#### III-E3 — Specialized Effects
+#### III-E3 — Automated Defensive Platforms
 
-Marker Bomb and Signal Missile with configurable area effects.
+**Implemented** · Pulse Sentry with owner arming, server policy and a redstone inhibit. Check that a disabled platform consumes nothing.
 
-#### III-E4 — Armored Vehicles
+#### III-E4 — Conventional Ordnance and Missile Systems
 
-Scout Tank with tracked chassis and independently operated turret. Reuse vehicle persistence and recovery.
+**Implemented** · Pulse Tiles and a fictional line effect after two sightings. **Planned** · Signal missiles, interception and practice payloads.
 
-#### III-E5 — Integration and Safeguards
+#### III-E5 — Reconnaissance and Military Robotics
 
-Verify server configuration, protected areas, recovery and optional combat settings across reconnects.
+**Implemented** · Launch and recall the [Patrol Dock scout](../src/main/java/exora/robotics/Scout.java). Check charge, lost contact and one return.
 
-**Unresolved** — owner sets the elective content and defaults. Keep industry independent and test the peaceful route.
+#### III-E6 — Command, Control, and Defense Networking
+
+**Implemented** · Command Post reads adjacent units and orders stand-down. **Planned** · Remote zones and tactical maps.
+
+#### III-E7 — Ground Combat Equipment and Armored Warfare
+
+**Implemented** · Build the armored Bastion on the [road chassis](VEHICLES.md). Test reduced wear and common recovery. **Planned** · Crew stations, handheld equipment and mounts.
+
+#### III-E8 — Military Infrastructure and Field Operations
+
+**Implemented** · Combine local gates, warning, command, patrol, resupply and vehicle service in a yard. **Planned** · Supervised training events and automated depot resupply.
 
 ## Ages IV to VIII
 

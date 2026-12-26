@@ -77,3 +77,9 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Ferrite Precision | Read authorized asset markings | Compact powered tool bus | Reduced sway while placing components | Fine positioning near surveyed edges |
+
+## Optional fusion and high-energy defense
+
+**Planned** · Feed a Field Coil, precision sensors and cooled control electronics from a protected branch. A Compute Rack assigns one prediction window to a directed-energy interceptor or to a prototype shield. Cooling capacity limits sustained coverage. Keeping the shield charged leaves less burst FE for an emitter. A cheaper Pulse Sentry can hold a local lane during a cooling outage.
+
+**Proposed** · A fictional electromagnetic pulse briefly pauses an eligible training construct. Specialist robots inspect overheated coil tiles and return for charge under the same [dock contract](ROBOTICS.md). Disable the emitter on stale targeting, brownout or lost coolant. Test recovery with the habitat reserve untouched and the civilian deep-range refit available.

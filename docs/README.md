@@ -28,8 +28,8 @@
 | Connect inventory, craft at a terminal or schedule production | [Factory Networks](FACTORY.md) |
 | Start a well, make fuel or commission a power district | [Petroleum and industrial power](PETROLEUM.md) |
 | Drive, park and service a chassis | [Vehicles](VEHICLES.md) |
-| Configure optional defense or range play | [Field Systems](FIELD_SYSTEMS.md) |
-| Assign a mobile task or a paid expedition | [Robotics](ROBOTICS.md) |
+| Secure a gate, operate a patrol or configure defense | [Field Systems](FIELD_SYSTEMS.md) |
+| Recall a scout or design a mobile task | [Robotics](ROBOTICS.md) |
 | Preview, diagnose or place a structure | [Construction](CONSTRUCTION.md) |
 | Fly and return from the Moon | [IV · Aerospace](AEROSPACE.md) |
 | Calibrate a laboratory and prepare for Cinder | [V · Atomic](ATOMIC.md) |

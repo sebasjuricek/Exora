@@ -18,14 +18,18 @@ Search by item or use the family links below. [Progression](PROGRESSION.md) owns
 | Field production | Pumpjack, Field Still, Service Can, Storage Tank, Field Engine, Grease Mill, bearings, Bitumen, Asphalt, lines, meters and valves | [C1–C2](PETROLEUM.md#commissioning) |
 | Gas and tower products | Separator, dresser, drum, materials processing, polymer, rubber, lined cases, tower, Motor Fuel, depot, industrial wiring and Level II storage | [C3–C4](PETROLEUM.md#c3--gas-house) |
 | Conversion and power | Liner, Bulk Head, Residue Converter, Carbon Insert, Station Oil, Diesel, Load Governor, Turbine Rotor, Hall and Reserve Relay | [C5–C6](PETROLEUM.md#c5--conversion-works) |
+| Stationary factory | Factory Desk, Data Cable, Folio Rack, minimum-stock rule | [Factory Networks](FACTORY.md) |
+| Road production | Running Gear, Road Chassis, Vehicle Works, Juniper, Kestrel, Facet, Relay and Vehicle Cradle | [Road Mobility](VEHICLES.md) |
+| Security and supply | Security Gate, Watch Post, Pulse Sentry, Pulse Tile, Command Post, Guard Plate and Bastion | [Field Systems](FIELD_SYSTEMS.md) |
+| Patrol | Patrol Dock and scout | [Robotics](ROBOTICS.md) |
 
 ## Future concepts
 
 | Family | Examples | Design owner |
 | --- | --- | --- |
-| Local and connected storage | Reader, transfer clips, crafting desk, couplers, terminals, rack, removable folios, requests and machine interfaces | [Factory](FACTORY.md) |
+| Local and connected storage | Reader, transfer clips, couplers, dedicated remote terminals, removable folios and chained requests | [Factory](FACTORY.md) |
 | Building and mobile labor | Free plan, setter, builder, Robot Dock, Utility Robot, farming, courier and expedition fittings | [Construction](CONSTRUCTION.md) and [Robotics](ROBOTICS.md) |
-| Ground transport | Vehicle Works, Juniper, Facet, Relay, sports and utility models, collector variants, loader and excavator | [Vehicles](VEHICLES.md#mechanized-fleets) |
+| Ground transport | Expanded passenger and utility families, collector variants, loader and excavator | [Vehicles](VEHICLES.md#mechanized-fleets) |
 | Elective scenarios | Handheld and range gear, fictional effects, Scout Tank and later variants | [Field Systems](FIELD_SYSTEMS.md) |
 | Light fabrication and travel | Composites, instruments, aircraft, Launch Propellant, Exploration Suit, lander, Selenite | [Aerospace](AEROSPACE.md#products) |
 | Laboratory and protection | Calibration, chemistry, Field Ceramic, Shield, Expedition and Phase frames, Cinder Ferrite, optional reactor | [Atomic](ATOMIC.md#products) |

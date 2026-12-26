@@ -247,3 +247,9 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Nacre Alloy | Heated optics | Insulated reserve tray | Cold-work assistance | Ice and low-gravity grip |
+
+## Optional orbital and planetary warfare
+
+**Planned** · Fit a reconnaissance satellite in a civilian berth and fund its telemetry from local generation. Pair it with an orbital warning station and an authorized surface command post. A surveyed planet can support security patrols and a fixed defensive platform using ordinary habitat service, propellant and spares. Civilian docking and emergency supply always have independent access.
+
+**Proposed** · Interceptors screen a local approach. Corvettes escort a transport, frigates extend sensor and service coverage, and a capital ship offers expensive repair and flight bays. A military station needs resupply, so a large fleet trades endurance against available transports. Interplanetary links carry dated commands, never free fuel or ammunition. Limit simulation to loaded encounters, cap active groups and settle one coarse transit manifest per vessel elsewhere. Test a lost relay and a reload in transit. No fleet, encounter or surveillance service is required for Moon, Cinder, Nacre or Prism.

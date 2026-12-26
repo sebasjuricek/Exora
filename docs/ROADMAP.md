@@ -1,24 +1,24 @@
 # Development roadmap
 
-The overhaul is complete through **Electrical B**, merged in [PR #35](https://github.com/sebasjuricek/Exora/pull/35). [Progression](PROGRESSION.md) tracks playable features individually, including earlier work through Power District. [Scope](SCOPE.md) distinguishes the civilian route from optional projects.
+The [progression](PROGRESSION.md) records the installed scope. The Electrical overhaul reached B in [PR #35](https://github.com/sebasjuricek/Exora/pull/35). Mechanized now has connected manufacturing, a first fleet and an optional secured yard alongside the existing foundry and six oil projects. These are representative builds. The remaining gates below are engineering and release tests.
 
 ## Current priorities
 
-| Work | Depends on | Done when |
-| --- | --- | --- |
-| Prepare the separate Age III design revision | Existing foundry and petroleum behavior, current design decisions and [phase boundaries](MECHANIZED.md#phase-boundaries) | The owner has reviewed the scope of B for Factory Networks alone, the proposed eight stages for Field Systems, the placement of robotics and cross-age dependencies. Each stage has an owner, physical inputs, fallback and acceptance case. No gameplay move is implied. |
-| Continue the Electrical overhaul from C | A working hand-powered circuit and repeat production through II-B | C storage, protection and service survive interruption and reload. Validate proposed local logistics separately with two chests, reserves and a full destination. |
-| Review Electrical D–F in focused changes | Stable power, charged equipment, existing byproducts and manual construction | Demonstrate boiler recovery, both crusher trays, depleted gear, manual sampling and utilities. Prove a manual furnace build before evaluating shared plans and the setter. |
+| Area | Next work and acceptance |
+| --- | --- |
+| Shop and field | Time a fresh hand build through steel, verify furnace recovery under simultaneous supply, run all six petroleum projects without a desk and repeat with a desk. Exercise a blocked mill chute and a full converter tray across restart. Tune the displays and machine audio from side-by-side captures. |
+| Factory reliability | Run two real clients across a boundary with a revoked team role, a protected store, pack reload, a full rack and server restart. Reconcile exact items and fees. Profile loaded sites at the current limits. Require explicit enrollment and protection adapters before allowing general handlers. |
+| Factory expansion | Prove removable folios survive restricted capacity and loss of power. Add craftable previews, import/export filters and prioritized multi-recipe queues. Cancel after an ingredient transfer and after machine completion, retaining a single recoverable owner at each step. |
+| Road feel and service | Compare a loaded Relay, Facet and Kestrel in real traffic and at chunk boundaries. Check dismount clearance, fast collisions, latency, controller loss, lighting and engine loops. Add passenger seats, larger physical envelopes, suspension and direct depot service before expanding sport, utility and commercial variants. |
+| Robotics | Prove civilian inspection, obstruction recovery, maintenance, cargo and construction on shared dock tasks. Test pilot loss, claim boundaries and idempotent recovery. Demonstrate the paid expedition separately with no distant block edits. |
+| Field Systems | Validate local denial with common protection plugins before broader deployment. Extend detection to cameras and grouped zones, support opt-in practice projectiles and interception, then equipment, crew mounts and full resupply drills. Check inert defaults, withdrawal of authorization during flight, shutdown without further cost and a peaceful civilian playthrough. |
 
-A design review can proceed independently of Electrical implementation. The owner chooses new mechanics and balance. Follow the relevant [checks](../CONTRIBUTING.md) for the requested change.
+Continue Electrical C–F independently. Verify service under interruption, the proposed local links, steam routing, ore trays, equipment depletion and manual construction before implementing the setter. Retain the earlier circuits as independent startup paths.
 
 ## Subsequent delivery
 
-- **Foundry and handling.** Retain hand-fed steel, optional slag, direct machine use and local routing. Compare a complete assembly through obstruction, competing viewers, recipe reload and restart before relying on automated orders.
-- **Connected factory and mobile work.** Follow the approved Age III revision once available. Prove ordinary access at a powered desk with one chest before adding distributed stock or job scheduling. Account for exact items, FE and receipts during split, retry and reconnect. Demonstrate useful work without petroleum. Validate mobile custody separately.
-- **Petroleum and mobility.** Keep all six projects usable manually. Check cold start, blocked co-products, dispatch and the independent Aerospace supply trial. Prove a recoverable vehicle before expanding the collection. Keep optional Field Systems independent of civilian completion.
-- **Aerospace onward.** Verify a round trip with local return reserves, laboratory work on earlier power, then deep-range fabrication. Require independent recovery at each site before linking them for the Nexus. The [age specifications](README.md#which-specification-owns-my-change) own the individual experiments.
+Start [Aerospace](AEROSPACE.md) with the [civilian materials trial](PETROLEUM.md#independent-age-iv-manifest), a serviced survey aircraft and a protected Moon round trip. Share movement, cargo, service and recovery interfaces where flight needs them. Keep flight mechanics and civilian launch control separate from combat policy. Validate the laboratory on earlier power, Cinder and the deep-range refit before requiring higher-age manufacturing. Verify recovery at independent sites before connecting the [Nexus](COSMIC_ENGINEERING.md).
 
 ## Evidence still needed
 
-Carry forward release checks for actual player experience, including a timed fresh survival route, sustained two-client play under chunk turnover, supported-world upgrades on copies and packaged clients with and without optional integrations. Scripted demonstrations and short performance samples answer narrower questions. Record the configuration, observed result and remaining limits in the relevant PR.
+Check packaged native and optional clients, supported-world upgrade copies, sustained multiplayer, chunk turnover and pack reload. Use disposable copies. Capture tick time, menu traffic, lights, sound and controls on representative hardware. The integrated [yard study](ART_AND_UX.md#mechanized-yard) and dedicated rigs cover narrower cases.

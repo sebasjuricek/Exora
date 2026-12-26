@@ -17,6 +17,15 @@ Start with a [stage](PROGRESSION.md) and the registry path (for example `steam_b
 | Appearance and help | [Assets](../src/main/resources/assets/exora) → blockstates → models → textures. Check language keys, sounds and subtitles, [asset census](ART_AND_UX.md#asset-inventory), [masters](../art), [JEI](../src/main/java/exora/compat/jei) and [guide entries](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries). |
 | Regression | [GameTests](../src/gameTest/java/exora) mirror the domain packages. Search the fixture for the observable behavior. Client studies live in [client](../src/gameTest/java/exora/client). Use [focused validation](../CONTRIBUTING.md#choose-evidence-for-the-change). |
 
+## Installed Mechanized boundaries
+
+- [Stations](../src/main/java/exora/core/Stations.java) registers the shared enclosures and FE inlets. [Station](../src/main/java/exora/core/Station.java) checks the active instance, dimension, reach and ticking state. Each domain owns sharing, command and save semantics.
+- [FactorySite](../src/main/java/exora/computing/FactorySite.java) constructs bounded views on demand and rechecks stores on the server thread. Open menus refresh twice per second. Read-only preview slots never enter vanilla click handling. Buttons carry a view revision. The desk limits action bursts and keeps the actual grid separate. A [stock rule](../src/main/java/exora/computing/StockRule.java) polls once per second, owns no paid work and binds to one machine incarnation and recipe. Existing bench IDs remain stable. Older lathes and furnaces acquire an additive `ShopEndpoint` when saved. No schema conversion is required. Ordinary removal of a charged station retains its FE in the dropped item. Racks and sentries release their stock separately. Placement assigns a new owner and starts with no standing orders or arming authority.
+- [Road vehicles](../src/main/java/exora/vehicles/RoadVehicle.java) consume vanilla rider input on the server. The client cannot claim movement authority. Chassis, charge, paint, wear, owner and cargo save with the entity. Recover only an empty vehicle. [Fleet](../src/main/java/exora/vehicles/Fleet.java) reloads bounded motion coefficients without changing cargo size or grade.
+- [Outpost](../src/main/java/exora/security/Outpost.java) has a separate owner and control policy. A [scout](../src/main/java/exora/robotics/Scout.java) returns to one assigned UUID. Detection requires loaded terrain and an available operator. Only [DefensePolicy](../src/main/java/exora/security/DefensePolicy.java) can authorize a sentry hit. No general-purpose bus action maps to that operation.
+
+The sections below also describe future expansion contracts. The live limits are in [Factory Networks](FACTORY.md), [Vehicles](VEHICLES.md) and [Field Systems](FIELD_SYSTEMS.md).
+
 ## Who writes what
 
 | Owner under [src/main/java/exora](../src/main/java/exora) | Authoritative data and allowed dependencies |
@@ -26,10 +35,12 @@ Start with a [stage](PROGRESSION.md) and the registry path (for example `steam_b
 | `energy` | FE source credit, shared face budgets and electrical routing. Keep local mechanical receivers, thermal work and physical pipe routing explicit. No single convertible power currency. Preserve existing pipe ownership until two uses justify extracting it. |
 | `industry` | Recipes, stationary controller state, plan definition and validation, job input custody and output. Depends on the above. Expose bounded status, admission and receipt operations. No dependency on a network, screen or robot. |
 | `equipment` | Chargeable handhelds, wear and on-foot use. Invoke the same plan action as a builder. Never register a fake second inventory for the held item. |
-| `logistics` | Local clips, belts, shelf and folio custody, direct item transfers on the powered bus and physical dispatch. Use allowed machine faces and route services. No production decisions. |
-| `computing` | Wired membership, filtered search, shared crafting requests, presets, job planning and policy. Consumes published machine and logistics operations. Owns requests and derived indexes, never the indexed goods. |
+| `logistics` | Belts, gates and local Buffer Crate reserves. Expose real stock and respect machine faces. Proposed clips handle short filtered routes. |
+| `computing` | Wired membership, display and settlement, fixed rack inventory, crafting and stock rules. Ordinary stores and machine trays own their own goods. |
+| `vehicles` | Works deployment, profiles and live hull custody. Use existing Service Can and electrical charge components. |
+| `security` | Owned barriers, sensor pulses, approved targets and local commands. Keep controls distinct from item service. |
 | `robotics` | Docks, task progress, mobile cargo and paid claims. Consume published world, industry, power and logistics operations. A local dock works without computing. Register optional task handling at the composition root to avoid reverse dependencies. |
-| `science`, `vehicles`, `aerospace`, `frontiers` | Future measurements, persistent hulls, flight manifests and Nexus coordination respectively. Consume existing observations, service receipts and environment checks. Defer packages or services until there is a working consumer. |
+| `science`, `aerospace`, `frontiers` | Future measurements, flight manifests and Nexus coordination respectively. Consume existing observations, service receipts and environment checks. Defer packages or services until there is a working consumer. |
 | `*/client` and `compat` | Screens, sound, animation, overlays, JEI and optional adapters. Server models never import client classes. Patchouli resources describe the same facts as menus. |
 
 Keep [data](../src/main/resources/data), [runtime assets](../src/main/resources/assets), [editable masters](../art), [offline checks](../tools) and [GameTests](../src/gameTest) separate. Use registry IDs, tagged ingredients and validated recipe codecs. Reject unknown grades, invalid faces, impossible counts, nonpositive rates, unbounded component payloads and overflows before publication. Rebuild derived catalogs on reload. Snapshot paid orders. A changed recipe invalidates an unpaid quote with a visible reason.

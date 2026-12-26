@@ -52,6 +52,7 @@ The petroleum command checks current bills. Its optional `--compare-study` mode 
 ~~~sh
 python -B art/test_meter/generate.py --check
 python -B art/foundry/generate.py --check
+python -B art/mechanized/generate.py --check
 python -B art/petroleum/generate.py --check
 python -B art/petroleum/works_audio.py --check
 python -B art/petroleum/district_rig.py
@@ -61,6 +62,8 @@ python -B art/workshop/generate.py --check
 python -B art/electrical/generate.py --check
 python -B art/manufacturing/generate.py --check
 ~~~
+
+[Mechanized yard captures and restart](docs/ART_AND_UX.md#mechanized-yard) use a disposable world under `run/mechanized`.
 
 [Electrical captures and restart](docs/ELECTRICAL.md#reproduction) use a disposable world under `run/electrical`. [Manufacturing checks](docs/ELECTRICAL.md#manufacturing-fixture) use `run/manufacturing`.
 

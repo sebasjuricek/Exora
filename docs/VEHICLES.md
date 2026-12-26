@@ -2,7 +2,30 @@
 
 [III-D stages](PROGRESSION.md#iii-d--road-mobility) · [Serviceable fuel](PETROLEUM.md#choose-a-product) · [Flight](AEROSPACE.md) · [Elective platforms](FIELD_SYSTEMS.md)
 
-**Planned.** Prove a recoverable Juniper Hatchback first. The existing Fuel Service Port dispenses into cans. Driving, parking claims, vehicle charging and the named models below are proposed. Steering feel, operating range and final collection scope remain unresolved.
+## Drive the installed fleet
+
+[Vehicle Works](../src/main/java/exora/vehicles/VehicleWorks.java) · [RoadVehicle](../src/main/java/exora/vehicles/RoadVehicle.java) · [Driving profiles](../src/main/resources/data/exora/vehicle) · [FleetTest](../src/gameTest/java/exora/vehicles/FleetTest.java)
+
+![Juniper, Kestrel, Facet, Relay and Bastion outside the shop](images/age-iii-fleet.png)
+
+At the Assembly Bench, make [Running Gear](../src/main/resources/data/exora/recipe/mechanized_assembly/running_gear.json) and a [Road Chassis](../src/main/resources/data/exora/recipe/mechanized_assembly/road_chassis.json). Power [Vehicle Works](../src/main/resources/data/exora/recipe/mechanized_assembly/vehicle_works.json) with 2,400 FE. Leave a clear 3×3 pad two blocks high centered three blocks in front of the open lift. Support the center. Use an empty hand for the bill and crouch-use to cycle. Hold a chassis and keep the whole fitting in one inventory slot. Use the Works. A blocked bay retains parts and FE.
+
+| Design | Additional fitting | Reserve and cargo | Driving decision |
+| --- | --- | --- | --- |
+| Juniper Hatchback | 1 Driven Axle | 1,000 mB, 9 slots | Economical first car. |
+| Kestrel RS | 2 Drivetrain Assemblies | 1,000 mB, 9 slots | Fastest on paving. Low clearance and poor dirt grip. |
+| Facet Pickup | 2 Electric Motors | 32,000 FE, 18 slots | Use a charged Portable Battery, including Level II. Good dirt traction. |
+| Relay Cabover | 2 Steel Frames | 1,000 mB, 27 slots | Largest hold. Allow braking space and a broad turning circle. |
+| Bastion Guard Carrier | 4 Guard Plates | 1,000 mB, 18 slots | Optional armored transport. Reduced impact wear. No targeting system. |
+
+1. Use a Motor Fuel Service Can on a parked combustion vehicle, or a portable pack on Facet. Only the accepted quantity transfers. Drive with empty-hand use. W and S accelerate, brake against motion and reverse. A and D steer. Dismount to park. The action bar shows speed, reserve, hull and occupied slots.
+2. Crouch-use empty-handed to load or unload. Each occupied slot lowers acceleration and top speed. Apply dye to paint. Use a Steel Ingot to restore up to 40 hull points. A broken-down vehicle can still be repaired or recovered.
+3. Empty the hold and use the Workshop Hammer on the parked body. The Vehicle Cradle carries the model, finish, damage and energy. Use it at a clear Vehicle Works to redeploy without another build fee. Treat a cradle as valuable transferable stock. Deployment assigns the operator. A live vehicle accepts its owner and server operators.
+4. The server integrates one driver, terrain, grade-specific fuel, collisions and steering. The vehicle stops at unloaded boundaries. No new ore, road designation, factory or combat milestone is required. Tune movement via the pack profiles. Seats, cargo dimensions and reserve types are stable code contracts.
+
+## Expansion targets
+
+**Planned and proposed** below. Passenger seats, automated bays, extensive service networks and collector variants are outside the installed fleet. Descriptions of named vehicles below include future options.
 
 ## Build, drive and own
 

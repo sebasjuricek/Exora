@@ -1,49 +1,39 @@
-# Factory networks, storage and computing
+# Factory Networks
 
-[II-C4 local links](PROGRESSION.md#ii-c4--local-logistics) and [III-B networks](PROGRESSION.md#iii-b--factory-networks-and-robotics) are planned. Start with one powered desk and an ordinary chest. See [first-build constraints](MECHANIZED.md#first-builds). The desk, racks and terminals share one inventory.
-
-**Design target.** Walk up to a powered dispatch desk, type “iron”, take a stack and craft a shaft. Put the leftovers back with shift-click. Later, ask the same desk to make two actuators and send a kit to a loading bay. The first interaction should feel as familiar as opening a chest. The second gives the factory a job.
+[III-B stages](PROGRESSION.md#iii-b--factory-networks) · [Manufacture](MECHANIZED.md#first-builds) · [Server and menu](../src/main/java/exora/computing) · [Regression cases](../src/gameTest/java/exora/computing/FactoryTest.java)
 
 ## What a player builds
 
-| Build | First useful action | What can wait |
-| --- | --- | --- |
-| II · Local stock | Put a reader on a chest to see its contents. Connect two clips with an insulated item line. Touch the source with a sample, then the destination. It supplies matching items while there is room and FE. | Optional “keep 8 here, leave 4 there”, redstone hold and last transfer. Trial four items per second over a short run, powered from the source clip. The chest still works with power off. |
-| III-A · Moving parts | Feed a line with belts, a filter gate and a reserve crate. Inspect a jam or pause it at the local Industrial Controller. | No desk upkeep. A visible belt or dedicated clip can keep working independently of a later network. |
-| III-B · First desk | Place the desk against a shelf coupler on an existing chest and supply FE. The desk includes a site controller, storage terminal and crafting grid. Attaching the coupler enrolls that allowed face. The desk opens to **Stock**. | Add more stores or access terminals anywhere on the same powered item bus. Add a rack for digital capacity. No tray, rule, ticket, channel arithmetic, rack or second cable is needed to use the chest from the desk. |
+1. Power a Factory Desk from a Level I line. Place one unlocked single chest touching it. No coupler is needed. The green screen means the desk has the 8 FE needed for a transfer. It accepts 48 FE/t into an 8,000 FE buffer.
+2. Put oak logs in the chest. Search for `#logs`. Right-click one into the cursor, place it in the personal grid and take planks. Shift-click the planks from your inventory to send them back. The grid uses ordinary recipe matching and remainders. Closing returns any loose ingredients.
+3. Use Data Cable to reach a barrel, a Buffer Crate or a Folio Rack. Connect another separately powered desk to use the same physical stock. Place all nodes as one owner. Crouch-use an empty hand on a desk to allow its owner's online team to use that desk. Only the owner controls its stock rule.
+4. Connect a Power Lathe. Select Steel Rod on the machine, supply a steel ingot in storage and choose the lathe with **›**. Check ingredients, result and processing cost. **Stage** sends one batch to its trays. Supply the lathe's own FE. **Collect** moves an entire finished tray if it fits. Other operators and belts can still collect first.
 
-**Two kinds of movement.** The local bus carries commands and paid item transfers between enrolled faces, including rack, terminal and machine interfaces. An ordinary click settles directly against accessible stock in the same live site. No courier or manual route setup. Kits bound for another work area and high-volume production lines can use clips, belts, landing trays and couriers. Direct belt feeds also keep working without bus power. Fluids require compatible physical plumbing. The bus supplies neither process FE nor fluid transport. Having a status feed alone never grants item access.
+![Factory Desk and lathe order](images/age-iii-desk.png)
 
 ## One inventory view
 
-- **Find and take.** Search name, mod or tag. Sort by name, available count or recently used, pin favorites and toggle craftable results. Remember the player's view. Show a usable total across shelves and mounted folios. Click for a stack, take one or split, shift-click into free inventory space. Show differing charge, damage or components as selectable variants. Taking a named tool must return that exact tool. Reveal locations, holds and reasons for unavailable counts on demand.
-- **Put away.** Click with a held stack, shift-click from inventory or use **Store matching** for items already present. Skip equipped gear, protected slots and the hotbar in bulk actions by default. Respect explicit store assignments, then top up matching entries, then use compatible free space in stable order. Deposit into a mounted folio directly. Leave rejected units on the cursor or in the original slot, with a short reason and alternatives. Never spill a remainder.
-- **Craft here.** Pick a recipe from the built-in list or fill the grid by hand. Show the real result, highlight missing ingredients and offer to make supported shortages. Use permitted network stock and explicitly placed items. A preview is free. On taking output, validate ingredients, tool wear, result space and container returns together. Shift-craft to the requested quantity or until the next complete craft cannot fit. Return leftovers to their owners or an accessible recovery slot. On close or disconnect, clear previews and settle any actual held inputs once. JEI can populate the same grid when present.
-- **Make for me.** Select an available recipe, choose a quantity and press **Make**. Default the result to network storage. Suggest one compatible idle machine and a safe recipe when there is a choice. Preview missing parts, outputs and approximate work. No hand-authored tickets for routine production. **Send to…**, **Keep stocked** and **Show steps** reveal the industrial controls.
+Search display name, registry ID or `#tag`. Sort by name or count, pin an item type with middle-click and scroll over stock to page. Pins last for the session. Left-click takes up to a stack, right-click one. Select matching variants by tooltip. Exact components stay with the stack. The orange underline flags a shortage for one order. The total counts items handled by this desk.
 
-Example — a shelf has 12 plates with four protected, a rack has 24 with six committed. Stock shows **26 available**. A request for 30 can take 26 and explain the shortfall. If a player takes two free shelf plates during the preview, the commit can deliver at most 24. Recheck the receiving slots too. A manual withdrawal may be partial. A craft must have its full ingredients and space for each complete result and return. A stale total cannot debit a protected slot or pay for a second withdrawal.
+The desk shows one combined quantity per exact variant. Slots are authoritative in their containers. A successful transfer costs 8 FE for the operation regardless of size, including a whole batch or output tray. A full destination leaves the remainder at source. Chest use, existing belts and local machine controls still work without desk power.
 
 ## Physical storage and digital folios
 
-**Shelves** retain their inventory and local rules. Respect keep-one, sharing, sided access and slot limits. Deduplicate double chests and aliases by owner and slot. A third-party handler with ambiguous views gets a single enrolled face until identity is proven. Count observed third-party stock as an estimate and recheck on use. Hard commitments require native reservations or actual staging.
+A fixed rack owns 54 saved stack slots. It drops its contents on removal. Single chests, barrels and Buffer Crates remain physical stores. Crate reserves stay unavailable to the desk. Keep chests unobstructed. Double chests, unopened loot, locked or denied stores and arbitrary third-party handlers are outside the supported set. Connect a belt through a crate. Stock flows to compatible stacks before free slots in traversal order.
 
-**Folios** are removable ceramic plates with etched copper edges. A sliding tab shows which plate is mounted. A physical notch and the rack screen show free space. An 18-slot crate can hold 1,152 ordinary 64-stack items. A 512-unit plate would lose on bulk storage unless portability or mixed stock justifies the cost. Trial **2,048 units** for the starter folio and compare cost per usable slot, space and retrieval time on a mixed mining trip, a tool collection and a production lot. Show a single capacity bar. A hundred plates cost 100 units. Two differently charged tools use two units and retain distinct components. Avoid an arbitrary type tax. Bound serialized bytes and work per operation independently. If an unusually rich stack cannot fit safely, explain why and suggest a shelf. Refuse recursive containers, live custody handles and recovery seals. Store fluids in tanks.
-
-Add a plate or rack to grow. Trial denser polymer cases and faster parallel access in III-C. Preview upgrades and changes to pack limits against contents. A reduced rating may inhibit new deposits, never truncate stored goods. A filled module can move without unloading each stack. One authoritative record per folio ID recognizes one live custody generation. Eject into a sealed, non-stackable handle after resolving commitments. Allow manual isolation during a brownout and a slow hand-unpack at an isolated rack with an empty receiving slot. Use the same custody checks. On removal or destruction release each valid handle once and invalidate the old mount. Quarantine duplicate claims with an owner recovery path.
+A site traversal follows face adjacency on the owner's loaded network. The local view admits at most 32 desk/cable nodes, 162 inventory slots and 16 machines. Split a large site into cells when **Bus full** appears. A partition may leave different desks with different reachable inventories. There is no copied stock to reconcile.
 
 ## Production and logistics
 
-| Connection | Default behavior | Optional control |
-| --- | --- | --- |
-| Shelf | Expose allowed slots in place. | Choose read-only, priority or a local minimum. |
-| Import | Attach an intake to an output face. Pull offered items when a store has space. | Filter by sample or tag, protect a reserve, use redstone. |
-| Export | Touch a sample to an outlet. Refill a permitted receiving face to its target. | Choose low and high counts, alternatives or a schedule. Count deliveries already on the way. |
-| Machine | Pair a process interface with a station. Discover supported recipes and valid ports. Quote one batch with all returns. | Save a preferred recipe, substitution or destination. Maintain stock or issue a one-time job. |
-| Fluid monitor | Read tank grade, amount, flow and blocked port. | Request a metered batch, protect heat supply or set branch priority through existing valves and pipes. |
+**Keep 8** saves one minimum-stock rule per desk for the selected foundry machine. It services one step per second while the owner is online in that dimension, the site is loaded and permissions allow. Use a dedicated machine. The rule collects finished trays, including any old product or slag, and then stages one batch if available output stock is below eight. A batch can cross that threshold. Redstone pauses machine intake. Hover the button for a reason. **Stop rule** cancels future work. Recover already staged stock locally or let its paid order finish.
 
-Start import and export only on deliberately fitted faces. Never feed a refill back into its source. Detect aliases, avoid immediately reimporting an export, and back off when full. A paired machine runs its own checks and spends its own FE. Shared public belts count as ordinary exports upon release. Use a confirmed landing tray or a courier receipt for guaranteed delivery. Local holds and safety controls always win.
+The rule records the exact endpoint, position and encoded recipe terms. Machine replacement or a change to those terms needs reselection. A rule owns no materials. The machine owns its tray queue, recipe escrow, FE progress and both outputs. If the store fills after staging, the tray holds the result. An interrupted process can finish without a network. A disconnected desk cannot mint a replacement result.
 
-**Computing starts with presets.** Offer a rule such as “when plates fall below 8, make up to 16” or “when D fills, alert and pause.” The desk shows the last action, first unmet condition and a pause control. No scripting, network addresses or permission setup for a solo player. Optional compute upgrades should buy useful concurrency, scheduling or diagnostics. A rule may request work only from an authorized owner.
+A [petroleum controller](PETROLEUM.md#desk-service) exposes a narrower set of operations. Use ordinary inventory and assembly requests for chassis stock, service parts and Pulse Tiles. Hand the parts to the operator at the destination. Inventory rights never include vehicle controls, arming or target selection.
+
+## Planned extensions
+
+The following are design targets. [II-C4](PROGRESSION.md#ii-c4--local-logistics) introduces local readers and filtered clips. Later sites may opt into explicit couplers, removable and denser media, favorite persistence, recipe availability filters, prioritized import and export, multi-step scheduling, delivery receipts and specialized terminals. Require competing withdrawals and interrupted receipts to conserve exact components before connecting these to a live shop.
 
 ### A delivery ticket in use
 
@@ -67,7 +57,7 @@ Using the installed [turning](../src/main/resources/data/exora/recipe/turning/01
 3. **Execute.** Apply the [custody rules](ARCHITECTURE.md). Each station owns its step, progress, paid work and co-products. An unrelated hopper output or a manual batch cannot satisfy that step. A blocked result stays in one machine or tray. Cancellation releases unused commitments and preserves paid results. The job advances on accepted quantities. A repeated action or reconnect reads the same receipt.
 4. **Observe.** Show ready, running, held and complete with a remedy. Expose per-step receipts and promised, moving and unavailable quantities on demand. Give interactive inventory actions responsive service alongside fair progress for background work. Never require a player to resolve normal job bookkeeping.
 
-## Site growth and failure tests
+## Proposed site growth and failure tests
 
 Discover loaded endpoints by wiring. Branch and loop freely, visiting each endpoint once. Start with one active authority per site and many terminals. Joining another desk on the same site can add an access point. A bridge between independently owned sites stays isolated until authorized reconciliation. Invalidate affected membership immediately on split, unload or permission change. Keep unrelated stores usable. Rebuild incrementally and reconcile receipts before retry. Loss of FE pauses powered actions and preserves stock. A disconnected chest remains usable locally outside commitments.
 
@@ -77,7 +67,9 @@ Compare a starter desk and a crowded works under simultaneous use. Profile incre
 
 ## Connections to other systems
 
-Local belts and redstone holds belong to [the steel shop](MECHANIZED.md#run-a-local-line). The factory can request work from a [dock](ROBOTICS.md) but the dock owns movement, charge and cargo. A petroleum order must account for actual heat, output grades and blocked co-products. An item receipt cannot substitute for a fluid transfer. Preserve the [manual commissioning path](PETROLEUM.md#commissioning).
+Proposed integrations beyond the installed wired desk.
+
+Local belts and redstone holds belong to [the steel shop](MECHANIZED.md#run-a-local-line). A future [dock](ROBOTICS.md) can accept a supply request while retaining movement, charge and cargo authority. A petroleum order must account for actual heat, output grades and blocked co-products. An item receipt cannot substitute for a fluid transfer. Preserve the [manual commissioning path](PETROLEUM.md#commissioning).
 
 ### Proposed expansion
 
@@ -87,7 +79,7 @@ Keep ordinary stock access available locally. A later compute rack may assist se
 
 | Age | Capability | Purpose |
 | --- | --- | --- |
-| III · Factory Networks and Robotics | Local Industrial Controller templates, readable alarms and the Crafting Terminal's first pattern | Steel and Electrical parts supply the desk before petroleum. One common design can replenish an Assembly Bench, request an actuator run and show the returned parts. |
+| III · Factory Networks | Local Industrial Controller templates, readable alarms and the Crafting Terminal's first pattern | Steel and Electrical parts supply the desk before petroleum. One common design can replenish an Assembly Bench, request an actuator run and show the returned parts. |
 | IV · Aerospace | Powered Wireless Access near a loaded site, repeated work requests and Flight Console | Check materials from a nearby fabrication floor. Run recurring spare-part batches. Flight Console reads real flight, crew, reserve and recovery state. |
 | V · Atomic | Local instruments and alarm adapters | View exposure samples or reactor condition and request an approved pause. Keep protective limits and controls with the reactor and its explicitly allowed local interface. |
 | VI · Fusion | Compute Rack for parallel fabrication, bounded planning and more advanced diagnostics | Trade sustained FE for more work queues or a meaningful scheduling or scientific capability. The rack does not manufacture evidence or output by itself. |

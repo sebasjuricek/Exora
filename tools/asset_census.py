@@ -38,7 +38,7 @@ def exports(family):
     sys.path.pop(0)
 
 
-for name in ("foundry", "petroleum", "test_meter", "workshop", "electrical", "manufacturing"):
+for name in ("foundry", "petroleum", "mechanized", "test_meter", "workshop", "electrical", "manufacturing"):
     exports(name)
 for cue in ("diesel_knock", "converter_gate", "turbine_run"):
     masters[MAIN + "sounds/" + cue + ".ogg"] = "art/petroleum/works_audio.py"
@@ -62,7 +62,9 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
         owner = master.split("/")[1] if master else "exora"
         role = "/".join(local.split("/")[:2]) if local.count("/") > 1 else local.split("/")[0]
         info = ""
-        if base == "docs/images/":
+        if base == "docs/images/" and local.startswith("age-iii-"):
+            owner, role, master = "mechanized", "integrated client", "src/gameTest/java/exora/client/MechanizedStudy.java"
+        elif base == "docs/images/":
             owner, role, master = "docs", "historical capture", "gap: original scene/session"
         elif base.endswith("/data/"):
             owner, role, master = "tests", "rig", "gap: source world"

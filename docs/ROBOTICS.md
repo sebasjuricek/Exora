@@ -1,6 +1,16 @@
 # Robotics
 
-**Planned** · [Current grouping](PROGRESSION.md#iii-b5--factory-robotics) · Future placement is [unresolved](MECHANIZED.md#phase-boundaries). Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](MECHANIZED.md#first-builds). Consider a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
+[Progression](PROGRESSION.md#age-iii--mechanized) · [Scout entity](../src/main/java/exora/robotics/Scout.java) · [Dock commands](../src/main/java/exora/security/Outpost.java) · [Recall tests](../src/gameTest/java/exora/security/OutpostTest.java)
+
+Mobile tasks follow their use. A owns mechanical handling. B owns stationary industrial computing exclusively. Plan inspection and maintenance for C, courier routes, mobile servicing, construction and material expeditions for D, and surveillance and patrol for E. Flight, science, planetary and orbital work extend the same custody rules. Build a suitable dock from available electrical and mechanical stock whenever those parts exist. Oil, military equipment and desk access are never blanket prerequisites.
+
+## Installed scout
+
+The Patrol Dock includes one short-range scout. A connected owner starts it with 240 FE available. A second use orders a return. It flies a straight loaded lane up to eight blocks, samples authorized sightings every ten ticks and turns back at an obstruction. It has no weapon, terrain or cargo authority. Keep a clear return path. If home or the pilot becomes unavailable it waits. Log in, reload the lane and clear obstructions to resume.
+
+The dock stores the dispatched UUID. The entity stores home, pilot, heading, return state, remaining charge and last contact. Only that assignment can settle once. Breaking the dock retires the linked scout when home next loads. No second chassis drops. Further modules should extend these launch, reserve, assignment and return rules. The dock reserves 240 FE of headroom during a sortie.
+
+**Planned civilian applications** below. The reusable task interface, interchangeable fittings and paid resource work remain design targets.
 
 ## Teach by doing
 

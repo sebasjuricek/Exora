@@ -142,3 +142,9 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Composite Weave | Survey overlay | Light harness and tether slot | Agility on access ladders | Controlled landing aid |
+
+## Optional aerospace warfare and aviation
+
+**Planned** · Extend [Field Systems](FIELD_SYSTEMS.md) after proving civilian flight and aircraft recovery. Use the Hangar, light composite airframes, service fuel and maintenance inventory. An observation pod trades payload space for a marked survey feed. Fly it on a reconnaissance aircraft, or fit a dock-controlled uncrewed scout with a return reserve. A helicopter can hover over a short landing pad at higher sustained fuel cost. A military transport exchanges that loiter time for supplies and crew.
+
+**Proposed** · Fit a Peregrine interceptor with a sensor board, a fictional guidance module and an authorized range emitter. A powered air-defense station and command room exchange sightings with nearby airframes. Flight control always retains return authority. If command drops, disable the effect, keep the remaining charge and let the pilot land. Confirm the survey aircraft and a Moon round trip with every combat option disabled.

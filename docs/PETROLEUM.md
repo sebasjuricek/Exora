@@ -15,6 +15,16 @@
 
 Manufacture the kit in the [steel shop](MECHANIZED.md#machine-orders). Distinguish the fabrication cost from the FE to run a batch. For a portable start, carry two full 8,000 FE packs and an empty bank. Drain packs at the site, with reserve off. The low-flow batch costs 13,760 FE, leaving 2,240 before other loads. Charge the scanner separately. Mining a bank loses its stationary reserve.
 
+## Desk service
+
+A powered [Factory Desk](FACTORY.md) or its Data Cable may touch the local controller. The operator must have permission for that controller and its plan. Incomplete, unavailable or quarantined equipment stays out of the view. Use **›** to check a connected machine. Read its local panel for grade, quantity and the exact outlet to clear.
+
+- **C1 and C4** · Stage one clean charcoal at the Field Still or Fractionating Tower. Neither action moves a fluid, selects heat mode or advances a job. Select the heat source locally. Keep independent power and free outlets. [FirstOilTest](../src/gameTest/java/exora/industry/FirstOilTest.java) checks the new path through reload.
+- **C2, C3 and C5** · Collect the Grease Mill product, Materials Processor product or converter Carbon Insert when the entire output tray fits. Recover returned inputs locally. Preserve all can, liner and recovery slots.
+- **C6** · Monitor available controller states and supply spare parts via storage. The local governor, relay and physical FE network retain dispatch. No desk command starts a turbine.
+
+Remove the data line while a heat runs. Power and outlets alone should govern completion. Reconnect after manually taking the product and check that the desk cannot collect it again. [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) owns access and trays.
+
 ## C1 — First Oil
 
 Start from a steel shop with earlier power and a [surveyed oil column](ELECTRICAL.md#field-surveying). The Pumpjack, charcoal-fired Field Still and a Service Can work without pipes, bearings, factory fittings or robots.
@@ -187,7 +197,7 @@ Use the C3 Blend Drum and Materials Processor. Clear any tank whose grade will c
 
 For a mixed yard use the dresser's 50 mB Condensate with a further 50 mB Field Oil in a small blend. After a gas-fired tower, a road blend and one small mold, the original barrel leaves 125 mB Industrial Gas, 250 mB Field Oil, 300 mB Motor Fuel, 200 mB Bottoms and two molded items. See the [energy ledger](#petroleum-power-budgets).
 
-Feed the Fuel Service Port from behind. Insert an empty or matching Service Can. Select 250 mB, 500 mB or Fill and press **Dispense**. The counter measures actual delivery and stops at the can's remaining space. Removing the can ends the request. Vehicle service belongs to a later phase.
+Feed the Fuel Service Port from behind. Insert an empty or matching Service Can. Select 250 mB, 500 mB or Fill and press **Dispense**. The counter measures actual delivery and stops at the can's remaining space. Removing the can ends the request. Use the filled can on a parked [combustion vehicle](VEHICLES.md).
 
 ![Motor Generator with front intake and output wired to an Industrial Trunk](images/tower-motor.png)
 
@@ -511,7 +521,7 @@ Table crafts except where marked. For table variants sharing ingredients, give d
 | 4 | Level II Battery Cell | Formed Case, Ceramic Insulator, 2 Electrical Contacts, Polymer at bench, 1,920 FE | New empty cell. |
 | 4 | Level II Portable Battery | 4 empty II cells, Lined Case, Insulated Cable at table | Detachable empty pack. |
 | 4 | Level II Battery Bank | 4 empty II packs, frame, control, 2 Industrial Trunk at table | Empty stationary store with reserve selector. |
-| 4 | Level II Charging Dock | circuit, 2 Electrical Contacts, Lined Case, Industrial Trunk | One service socket. Vehicle charging is planned for III-D. |
+| 4 | Level II Charging Dock | circuit, 2 Electrical Contacts, Lined Case, Industrial Trunk | One service socket. Charge a Portable Battery for Facet. Direct vehicle charging is planned. |
 | 5 | Load Governor | 2 Industrial Meters, control, 2 Capacitors, Lined Case at bench, 2,880 FE | Match Gas Engine or turbine and Diesel draws. Left and right FE in, rear FE out. Ratio and override |
 | 6 | Reserve Relay | Tank Switch, circuit, 2 Electrical Contacts | Read one bank's usable fraction and switch a standby engine by ordinary redstone. |
 

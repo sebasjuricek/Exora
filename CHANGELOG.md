@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Connect a Factory Desk to local stock and machines. Search, craft, stage jobs, collect products and maintain a minimum supply. Recover the default lathe, furnace and bench selection after idle saves.
+- Supply charcoal and collect compatible refinery trays through the same desk. Preserve all six independent petroleum projects.
+- Build, drive and service five vehicles with shared cargo, paint, energy and recovery. Configure gates, detection, a patrol scout and local command. Optional sentries require explicit server enablement and local arming.
+
 - Corrected the Electrical chapter separators in the optional Guidebook.
 
 - [Electrical B](docs/ELECTRICAL.md#phase-b--manufacturing-and-components) adds a live load dial, moving reel and assembly tool, firing and heating chambers, cable and component art, spatial cues and keyboard port views. JEI shows minimum processing time. The guide walks through the first circuit board.
