@@ -1,0 +1,8 @@
+{
+  "speed": 0.5,
+  "acceleration": 0.035,
+  "steering": 5,
+  "rough": 0.84,
+  "consumption": 86,
+  "armor": 1
+}

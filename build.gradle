@@ -49,7 +49,11 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run/client')
-            if (providers.gradleProperty('manufacturingStudy').isPresent()) {
+            if (providers.gradleProperty('mechanizedStudy').isPresent()) {
+                gameDirectory = project.file('run/mechanized')
+                systemProperty 'exora.mechanized', 'true'
+                programArguments.addAll('--width', '1440', '--height', '900')
+            } else if (providers.gradleProperty('manufacturingStudy').isPresent()) {
                 gameDirectory = project.file('run/manufacturing')
                 systemProperty 'exora.manufacturing', providers.gradleProperty('manufacturingStudy').get()
                 programArguments.addAll('--width', '1440', '--height', '900')

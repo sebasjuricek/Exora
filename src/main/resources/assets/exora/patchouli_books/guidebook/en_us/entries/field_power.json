@@ -48,6 +48,11 @@
       "type": "patchouli:text",
       "title": "Share the works",
       "text": "Anyone with local permission may use the trays. The placer or a server operator sets controls. Both wells can work together. Keep the heads and all pipes in ticking chunks. A loaded tank makes a useful handoff between distant yards."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Leave both exits clear",
+      "text": "Collect Field Oil from A and Still Bottoms from B in separate cans. A full outlet stalls the next heat. Keep charcoal and earlier power for a cold restart.$(br2)You can also connect the still controller to a $(l:factory_desk)desk$() and Stage one charcoal. Pipes still carry the fluids."
     }
   ]
 }

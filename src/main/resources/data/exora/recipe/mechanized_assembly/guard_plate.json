@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:steel_ingot"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "exora:steel_rod"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:polymer"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:guard_plate",
+    "count": 2
+  },
+  "energy": 2400
+}

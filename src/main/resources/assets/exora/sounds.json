@@ -100,5 +100,17 @@
     "sounds": [
       "exora:manufacturing/seat"
     ]
+  },
+  "road_drive": {
+    "subtitle": "subtitles.exora.road_drive",
+    "sounds": [
+      "exora:road_drive"
+    ]
+  },
+  "road_motor": {
+    "subtitle": "subtitles.exora.road_motor",
+    "sounds": [
+      "exora:road_motor"
+    ]
   }
 }

@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:steel_rod"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:control_assembly"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:ceramic_insulator"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "exora:watch_post",
+    "count": 1
+  },
+  "energy": 1920
+}

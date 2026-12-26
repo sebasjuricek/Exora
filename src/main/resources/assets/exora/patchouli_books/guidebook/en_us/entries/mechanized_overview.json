@@ -23,7 +23,7 @@
     {
       "type": "patchouli:text",
       "title": "From steel to oil",
-      "text": "$(l:mechanized_furnace)A · Foundry$()$(br)Turn $(l:mechanized_machining)steel into parts$() and add $(l:mechanized_handling)belts$() when useful.$(br2)B · Factory networks and robots are planned. You can supply the oil works by hand.$(br2)$(l:field_survey)Survey a site$() with Electrical gear."
+      "text": "$(l:mechanized_furnace)A · Materials and Foundry$()$(br)Turn $(l:mechanized_machining)steel into parts$() and add $(l:mechanized_handling)belts$().$(br2)$(l:factory_desk)B · Factory Networks$()$(br)Connect a chest, or supply oil works by hand.$(br2)$(l:road_mobility)D · Road Mobility$()$(br)$(l:field_systems)E · Field Systems$()"
     },
     {
       "type": "patchouli:text",

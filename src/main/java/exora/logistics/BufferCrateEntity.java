@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
-final class BufferCrateEntity extends BaseContainerBlockEntity {
+public final class BufferCrateEntity extends BaseContainerBlockEntity {
     private NonNullList<ItemStack> items = NonNullList.withSize(18, ItemStack.EMPTY);
     private boolean keepOne;
 
@@ -37,6 +37,8 @@ final class BufferCrateEntity extends BaseContainerBlockEntity {
     };
 
     BufferCrateEntity(BlockPos pos, BlockState state) { super(Handling.CRATE.get(), pos, state); }
+
+    public int reserve() { return keepOne ? 1 : 0; }
 
     void use(Player player) {
         if (!player.isShiftKeyDown()) {

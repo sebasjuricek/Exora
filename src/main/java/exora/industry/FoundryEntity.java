@@ -58,7 +58,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     public FoundryEntity(BlockPos pos, BlockState state) {
         super(FoundryMachines.ENTITY.get(), pos, state);
         kind = ((FoundryBlock) state.getBlock()).kind();
-        if (kind == FoundryKind.BENCH) instance = UUID.randomUUID();
+        instance = UUID.randomUUID();
         recipes = new FoundryRecipe.Selection(kind);
         output = kind.layout.inputs();
         structure = kind == FoundryKind.FURNACE ? new FurnaceStructure(pos) : null;
@@ -270,9 +270,8 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         }
         if (!live() || power.getEnergyStored() <= 0 && wanted > 0) return;
         // A foreign energy handler may have changed the selection or trays during the pull.
-        if (kind == FoundryKind.BENCH && ((job == null && selected() != recipe) || blocker(recipe) != null)) return;
+        if ((job == null && selected() != recipe) || blocker(recipe) != null) return;
         if (job == null) {
-            if (!live() || blocker(recipe) != null) return;
             reserve(recipe);
         }
         rate = power.spend(wanted);
@@ -315,7 +314,38 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         return signal;
     }
 
-    Status status() {
+    public UUID endpoint() { return instance; }
+    public boolean emptyFeed() {
+        if (!live() || job != null) return false;
+        for (int i = 0; i < output; i++) if (!slots.getStackInSlot(i).isEmpty()) return false;
+        return true;
+    }
+
+    public FoundryRecipe requestedRecipe() { return live() ? selected() : null; }
+
+    /** Queue work in real trays. The existing power, heat and escrow rules still apply. */
+    public boolean stage(FoundryRecipe expected, List<ItemStack> parts) {
+        if (expected == null || requestedRecipe() != expected || parts.size() != expected.parts().size()
+                || fault() != 0 || LoadedBlocks.hasNeighborSignal((ServerLevel) level, worldPosition)) return false;
+        for (int i = 0; i < parts.size(); i++) {
+            if (!expected.parts().get(i).matches(parts.get(i)) || !slots.insertItem(i, parts.get(i), true).isEmpty())
+                return false;
+        }
+        if (!BatchStock.fits(slots, output, expected.result())) return false;
+        for (int i = 0; i < parts.size(); i++) slots.insertItem(i, parts.get(i), false);
+        setChanged();
+        return true;
+    }
+
+    public ItemStack product(boolean simulate) {
+        if (!live()) return ItemStack.EMPTY;
+        for (int i = output; i < slots.getSlots(); i++) {
+            if (!slots.getStackInSlot(i).isEmpty()) return slots.extractItem(i, 64, simulate);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    public Status status() {
         Status blocker = blocker(job == null ? selected() : null);
         if (blocker != null) return blocker;
         if (job == null || rate == 0) return power.getEnergyStored() == 0 ? Status.NO_POWER : Status.READY;
@@ -364,7 +394,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         if (kind == FoundryKind.BENCH) {
             tag.putInt("BenchSchema", AssemblySave.VERSION);
             tag.putUUID("BenchId", instance);
-        }
+        } else tag.putUUID("ShopEndpoint", instance);
         tag.put("Inventory", slots.serializeNBT(registries));
         tag.putInt("Energy", power.getEnergyStored());
         tag.putInt("Batches", batches);
@@ -375,6 +405,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         revision++;
+        if (kind != FoundryKind.BENCH && tag.hasUUID("ShopEndpoint")) instance = tag.getUUID("ShopEndpoint");
         var active = tag.getCompound("Job");
         var loaded = FoundryOrder.load(active, registries, kind);
         if (kind == FoundryKind.BENCH) {
@@ -393,7 +424,10 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         batches = Math.max(0, tag.getInt("Batches"));
         job = loaded;
         spent = job == null ? 0 : Math.clamp(active.getInt("Spent"), 0, job.energy());
-        selection = job == null ? ResourceLocation.tryParse(tag.getString("Selection")) : job.recipe();
+        // A never-operated station has no selection. Parsing an empty string yields minecraft:
+        // and would strand the default order after a second save.
+        String saved = tag.getString("Selection");
+        selection = job != null ? job.recipe() : saved.isEmpty() || saved.equals("minecraft:") ? null : ResourceLocation.tryParse(saved);
         rate = 0;
     }
 }

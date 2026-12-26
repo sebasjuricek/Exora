@@ -1,0 +1,28 @@
+{
+  "category": "exora:mechanized",
+  "name": "D · Road Mobility",
+  "icon": "exora:vehicle_works",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "First chassis",
+      "text": "At the Assembly Bench, build Vehicle Works. Make Running Gear with four Synthetic Rubber, two Journal Bearings and two Driven Axles. Fit two Steel Frames, a Drivetrain Assembly and three Polymer to make a Road Chassis."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Choose a body",
+      "text": "Supply 2,400 FE to Vehicle Works. Clear a 3×3 pad two blocks high, centered three blocks ahead. Use an empty hand for the bill. Crouch and use to cycle. For Juniper, keep one extra Driven Axle in inventory. Use the chassis on the Works to build."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fill and drive",
+      "text": "Fill a Service Can at the Fuel Service Port with Motor Fuel. Use it on the parked vehicle. Facet takes a charged Portable Battery instead.$(br2)Use an empty hand to drive. W and S accelerate or brake before reversing. A and D turn. Dismount to park."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Load and recover",
+      "text": "Crouch and use empty-handed to open cargo. Steel Ingots repair damage. Apply dye for paint. Unload fully, then use a Workshop Hammer to pack the vehicle. Use the loaded Cradle on the Works to redeploy. Fuel and wear stay with it."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:steel_frame"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:linear_actuator"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "exora:control_relay"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:security_gate",
+    "count": 1
+  },
+  "energy": 2400
+}

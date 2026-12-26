@@ -99,6 +99,15 @@
     "exora:gas_turbine_hall",
     "exora:turbine_rotor",
     "exora:reserve_relay",
-    "exora:load_governor"
+    "exora:load_governor",
+    "exora:factory_desk",
+    "exora:data_cable",
+    "exora:folio_rack",
+    "exora:vehicle_works",
+    "exora:security_gate",
+    "exora:watch_post",
+    "exora:pulse_sentry",
+    "exora:command_post",
+    "exora:patrol_dock"
   ]
 }

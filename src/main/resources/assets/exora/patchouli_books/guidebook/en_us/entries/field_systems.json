@@ -1,0 +1,33 @@
+{
+  "category": "exora:mechanized",
+  "name": "E · Field Systems",
+  "icon": "exora:watch_post",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Secure the yard",
+      "text": "Industry and exploration work without defense. Build a Security Gate and use it to open briefly. Crouch and use empty-handed to toggle team access. Operators can intervene. A team desk grants no command rights."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Watch and signal",
+      "text": "Power a Watch Post. Unnamed ordinary zombies in sight trigger redstone. Crouch-use with an empty hand to include ordinary skeletons. Read the last contact in chat. Keep the alarm away from the sentry unless you want it to inhibit firing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pulse Sentry",
+      "text": "Sentries start safe. The server must enable exoraDefense outside Peaceful. Supply FE and Pulse Tiles. Use redstone dust to toggle skeletons. Crouch-use empty-handed to arm. A redstone signal inhibits fire. Two sightings precede a pulse. Players are excluded."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Patrol and recall",
+      "text": "Power a Patrol Dock. Leave a straight clear lane eight blocks long. Use once to launch a scout for 240 FE, again to recall. Keep the dock and lane loaded. Clear obstructions to get a contact report and unspent charge back."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Operate a base",
+      "text": "Power a Command Post next to your devices. Use to poll them. Crouch-use empty-handed to stand down and recall. Use a Bastion with four Guard Plates at Vehicle Works for armored resupply. Park and unload outside the gate. Keep a manual supply chest for outages."
+    }
+  ]
+}

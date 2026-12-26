@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:synthetic_rubber"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "exora:journal_bearing"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:driven_axle"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "exora:running_gear",
+    "count": 1
+  },
+  "energy": 2880
+}

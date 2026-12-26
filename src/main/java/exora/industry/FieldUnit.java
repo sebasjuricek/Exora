@@ -1080,6 +1080,23 @@ public final class FieldUnit extends BlockEntity implements MenuProvider, Machin
     }
     public boolean assembled() { return assembled; }
     public int stock() { return visualStock; }
+    public boolean permitsDesk(Player player) {
+        return permitted(player) && accessible(player) && usable() && !review && quarantine == null;
+    }
+
+    public boolean takesHeatStock() { return kind == Kind.STILL || kind == Kind.TOWER; }
+
+    public boolean supplyHeat(Player player, ItemStack fuel) {
+        if (!takesHeatStock() || !permitsDesk(player) || fuel.isEmpty()) return false;
+        return slots.insertItem(1, fuel, true).isEmpty() && slots.insertItem(1, fuel, false).isEmpty();
+    }
+
+    public ItemStack collectStock(Player player, boolean simulate) {
+        if (!permitsDesk(player) || kind != Kind.PROCESSOR && kind != Kind.CONVERTER && kind != Kind.MILL)
+            return ItemStack.EMPTY;
+        return slots.extractItem(kind == Kind.MILL ? 2 : 1, 64, simulate);
+    }
+
     public State status() { return state; }
     public float motion(float partial) {
         return visualPhase + (kind == Kind.STILL ? 0 : velocity * Math.clamp(now() - visualTick + partial, 0f, 5f));

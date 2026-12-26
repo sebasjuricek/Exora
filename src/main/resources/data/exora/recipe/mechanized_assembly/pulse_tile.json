@@ -1,0 +1,28 @@
+{
+  "type": "exora:mechanized_assembly",
+  "parts": [
+    {
+      "ingredient": {
+        "item": "exora:ceramic_insulator"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "exora:copper_wire"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "exora:polymer"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "exora:pulse_tile",
+    "count": 12
+  },
+  "energy": 960
+}

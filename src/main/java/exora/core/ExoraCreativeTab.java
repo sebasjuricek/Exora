@@ -105,6 +105,7 @@ public final class ExoraCreativeTab {
                         exora.equipment.SurveyKit.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                         exora.industry.FieldWorks.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                         Handling.display(output);
+                        Stations.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                     })
                     .build());
 

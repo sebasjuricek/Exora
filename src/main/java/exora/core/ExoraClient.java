@@ -108,6 +108,7 @@ public final class ExoraClient {
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(Stations.DESK.get(), exora.computing.client.FactoryScreen::new);
         FieldWorks.PANELS.forEach((k,type) -> event.<MachineMenu, FieldScreen>register(type.get(), (m,i,t) -> new FieldScreen(m,i,t,k)));
         FoundryMachines.MENUS.values().forEach(type -> event.register(type.get(), FoundryScreen::new));
         event.register(WorkshopMachines.PRESS_MENU.get(), MechanicalPressScreen::new);
@@ -130,6 +131,8 @@ public final class ExoraClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(exora.vehicles.Fleet.VEHICLE.get(), exora.vehicles.client.FleetRenderer::new);
+        event.registerEntityRenderer(exora.robotics.Scout.TYPE.get(), exora.vehicles.client.FleetRenderer::new);
         event.registerBlockEntityRenderer(WorkshopMachines.HAND_CRANK_ENTITY.get(), HandCrankRenderer::new);
         event.registerBlockEntityRenderer(WorkshopMachines.PRESS_ENTITY.get(), MechanicalPressRenderer::new);
         event.registerBlockEntityRenderer(ElectricalBlocks.DYNAMO_ENTITY.get(), DynamoRenderer::new);

@@ -302,6 +302,23 @@ def check():
     require(rules, handoff, elective, "independent Age IV supplies")
     for gate in ("exora:sample_canister", "exora:tray_bundle", "exora:materials_processor", "exora:blend_drum"):
         assert not handoff <= reachable(rules, elective | {gate}), gate
+    # Physical cuts keep optional infrastructure out of the founding and civilian routes.
+    def items(names):
+        return {"exora:" + name for name in names.split()}
+
+    network = items("factory_desk data_cable folio_rack")
+    roads = items("vehicle_works running_gear road_chassis")
+    security = items("security_gate watch_post pulse_sentry pulse_tile guard_plate command_post patrol_dock")
+    wet = items("pumpjack field_still polymer synthetic_rubber journal_bearing") | {"fluid:crude_oil"}
+    require(rules, network, wet | roads | security, "dry standalone factory")
+    require(rules, field | handoff | {"district dispatch"}, network | security | roads, "manual civilian industry")
+    require(rules, roads | {"fluid:motor_fuel", "exora:portable_battery"}, network | security, "civilian vehicles")
+    require(rules, {"exora:patrol_dock"}, wet | network | roads, "dry scout")
+    require(rules, security, network, "standalone security")
+    for needed in items("synthetic_rubber polymer driven_axle journal_bearing"):
+        assert "exora:road_chassis" not in reachable(rules, {needed}), needed
+    assert "exora:factory_desk" not in reachable(rules, {"exora:assembly_bench"})
+    assert "exora:pulse_sentry" not in reachable(rules, {"exora:watch_post"})
     print(f"Reachable: {count} recipes and {len(HANDOFF)} industrial prerequisites")
 
 

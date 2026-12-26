@@ -56,6 +56,22 @@ public final class FirstOilTest {
         }
     }
 
+    @GameTest(template = "steam_works_rig")
+    public static void heatStockDoesNotBypassFluidOrPower(GameTestHelper h) {
+        var rig = new Rig(h);
+        rig.place(Kind.STILL, NORTH);
+        var operator = rig.user();
+        var unit = rig.unit();
+        h.assertTrue(unit.permitsDesk(operator) && unit.takesHeatStock(), "Missing field interface");
+        h.assertFalse(unit.supplyHeat(operator, new ItemStack(Items.COAL)), "Accepted wrong heat stock");
+        h.assertTrue(unit.supplyHeat(operator, new ItemStack(Items.CHARCOAL)), "Refused charcoal");
+        rig.reload();
+        rig.unit().tick(rig.l);
+        h.assertTrue(rig.unit().slots.getStackInSlot(1).getCount() == 1 && rig.unit().tanks[0].amount() == 0,
+                "Free process or lost stock on restart");
+        h.succeed();
+    }
+
     @GameTest(template = "steam_works_rig", batch = "shared_well", timeoutTicks = 620)
     public static void commonWellAlternatesUnderLoad(GameTestHelper h) {
         var a = new Rig(h);

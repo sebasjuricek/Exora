@@ -1,0 +1,33 @@
+{
+  "category": "exora:mechanized",
+  "name": "B · Factory Networks",
+  "icon": "exora:factory_desk",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Your first desk",
+      "text": "On the Assembly Bench, select Factory Desk. Load one Steel Frame, one Control Assembly, two Basic Circuits and four Copper Wire. Supply 2,880 FE.$(br2)Place the desk directly against a single chest. Feed FE to the desk. One successful transfer costs 8 FE."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Find and craft",
+      "text": "Put logs in the chest. Open the desk. Search for log or #logs. Right-click a result to take one. Place it in the 3×3 grid. Take the planks. Shift-click leftovers from your inventory to store them.$(br2)Left takes a stack. Middle pins an item. Scroll over the list for more."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Extend the line",
+      "text": "Connect a Folio Rack or a barrel with Data Cable. Each rack holds 54 stacks. Breaking it drops its contents. A Buffer Crate can keep one per slot for local work.$(br2)Crouch and use your desk empty-handed to toggle same-team access while you are online."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Order a cut",
+      "text": "Put steel in the chest. Connect a Power Lathe to the data line and supply separate machine power. Select Steel Rod at the lathe. Use › at the desk to find it. Orange marks shortages.$(br2)Stage sends the parts. Collect takes finished goods when room permits."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Maintain stock",
+      "text": "Choose Keep 8 to repeat one machine order and collect until at least eight are stored. Stay online in the same dimension. Stop rule prevents new requests. Work already sent stays at the machine.$(br2)Check cables, the selected recipe and space before replacing equipment."
+    }
+  ]
+}
