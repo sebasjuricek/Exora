@@ -98,7 +98,7 @@ The [Electronics Workbench](../src/main/resources/data/exora/recipe/electronics_
 
 ### II-C — Energy Storage and Electrical Infrastructure
 
-**Implemented** · C1–C3 · Electrical Engineering, Industrial Automation. Buffer variable supply and service a branch without shutting down the shop. [UtilityBlocks](../src/main/java/exora/energy/UtilityBlocks.java) · [ElectricalEquipment](../src/main/java/exora/equipment/ElectricalEquipment.java) · [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) · [InfrastructureTest](../src/gameTest/java/exora/energy/InfrastructureTest.java)
+**Implemented** · C1–C4 · Electrical Engineering, Industrial Automation. [Storage, service and local links](ELECTRICAL.md#phase-c-local-utility-and-storage). Buffer variable supply and service a branch without shutting down the shop. [UtilityBlocks](../src/main/java/exora/energy/UtilityBlocks.java) · [ElectricalEquipment](../src/main/java/exora/equipment/ElectricalEquipment.java) · [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) · [InfrastructureTest](../src/gameTest/java/exora/energy/InfrastructureTest.java)
 
 #### II-C1 — Energy Storage
 
@@ -114,7 +114,7 @@ Protect a branch with a Fuse Box and Fuse Cartridge. Isolate it with a Disconnec
 
 #### II-C4 — Local Logistics
 
-**Planned.** A local stock reader should show chest contents. Filtered transfer clips and insulated item links should route stock between nearby chests. Test reserves, full destination, competing extraction and a cut line. Keep chests usable without power. [Short-range design](FACTORY.md#what-a-player-builds) · [Pre-steel parts](MECHANIZED.md#first-builds). No factory controller required.
+Inspect ordinary chests without power. Pair two clips by sample, keep a minimum and refill a nearby chest over insulated links. [Build and recovery](ELECTRICAL.md#c4--local-logistics) · [LocalStockEntity](../src/main/java/exora/energy/LocalStockEntity.java) · [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) covers a full destination, competing extraction, double chests, line cuts and replacement.
 
 ### II-D — Steam Power and Resource Processing
 

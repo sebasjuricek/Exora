@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Electrical C](docs/ELECTRICAL.md#phase-c-local-utility-and-storage) adds readable bank, dock and fuse panels, mechanical isolation, charge indicators and subtitled service cues. Cached automation and repeated transfers share the live device and item allowances. Existing capacities, limits and trip settings remain in place.
+- Inspect a chest without power or connect a pair with a filtered, powered local link. Keep a source reserve or set a destination target. No steel or controller required. Back up the world and update both sides together.
+
 - Corrected the Electrical chapter separators in the optional Guidebook.
 
 - [Electrical B](docs/ELECTRICAL.md#phase-b--manufacturing-and-components) adds a live load dial, moving reel and assembly tool, firing and heating chambers, cable and component art, spatial cues and keyboard port views. JEI shows minimum processing time. The guide walks through the first circuit board.
