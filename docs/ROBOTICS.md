@@ -1,6 +1,6 @@
 # Robotics
 
-**Planned** · [Current grouping](PROGRESSION.md#iii-b5--factory-robotics) · Future placement is [unresolved](MECHANIZED.md#phase-boundaries). Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](MECHANIZED.md#first-builds). Consider a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
+**Planned** · [Shared subsystem](MECHANIZED.md#phase-boundaries) · [Field fittings](FIELD_SYSTEMS.md) · [Delivery](ROADMAP.md#shared-robotics). Build one field chassis with interchangeable fittings, a dock and a Level I pack from [dry shop parts](MECHANIZED.md#first-builds). Consider a stationary arm only where two facing machines need a fast local handoff. A belt should win at continuous flow. A robot earns its space by crossing an irregular yard, changing destination or acting on the world.
 
 ## Teach by doing
 
@@ -44,3 +44,19 @@ At departure the loaded dock admits one bounded profile job through Worlds. Limi
 | VI · Fusion | Precision grippers and expedition fittings | Replace a workcell head for accurate handling or fit a more focused extraction profile. Read physical fixtures and fed stock for bounded fabrication. Existing farms and arms remain useful. |
 | VII · Orbital and Planetary | Environment-rated expedition and orbital service attachments | A surface dock works an identified local reserve. A tethered attachment inspects an authorized station fixture. Output is determined by the actual destination's profiles and local power. |
 | VIII · Cosmic Engineering | Planner-controlled prototype placement | A compatible mechanism may place approved components from a supplied blueprint, with explicit scope and one stored receipt for each committed operation. Nexus-scale factory control shares queues and budgets. |
+
+## Shared manufacturing and commands
+
+Use a hand-fed A4 bench before petroleum. Trial one ground chassis from frame, drivetrain, actuator and control at 4,800 FE, one dock from frame, relay, contact and motor at 3,840 FE. The 4,000 FE dispatch example is an operating allowance within the ordinary Level I pack. Reserve capacity and actual charge separately. A cargo chassis is the ground body with a removable crate. A scout cradle replaces the tray with a coil and two rods. Fit one tool at rest for 960 FE. The ordinary dock is sufficient for every civilian route.
+
+| First available | Fit and first useful instruction | Boundary |
+| --- | --- | --- |
+| A4 | Crate for courier, hoe for farm, Field Meter for inspection. Read a jam or deliver two rods. | No desk required. A visual work order carries no credentials. |
+| A4 plus survey or setter | Scanner for paid common prospecting or powered setter for construction. | Defer builder assignment until the setter contract exists. Keep manual placement and samples free of dock requirements. |
+| C2–C5 | Gauge for a pump. Add the C5 lubricant kit for service. Visit, compare reading with threshold, deliver approved spare. | Report only on unsupported ports. No extraction grant, autonomous restart or fluid transfer by observation. |
+| D4 | Service tray from cargo crate and relay. Bring a charged pack to a stopped bay, return the spent pack after confirmed exchange. | No driver seat, key or automatic vehicle recovery. |
+| E5 | [Patrol fitting](FIELD_SYSTEMS.md#iii-e5--reconnaissance--military-robotics) and separate field grant. | Revocation drops the feed and returns the robot without revealing retained private data. |
+
+A task identifies chassis generation, dock, role, module, operator, bounded stops, cargo predicate and assignment revision. Commands compare revision, loaded range and active lease. Priority is emergency stop, safe recall, valid manual pilot, then route. Never accept both pilot and autonomous steps in one tick. A remote dashboard may request a run with the same worker rights. Render last acknowledged motion only. A lost pilot stops before route resumption.
+
+Reserve the next destination and return charge before collecting. Save the accepted count and next step after each move. At obstruction avoid breaking blocks. At unload suspend local progress. If a dock disappears, freeze its last recoverable task under that identity before replacing the representation. Trial a relay handoff from an A5 crate to a D4 bay interrupted by an E1 gate. A newly assigned civilian dock must complete the same delivery via an open route with E absent.

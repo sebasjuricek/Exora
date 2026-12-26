@@ -6,7 +6,7 @@ Find a machine by name or jump to its phase. An **Age** is an era, a **Phase** g
 | --- | --- |
 | [I · Workshop](#age-i--workshop) | [A · Traditional Manufacturing](#i-a--traditional-manufacturing) |
 | [II · Electrical](#age-ii--electrical) | [A · Fundamentals](#ii-a--fundamentals-of-electricity) · [B · Manufacturing](#ii-b--electrical-manufacturing-and-components) · [C · Storage and infrastructure](#ii-c--energy-storage-and-electrical-infrastructure) · [D · Steam and ores](#ii-d--steam-power-and-resource-processing) · [E · Equipment](#ii-e--engineer-equipment) · [F · Utilities and construction](#ii-f--electrical-utilities-and-construction) |
-| [III · Mechanized](#age-iii--mechanized) | [A · Foundry](#iii-a--materials-and-foundry) · [B · Factory and robotics](#iii-b--factory-networks-and-robotics) · [C · Petroleum and power](#iii-c--petroleum-and-industrial-power) · [D · Roads](#iii-d--road-mobility) · [E · Field systems](#iii-e--field-systems) |
+| [III · Mechanized](#age-iii--mechanized) | [A · Foundry](#iii-a--materials-and-foundry) · [B · Factory Networks](#iii-b--factory-networks) · [C · Petroleum and power](#iii-c--petroleum-and-industrial-power) · [D · Roads](#iii-d--road-mobility) · [E · Field systems](#iii-e--field-systems) |
 | [IV–VIII](#ages-iv-to-viii) | [Aerospace](AEROSPACE.md) · [Atomic](ATOMIC.md) · [Fusion](FUSION.md) · [Orbital and Planetary](ORBITAL_AND_PLANETARY.md) · [Cosmic Engineering](COSMIC_ENGINEERING.md) |
 
 **Age → Phase → Stage → Technology / Feature.** The age structure is established design. Status refers to the feature, separately from its [scope](SCOPE.md) and [overhaul schedule](ROADMAP.md). A phase label applies to its stages unless a stage says otherwise.
@@ -185,83 +185,169 @@ Use Ash and Tailings aggregates alongside Workshop stock for industrial construc
 
 ## Age III — Mechanized
 
-*Metallurgy, Automation, Petroleum, and Transportation.* Build a steel shop, automate repeated work or take its products straight to an oil field.
+[Choose a route](MECHANIZED.md#phase-boundaries) · [Work packages and release gates](ROADMAP.md) · [Shared robotics](ROBOTICS.md) · [Common contracts](ARCHITECTURE.md#mechanized-integration)
 
-[Phase boundaries and future revision](MECHANIZED.md#phase-boundaries) · [First builds](MECHANIZED.md#first-builds). Existing steel and oil installations can operate without a network.
+**Reading the audit.** Baseline [main at 89d6f9f](https://github.com/sebasjuricek/Exora/tree/89d6f9fde153eacf63445675849eabd12be8e0a5). Each stage gives a minimum physical route, optional connections and the gap against the design. Sub-stage codes describe capabilities. Some describe parts of the same product, so an engineering dependency need not be a separate player action. Imported parts satisfy the same checks. A1 starts with dry stock and gains steel after A2. All new bills, limits and balance numbers are tuning proposals. Only documented installed behavior is current. Partial means a subset exists. Needs quality means installed with remaining release evidence. No whole stage is certified here.
+
+[Closed #37](https://github.com/sebasjuricek/Exora/pull/37) added [experimental code](https://github.com/sebasjuricek/Exora/tree/63a2c721ae3f12b2644a684ac460cd4ea550cda7/src/main/java/exora) beyond this baseline. Treat its B, D and E slices as **prototypes** and its A/C changes as candidate fixes or adapters. None shipped on this base. On this main commit, the [computing](../src/main/java/exora/computing), [robotics](../src/main/java/exora/robotics) and [vehicles](../src/main/java/exora/vehicles) directories contain only `.gitkeep` placeholders. There is no installed security implementation in the [Java packages](../src/main/java/exora). Fixed folios, shared collision envelopes and chat-only controls need replacement before scaling. Treat unbound displays, study renders and unimplemented names as design aids, never functional placeholders or verified features. This revision changes documentation alone.
+
+~~~text
+I press → II electrical shop → A2 → A3 lathe → A4 → C1 → C2 → C3 → C4 → IV
+            II survey ───────────────────────────────↗          │    ├→ C5 → C6
+                              A4 → B1 → B2 → B3 → B4           │    └→ D → E7 hulls
+                              A4 → local dock → optional E5    └→ field stock
+                              A4 → E1 → E2 → E6
+~~~
 
 ### III-A — Materials and Foundry
 
-**Implemented** · Metallurgy, Mechanical Engineering. [Build a steel shop](MECHANIZED.md#a--materials-and-foundry) · [Machine orders](MECHANIZED.md#machine-orders) · [FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) · [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) · [Models and animation](../art/foundry)
+**Installed core** · Metallurgy, Mechanical Engineering. [Build a steel shop](MECHANIZED.md#a--materials-and-foundry) · [Machine orders](MECHANIZED.md#machine-orders) · [FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) · [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) · [Models and animation](../art/foundry)
 
-#### III-A1 — Industrial Metallurgy
+#### III-A1 — Industrial Materials
+
+**Partial** · [Specification](MECHANIZED.md#iii-a1--industrial-materials) · [Packages](ROADMAP.md#iii-a1)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| I plates and shaft, II coils and contacts for serviced parts | A2 steel feeds advanced profiles → B1, C1, D2, E1 | FoundryMachines and installed assembly bills cover structural stock. No heavy sheet or interchangeable precision cassette family. Verify dry substitutions before adding wet upgrades. |
+
+Trace [frame, control and motion bills](../src/main/resources/data/exora/recipe/mechanized_assembly) back to existing [shaft stock](../src/main/resources/data/exora/recipe/workshop_shaft_assembly.json).
+
+#### III-A2 — Metallurgy & Foundry
+
+**Implemented · needs quality** · [Specification](MECHANIZED.md#iii-a2--metallurgy--foundry) · [Packages](ROADMAP.md#iii-a2)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| I plates, brick, II circuit shop and FE | Optional upper recovery → paving, steel → A3, B1 | FurnaceStructure and FoundryEntity support heat and optional slag. Non-bench selection and post-pull checks need review. Reprove interrupted rotations, concurrent trays and sound under load. |
 
 Hand-build the Industrial Furnace with Refractory Casing, Furnace Controller, Fuel Hatch and Item Port. Check facing and overlap from the aisle before connecting power. [FurnaceStructure](../src/main/java/exora/industry/FurnaceStructure.java) · [FurnacePort](../src/main/java/exora/industry/FurnacePort.java)
-
-#### III-A2 — Steel Production
 
 Process iron with both coal inputs and earlier FE. A second port allows optional slag recovery. Check heat interruption, backpressure and dismantling. [Steel recipe](../src/main/resources/data/exora/recipe/steelmaking/steel_ingot.json) · [FoundryEntity](../src/main/java/exora/industry/FoundryEntity.java) · [FoundryRecipe](../src/main/java/exora/industry/FoundryRecipe.java)
 
 #### III-A3 — Precision Machining
 
+**Partial** · [Specification](MECHANIZED.md#iii-a3--precision-machining) · [Packages](ROADMAP.md#iii-a3)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, sheet and milled parts → D2, E7 | Turning recipes and FoundryRenderer cover the lathe. Electric Press handles early shapes. Industrial Press, cutting, milling and finish orders need distinct tooling and native animation. |
+
 Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindle motion with the native and optional renderers. [Turning](../src/main/resources/data/exora/recipe/turning) · [FoundryRenderer](../src/main/java/exora/industry/client/FoundryRenderer.java) · [GeckoLathe](../src/main/java/exora/industry/client/GeckoLathe.java)
 
 #### III-A4 — Industrial Assembly
 
+**Partial** · [Specification](MECHANIZED.md#iii-a4--industrial-assembly) · [Packages](ROADMAP.md#iii-a4)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A3 rods, II electrical components. Add A3 panels for a fixture rail | Manual frames → B1, C1, robot docks, E1. B4 adds scheduling | AssemblySave v1, AssemblyView and FoundryOrder protect a paid batch. Missing multi-order queue, fixture matching and job-specific pickup proof under hopper races. |
+
 Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Drivetrain Assembly orders. Preserve selected recipe identity and paid work through reload. [Recipes](../src/main/resources/data/exora/recipe/mechanized_assembly) · [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) · [AssemblyView](../src/main/java/exora/industry/AssemblyView.java) · [AssemblySave](../src/main/java/exora/industry/AssemblySave.java) · [AssemblyContractTest](../src/gameTest/java/exora/industry/AssemblyContractTest.java)
 
-#### III-A5 — Mechanical Logistics
+#### III-A5 — Mechanical Handling
+
+**Implemented · needs quality** · [Specification](MECHANIZED.md#iii-a5--mechanical-handling) · [Packages](ROADMAP.md#iii-a5)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4 frames and drives, ordinary crates and samples | B5 can exchange at a tray. All A4 and C1 jobs remain hand-fed | Handling and ConveyorEntity expose short routing, exact gates and Keep One. Prove starvation bounds, jam visibility and shared custody at mixed belt and bus faces. |
 
 Move visible items by Belt Conveyor through a Filter Gate to a Buffer Crate. Use the Industrial Controller for local hold. Keep hand feeding and independent operation. [Handling](../src/main/java/exora/logistics/Handling.java) · [ConveyorEntity](../src/main/java/exora/logistics/ConveyorEntity.java) · [BufferCrateEntity](../src/main/java/exora/logistics/BufferCrateEntity.java) · [HandlingTest](../src/gameTest/java/exora/logistics/HandlingTest.java)
 
-### III-B — Factory Networks and Robotics
+### III-B — Factory Networks
 
-**Planned** (current grouping, pending the [Factory-only revision](MECHANIZED.md#phase-boundaries)) · Industrial Automation, Computing, Robotics. Steel, electronics, ceramic and Level I power support all seven stages. [Factory](FACTORY.md) owns the stationary network. [Robotics](ROBOTICS.md) owns mobile work. The role names below map the [storage design](FACTORY.md#physical-storage-and-digital-folios) onto **one** desk-first system. They do not imply separate blocks for each role.
+[Factory Networks specification](FACTORY.md) · [Implementation brief](ROADMAP.md#phase-b)
 
-#### III-B1 — Local Factory Desk
+#### III-B1 — Network Foundations
 
-The factory crafting desk includes the Network Controller role, searchable inventory and grid. Couple one chest to gain immediate local stock access. Prove insertion and withdrawal without tickets or digital media.
+**Planned** · [Specification](FACTORY.md#iii-b1--network-foundations) · [Packages](ROADMAP.md#iii-b1)
 
-#### III-B2 — Digital Storage
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4 frame and controls, earlier FE, hand-built coupler | A2 steel suffices for extensions. Site → B2, B3 | LoadedBlocks and LocalPowerGrid supply guards and power only. #37 FactorySite surveyed a small footprint. Replace view-local discovery with incremental membership and epoch fencing. |
 
-Extend the same view over an item bus (Data Cable) to an Access Terminal. A rack fills the Storage Drive role and removable folios the Storage Module role. Preserve exact components and single custody on ejection. **Unresolved** — measure folio capacity, latency and recovery before adopting limits.
+#### III-B2 — Unified Storage
 
-#### III-B3 — Crafting and Stock Control
+**Planned** · [Specification](FACTORY.md#iii-b2--unified-storage) · [Packages](ROADMAP.md#iii-b2)
 
-Extend the built-in grid to a Crafting Terminal. Import Interface and Export Interface fittings apply filters and material reserve rules. Test two users taking the last available item and safe return of crafting remainders. [Inventory rules](FACTORY.md#one-inventory-view)
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| B1 and one permitted chest | Ceramic folios optional. Counts → B3, B4, B5 | BufferCrateEntity owns real stock. #37 FactoryNode used fixed slots. Need removable custody, component-aware limits and alias tests before portable media. |
 
-#### III-B4 — Automated Processing
+#### III-B3 — Terminals & Interfaces
 
-A Processing Interface supplies machines for batch requests and recovers outputs. Settle actual receipts once. Test an interrupted actuator order on the existing bench. Keep FE and fluids on their own routes. [Job flow](FACTORY.md#production-and-logistics)
+**Planned** · [Specification](FACTORY.md#iii-b3--terminals--interfaces) · [Packages](ROADMAP.md#iii-b3)
 
-#### III-B5 — Factory Robotics
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| B1 desk with B2 stock | Wired access first. B4 enables Make and B6 adds dashboards | AssemblyMenu demonstrates revision checks. #37 FactoryMenu tried stock and crafting. Add paged grants, wireless loss and full remainder handling. |
 
-Use a Robot Dock, Utility Robot and interchangeable Farm Module or courier fitting. A local route can work without a desk. Preserve cargo, return charge and permissions if a path closes. A fixed arm remains a proposal. Test homeward charge, blocked return and recall before extending range.
+#### III-B4 — Crafting & Automated Manufacturing
 
-#### III-B6 — Resource Expeditions
+**Planned** · [Specification](FACTORY.md#iii-b4--crafting--automated-manufacturing) · [Packages](ROADMAP.md#iii-b4)
 
-A prospector's Expedition Module uses surveyed mineral profiles and energy-funded, bounded resource collection. Verify one paid return across recall and reload. Preserve manual mining. [Off-screen limits](ROBOTICS.md#the-one-off-screen-exception)
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| B2, B3 and a compatible real station for process jobs | A4 and A3 first, C4 adapters later. Runs without B5 rules | FoundryOrder freezes terms. #37 staged real trays but lacked recursive planning, producer receipts and durable step reconciliation. Separate deposits from job completion. |
 
-#### III-B7 — Construction Automation
+#### III-B5 — Industrial Logistics
 
-The builder fitting uses II-F3 plans and II-F4 placement checks. Resume around manually finished cells. Denial must leave materials and FE recoverable. [Placement rules](CONSTRUCTION.md#server-side-placement-and-recovery)
+**Planned** · [Specification](FACTORY.md#iii-b5--industrial-logistics) · [Packages](ROADMAP.md#iii-b5)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| B1 and B2 with explicit fitted faces | Basic exports independent of B4. Jobs can bind a destination | Handling provides local movement. #37 StockRule tried one minimum. Need distributed reservations, fair scheduling and filter loop protection. |
+
+#### III-B6 — Industrial Computing & Management
+
+**Proposed** · [Specification](FACTORY.md#iii-b6--industrial-computing--management) · [Packages](ROADMAP.md#iii-b6)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| B3 plus monitored endpoints | B4 and B5 supply optional events. C6 governor retains veto | Industrial Controller and meters show local state. #37 reports lack durable profile revisions, forecasting, privacy filtering and site-scale evidence. |
 
 ### III-C — Petroleum and Industrial Power
 
-**Implemented** · Petrochemical Engineering, Electrical Engineering. Preserve [typed fluids, fuel grades and bills](PETROLEUM.md#fabrication-stock) and the [six projects and startup constraints](PETROLEUM.md#commissioning). Future factory supply is optional. Trace devices through [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), shapes through [FieldPlan](../src/main/java/exora/industry/FieldPlan.java), state through [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) and [FieldSave](../src/main/java/exora/industry/FieldSave.java), and grades through [Petroleum](../src/main/java/exora/materials/Petroleum.java). [Asset masters](../art/petroleum) · [Finite supply checks](../tools/check_petroleum.py)
+**Installed core** · Petrochemical Engineering, Electrical Engineering. Preserve [typed fluids, fuel grades and bills](PETROLEUM.md#fabrication-stock) and the [six projects and startup constraints](PETROLEUM.md#commissioning). Future factory supply is optional. Trace devices through [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), shapes through [FieldPlan](../src/main/java/exora/industry/FieldPlan.java), state through [FieldUnit](../src/main/java/exora/industry/FieldUnit.java) and [FieldSave](../src/main/java/exora/industry/FieldSave.java), and grades through [Petroleum](../src/main/java/exora/materials/Petroleum.java). [Asset masters](../art/petroleum) · [Finite supply checks](../tools/check_petroleum.py)
 
 #### III-C1 — First Oil
+
+**Implemented · needs quality** · [Specification](PETROLEUM.md#c1--first-oil) · [Packages](ROADMAP.md#iii-c1)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4 assemblies, II-E4 survey, earlier FE and charcoal | Hand cans → C2, C3. No desk or engine required | Reserves and FirstOilTest cover the local lot. Check contested wells, survey legibility and sealed-start recovery through a world upgrade. |
 
 Use the [II-E4 Survey Kit](#ii-e4--field-surveying), manually staged steel assemblies and earlier FE. Run the [Pumpjack](../src/main/resources/data/exora/recipe/mechanized_assembly/pumpjack.json) and charcoal-heated Field Still before fueling a Field Engine. Carry the first batch in a Service Can or fit Storage Tank and typed Line Pipe. No petroleum parts, robots or digital storage required. [Field setup](PETROLEUM.md#c1--first-oil) · [StillRecipe](../src/main/java/exora/industry/StillRecipe.java) · [FirstOilTest](../src/gameTest/java/exora/industry/FirstOilTest.java)
 
 #### III-C2 — Gathering Lines
 
+**Implemented · needs quality** · [Specification](PETROLEUM.md#c2--gathering-lines) · [Packages](ROADMAP.md#iii-c2)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| C1 Bottoms, mill, dry pipe blanks | Grease → C3 bearings. C3 seals upgrade headers later | Gathering and FluidRoutes support typed transport. Profile churn near search bounds and prove trapped-grade diagnosis across reload. |
+
 Feed Still Bottoms to the Grease Mill. Use grease for Journal Bearings and Bitumen for Asphalt. Add transfer lines, valves, metering and pumping to gather multiple sites. [Layout](PETROLEUM.md#c2--gathering-lines) · [Orders](../src/main/resources/data/exora/recipe/grease_mill) · [Gathering](../src/main/java/exora/industry/Gathering.java) · [GatheringTest](../src/gameTest/java/exora/industry/GatheringTest.java)
 
 #### III-C3 — Gas House
 
+**Implemented · needs quality** · [Specification](PETROLEUM.md#c3--gas-house) · [Packages](ROADMAP.md#iii-c3)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| C2 bearings, C1 crude and still | Hand-run small blends → C4 seals, E3 tiles. Gas power elective | GasProcess and GasHouseTest cover the split and molds. Recheck heat priority, two return trays and grade switching against automated service. |
+
 Run the Separator and Gas Dresser for gas and condensate. Reserve heat before running a Gas Engine. Blend condensate with Field Oil in the Blend Drum. Make Polymer and Synthetic Rubber in the Materials Processor before tower seals. Header Pipe and Storage Silo handle larger flows. [Gas plant](PETROLEUM.md#c3--gas-house) · [Orders](../src/main/resources/data/exora/recipe/gas_house) · [GasProcess](../src/main/java/exora/industry/GasProcess.java) · [GasHouseTest](../src/gameTest/java/exora/industry/GasHouseTest.java)
 
 #### III-C4 — Tower Yard
+
+**Implemented · needs quality** · [Specification](PETROLEUM.md#c4--tower-yard) · [Packages](ROADMAP.md#iii-c4)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| C3 seals, trays, settled feed and earlier FE | Motor Fuel or Level II → D2, liner → C5, independent IV manifest | FieldPlan and TowerYardTest cover cuts and depot. D outlet needs cross-view regression. FuelService serves cans. No vehicle docking or durable remote order proof. |
 
 Build the [Fractionating Tower](PETROLEUM.md#build-a-working-column) with Tray Bundles, sealed fittings and heat. Split Settled Oil into Naphtha, Field Oil and Still Bottoms. Clear all three outlets. Blend Motor Fuel for the Fuel Service Port or Motor Generator, or divert the light cut to materials. Earlier power can start the tower.
 
@@ -270,67 +356,143 @@ Build the [Fractionating Tower](PETROLEUM.md#build-a-working-column) with Tray B
 
 #### III-C5 — Conversion Works
 
+**Implemented · needs quality** · [Specification](PETROLEUM.md#c5--conversion-works) · [Packages](ROADMAP.md#iii-c5)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| C4 liners, C3 condensate, Bottoms | Carbon → C6. Station Oil and dispatch optional for IV | ConversionWorksTest and LoadGovernor cover conversion and paired supply. Stress alternate outputs, cancellation and inventory floors during demand changes. |
+
 Use liners before the Compression Block and Residue Converter. Convert residue to alternative products including Carbon Inserts. Fit a Bulk Head to blend Station Oil. Use the Load Governor to pair the Station Diesel with a Gas Engine. [Conversion and dispatch](PETROLEUM.md#c5--conversion-works) · [Orders](../src/main/resources/data/exora/recipe/conversion_works) · [LoadGovernor](../src/main/java/exora/industry/LoadGovernor.java) · [ConversionWorksTest](../src/gameTest/java/exora/industry/ConversionWorksTest.java)
 
 #### III-C6 — Power District
+
+**Implemented · needs quality** · [Specification](PETROLEUM.md#c6--power-district) · [Packages](ROADMAP.md#iii-c6)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| C5 carbon rotor, C3 gas, rated distribution and starter supply | Scales D2, B6, E3, IV–VI. Earlier FE remains legal | DistrictDutyTest covers defined rigs. Need prolonged feeder isolation, competing loads, save skew, hall rendering and audible alarm tests. |
 
 Use Carbon Inserts for the Turbine Rotor. Run the Gas Turbine Hall on independent feeders with Reserve Relay automatic standby. Check load management, black start and blocked byproducts. [District operation](PETROLEUM.md#c6--power-district) · [DistrictTest](../src/gameTest/java/exora/industry/DistrictTest.java) · [DistrictDutyTest](../src/gameTest/java/exora/industry/DistrictDutyTest.java)
 
 ### III-D — Road Mobility
 
-**Planned** · Transportation. Use steel assemblies, controls, rubber and polymer with Motor Fuel or a compatible pack. Prove one recoverable vehicle before expanding the [fleet](VEHICLES.md#mechanized-fleets). [Handling and service proposals](VEHICLES.md)
+[Road Mobility specification](VEHICLES.md) · [Implementation brief](ROADMAP.md#phase-d)
 
-#### III-D1 — Vehicle Engineering
+#### III-D1 — Vehicle Catalog & Identity
 
-Build chassis, drivetrain, wheel assemblies and controls at Vehicle Works. Keep physical clearance readable.
+**Planned** · [Specification](VEHICLES.md#iii-d1--vehicle-catalog--identity) · [Packages](ROADMAP.md#iii-d1)
 
-#### III-D2 — Vehicle Servicing
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4 families and C3 materials for bills | Profiles → D2, D3. Catalog breadth independent of E | FuelService identifies a grade. #37 Fleet sampled five hulls including Bastion. Missing class overlaps, variant validation and tuning comparisons. |
 
-Plan repair, charging and refueling at a Charge Bay, Fuel Service Port and Loading Bay. The implemented C4 depot currently serves cans.
+#### III-D2 — Vehicle Manufacturing
 
-#### III-D3 — First Road Vehicle
+**Planned** · [Specification](VEHICLES.md#iii-d2--vehicle-manufacturing) · [Packages](ROADMAP.md#iii-d2)
 
-Prove Juniper Hatchback driving, parking, persistence and recovery after depletion, blocked parking and restart.
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4, advanced A3 tooling, C3 tires and C4 service for fuel or C3 molded stock for electric packs | C6 speeds work. B4 kits optional. Works → D6 | Assembly Bench provides order precedent. #37 VehicleWorks used common bills. Need socket checks, physical clearance and one-time placement. |
 
-#### III-D4 — Utility Vehicles
+#### III-D3 — Shared Vehicle Architecture
 
-Compare the Facet electric pickup and Relay Cabover for cargo handling, range and load response.
+**Planned** · [Specification](VEHICLES.md#iii-d3--shared-vehicle-architecture) · [Packages](ROADMAP.md#iii-d3)
 
-#### III-D5 — Expanded Vehicle Families
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| D1 definition and compatible deployed hull for use | Motion and custody → D4, E7, IV. Test independently of Works | LoadedBlocks guards boundaries. #37 RoadVehicle used one driver and common envelope. Replace those constraints before multiple seats, class collision or tracked motion. |
 
-Sports cars, luxury cars, SUVs, performance vehicles and collectible variants remain elective.
+#### III-D4 — Service Infrastructure
 
-#### III-D6 — Industrial Vehicles
+**Planned** · [Specification](VEHICLES.md#iii-d4--service-infrastructure) · [Packages](ROADMAP.md#iii-d4)
 
-Optional loader, excavator and specialized service vehicles need distinct work and safe recovery.
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| D3 vehicle, C4 can or charged pack | D2 provides spares. Public pumps and fleet depots optional | FuelService and charging docks support carried items. #37 field repairs do not provide bay arbitration, safe towing or live cargo settlement. |
 
-**Unresolved** — owner review of driving feel, range, load behavior and fleet scope after the first playable vehicle.
+#### III-D5 — Graphical & Audio Standards
+
+**Proposed** · [Specification](VEHICLES.md#iii-d5--graphical--audio-standards) · [Packages](ROADMAP.md#iii-d5)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| D1 anchors and D3 state samples | Applies to each shipped D6 model and E7 derivative | DriveMotor and the yard study establish cues. #37 FleetRenderer is a reference only. Need cabin fit, material passes, suspension and camera evidence per class. |
+
+#### III-D6 — Driving, Ownership & Fleet Gameplay
+
+**Planned** · [Specification](VEHICLES.md#iii-d6--driving-ownership--fleet-gameplay) · [Packages](ROADMAP.md#iii-d6)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| D2 hull, D3 motion, portable D4 service | D5 feedback ships with hulls. Fleet sharing elective | #37 owner packing explored recovery. Main lacks vehicle seats, credential revocation, two-driver contention and fleet audit. Use server menu validation conventions. |
 
 ### III-E — Field Systems
 
-**Planned** · Elective. These five working headings precede the [eight-stage revision](MECHANIZED.md#phase-boundaries). Keep the [fictional field equipment](FIELD_SYSTEMS.md) independently configurable. Civilian, industrial, scientific and aerospace play must work with combat disabled.
+[Field Systems specification](FIELD_SYSTEMS.md) · [Implementation brief](ROADMAP.md#phase-e)
 
-#### III-E1 — Field Equipment
+#### III-E1 — Fortification & Access Security
 
-Handheld utility equipment and range equipment with clear controls and feedback.
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e1--fortification--access-security) · [Packages](ROADMAP.md#iii-e1)
 
-#### III-E2 — Projectile Systems
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4 frames, actuators and relays for the gate. Add A3 panels and C3 Polymer for shutters | Passive wall independent. Powered access → E2, E6 | AssemblyMenu guards local use. #37 Outpost tried one gate. Need revocable credentials, private locker custody and safe exit. |
 
-Fictional sidearm, carbine, scattergun and marksman roles for optional play.
+#### III-E2 — Surveillance, Detection & Early Warning
 
-#### III-E3 — Specialized Effects
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e2--surveillance-detection--early-warning) · [Packages](ROADMAP.md#iii-e2)
 
-Marker Bomb and Signal Missile with configurable area effects.
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| E1 site grants, A4 controls and FE | Reports → E3, E5, E6. No weapon needed | #37 Watch Post sampled nearby mobs. Main lacks surveillance. Need masked feeds, stale alarms and shared scan budgets. |
 
-#### III-E4 — Armored Vehicles
+#### III-E3 — Automated Defensive Platforms
 
-Scout Tank with tracked chassis and independently operated turret. Reuse vehicle persistence and recovery.
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e3--automated-defensive-platforms) · [Packages](ROADMAP.md#iii-e3)
 
-#### III-E5 — Integration and Safeguards
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| E2 sensing, A4, C3 protection stock, local policy | E4 supply for use. C6 sustains clusters. Inert tests independent | #37 Pulse Sentry tested a narrow candidate set. No main defense policy. Require safe inhibit, allowed loadouts and protection checks at resolution. |
 
-Verify server configuration, protected areas, recovery and optional combat settings across reconnects.
+#### III-E4 — Conventional Ordnance & Missile Systems
 
-**Unresolved** — owner sets the elective content and defaults. Keep industry independent and test the peaceful route.
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e4--conventional-ordnance--missile-systems) · [Packages](ROADMAP.md#iii-e4)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A4 fixture, C3 molded goods, E1 site and operator | Hand practice independent of E3. Payloads → E3, E7, IV | #37 Pulse Tiles explored direct effects only. Missing projectile lifetime, interception, artillery scoring and cross-save settlement. |
+
+#### III-E5 — Reconnaissance & Military Robotics
+
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e5--reconnaissance--military-robotics) · [Packages](ROADMAP.md#iii-e5)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| Shared local dock, E2 sensor and observer grant | E6 optional supervision. Flight-rated survey waits for IV | #37 Scout used a straight lane. Replace independent pilot inventory assumptions with dock custody, multi-stop obstruction and role checks. |
+
+#### III-E6 — Command, Control & Defense Networking
+
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e6--command-control--defense-networking) · [Packages](ROADMAP.md#iii-e6)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| E1 roles, E2 reports, local FE | Add E3 inhibit and E5 recall when present. B6 only sees released telemetry | #37 Command Post polled adjacent units. Need scoped zones, command expiry, revocation and isolated audit streams. |
+
+#### III-E7 — Ground Combat Equipment & Armored Warfare
+
+**Planned** · [Specification](FIELD_SYSTEMS.md#iii-e7--ground-combat-equipment--armored-warfare) · [Packages](ROADMAP.md#iii-e7)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| A3 fittings, A4, C3 materials. D2–D4 for vehicles only | E4 for active fittings. Hand gear and armor need no car | Engineer equipment supplies service patterns. #37 Bastion tested wear. Missing wearable profiles, handheld families, crew arbitration, tracked service and recovery. |
+
+#### III-E8 — Military Infrastructure & Field Operations
+
+**Proposed** · [Specification](FIELD_SYSTEMS.md#iii-e8--military-infrastructure--field-operations) · [Packages](ROADMAP.md#iii-e8)
+
+| Entry | Options and consumers | Evidence and next gap |
+| --- | --- | --- |
+| E1 security, E2 warning, supplied service yard | Combine E3–E7 for full exercise. B5 and C6 scale resupply | #37 composed a manual yard. No range controller, depot exercise, sustained resupply or peaceful fallback proof on main. |
 
 ## Ages IV to VIII
 

@@ -77,3 +77,14 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Ferrite Precision | Read authorized asset markings | Compact powered tool bus | Reduced sway while placing components | Fine positioning near surveyed edges |
+
+## Optional defense
+
+[Field policy and inherited limits](FIELD_SYSTEMS.md#rules-that-protect-multiplayer-worlds) · Proposed elective extension
+
+Use Field Coils, Field Ceramic, precision controls and a Nanofabricator to fit an elective **Arc Hall** on a metered high-energy branch. Carry forward C6 isolation, E3 cooldown, E4 interception receipts and E6 permissions. A Compute Rack can forecast demand and schedule recharge. Only a local lease can authorize the emitter.
+
+- **Lumen rail** is a directed-energy emitter that lights a single practice trace on an eligible prop. Electromagnetic equipment briefly pauses one consenting scenario device. A visible charge interval and heat recovery leave a counterplay window.
+- **Halo screen** spends buffered FE on one temporary energy shield or a high-energy interception. Choose coverage or fast reset. A combat support robot can exchange one depleted field module at an authorized dock. Its chassis gains no new targeting permission.
+
+Run both emitters against one limited reserve and cut the feeder at release. Settle one paid interval per accepted effect. Preserve reactor startup and deep-range fabrication with the hall disconnected.

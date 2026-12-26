@@ -70,7 +70,7 @@ Atomic introduces proposed Level IV storage with ceramic-lined cells, sealed fit
 
 Operate the analyzer, vat, kiln and clarifier as independent facilities. The analyzer compares physical samples. The vat supplies binder, and a clarifier recovers water. The optional reactor uses Field Ceramic, earlier controls and sealed game cores. The core workflow reuses ports, tanks and batch controls instead of adding an unrelated chemical chain.
 
-An elective range extension adds fictional containment support and temporary scenario effects to the Age III Range Console contract. It prepares a later nuclear-themed missile option. The reactor, lab and expedition routes never require field systems. [Combat](FIELD_SYSTEMS.md)
+An elective range extension adds fictional containment support and temporary scenario effects to the Age III Range Console contract. The [strategic trial](#optional-defense) stays inside a marked arena. The reactor, lab and expedition routes never require field systems. [Combat](FIELD_SYSTEMS.md)
 
 ## Automation and logistics
 
@@ -192,3 +192,11 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Field Ceramic | Replaceable dust and residue filter | Thermal lining | Insulated kneeling and handling panels | Heat-resistant soles |
+
+## Optional defense
+
+[Field policy and inherited limits](FIELD_SYSTEMS.md#rules-that-protect-multiplayer-worlds) · Proposed elective extension
+
+Build a **Stillwater** response post after Field Ceramic and calibrated detectors. Line E1 shutters and service lockers for a hardened facility. Fit an insulated inspection robot with an environmental dosimeter and route permitted readings through E2 warnings. A Shield suit responder can designate a safe return point, isolate the affected bay and bring a replacement sampler. Alarm and route capacity remain useful at a civilian lab.
+
+The optional **Pale Sun** strategic missile is an authored E4 scenario token. Fit a ceramic card sleeve with a fictional eclipse or aurora payload to challenge shield props in one registered arena. A warning interval offers evacuation scoring or a strategic defense intercept. Require two distinct authorized confirmations at strategic command. Expiry, revocation or missed heartbeat cancels the pending action. No real nuclear modeling, persistent fallout, terrain alteration or conversion of reactor inventory. Test the radiation response drill with simulated readings, an unavailable detector and strategic effects disabled. Never gate Cinder or reactor service on the drill.

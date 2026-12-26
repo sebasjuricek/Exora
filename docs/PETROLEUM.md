@@ -664,3 +664,72 @@ Compare [recipe reachability](../tools/check_progression.py) and [finite costs](
 - Start on an explored world with ordinary electrical gear. Include negative coordinates, a constrained border, paired heads, competing operators, disabled profiles and a grade revision.
 - Try an overfill, blocked co-product, lost port, changed recipe and interrupted final payment. Recover a sealed controller once. Reconcile exact stacks, mB, spent heat, FE, credit and all pending stock.
 - Measure sustained loads with full and empty buffers, no demand, one isolated feeder and a cold restart. Compare actual debits with nominal rates. Distinguish steady operation from a short burst. Check simulation range before attributing a stall to transfer capacity.
+
+## Operating the integrated refinery
+
+The preceding stage sheets, [machine bills](#machine-bills-and-connections), [order sheet](#order-sheet) and [local service limits](#local-service) specify the installed process. Use these flows to commission it. The operations panel, integration work and extensions below are proposals. Quantities show separate uses of shared stock.
+
+~~~text
+II survey + A4 → C1 pump → 1,000 crude
+   raw still + heat ─────→ 400 Field Oil → Field Engine or reserve can
+                        └→ 600 Bottoms → C2 mill → grease → Journal Bearings
+                                                 └→ Bitumen → asphalt / bale
+   OR C3 Separator ──────→ 800 Settled Oil → settled still OR C4 tower
+                        └→ 200 Wet Gas → dresser → 150 Industrial Gas → heat first
+                                                 └→ 50 Condensate
+   50 Condensate + 50 Field Oil → 100 Feedstock → 2 Polymer OR 2 Synthetic Rubber
+                          → lined fittings + rings → first tower and higher-flow headers
+~~~
+
+~~~text
+C4 tower (800 + heat) → A 250 Naphtha ┬ + 50 Field Oil → 300 Motor Fuel OR Feedstock
+                                      ├ + 2 Polymer → 2 liners → C5 converter
+                                      └ + 350 Field Oil → 600 Station Oil with bulk head
+                       → B 350 Field Oil → blends / generator / restart reserve
+                       → D 200 Bottoms + 50 Condensate → choose one conversion
+                         250 Naphtha | 250 gas | 200 gas + Carbon Insert
+two Carbon Inserts + axle stock + bearings + rods → C6 rotor → turbine feeders E and F
+~~~
+
+**Three real decisions.** A raw start buys bearings while bypassing gas handling. The first separated barrel should feed the settled still and a small mold before the tower exists. Once the tower works, a depot operator takes Road and keeps 300 Field Oil for other uses. A power operator spends the entire B cut on Station Oil. Neither may count that same A cut toward liners. Making carbon displaces 50 mB of potential gas per conversion. Measure turbine demand before scheduling more inserts.
+
+| Stage | Commission by hand, then improve | Diagnostic and recovery acceptance |
+| --- | --- | --- |
+| III-C1 | Compare a nearby low well with a rich site across water. Record scanner fix, grade, same-cell head position, grant and FE per lot. Use the one-lot stop first. | Distinguish a dry buffer, shared grant limit and bad footing. Two heads share the site allowance. Stop after the last partial stroke. No unloaded or offline extraction. |
+| III-C2 | Use the first mill run for bearings. Compare cans with a 16,000 mB tank and 32 mB/t line. Add a paid lift only for an additional run. | Probe upstream acceptance, shared line allowance and receiving space separately. Isolate and drain valves, station and receivers before retagging. A missing chunk shows unknown flow. |
+| III-C3 | Reserve 25 gas per planned heated order. Choose rubber before spending the last feed on a rigid order if seals are short. Keep separate condensate access. | A full wet outlet blocks separation. Display the missing volume and actual grade. Switch from raw only after emptying recovery. Restore charcoal without drawing a partial gas fee. |
+| III-C4 | Trace inlet, heater, every fitting and A/B/D from the aisle. Start one lot on earlier FE, then fit the industrial feeder. | With B at 3,850/4,000 require 200 mB more room. Freeing D alone must leave the same blocker. Verify the 39,760 FE flight manifest under the independent assumptions above. |
+| III-C5 | Store two liners before consuming the next light cut. Choose carbon twice, then return to gas. Use bulk mode only with a primed Station Oil receiver. | Running terms survive a downstream change. Cancellation restores each unspent feed into the right recovery path. Retain hardware on blocked insert pickup. |
+| III-C6 | Make separate shop and utility branches, then shed vehicle charging. Keep service and start power outside the failed run. | Isolate E with F loaded, test both relay boundaries, cold restart and backpressure. Never bill unused nameplate FE or silently consume reserve. |
+
+### Refinery management
+
+Mount a proposed **Shift Board** (Industrial Meter, Tank Switch, control and glass, 3,840 FE at the bench). Bind up to eight nearby permitted instruments by touching each with a Field Meter, then the board. Trial one sample/second while loaded within 16 blocks, 2 FE/t. The board is passive monitoring. Its row selects the matching physical instrument in a plan overlay. Existing local menus, comparators and valves remain sufficient without it. Provide the same observations to authorized B6 subscriptions.
+
+~~~text
+TOWER 02       waiting / 0 of 6,400 FE           heat ready
+A light       0 / 4,000       next +250           road blend
+B field   3,850 / 4,000       next +350           free 200 more
+D heavy     400 / 4,000       next +200           mill held
+[Locate B] [Show route] [Recovery]                 sample age 6 t
+~~~
+
+Treat this as a **next-lot** capacity warning before work begins. Distinguish already committed free space from physical fill. Age data after two missed samples. Revoke access immediately. Collapse paired faces by controller identity. Never let a stale route allocate feed. Reuse FieldPlan orientation and FieldScreen symbols for physical side, menu and guide. Show loading, no grade match, throttled, held, disconnected and unknown separately.
+
+A B4 adapter may **quote** a compatible current recipe, request a single admitted lot and observe its token. Use fitted intakes for charcoal or Polymer and outputs for mold pairs or inserts. Exact fluids enter and leave through actual grade-compatible faces. A tank observation is never a reserved lot. If a controller cannot bind all inputs and receipts safely, restrict it to monitoring and ordinary filtered collection. A recipe change invalidates only unpaid work. Stop accepting new work after hold, permission loss or controller replacement. Preserve FieldSave recovery and operator review of sealed installations. No virtual bucket bridge.
+
+### Power, outage and expansion
+
+~~~text
+coal / steam / protected starter → pump + heater supply + first feed
+Field Engine → isolated start spur          Gas Engine / Motor Generator → local load
+gas turbine E → breaker → industrial meter ─┐
+Station Diesel → separate governor input ──┴→ governed shop → bank → controlled service
+gas turbine F → independent meter → utilities            reserve relay → standby call
+~~~
+
+A proposed **section substation** is a labeled installation of existing trunk, breakers, meters, protected bank and relay. It adds no FE or conductor rating. Label each feeder with the narrowest segment. Meter demand before combining loads. Cut decorative loads and noncritical charging first, then discretionary orders. Preserve heat stock, controls and a starter. For black start, isolate the shortfall, verify the independent Field Oil can and heater supply, run one lot, prime gas and only then reconnect branches one at a time. Compare manual and [automatic restart](#automatic-standby-and-recovery). A combined rating never overrules the 256 FE/t trunk.
+
+II remains the portable commissioning and fallback shop. C makes steady district output contingent on real co-product space. V adds protected generation and monitoring, VI adds sustained high draw and precision loads. Use rated interfaces at each boundary. No inferred voltage conversion or unmetered emergency line. Preserve an independent black start for each site.
+
+**Extensions after the six gates.** Add a lubricant service kit (two Bearing Grease and a Lined Case at A4, 960 FE) for worn industrial couplers. Offer a sealed carbon service brush (Carbon Insert and two contacts, 960 FE) for damaged high-duty drives. The repair bay consumes one per corresponding fault and returns the empty case where applicable. Mark a hauler lane with four Asphalt and dye at the grid for four marked surfaces. Painted routing helps players park without creating a road requirement. None of these products can be converted back to fuel. Compare the same freight shift with field spares and a staffed garage.

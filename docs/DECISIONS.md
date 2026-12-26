@@ -16,7 +16,7 @@ Keep the applicable choice and its reason here. Update a changed decision in pla
 | 2.0-08 | Make useful civilian projects the route to the Nexus. | Road collections, field systems, military themes and extra destinations remain elective. Keep combat and exotic processes fictional, configurable and playable on peaceful servers. |
 | 2.0-10 | Keep the factory safe today and extensible tomorrow. | Preserve authority, bounded work, recovery and conservation. Tune numerical limits and storage density from evidence without hard-coding the first site size as the final one. |
 | 2.0-11 | Scope work to an age, phase, stage or individual technology so a focused change can be reviewed on its own. Technical dependencies determine what else needs attention. | All 27 named Electrical stages are retained. Stage references are editorial, with no change to player access, registry or save IDs. |
-| 2.0-12 | Preserve a hand-supplied first oil route alongside the planned factory. Requiring factory parts would create a dependency on automation. | Keep the existing Pumpjack recipe and early power route. An optional readout fitting remains unresolved. The desk and robots need no petroleum, and oil needs neither. |
+| 2.0-12 | Preserve a hand-supplied first oil route alongside the planned factory. Requiring factory parts would create a dependency on automation. | Keep the existing Pumpjack recipe and early power route. An optional monitor reads a published status face. The desk and robots need no petroleum, and oil needs neither. |
 | 2.0-13 | Let the [Electric Press](ELECTRICAL.md) form ingots directly to save repeated blank preparation. | Keep the Workshop startup bill, blank recipes, metal yield and power rates. The original press remains the unpowered route. |
 
 ## Materials, energy and exploration
@@ -31,4 +31,14 @@ Keep the applicable choice and its reason here. Update a changed decision in pla
 | EX-015 | Give automation a distinct use without destructive distant simulation. | Factory stock is real inventory. Resource robots use paid, bounded expeditions. Existing wells support fuel, materials and flight supply independently. |
 | EX-016 | Prioritize useful installations and exploration. | No NPC administration, economy simulation or mandatory freight paperwork. Preserve civilian access through the Nexus. |
 
-The [Age III revision boundary](MECHANIZED.md#phase-boundaries) records the requested separation of stationary factory design from mobile work. Robot placement and detailed Field Systems stages await design review.
+## Mechanized design baseline
+
+These are the recommended implementation choices under the [phase mandate](MECHANIZED.md#phase-boundaries). They confer no world changes. Numerical tuning stays with each specification.
+
+| ID | Decision and tradeoff | Consequence |
+| --- | --- | --- |
+| III-01 | Six stationary network stages. Mobile service belongs to shared Robotics so a courier can leave before the first desk. | Keep II clips optional and supply the first controller by hand. No seventh B stage. |
+| III-02 | Choose local authority and honest partial availability over transparent failover. | On split, stop remote writes outside the controller component. Preserve physical access and paid batches. Reconcile receipts before rejoining. |
+| III-03 | Build a common hull with replaceable systems and class-specific collision. | More profile testing up front buys reusable service, crew and recovery for tracks and aircraft. No vehicle milestone for flight. |
+| III-04 | Adopt [#37’s](https://github.com/sebasjuricek/Exora/pull/37) eight field roles, local arming and default-off rule. Use Harrier Vale for the rotorcraft and reserve Bastion for ground armor. | Harmless practice is separate. A narrower initial hostile set avoids player damage and build destruction. Physical supplies never delegate command. |
+| III-05 | Preserve the C4 independent manifest. C5–C6 buy yield choices and sustained output. | No late generator, conflict reward, Level II cell or vehicle on the first flight supply bill. Existing IDs and supported worlds retain their meanings. |

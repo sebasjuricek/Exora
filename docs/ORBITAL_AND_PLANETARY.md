@@ -91,7 +91,7 @@ With the physical facilities, demonstrate a harmless light display from the Flig
 
 Use the device at an approved arena beacon during a visible satellite service window. The station reserves a charge and shows the player a preview of the pending game effect. On confirmation, a pillar of color and concentric light rings can clear multiple virtual shield layers or light a team objective in one event. Each confirmed event draws one station allocation. Power loss, an expired window or a suspended arena cancels pending work and releases unspent charge. Server presets control availability, visuals and practice effects. The default scenario uses arena props, and the effect leaves terrain intact.
 
-A separately enabled nuclear-themed missile scenario may share the same late range facilities. Its authored effect has a fictional reserve and a declared protected boundary. Normal vehicles, flight and freight remain available with the scenario disabled. [Combat rules](FIELD_SYSTEMS.md)
+The optional [Atomic strategic trial](ATOMIC.md#optional-defense) may share the same late range facilities. Its authored effect has a fictional reserve and a declared protected boundary. Normal vehicles, flight and freight remain available with the scenario disabled. [Combat rules](FIELD_SYSTEMS.md)
 
 ### Vector Lift Meridian
 
@@ -247,3 +247,18 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Nacre Alloy | Heated optics | Insulated reserve tray | Cold-work assistance | Ice and low-gravity grip |
+
+## Optional defense
+
+[Field policy and inherited limits](FIELD_SYSTEMS.md#rules-that-protect-multiplayer-worlds) · Proposed elective extension
+
+Place an independent security module on a supplied Station Hub after civilian docking and pressure recovery work. A military station adds a service berth, orbital surveillance platform and a local E6 console. A planetary defense post publishes only authorized sector warnings. Use real service stock, Nacre Alloy hull fittings, deep-range propulsion and rated return reserves. Reuse D serials, IV crew and E role leases.
+
+| Hull | Service niche | Limiting choice |
+| --- | --- | --- |
+| Wisp interceptor | Fast orbital practice response on a local platform | Single intercept reserve or escort sensors |
+| Spindle corvette | Convoy escort with inspection drone cradle | Lose cargo to the drone |
+| Wake frigate | Mobile repair berth, layered practice defense and relief cargo | Berth servicing competes with shields |
+| Hearthline capital ship | Fleet command, multiple docked craft and planetary security exercises | Requires supplied shipyard and dedicated logistics support |
+
+Interplanetary command sends expiring requests to an authorized local station. A fleet manifest reserves actual spares and return supplies at each berth. No offline battle simulation or loading remote terrain. Test a severed link, full repair berth and denied surface service. The [orbital exhibition](#orbital-strike-gun) stays harmless and isolated. Habitat air, cargo restock and crew return always have priority.

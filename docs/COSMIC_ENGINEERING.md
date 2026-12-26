@@ -222,3 +222,13 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 | Set | Helmet | Chestplate | Leggings | Boots |
 | --- | --- | --- | --- | --- |
 | Prism-Lattice | Show permitted phase markers | Field fixture and reserve warning | Stabilize short movements near surveyed sites | Spend charge to steady a low-gravity landing |
+
+## Optional defense
+
+[Field policy and inherited limits](FIELD_SYSTEMS.md#rules-that-protect-multiplayer-worlds) · Proposed elective extension
+
+After a stable Field Lattice, metered Phase Link and stellar service, fit Prism Crystal and Nacre Alloy into exotic defense panels. A strategic shipyard may refit a VII capital hull into a **Solstice** command carrier with a phase-service cradle. Preserve the original serial, crew grants, physical inventory and emergency return. The refit consumes a real berth and dedicated power.
+
+Build a **Dawn Ring** in verified sections. Each powered section supplies a timed planetary shield sector or a warning relay. Join sections into an optional defense megastructure only after checking coverage locally. Stellar-powered infrastructure funds intervals from a separate capped reserve. Losing a section visibly opens a gap. A civilian ring or habitat remains usable.
+
+Interplanetary defense networks coordinate authorized requests across independently governed sites. Phase-enabled military logistics pays the ordinary freight cost and requires destination capacity and one delivery receipt. A Nexus defense panel reads approved readiness and may request stand-down. It cannot engage devices, fabricate missing cargo or draw from finale reserves. Prove split-site recovery, an expired fleet request and the complete peaceful Nexus commissioning with no military equipment.

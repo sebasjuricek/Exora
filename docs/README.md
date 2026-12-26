@@ -9,7 +9,7 @@
 | What is Exora and how do I run it? | [Project overview](../README.md) and [build instructions](../CONTRIBUTING.md) |
 | What experience are we building? | [Vision](VISION.md) |
 | What works, and what supplies the next machine? | [Progression and implementation status](PROGRESSION.md) |
-| What should we deliver next? | [Roadmap](ROADMAP.md) |
+| Which work package comes next? | [Roadmap](ROADMAP.md) |
 | Is a feature required, elective, deferred or excluded? | [Scope](SCOPE.md) |
 | Where can I find a particular product? | [Catalog](CATALOG.md) |
 | Why did we choose this direction? | [Decisions](DECISIONS.md) |
@@ -28,7 +28,7 @@
 | Connect inventory, craft at a terminal or schedule production | [Factory Networks](FACTORY.md) |
 | Start a well, make fuel or commission a power district | [Petroleum and industrial power](PETROLEUM.md) |
 | Drive, park and service a chassis | [Vehicles](VEHICLES.md) |
-| Configure optional defense or range play | [Field Systems](FIELD_SYSTEMS.md) |
+| Secure a yard, equip crews or run a range | [Field Systems](FIELD_SYSTEMS.md) |
 | Assign a mobile task or a paid expedition | [Robotics](ROBOTICS.md) |
 | Preview, diagnose or place a structure | [Construction](CONSTRUCTION.md) |
 | Fly and return from the Moon | [IV · Aerospace](AEROSPACE.md) |
