@@ -40,7 +40,6 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
     private long transferTick = Long.MIN_VALUE;
     private int lastSignal;
     private int dial;
-    private long lastDrive = Long.MIN_VALUE;
 
     public DynamoEntity(BlockPos pos, BlockState state) { super(ElectricalBlocks.DYNAMO_ENTITY.get(), pos, state); }
     private Direction front() { return getBlockState().getValue(DynamoBlock.FACING); }
@@ -65,10 +64,6 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
         if (generated > 0) {
             reserve.addGenerated(generated);
             schedule(server);
-            if (lastDrive == Long.MIN_VALUE || server.getGameTime() - lastDrive >= COOLDOWN) {
-                lastDrive = server.getGameTime();
-                server.blockEvent(worldPosition, getBlockState().getBlock(), DynamoBlock.STROKE_EVENT, 0);
-            }
         }
         return generated;
     }
@@ -154,7 +149,12 @@ public final class DynamoEntity extends BlockEntity implements CrankReceiver, Lo
     void animateStroke() { if (level != null && level.isClientSide) animationStart = level.getGameTime(); }
 
     public float rotorAngle(float partialTick) {
-        if (animationStart == Long.MIN_VALUE || level == null) return 0;
+        if (level == null) return 0;
+        // Front faces oppose each other. Both meshes use the same crank pin, including stalls.
+        Direction socket = front();
+        if (level.getBlockEntity(worldPosition.relative(socket)) instanceof SteamEngineEntity engine
+                && engine.drives(worldPosition, socket)) return -engine.shaftAngle(partialTick);
+        if (animationStart == Long.MIN_VALUE) return 0;
         float ticks = level.getGameTime() - animationStart + partialTick;
         return Math.clamp(ticks / COOLDOWN, 0, 1) * 360;
     }

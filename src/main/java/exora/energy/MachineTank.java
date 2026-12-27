@@ -84,6 +84,8 @@ public final class MachineTank {
     public int amount() { return amount; }
     public int space() { return capacity - amount; }
     public void restore(int value) { amount = Math.clamp(value, 0, capacity); }
+    boolean busy() { return pushing; }
+
     void move(int delta) {
         if (delta == 0) return;
         amount = Math.clamp((long) amount + delta, 0, capacity);

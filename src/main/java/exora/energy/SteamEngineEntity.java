@@ -18,10 +18,12 @@ public final class SteamEngineEntity extends SteamMachineEntity {
     private static final int STEAM_PER_FE = 5;
 
     private final MachineTank steam = new MachineTank(SteamWorks.STEAM, CAPACITY, this::markDirty);
-    private final IFluidHandler inlet = steam.port(true, () -> level instanceof ServerLevel && !isRemoved());
+    private final IFluidHandler inlet = steam.port(true, this::live);
     // Whole mB are withdrawn immediately. Credit is the unspent fraction of the last mB, in 32nds.
     private int credit;
     private int generated;
+    private int shaftPhase;
+    private long sampleTime;
     private int withdrawn;
 
     SteamEngineEntity(BlockPos pos, BlockState state) {
@@ -31,7 +33,7 @@ public final class SteamEngineEntity extends SteamMachineEntity {
     IFluidHandler fluidPort(Direction side) { return side == Direction.UP ? inlet : null; }
 
     boolean drives(BlockPos dynamo, Direction face) {
-        return front() == face.getOpposite() && worldPosition.relative(front()).equals(dynamo);
+        return !isRemoved() && front() == face.getOpposite() && worldPosition.relative(front()).equals(dynamo);
     }
 
     @Override Status work(ServerLevel server) {
@@ -50,8 +52,31 @@ public final class SteamEngineEntity extends SteamMachineEntity {
         withdrawn = (cost + STEAM_SCALE - 1) / STEAM_SCALE;
         credit = withdrawn * STEAM_SCALE - cost;
         steam.move(-withdrawn);
+        shaftPhase = (shaftPhase + generated) % TURN;
+        pulse(server, ElectricalSound.STROKE, .35f);
         markDirty();
         return Status.WORKING;
+    }
+
+    // A revolution is eight full strokes. Only speed changes need a new timing anchor.
+    private static final int TURN = POWER * DynamoEntity.COOLDOWN;
+    @Override int displaySample() { return generated; }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        var tag = super.getUpdateTag(registries);
+        tag.putInt("Phase", shaftPhase);
+        tag.putLong("Sample", level.getGameTime());
+        return tag;
+    }
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        super.handleUpdateTag(tag, registries);
+        shaftPhase = tag.getInt("Phase");
+        sampleTime = tag.getLong("Sample");
+    }
+
+    public float shaftAngle(float partial) {
+        long elapsed = level == null ? 0 : Math.floorMod(level.getGameTime() - sampleTime, TURN);
+        return (shaftPhase + (elapsed + partial - 1) * displayed()) * 360f / TURN;
     }
 
     @Override int signal() { return steam.amount() * 15 / CAPACITY; }
@@ -61,6 +86,7 @@ public final class SteamEngineEntity extends SteamMachineEntity {
             case 1 -> steam.amount();
             case 2 -> CAPACITY;
             case 3 -> withdrawn;
+            case 4 -> credit;
             case 7 -> generated;
             default -> 0;
         };

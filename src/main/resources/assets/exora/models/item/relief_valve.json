@@ -1,3 +1,1 @@
-{
-  "parent": "exora:block/relief_valve"
-}
+{"parent":"exora:block/relief_valve_item"}

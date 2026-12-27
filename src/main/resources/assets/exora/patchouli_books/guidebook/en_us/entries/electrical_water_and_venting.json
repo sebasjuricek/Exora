@@ -21,16 +21,16 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:electric_pump",
-      "text": "Place the pump above a water source and power its rear FE port. It draws up to 100 mB for 8 FE per four ticks. Water waits in the 400 mB inspection tank if delivery stalls. When full, the pump waits before drawing more."
+      "text": "Place the pump directly over source water. Connect rear FE and top Water Pipe. Each intake costs 8 FE for 100 mB, at most once per four ticks. A blocked pipe fills the 400 mB tank. The rotor turns on intake. The lamp also shows delivery."
     },
     {
       "type": "patchouli:spotlight",
       "item": "exora:relief_valve",
-      "text": "Branch a steam pipe into the rear of a Relief Valve. Right-click to open it. The line supplies connected machinery before an open valve vents surplus. A redstone signal pauses the valve, pump, engine or boiler it touches."
+      "text": "Feed the rear of a Relief Valve. Use to open or close. Sneak-use to inspect. Engines fill first. An open valve spends surplus and lets fuel burn. A redstone signal holds it closed without moving the lever."
     },
     {
       "type": "patchouli:text",
-      "text": "Feed Boiler fuel from the front with a hopper facing the machine. Leave the top clear for steam. A comparator reads the Boiler steam level, Engine buffer or Pump water level. Use the Coal Generator or a charged battery dock to prime an empty installation."
+      "text": "A front hopper leaves the Boiler top free. Redstone pauses the Boiler, Engine or Pump. Comparators read boiler steam, engine steam or pump water. Remove redstone, check the source and repair the pipe. An empty loop needs a bucket or outside FE."
     }
   ]
 }

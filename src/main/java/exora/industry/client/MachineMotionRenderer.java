@@ -34,7 +34,7 @@ public final class MachineMotionRenderer<T extends BlockEntity> implements Block
         if (entity.getLevel() == null || state.is(ElectricalBlocks.INDUSTRIAL_METER.get())) return;
         var kind = state.getBlock() instanceof ProductionBlock block ? block.kind() : null;
         boolean lit = state.getValue(BlockStateProperties.LIT);
-        if (kind == ProductionBlock.Kind.FURNACE || kind == ProductionBlock.Kind.CRUSHER && !lit) return;
+        if (kind == ProductionBlock.Kind.FURNACE) return;
         var minecraft = Minecraft.getInstance();
         boolean animate = minecraft.options.screenEffectScale().get() != 0;
         pose.pushPose();
@@ -56,8 +56,19 @@ public final class MachineMotionRenderer<T extends BlockEntity> implements Block
             rotate(pose, Axis.XP, (float) (-360 * (work % 160) / 160), 0, 9 / 16.0, 6 / 16.0);
         } else if (kind == ProductionBlock.Kind.CRUSHER) {
             movingPart = JAW;
-            double phase = ticks(entity, partialTick, 8) * Math.PI / 4;
-            if (animate) pose.translate(0, -(1 - Math.cos(phase)) * .09, 0);
+            var crusher = (ProductionEntity) entity;
+            // Four bites per order. Loss of supply freezes the ore and jaw at the paid position.
+            double phase = animate ? crusher.fraction(partialTick) * 8 * Math.PI : 0;
+            double stroke = (1 - Math.cos(phase)) * .5;
+            if (!crusher.workpiece().isEmpty()) {
+                pose.pushPose();
+                pose.translate(.5, (6.35 - .87 * stroke) / 16, 3.7 / 16);
+                pose.scale(.28f, (float) (.23 - .17 * stroke), .28f);
+                minecraft.getItemRenderer().renderStatic(crusher.workpiece(), ItemDisplayContext.FIXED,
+                        light, overlay, pose, buffers, entity.getLevel(), 0);
+                pose.popPose();
+            }
+            pose.translate(0, -stroke * 2.12 / 16, 0);
         } else {
             movingPart = ACTUATOR;
             var bench = (ProductionEntity) entity;
