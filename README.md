@@ -8,7 +8,7 @@ Exora is a survival engineering mod for **Minecraft Java 1.21.1**. Make a plate 
 
 ## Play
 
-Start with a [Workshop Hammer, Mechanical Press and Hand Crank](docs/WORKSHOP.md). Turn plates into shafts and wire for your [first electrical circuit](docs/ELECTRICAL.md#first-circuit). Existing systems include steam power, batteries, surveying, powered equipment, [steelworking and conveyors](docs/MECHANIZED.md), and [six petroleum projects](docs/PETROLEUM.md). The overhaul has reached Electrical B. Earlier playable systems remain available.
+Start with a [Workshop Hammer, Mechanical Press and Hand Crank](docs/WORKSHOP.md). Turn plates into shafts and wire for your [first electrical circuit](docs/ELECTRICAL.md#first-circuit). Existing systems include steam power, batteries, surveying, powered equipment, [steelworking and conveyors](docs/MECHANIZED.md), and [six petroleum projects](docs/PETROLEUM.md). This revision covers the overhaul through [Electrical E](docs/ELECTRICAL.md#engineers-equipment). Earlier playable systems remain available.
 
 The [eight-age design](docs/VISION.md) extends to factories, vehicles and spaceflight. These later projects are under development or in design. Check the stage links above for individual features.
 

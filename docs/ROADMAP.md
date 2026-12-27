@@ -2,7 +2,7 @@
 
 [Transition](#transition) · [A · Foundry](#phase-a) · [B · Factory](#phase-b) · [C · Petroleum](#phase-c) · [Mobile tasks](#shared-robotics) · [D · Roads](#phase-d) · [E · Field](#phase-e) · [Release gates](#release-gates)
 
-Electrical overhaul through [PR #35](https://github.com/sebasjuricek/Exora/pull/35) is merged. Installed play extends further. [Progression](PROGRESSION.md#age-iii--mechanized) owns current stage evidence, physical prerequisites and gaps. [#37](https://github.com/sebasjuricek/Exora/pull/37) is a closed experiment. No package here is complete merely because a related feature exists there or on main.
+Electrical overhaul through [Phase D](https://github.com/sebasjuricek/Exora/pull/40) is merged. See [Engineer Equipment](PROGRESSION.md#ii-e--engineer-equipment) for Phase E. Installed play extends further. [Progression](PROGRESSION.md#age-iii--mechanized) owns current stage evidence, physical prerequisites and gaps. [#37](https://github.com/sebasjuricek/Exora/pull/37) is a closed experiment. No package here is complete merely because a related feature exists there or on main.
 
 ## Package index
 
