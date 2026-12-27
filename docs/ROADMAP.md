@@ -39,7 +39,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 #### II-BRIDGE-SHOP-01
 
-**Protect the handoff** · Workshop and Electrical transition · Planned verification
+**Protect the handoff** · Workshop and Electrical transition · [Covered by the A1 tests](MECHANIZED.md#iii-a1--industrial-materials)
 
 - **Purpose** · Prevent circular startup bills.
 - **Prerequisites** · Installed Workshop and Electrical baseline
@@ -67,7 +67,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 #### II-BRIDGE-GUIDE-01
 
-**Correct the Guidebook boundary** · Workshop and Electrical transition · Planned follow-up
+**Correct the Guidebook boundary** · Workshop and Electrical transition · [Updated in A1](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/mechanized_overview.json)
 
 - **Purpose** · Keep stage names useful to players.
 - **Prerequisites** · Installed Workshop and Electrical baseline
@@ -83,9 +83,9 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 [Audit and installed bills](MECHANIZED.md#phase-a-audit) · [Stage plans](MECHANIZED.md#engineering-the-shop) · [Visual review](ART_AND_UX.md#phase-a-visual-review) · [Release evidence](MECHANIZED.md#release-evidence)
 
-Keep all five stages. The six planned follow-ups below protect the installed line. The six extensions remain conditional. Carry model, sound, native controls and fault evidence inside each owning package.
+Keep all five stages. The six core packages below protect the installed line. The six extensions remain conditional. Carry model, sound, native controls and fault evidence inside each owning package.
 
-1. Run the three transition checks. Use MAT-01 to establish stock silhouettes and the dry route. After the grid check, start HEAT-01 with the [two reproduced cases](MECHANIZED.md#order-integrity).
+1. A1 covers SHOP-01, GUIDE-01 and MAT-01. Run GRID-01 next, then start HEAT-01 with the [two reproduced cases](MECHANIZED.md#order-integrity).
 2. Prioritize HEAT-02 for the assembled wall and ports once MAT-01 and HEAT-01 hold. TOOL-01 can proceed after HEAT-01 with the same paid work signals. Then deliver JOB-01 for the four core orders and 25 shared orders, followed by FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
 3. Review TOOL-02 with a real vehicle panel application. TOOL-03 also depends on the C2 bearing proof. Review JOB-03 only after those profiles. MAT-02, JOB-02 and FLOW-02 each need a distinct benefit. If an extension is declined, revisit its listed downstream dependencies before scheduling them. A serviced line is a separate extension exit, never a condition for manual oil.
 
@@ -95,14 +95,14 @@ Keep all five stages. The six planned follow-ups below protect the installed lin
 
 #### III-A-MAT-01
 
-**Bind industrial stock** · III-A / III-A1 · Planned follow-up
+**Bind industrial stock** · III-A / III-A1 · [Implemented in this change](MECHANIZED.md#iii-a1--industrial-materials)
 
 - **Purpose** · Keep dry assembly accessible.
 - **Prerequisites** · [II-BRIDGE-SHOP-01](#ii-bridge-shop-01)
 - **Scope and technical deliverables** · Publish role-to-tag tests and ingredient lookup for case, shaft, plate, refractory and drive families.
 - **Exclusions** · New fastener tiers.
 - **Gameplay, art and UX** · Add Used by and substitution cues with stock silhouettes.
-- **Validation** · Try tagged steel, incorrect bearing and charged cell.
+- **Validation** · Check tagged steel before and after reload, the literal Service Can, incorrect bearing and charged cells and packs.
 - **Acceptance** · Allowed variants resolve and invalid components remain untouched.
 - **Risk** · Broad tags swallow service items.
 - **Subsequent work** · [III-A-MAT-02](#iii-a-mat-02), [III-A-HEAT-02](#iii-a-heat-02), [III-B-NET-01](#iii-b-net-01), [III-D-FLEET-01](#iii-d-fleet-01)

@@ -2,6 +2,7 @@ package exora.industry;
 
 import static exora.equipment.WorkshopEquipment.WORKSHOP_HAMMER;
 import static exora.materials.ElectricalMaterials.*;
+import static exora.materials.FoundryMaterials.*;
 import static exora.materials.WorkshopMaterials.*;
 import static net.minecraft.world.item.Items.*;
 
@@ -11,6 +12,7 @@ import exora.energy.CoalGeneratorEntity;
 import exora.energy.DynamoEntity;
 import exora.energy.ElectricalBlocks;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -147,6 +149,43 @@ public final class WorkshopRouteTest {
             h.assertTrue(request.grant() != null && PressActions.continueTurn(player, request), "No valid grip for next stroke");
             h.assertFalse(PressActions.continueTurn(player, request), "Repeated a stroke");
         }
+    }
+
+    @GameTest(template = "empty")
+    public static void traceDryShopByStation(GameTestHelper h) {
+        var catalog = MaterialOrders.catalog(h.getLevel());
+        // Check the two plate routes and the same dry parts used in the powered FoundryTest run.
+        record Route(ItemLike station, ItemStack result, int fe, ItemStack... stock) {}
+        var routes = List.of(
+                new Route(WorkshopMachines.MECHANICAL_PRESS, IRON_PRESSED_PLATE.toStack(), 0, IRON_METAL_BLANK.toStack()),
+                new Route(ElectricalMachines.ELECTRIC_PRESS, IRON_PRESSED_PLATE.toStack(), 640, new ItemStack(IRON_INGOT)),
+                new Route(ElectricalMachines.ELECTRIC_PRESS, FORMED_CASE.toStack(), 960,
+                        IRON_PRESSED_PLATE.toStack(), new ItemStack(IRON_NUGGET)),
+                new Route(CRAFTING_TABLE, ELECTRIC_MOTOR.toStack(), 0,
+                        WOUND_COIL.toStack(), WORKSHOP_SHAFT_ASSEMBLY.toStack(), FORMED_CASE.toStack()),
+                new Route(FoundryMachines.POWER_LATHE, STEEL_ROD.toStack(2), 1920, STEEL_INGOT.toStack()),
+                new Route(FoundryMachines.POWER_LATHE, DRIVEN_AXLE.toStack(), 2880,
+                        STEEL_INGOT.toStack(), WORKSHOP_SHAFT_ASSEMBLY.toStack()),
+                new Route(FoundryMachines.ASSEMBLY_BENCH, STEEL_FRAME.toStack(), 2880,
+                        STEEL_ROD.toStack(4), IRON_PRESSED_PLATE.toStack(2)),
+                new Route(FoundryMachines.ASSEMBLY_BENCH, LINEAR_ACTUATOR.toStack(), 3840, STEEL_ROD.toStack(),
+                        WORKSHOP_SHAFT_ASSEMBLY.toStack(), IRON_PRESSED_PLATE.toStack(), COPPER_WIRE.toStack(2)),
+                new Route(FoundryMachines.ASSEMBLY_BENCH, CONTROL_ASSEMBLY.toStack(), 2880, BASIC_CIRCUIT.toStack(),
+                        CONTROL_RELAY.toStack(), COPPER_WIRE.toStack(2), STEEL_INGOT.toStack()),
+                new Route(FoundryMachines.ASSEMBLY_BENCH, DRIVETRAIN_ASSEMBLY.toStack(), 4800,
+                        DRIVEN_AXLE.toStack(), ELECTRIC_MOTOR.toStack(), WOUND_COIL.toStack(), STEEL_ROD.toStack()));
+        for (Route route : routes) {
+            var bill = catalog.stream().filter(b -> b.station().is(route.station.asItem()) && b.energy()==route.fe
+                    && ItemStack.matches(b.result(), route.result) && b.shortage(List.of(route.stock))==null)
+                    .findFirst().orElseThrow(() -> new AssertionError("Missing dry route " + route.result));
+            h.assertTrue(bill.strokes()==(route.station == WorkshopMachines.MECHANICAL_PRESS ? 4 : 0), "Stroke budget");
+            for (var part : route.stock) {
+                part.shrink(1);
+                h.assertTrue(bill.shortage(List.of(route.stock))!=null, "Missing part ignored " + route.result);
+                part.grow(1);
+            }
+        }
+        h.succeed();
     }
 
     @GameTest(template = "press_rig", timeoutTicks = 230)

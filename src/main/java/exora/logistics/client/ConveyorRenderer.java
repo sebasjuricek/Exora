@@ -6,6 +6,7 @@ import exora.core.Exora;
 import exora.logistics.ConveyorEntity;
 import exora.logistics.Handling;
 import exora.logistics.HandlingBlock;
+import exora.materials.FoundryMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -71,11 +72,12 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorEntit
                 client.getModelManager().getModel(CLEAT), 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
         pose.popPose();
 
-        boolean solid = client.getItemRenderer().getModel(belt.cargo(), belt.getLevel(), null, 0).isGui3d();
-        pose.translate(0, solid ? 0.81 : 0.70, 0);
+        boolean stock = FoundryMaterials.isStock(belt.cargo());
+        boolean solid = stock || client.getItemRenderer().getModel(belt.cargo(), belt.getLevel(), null, 0).isGui3d();
+        pose.translate(0, stock ? (10.25+3*.43)/16 : solid ? 0.81 : 0.70, 0);
         if (!solid) pose.mulPose(Axis.XP.rotationDegrees(-75));
         pose.scale(0.43F, 0.43F, 0.43F);
-        client.getItemRenderer().renderStatic(belt.cargo(), ItemDisplayContext.FIXED, light, overlay, pose,
+        client.getItemRenderer().renderStatic(belt.cargo(), stock ? ItemDisplayContext.NONE : ItemDisplayContext.FIXED, light, overlay, pose,
                 buffers, belt.getLevel(), 0);
         pose.popPose();
     }

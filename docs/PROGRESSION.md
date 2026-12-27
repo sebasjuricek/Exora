@@ -207,11 +207,11 @@ I press → II electrical shop → A2 → A3 lathe → A4 → C1 → C2 → C3 �
 
 #### III-A1 — Industrial Materials
 
-**Partial** · [Specification](MECHANIZED.md#iii-a1--industrial-materials) · [Packages](ROADMAP.md#iii-a1)
+**MAT-01 implemented · optional equipment deferred** · [Specification](MECHANIZED.md#iii-a1--industrial-materials) · [Packages](ROADMAP.md#iii-a1)
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| I plates and shaft, II coils and contacts for serviced parts | A2 steel feeds advanced profiles → B1, C1, D2, E1 | [FoundryMaterials](../src/main/java/exora/materials/FoundryMaterials.java) and installed assembly bills cover eight stocks. No heavy sheet or interchangeable precision cassette family. Verify dry substitutions before adding wet upgrades. |
+| I plates and shaft, II coils and contacts for serviced parts | A2 steel feeds advanced profiles → B1, C1, D2, E1 | [FoundryMaterials](../src/main/java/exora/materials/FoundryMaterials.java) and installed assembly bills cover eight stocks. [Materials](MECHANIZED.md#trace-industrial-materials) follows loaded alternatives, exact components and first shortages. [A1 visuals](ART_AND_UX.md#industrial-materials) cover all eight. Heavy sheet and precision cassettes remain proposals. |
 
 Trace [frame, control and motion bills](../src/main/resources/data/exora/recipe/mechanized_assembly) back to existing [shaft stock](../src/main/resources/data/exora/recipe/workshop_shaft_assembly.json).
 

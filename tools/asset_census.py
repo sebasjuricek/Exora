@@ -55,13 +55,14 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
         if not file.is_file() or file.name.startswith("."):
             continue
         path = file.relative_to(ROOT).as_posix()
-        if "/foundation/" in path or path.startswith(("docs/images/workshop/", "docs/images/electrical/", "docs/images/manufacturing/", "docs/images/utility/", "docs/images/steam/", "docs/images/equipment/", "docs/images/construction/")) or base == DEV and path not in masters:
+        if "/foundation/" in path or path.startswith(("docs/images/workshop/", "docs/images/electrical/", "docs/images/manufacturing/", "docs/images/utility/", "docs/images/steam/", "docs/images/equipment/", "docs/images/construction/", "docs/images/materials/")) or base == DEV and path not in masters:
             continue
         local = path.removeprefix(base)
         master = masters.get(path)
         owner = master.split("/")[1] if master else "exora"
         role = "/".join(local.split("/")[:2]) if local.count("/") > 1 else local.split("/")[0]
         info = ""
+        stock = owner == "foundry" and role == "textures/item"
         if base == "docs/images/":
             owner, role, master = "docs", "historical capture", "gap: original scene/session"
         elif base.endswith("/data/"):
@@ -79,9 +80,12 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
             data = json.loads(file.read_text(encoding="utf8"))
             if local.startswith("models/"):
                 info = data.get("parent", "") + " " + str(len(data.get("elements", []))) + " local cuboids"
+                if owner == "foundry" and data.get("loader") == "neoforge:separate_transforms":
+                    stock = True
+                    info = f'{len(data["base"]["elements"])} stock cuboids + GUI sprite'
             if local.startswith("blockstates/"):
                 info = f'{len(data.get("variants", data.get("multipart", [])))} variants/parts'
-        record(path, owner, role, master, info.strip(), "prototyped" if owner in ("workshop", "electrical", "manufacturing", "utility", "steam", "equipment", "construction") else "unreviewed")
+        record(path, owner, role, master, info.strip(), "prototyped" if stock or owner in ("workshop", "electrical", "manufacturing", "utility", "steam", "equipment", "construction") else "unreviewed")
 
 assert not (set(masters) - {r[0] for r in rows}), set(masters) - {r[0] for r in rows}
 # Inventory code-owned surfaces, including vanilla calls with no Exora resource of their own.
