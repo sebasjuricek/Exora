@@ -14,11 +14,12 @@ modes = parser.add_mutually_exclusive_group()
 modes.add_argument("--manufacturing", action="store_true")
 modes.add_argument("--steam", action="store_true")
 modes.add_argument("--equipment", action="store_true")
+modes.add_argument("--construction", action="store_true")
 args = parser.parse_args()
-family = next((name for name in ("steam", "manufacturing", "equipment") if getattr(args, name)), "electrical")
+family = next((name for name in ("steam", "manufacturing", "equipment", "construction") if getattr(args, name)), "electrical")
 frames = Path("run") / family / "studies"
 sound = Path("src/main/resources/assets/exora/sounds") / family
-length = {"steam": 260, "manufacturing": 120, "equipment": 287, "electrical": 80}[family]
+length = {"steam": 260, "manufacturing": 120, "equipment": 287, "construction": 156, "electrical": 80}[family]
 if any(not (frames / f"frame-{i}.png").is_file() for i in range(length)):
     raise SystemExit(f"Run the {family} film fixture first")
 command = [args.ffmpeg, "-nostdin", "-loglevel", "error", "-framerate", "20", "-i", frames / "frame-%d.png"]
@@ -31,6 +32,9 @@ if args.steam:
     events.extend((i, "stroke", .19) for i in range(202, 256, 16))
     events.extend((i, "vent", .13) for i in range(204, 256, 12))
     events.extend([(210, "crush", .24), (217, "pump", .14), (250, "crush", .24)])
+elif args.construction:
+    # Hold for the three rear casings, release, then tap through the last eight strokes before save.
+    events = [(i, "setter", .36) for i in (37, 41, 45, *range(77, 148, 10))]
 elif args.equipment:
     # Third person, five held profiles, four breaks (last one manual), lock and sample.
     events = [(147, "assist", .32), (162, "assist", .32), (177, "cutout", .39),

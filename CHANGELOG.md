@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Electrical F](docs/CONSTRUCTION.md) adds free Industrial Furnace plans in the inventory and on K, both material bills and a rechargeable Level I Construction Setter. Manual construction stays available from the first heat. Update client and server together.
+- The tank now shows bucket divisions and downstream pipe faults. Indicators show a bolt, gear or torch and report the rear direction. Six industrial finishes share new tile and fastener details. No changes to existing recipes, IDs, tank capacity, transfer rates or furnace saves.
+
 - [Electrical E](docs/ELECTRICAL.md#engineers-equipment) gives the five tools moving drives, each armor piece its own indicators and the scanner a compass, pin latch and brief reading. New subtitled cues distinguish powered work, armor hits, cutout, service, bearings, locks and samples.
 - See assisted actions and wear before service. Same-tick armor removal retires protection, and samples require the held instrument and a matching discovered column. Existing IDs, costs, charge, wear, saves, ratings and reserve placement remain compatible. Update both sides together.
 
