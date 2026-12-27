@@ -239,6 +239,11 @@ def check():
     require(rules, pair, {"exora:local_cable", "exora:coal_generator"}, "direct hand-powered pair")
     if reachable(rules, {"exora:mechanical_press"}) & pair:
         raise SystemExit("Powered feed bypassed Workshop plates")
+    require(rules, {"exora:construction_setter", "exora:charging_dock", "FE"},
+            {"exora:steel_ingot", "exora:furnace_controller", "exora:level_ii_charging_dock"},
+            "Level I Setter before steel")
+    require(rules, {"exora:steel_ingot", "exora:furnace_slag"}, {"exora:construction_setter"},
+            "both furnaces by hand")
     bypass = require(rules, {"exora:steel_ingot"}, {RECOVERY}, "steel without the second item port")
     if "exora:furnace_slag" in bypass:
         raise SystemExit("Slag reachable with the second item port disabled")

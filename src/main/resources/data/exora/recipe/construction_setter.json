@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SMC",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "type": "neoforge:components",
+      "items": "exora:battery_cell",
+      "components": {
+        "exora:charge": 0
+      }
+    },
+    "P": {
+      "item": "exora:iron_pressed_plate"
+    },
+    "S": {
+      "item": "exora:workshop_shaft_assembly"
+    },
+    "M": {
+      "item": "exora:electric_motor"
+    },
+    "C": {
+      "item": "exora:basic_circuit"
+    }
+  },
+  "result": {
+    "id": "exora:construction_setter",
+    "count": 1
+  }
+}

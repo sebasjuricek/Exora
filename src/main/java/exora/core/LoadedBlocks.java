@@ -25,6 +25,10 @@ public final class LoadedBlocks {
         return new LoadedSignals(level).hasNeighborSignal(pos);
     }
 
+    public static boolean hasSignal(ServerLevel level, BlockPos pos, net.minecraft.core.Direction side) {
+        return new LoadedSignals(level).hasSignal(pos, side);
+    }
+
     private record LoadedSignals(ServerLevel level) implements SignalGetter {
         @Override public BlockState getBlockState(BlockPos pos) {
             var state = loadedState(level, pos);

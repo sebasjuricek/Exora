@@ -7,7 +7,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exora:water_storage_tank",
-      "text": "Reserve up to 8,000 mB of water for a boiler or for bucket service. The front sight glass shows the level. Open the panel for exact volume and recent outlet flow."
+      "text": "Reserve up to 8,000 mB of water for a boiler or for bucket service. Each long division on the sight glass spans two buckets. The panel shows exact volume, whole buckets available and the last outlet batch."
     },
     {
       "type": "patchouli:multiblock",

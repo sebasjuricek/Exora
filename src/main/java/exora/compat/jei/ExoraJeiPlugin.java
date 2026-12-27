@@ -151,6 +151,7 @@ public final class ExoraJeiPlugin implements IModPlugin {
         for (var piece : EngineerEquipment.PIECES) utilityInfo(registration, piece.get(), "engineer_equipment");
         utilityInfo(registration, ElectricalEquipment.BATTERY_CELL.get(), "battery_cell");
         utilityInfo(registration, ElectricalEquipment.PORTABLE_BATTERY.get(), "portable_battery");
+        utilityInfo(registration, ElectricalEquipment.SETTER.get(), "construction_setter");
         utilityInfo(registration, ElectricalEquipment.WORK_LIGHT.get(), "rechargeable_work_light");
         utilityInfo(registration, ElectricalEquipment.FIELD_METER.get(), "field_meter");
         registration.addRecipes(PRESSING, level.getRecipeManager().getAllRecipesFor(WorkshopMachines.PRESSING.get()));

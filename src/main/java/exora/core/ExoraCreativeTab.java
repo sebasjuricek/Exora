@@ -81,6 +81,7 @@ public final class ExoraCreativeTab {
                         output.accept(UtilityBlocks.LINK.get());
                         output.accept(ElectricalBlocks.STATUS_INDICATOR.get());
                         output.accept(ElectricalEquipment.WORK_LIGHT.get());
+                        output.accept(ElectricalEquipment.SETTER.get());
                         output.accept(ElectricalEquipment.FIELD_METER.get());
                         output.accept(SteamWorks.BOILER.get());
                         output.accept(SteamWorks.ENGINE.get());

@@ -112,12 +112,17 @@ public final class StatusIndicatorBlock extends HorizontalDirectionalBlock {
             BlockHitResult hit) {
         if (player.isSpectator() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
-            BlockState selected = player.isShiftKeyDown() ? state : state.cycle(MODE);
+            if (!level.mayInteract(player, pos) || loadedState(server, pos) != state) return InteractionResult.FAIL;
+            BlockState selected = player.isShiftKeyDown() || !player.mayBuild() ? state : state.cycle(MODE);
+            if (selected != state) ElectricalSound.play(server, pos, ElectricalSound.SELECTOR, .32f);
+            Direction rear = state.getValue(FACING).getOpposite();
             BlockState updated = sample(server, pos, selected);
             if (updated != state) server.setBlock(pos, updated, Block.UPDATE_CLIENTS);
             player.displayClientMessage(Component.translatable("indicator.exora.reading",
                     Component.translatable("indicator.exora.mode." + updated.getValue(MODE).getSerializedName()),
-                    Component.translatable(updated.getValue(LIT) ? "indicator.exora.on" : "indicator.exora.off")), true);
+                    Component.translatable(loadedState(server, pos.relative(rear)) == null ? "indicator.exora.unloaded"
+                            : updated.getValue(LIT) ? "indicator.exora.on" : "indicator.exora.off"),
+                    Component.translatable("plan.exora." + rear.getName())), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -129,7 +134,7 @@ public final class StatusIndicatorBlock extends HorizontalDirectionalBlock {
         boolean lit = input != null && switch (state.getValue(MODE)) {
             case POWER -> LocalPowerGrid.hasSupply(level, pos, rear);
             case MACHINE -> machineRunning(level, target, input);
-            case REDSTONE -> level.hasSignal(target, rear);
+            case REDSTONE -> exora.core.LoadedBlocks.hasSignal(level, target, rear);
         };
         return state.setValue(LIT, lit);
     }

@@ -1,10 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "level": "exora:block/water_tank_level",
-    "particle": "exora:block/electrical_iron"
-  },
-  "elements": [
-    {"from": [7, 3.5, 1.04], "to": [9, 12.5, 1.04], "faces": {"north": {"texture": "#level", "uv": [0, 0, 16, 16]}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","meniscus":"exora:block/electrical/meniscus","porcelain":"exora:block/workshop/porcelain"},"elements":[{"from":[4.48,3.5,0.31],"to":[11.52,12.44,0.5800000000000001],"faces":{"up":{"texture":"#meniscus","uv":[0,0,16,16]},"down":{"texture":"#meniscus","uv":[0,0,16,16]},"west":{"texture":"#meniscus","uv":[0,0,16,16]},"east":{"texture":"#meniscus","uv":[0,0,16,16]},"north":{"texture":"#meniscus","uv":[0,0,16,16]},"south":{"texture":"#meniscus","uv":[0,0,16,16]}}},{"from":[4.48,12.28,0.27],"to":[11.52,12.44,0.33],"faces":{"up":{"texture":"#porcelain","uv":[0,0,16,16]},"down":{"texture":"#porcelain","uv":[0,0,16,16]},"west":{"texture":"#porcelain","uv":[0,0,16,16]},"east":{"texture":"#porcelain","uv":[0,0,16,16]},"north":{"texture":"#porcelain","uv":[0,0,16,16]},"south":{"texture":"#porcelain","uv":[0,0,16,16]}}}]}

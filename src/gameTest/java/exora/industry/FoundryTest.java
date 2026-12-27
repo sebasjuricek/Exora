@@ -52,7 +52,7 @@ public final class FoundryTest {
         helper.assertTrue(LoadedBlocks.loadedState(level, edge) != null
                 && LoadedBlocks.loadedState(level, edge.east()) == null, "No chunk boundary in test area");
         var footprint = new FurnaceStructure(edge);
-        helper.assertTrue(footprint.check(level, NORTH) == FurnaceStructure.UNLOADED + FurnaceStructure.HATCH,
+        helper.assertTrue(footprint.check(level, NORTH) == FurnaceStructure.UNLOADED + FurnacePlan.HATCH,
                 "Cold edge was not reported as an unloaded fitting");
         LoadedBlocks.hasNeighborSignal(level, edge);
         helper.assertTrue(LoadedBlocks.loadedState(level, edge.east()) == null, "Probe loaded the missing chunk");
