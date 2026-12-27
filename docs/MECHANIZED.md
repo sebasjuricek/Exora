@@ -4,6 +4,8 @@ Steel changes the scale of work. Make precision parts in a hand-fed shop. Use be
 
 ![The first steel shop at work](images/mechanized-foundry.png)
 
+[Phase A audit](#phase-a-audit) · [Visual review](ART_AND_UX.md#phase-a-visual-review) · [Implementation plan](#engineering-the-shop) · [Release evidence](#release-evidence)
+
 ## Phase boundaries
 
 | Phase | Job worth doing | Owner |
@@ -73,9 +75,136 @@ A power cut, redstone hold, full tray or broken structure preserves progress. Cl
 
 Use the [steelmaking](../src/main/resources/data/exora/recipe/steelmaking), [turning](../src/main/resources/data/exora/recipe/turning) and [assembly orders](../src/main/resources/data/exora/recipe/mechanized_assembly) to check exact inputs. Steel can be made without the second port. The additional upper port is required to recover slag. See the [bench contract](ARCHITECTURE.md#assembly-bench-contract) before changing selection or persistence.
 
+## Phase A audit
+
+**Recommendation.** Keep the five stages and the hand-fed route. Make the furnace and assembly station the two major visual rebuilds. Give the lathe a credible cut under partial power and make the gate show where a parcel is stuck. Resolve two reproduced order defects before using the server state to drive new animation. No new machine is needed to get to First Oil.
+
+Reviewed [main at 8c3add4](https://github.com/sebasjuricek/Exora/tree/8c3add4e4a77bc7481049e4a1c5ed32edf100e5b), including Electrical F. The [stage record](PROGRESSION.md#iii-a--materials-and-foundry) separates installed work from proposals. This is a design review. It changes no registrations, assets, orders, production code or saves. Visual judgments use the [shop](images/mechanized-foundry.png), [panel](images/mechanized-panel.png), source masters and shipped exports. Captures are historical. Fresh client comparisons, sound evaluation and performance measurements remain delivery gates.
+
+[Inventory](#installed-inventory) · [Batches and integration](#material-and-power-map) · [Reproductions](#order-integrity) · [Art direction](ART_AND_UX.md#phase-a-visual-review) · [Stage plans](#engineering-the-shop) · [Release evidence](#release-evidence)
+
+### Installed inventory
+
+[FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) registers six blocks, one shared block entity, three menus and three process types with serializers. [Handling](../src/main/java/exora/logistics/Handling.java) adds four blocks and two entity types. Each of the ten blocks has a block item, [loot table](../src/main/resources/data/exora/loot_table/blocks), [pickaxe](../src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json) and [iron tool](../src/main/resources/data/minecraft/tags/block/needs_iron_tool.json) entry. [FoundryMaterials](../src/main/java/exora/materials/FoundryMaterials.java) adds eight simple items. The Industrial Furnace is the formed structure. There is no separate furnace item to craft.
+
+[Grid bills](../src/main/resources/data/exora/recipe) below count occupied cells. Follow each recipe for shape. Bare IDs use Exora unless vanilla. A hash marks a tag. The last two bills share [Industrial Flooring](../src/main/java/exora/materials/IndustrialBlocks.java) with Electrical construction.
+
+| Recipe | Grid inputs | Output |
+| --- | --- | --- |
+| [refractory_casing](../src/main/resources/data/exora/recipe/refractory_casing.json) | 4× brick, iron_pressed_plate | 3× refractory_casing |
+| [furnace_controller](../src/main/resources/data/exora/recipe/furnace_controller.json) | 2× iron_pressed_plate, basic_circuit, 2× insulated_cable, furnace, 3× brick | furnace_controller |
+| [fuel_hatch](../src/main/resources/data/exora/recipe/fuel_hatch.json) | 2× brick, iron_pressed_plate, metal_grating | fuel_hatch |
+| [item_port](../src/main/resources/data/exora/recipe/item_port.json) | metal_grating, 2× iron_pressed_plate, brick | item_port |
+| [power_lathe](../src/main/resources/data/exora/recipe/power_lathe.json) | 2× workshop_shaft_assembly, electric_motor, basic_circuit, 2× #c:ingots/steel, insulated_cable, 2× iron_pressed_plate | power_lathe |
+| [assembly_bench](../src/main/resources/data/exora/recipe/assembly_bench.json) | 2× #c:rods/steel, crafting_table, 2× #c:ingots/steel, basic_circuit, 2× iron_pressed_plate, insulated_cable | assembly_bench |
+| [belt_conveyor](../src/main/resources/data/exora/recipe/belt_conveyor.json) | 3× metal_grating, 2× #c:rods/steel, drivetrain_assembly, steel_frame | 6× belt_conveyor |
+| [filter_gate](../src/main/resources/data/exora/recipe/filter_gate.json) | linear_actuator, 2× metal_grating, control_assembly | 2× filter_gate |
+| [buffer_crate](../src/main/resources/data/exora/recipe/buffer_crate.json) | 2× chest, steel_frame | 2× buffer_crate |
+| [industrial_controller](../src/main/resources/data/exora/recipe/industrial_controller.json) | control_assembly, 2× insulated_cable, control_relay, iron_pressed_plate | industrial_controller |
+| [industrial_flooring](../src/main/resources/data/exora/recipe/industrial_flooring.json) | 4× tailings_aggregate, iron_pressed_plate | 4× industrial_flooring |
+| [slag_flooring](../src/main/resources/data/exora/recipe/slag_flooring.json) | 2× gravel, 2× furnace_slag, iron_pressed_plate | 4× industrial_flooring |
+
+The [seven core orders](#machine-orders) produce the eight items, including conditional slag. [FoundryKind](../src/main/java/exora/industry/FoundryKind.java) assigns 24/48/48 FE/t. [FoundryRecipe](../src/main/java/exora/industry/FoundryRecipe.java) sorts by full ID. Preserve `steelmaking/steel_ingot`, `turning/01_steel_rod`, `turning/02_driven_axle` and the four numbered `mechanized_assembly` IDs ending in `01_steel_frame`, `02_linear_actuator`, `03_control_assembly` and `04_drivetrain_assembly`. New IDs can change the default order. Test sorted selection after pack replacement.
+
+| Stock | Installed role and boundary |
+| --- | --- |
+| `steel_ingot`, `furnace_slag` | Four iron from `#c:ingots/iron` and two separate `#minecraft:coals` charges. Only slag uses recovery. Two slag plus two gravel and one plate substitute for the tailings route to the same floor. Neither floor is a steel prerequisite. |
+| `steel_rod`, `driven_axle` | A short cut yields a pair of rods. A separate cut fits a Workshop shaft for a driven part. Both use [tagged steel](../src/main/resources/data/c/tags/item/ingots/steel.json). The shaft distinguishes an axle from another rod. |
+| `steel_frame`, `linear_actuator` | Load path and linear travel. Both take [tagged rods](../src/main/resources/data/c/tags/item/rods/steel.json). An actuator has a shaft, plate and wire. A frame needs plates but no motor. |
+| `control_assembly`, `drivetrain_assembly` | Relay logic on a tagged ingot versus powered rotation from an axle, motor, coil and tagged rod. Both enter the Pumpjack and have distinct local uses. |
+
+**Installed process contract.** The [layouts](../src/main/java/exora/core/MachineMenu.java) each hold five slots. Steelmaking needs three ordered parts and a secondary output in data. Turning and assembly accept one to four parts and one output. Default turning uses at most two feeds. Dim spare slots and show only required tooling. Keep [BatchStock](../src/main/java/exora/industry/BatchStock.java) count and component checks. The [shared entity](../src/main/java/exora/industry/FoundryEntity.java) accepts FE from any face up to live demand with one tick of buffer and no energy export. Separate input and output access follows [AssemblyView](../src/main/java/exora/industry/AssemblyView.java) on lathe and bench. Reservations separate queued stock from paid inputs. A redstone hold stops processing while players retain physical recovery.
+
+**Shared capacity.** The installed catalog contains one steelmaking, two turning and **29 assembly** JSON orders. The four core bench orders and the following 25 orders use the same menu, slots, reload path and output. Even a dry change to A4 has this test surface. Each link below is relative to [mechanized_assembly](../src/main/resources/data/exora/recipe/mechanized_assembly). Inputs retain slot order. Counts of one are implicit.
+
+| Result and recipe | Load in order | FE |
+| --- | --- | ---: |
+| [blend_drum](../src/main/resources/data/exora/recipe/mechanized_assembly/blend_drum.json) | journal_bearing, steel_frame, electric_motor, control_assembly | 2,880 |
+| [bulk_head](../src/main/resources/data/exora/recipe/mechanized_assembly/bulk_head.json) | conversion_liner, journal_bearing, linear_actuator | 2,880 |
+| [compression_block](../src/main/resources/data/exora/recipe/mechanized_assembly/compression_block.json) | 2× conversion_liner, drivetrain_assembly, 2× seal_ring, steel_frame | 4,800 |
+| [field_engine](../src/main/resources/data/exora/recipe/mechanized_assembly/field_engine.json) | steel_frame, electric_motor, 2× wound_coil, basic_circuit | 2,880 |
+| [field_still](../src/main/resources/data/exora/recipe/mechanized_assembly/field_still.json) | 2× steel_frame, control_assembly, electric_motor, 3× iron_pressed_plate | 2,880 |
+| [fractionating_tower](../src/main/resources/data/exora/recipe/mechanized_assembly/fractionating_tower.json) | 3× steel_frame, 2× seal_ring, control_assembly, 2× lined_case | 5,760 |
+| [fuel_service_port](../src/main/resources/data/exora/recipe/mechanized_assembly/fuel_service_port.json) | seal_ring, lined_case, basic_circuit, glass | 2,880 |
+| [gas_dresser](../src/main/resources/data/exora/recipe/mechanized_assembly/gas_dresser.json) | journal_bearing, electric_motor, 2× ceramic_insulator, control_assembly | 2,880 |
+| [gas_engine](../src/main/resources/data/exora/recipe/mechanized_assembly/gas_engine.json) | 2× journal_bearing, drivetrain_assembly, control_assembly, 3× wound_coil | 2,880 |
+| [gas_turbine_hall](../src/main/resources/data/exora/recipe/mechanized_assembly/gas_turbine_hall.json) | 4× steel_frame, 2× control_assembly, 6× wound_coil, 2× lined_case | 5,760 |
+| [grease_mill](../src/main/resources/data/exora/recipe/mechanized_assembly/grease_mill.json) | steel_frame, electric_motor, 2× iron_pressed_plate, basic_circuit | 2,880 |
+| [16× header_pipe](../src/main/resources/data/exora/recipe/mechanized_assembly/header_pipe.json) | 16× line_pipe, 2× seal_ring, iron_pressed_plate | 1,920 |
+| [2× journal_bearing](../src/main/resources/data/exora/recipe/mechanized_assembly/journal_bearing.json) | 2× bearing_grease, 2× steel_rod, formed_case | 1,920 |
+| [level_ii_battery_cell](../src/main/resources/data/exora/recipe/mechanized_assembly/level_ii_battery_cell.json) | formed_case, ceramic_insulator, 2× electrical_contact, polymer | 1,920 |
+| [load_governor](../src/main/resources/data/exora/recipe/mechanized_assembly/load_governor.json) | 2× industrial_meter, control_assembly, 2× capacitor, lined_case | 2,880 |
+| [materials_processor](../src/main/resources/data/exora/recipe/mechanized_assembly/materials_processor.json) | steel_frame, basic_circuit, electric_motor, 2× iron_pressed_plate | 2,880 |
+| [motor_generator](../src/main/resources/data/exora/recipe/mechanized_assembly/motor_generator.json) | drivetrain_assembly, lined_case, control_assembly, 3× wound_coil | 2,880 |
+| [pumpjack](../src/main/resources/data/exora/recipe/mechanized_assembly/pumpjack.json) | steel_frame, linear_actuator, control_assembly, drivetrain_assembly | 2,880 |
+| [residue_converter](../src/main/resources/data/exora/recipe/mechanized_assembly/residue_converter.json) | compression_block, 2× steel_frame, control_assembly, 2× lined_case | 5,760 |
+| [separator](../src/main/resources/data/exora/recipe/mechanized_assembly/separator.json) | 2× journal_bearing, drivetrain_assembly, steel_frame, control_assembly | 2,880 |
+| [station_diesel](../src/main/resources/data/exora/recipe/mechanized_assembly/station_diesel.json) | compression_block, 2× steel_frame, control_assembly, 4× wound_coil | 5,760 |
+| [storage_silo](../src/main/resources/data/exora/recipe/mechanized_assembly/storage_silo.json) | 2× steel_frame, 2× seal_ring, glass, control_assembly | 2,880 |
+| [transfer_station](../src/main/resources/data/exora/recipe/mechanized_assembly/transfer_station.json) | journal_bearing, electric_motor, basic_circuit, 2× iron_pressed_plate | 2,880 |
+| [2× tray_bundle](../src/main/resources/data/exora/recipe/mechanized_assembly/tray_bundle.json) | 2× metal_grating, 2× seal_ring, 2× lined_case | 2,880 |
+| [turbine_rotor](../src/main/resources/data/exora/recipe/mechanized_assembly/turbine_rotor.json) | 2× carbon_insert, 2× driven_axle, 2× journal_bearing, 4× steel_rod | 5,760 |
+
+**Other direct consumers.** These nine grid recipes outside the shop use A stock. The distinction between a literal `steel_rod` and a tag matters to packs. Do not broaden downstream inputs as a side effect of changing A1.
+
+| Recipe | Grid inputs | Output |
+| --- | --- | --- |
+| [industrial_trunk](../src/main/resources/data/exora/recipe/industrial_trunk.json) | 4× reinforced_cable, 2× steel_rod, 2× polymer | 8× industrial_trunk |
+| [level_ii_battery_bank](../src/main/resources/data/exora/recipe/level_ii_battery_bank.json) | 4× level_ii_portable_battery (zero charge), control_assembly, steel_frame, 2× industrial_trunk | level_ii_battery_bank |
+| [line_pipe](../src/main/resources/data/exora/recipe/line_pipe.json) | 2× iron_pressed_plate, steel_rod | 16× line_pipe |
+| [seal_ring](../src/main/resources/data/exora/recipe/seal_ring.json) | 2× synthetic_rubber, steel_rod | 4× seal_ring |
+| [service_can](../src/main/resources/data/exora/recipe/service_can.json) | 2× steel_rod, 2× glass, 2× iron_pressed_plate | service_can |
+| [stop_valve](../src/main/resources/data/exora/recipe/stop_valve.json) | 2× line_pipe, steel_rod, redstone | 2× stop_valve |
+| [storage_tank](../src/main/resources/data/exora/recipe/storage_tank.json) | 2× iron_pressed_plate, glass, steel_rod | storage_tank |
+| [tank_switch](../src/main/resources/data/exora/recipe/tank_switch.json) | steel_rod, control_relay, glass | tank_switch |
+| [works_section](../src/main/resources/data/exora/recipe/works_section.json) | 2× iron_pressed_plate, steel_rod | 12× works_section |
+
+### Material and power map
+
+~~~text
+iron or copper → ingot → I hand plates or II electric forming → shafts, cases, wire and controls
+    ↳ II optional crushing → smelt crushed stock → ingot     ↳ tailings → aggregate → flooring
+I + II parts and power → A2 heat → A3 turn → A4 assemble → C1 well and still ← II survey
+                           ↳ slag → flooring     ↳ A5 local handling, elective
+A1 defines these materials across the line. No work order consumes a stage unlock.
+C1 bottoms → C2 grease → A4 journal bearings → C3 machinery → C4 tower → IV supply
+A4 → proposed B desk or independent robot dock       C4 → elective C5 conversion → C6 district
+A4 + proposed heavy A3 profiles → proposed D bodies and E fixtures
+~~~
+
+| Boundary | Installed evidence and design consequence |
+| --- | --- |
+| Acquisition and forming | [Crushing](../src/main/resources/data/exora/recipe/crushing) takes one raw iron or copper to two crushed units and one Tailings for 960 FE. [Smelt](../src/main/resources/data/exora/recipe/smelting) each to an ingot. Direct acquisition still works. Keep both the hammer → blank → [four-work press](../src/main/resources/data/exora/recipe/pressing/iron_plate.json) and [640 FE electric plate](../src/main/resources/data/exora/recipe/electric_pressing) paths. A2 upgrades ingots. A second ore multiplier or mandatory crusher would duplicate II. |
+| Fabrication | A [shaft](../src/main/resources/data/exora/recipe/workshop_shaft_assembly.json) combines iron plate, nugget and wood rod. Formed Case uses a plate and nugget. [Wire Mill](../src/main/resources/data/exora/recipe/wire_drawing/copper_wire.json) draws six wires per copper plate. [Electronics](../src/main/resources/data/exora/recipe/electronics_assembly) combines strips and wire into contacts, then circuits, coils and relays. [Motor](../src/main/resources/data/exora/recipe/electric_motor.json) uses coil, shaft and Formed Case. Keep the construction Iron Casing distinct from this part and from a petroleum Lined Case. |
+| Supply and return | [Coal](../src/main/java/exora/energy/CoalGeneratorEntity.java) supplies up to 24 FE/t. [Local / reinforced / industrial routes](../src/main/java/exora/energy/LocalPowerGrid.java) rate 32 / 128 / 256. [Level I](../src/main/java/exora/energy/BatteryBankEntity.java) stores 32,000 FE at up to 64 FE/t. Respect reserves, fuse settings, shared segments, rear terminals on sources and real meter readings. Three simultaneous full draws total 120 FE/t. One 64 FE/t source cannot sustain them even on reinforced cable. Stage loads or add supply. |
+| Steam and heat | Water pump → boiler → steam pipe → [engine](../src/main/java/exora/energy/SteamEngineEntity.java) → aligned [Dynamo](../src/main/java/exora/energy/DynamoEntity.java) can supply up to 64 FE/t. Hand-driven output has a separate 16 FE/t limit. Preserve steam accounting upstream. A uses item and FE capabilities only. Carbon, spent solid heat and electric work have different roles. A pipe, molten tank, coolant or petroleum burner would add startup cost without a current second use. |
+| Construction | [FurnacePlan](../src/main/java/exora/industry/FurnacePlan.java) revision 1 supplies cells, rotation and placement order to [ConstructionWork](../src/main/java/exora/industry/ConstructionWork.java) and [FurnaceStructure](../src/main/java/exora/industry/FurnaceStructure.java). Keep identically numbered manual, pin, setter and panel views. The setter is installed and optional. [Status Indicator](../src/main/java/exora/energy/StatusIndicatorBlock.java) reads the machine's lit bit. Never reuse it for residual warmth or an idle warning. |
+
+**Worked example from recipe costs.** Two heats, four rod cuts, a frame and an actuator cost 2 × 4,800 + 4 × 1,920 + 2,880 + 3,840 = 24,000 FE with earlier parts ready. Serial work at rated draw takes 700 ticks (35 s), or 1,000 ticks (50 s) at steady 24 FE/t, ignoring loading and transfer. On the next heat spend one ingot on controls and one on an axle. Combine the axle with the spare rod, coil and motor for the drive. All four assemblies now make one Pumpjack. This adds 4,800 + 2,880 + 2,880 + 4,800 + 2,880 = **18,240 FE** and leaves two ingots, assuming no handling diversion. Reserve two more frames, a control, a motor and three plates for the still. Avoid spending the only frame on belts when teaching this route.
+
+[check_petroleum.py](../tools/check_petroleum.py) instead reports **46,400 FE** including earlier electrical fabrication from blanks for the shop through frame and actuator, and **104,160 FE** for its separate First Oil kit with scanner, Pumpjack, 22 Works Sections requested, heater, still and can. These are different shopping lists. Do not add them as a minimum or present either as operating power.
+
+### Petroleum and later users
+
+- **Preserve C1 independence.** The [survey](ELECTRICAL.md#field-surveying) and ordinary FE precede oil. A4 delivers the controllers. Two grid batches yield 24 sections. Carry a can and use charcoal. [Raw distillation](../src/main/resources/data/exora/recipe/raw_field_oil.json) pays 5,760 FE at 24 FE/t for 1,000 mB crude → 400 Field Oil + 600 Still Bottoms. At the [default profile](../src/main/resources/data/exora/exora_profiles/overworld.json) 400 mB can return 32,000 FE through the Field Engine. It cannot bootstrap its own first batch.
+- **Keep processing in C.** [FieldWorks](../src/main/java/exora/industry/FieldWorks.java), [FieldUnit](../src/main/java/exora/industry/FieldUnit.java), [FieldSave](../src/main/java/exora/industry/FieldSave.java) and [Petroleum](../src/main/java/exora/materials/Petroleum.java) own vessels, grades, routes, credits and recovery. C2 Grease Mill uses bottoms before any bearing. Two grease, two literal rods and one Formed Case buy two bearings on A4. Typed pipes, storage and Transfer Station can follow. A3 basic turning cannot require a bearing made on its downstream bench.
+- **Protect C3–C6.** Separator and Gas Dresser lead to gas heat, generation and feedstock. Polymer and rubber support Level II equipment, lined cases and seals. The [tower](PETROLEUM.md#c4--tower-yard) adds motor fuel, service and the independent IV supply route. [Conversion](PETROLEUM.md#c5--conversion-works) and [district](PETROLEUM.md#c6--power-district) reuse drives, compression blocks and rotors. Their dispatch and reserve logic stays local. The [service kit and brush](ROADMAP.md#iii-c-conv-03) and [shift display](ROADMAP.md#iii-c6) remain proposals. Neither should become a dry shop dependency.
+- **Future interfaces.** [Factory](FACTORY.md) may request one admitted lot or read a stationary crate. [Robotics](ROBOTICS.md) can start separately. [Vehicles](VEHICLES.md) need a panel and drivetrain application before expensive profiling tools earn their place. [Field Systems](FIELD_SYSTEMS.md) can consume fitted panels and service jigs later. These are design consumers. No remote authority, mobile tasks, vehicle builds or field gate belong in the manual acceptance route.
+
+### Order integrity
+
+Two observations from a disposable NeoForge 21.1.268 GameTest on this baseline warrant first attention. They describe specific paths, not arbitrary save loss or item duplication. The diagnostic used real entities, `saveWithoutMetadata` and `loadWithComponents` in one server process. The external supply followed the fixture pattern in [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java).
+
+1. **Unset becomes named.** Place each kind untouched, inspect `read(5)`, save, load and repeat. All three start at index 0 without `Selection`. After the first load each reports −1. The next save contains `minecraft:` and reloading retains −1. Lathe and bench report `NO_RECIPE`. The unformed furnace reports `INCOMPLETE` first. [FoundryEntity.loadAdditional](../src/main/java/exora/industry/FoundryEntity.java) parses the absent string, while `selected()` defaults only on null. Include the bench in HEAT-01. Preserve absent state on read and write. Test explicit missing pack IDs independently. Decide how to recover an already persisted empty path without erasing pack intent. Offer deliberate reselection for ambiguous records.
+2. **Selection changed during FE pull.** Put one ingot into an untouched lathe with rods selected. Supply 48 FE via a neighboring test capability. During actual extraction call `stepRecipe(1, 1)` once. Run one server work step. Saved `Job.Recipe` was `exora:turning/02_driven_axle` with **two rods**, 1,920 FE cost, 48 spent and just the ingot reserved. The general start check uses the prior recipe. The extra post-pull identity check is bench-only. A changed furnace order needs a custom two-order pack to exercise this path. No furnace callback failure was demonstrated.
+
+**Required repair design.** In `FoundryEntity.work` bind resolved ID, recipe generation, current owner, facing, recovery choice and job before calling external handlers. After return recheck these, holds, structure, counted inputs and both output capacities before reserving or advancing. Pass the bound ID into reservation. Record legitimately received FE once in the surviving buffer, never as payment for a rejected start. Exercise removal and recursive push separately. Keep paid [FoundryOrder](../src/main/java/exora/industry/FoundryOrder.java) v1 terms authoritative. Never infer a more valuable output from an inconsistent label. Show paid result separately from the next recipe. Preserve unsupported records for review.
+
+The furnace and lathe use index steps with [MachineMenu](../src/main/java/exora/core/MachineMenu.java) identity checks. The bench adds a [session, instance and revision](../src/main/java/exora/industry/AssemblyMenu.java). Keep those protections. Require a fresh binding on catalog change or replacement before adding more selectors. Verify active jobs against hold, full outputs and a lost recovery port during callbacks. These additional races are hypotheses to test.
+
 ## First builds
 
-The installed shop must reach the existing Pumpjack and Field Still with no network, robots or petroleum-derived parts. The trials below constrain the **proposed** pre-oil factory. Their bills remain adjustable.
+The installed shop must reach the existing Pumpjack and Field Still with no network, robots or petroleum-derived parts. The [Setter](../src/main/resources/data/exora/recipe/construction_setter.json), steel shop and oil installation already have recipes. The desk, network fittings and mobile dock below are trials for proposed systems.
 
 | Make first | Obtain without the product being made | Deliberately excluded |
 | --- | --- | --- |
@@ -115,9 +244,15 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 
 [III-A1 Industrial Materials](#iii-a1--industrial-materials) · [III-A2 Metallurgy & Foundry](#iii-a2--metallurgy--foundry) · [III-A3 Precision Machining](#iii-a3--precision-machining) · [III-A4 Industrial Assembly](#iii-a4--industrial-assembly) · [III-A5 Mechanical Handling](#iii-a5--mechanical-handling)
 
-The operating instructions above describe the installed line. These proposed extensions keep every First Oil order intact and give the heavier tools a purpose in road and field production.
+**Why five stages.** A1 owns material meaning and substitutions across the shop. A2 owns one thermal batch, A3 the shape of a part, A4 the fit of several parts, and A5 custody during movement. Each has a different failure and recovery test. Merging A3 and A4 would hide the dry lathe bootstrap. Making A5 mandatory would force players to spend their first drive on transport. Keep the stage boundaries, package IDs and [dependencies](ROADMAP.md#phase-a). The order below prioritizes the installed line. Apply the [visual review](ART_AND_UX.md#phase-a-visual-review) and [release evidence](#release-evidence) to every stage. **Required** means required for this proposed overhaul. **Optional** proposals need a demonstrated use and an owner decision before production.
 
 ### III-A1 · Industrial Materials
+
+**Required · MAT-01.** Start with II-BRIDGE-SHOP-01 and GUIDE-01. Trace the [eight stocks](#installed-inventory) from blanks, grating and circuits into A2–A5. Keep the existing two steel tags and exact components. Tag support varies by recipe. Build a read-only native ingredient and consumer lookup from the loaded catalog, grouped by station, with a specific next shortage. Avoid a new physical bin just to show a list. Distinguish dry shafts from lubricated bearings and stamped cases from construction blocks. Revise stock silhouettes first, then use those same profiles in machine poses and ghosts. Correct the overview that groups robots under B.
+
+**Acceptance.** Extend [WorkshopRouteTest](../src/gameTest/java/exora/industry/WorkshopRouteTest.java), [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) and [reachability](../tools/check_progression.py). Run with ordinary stock and a pack substitute. A tagged rod must work for frames but cannot silently satisfy the literal rod in a Service Can. A bearing cannot replace the shaft. A charged Level II pack fails the empty-pack bank bill. Check eight identifiable icons, both flooring bills, grid counts, every result's first use and no oil or logistics prerequisite. Repeat after pack removal.
+
+**Optional · MAT-02.** Defer [workwear](#optional-equipment) until TOOL-02 has an actual use. Decide which press makes its panels before adding recipes. The earlier Mechanical Press proposal would duplicate forming responsibilities if these are heavy sheets. Keep ordinary tools and II Engineer equipment useful. Do not add fastener intermediates.
 
 Organize by duty. Iron Pressed Plates skin equipment. Copper connects it. Brick and Refractory Casing bound furnace heat. An Iron Casing houses dry machinery. Lined Cases serve petroleum. A Steel Frame carries either housing. Use bill inputs directly unless a player can independently store, fit or service the result.
 
@@ -128,9 +263,15 @@ Organize by duty. Iron Pressed Plates skin equipment. Copper connects it. Brick 
 | Motion and control | Linear Actuator for travel, Control Assembly for logic. Accept tagged bulk metals. Match rating, wear and charge on installed parts. | Bed lift, steering, gates and consoles. |
 | Flat stock | Form heavy sheets and cut fitted panels in A3. | Road skins, garage, range and pressure test tooling. Later Hangar jigs can reuse the cutter with light stock. |
 
-At a bin, **Used by** lists stations and first unmet ingredients. Return worn tools with exact components. Keep optional Foundry Steel workwear separate from [field armor](FIELD_SYSTEMS.md).
+In native help, **Used by** lists stations and first unmet ingredients. Return worn tools with exact components. Keep optional Foundry Steel workwear separate from [field armor](FIELD_SYSTEMS.md).
 
 ### III-A2 · Metallurgy & Foundry
+
+**Required · HEAT-01 → HEAT-02.** After GRID-01 turn both [observations](#order-integrity) into failing regressions across all affected kinds and repair admission first. After MAT-01, prototype the whole wall with the fuel recess, hot throat and distinct lower and upper returns. Keep solid inputs, output count, installed shell and optional recovery. The current first fifth is a paid progress threshold, with no separate temperature store. Give the charge and burn slots different labels and show paid work through a hold. Reuse the plan in II-F diagnostics. Keep [port proxies](../src/main/java/exora/industry/FurnacePort.java) stateless with one controller inventory. Retain lower lanes 0/1 in and 2 out, upper lane 0 out, heat-only hatch and FE on any controller side.
+
+**Acceptance.** Extend [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java), [ConstructionTest](../src/gameTest/java/exora/industry/ConstructionTest.java) and [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java). Exercise all four rotations manually and by setter, a shared wall, wrong facing, unloaded edge, full A, full B, missing and late cell 6, metered outage, redstone and controller break. At 24 FE/t, 200 paid ticks yield four ingots and either zero or one slag as bound. Carbon alone never substitutes for heat. After 960 FE leave heating. No second debit on repair. On teardown return reserved iron and carbon once, never burned fuel. Face, diagram, comparator and trays agree. No unloaded probe requests a chunk.
+
+**Optional.** Trial the bounded timing view below if it helps choose between parallel shells. Preserve current throughput. A blast furnace replacement, casting line or molten network would need a new material decision and multiple consumers. The present single heat does not justify them.
 
 Use the [aisle diagram](#form-the-industrial-furnace) as preview and fault map. Before committing, bind rotation, loaded fittings, upper port choice, inputs and output space. Recheck after an external FE callback. Consume heat once at first progress. A late port cannot add slag. Show carbon and heat separately even when both take charcoal.
 
@@ -140,13 +281,17 @@ incomplete → fitted → ready → heating (first 960 FE) → working → settl
                   └────────────── next charge ←──────────────────────┘
 ~~~
 
-The ceiling is six heats or 24 ingots/minute before transfer delays. Compare parallel shells with dedicating one to slag. An auxiliary port buys flooring at the cost of another outlet. Show **B full · clear upper output**, **missing 6 · refit port** or **waiting for loaded wall**. Never skip a blocked recovery output. A service view shows order, paid/total FE, last ten batch durations and full tray time using a bounded ring of loaded work. Retain present teardown rules.
-
-Review [selection and power callbacks](../src/main/java/exora/industry/FoundryEntity.java) against the [unmerged changes](https://github.com/sebasjuricek/Exora/pull/37/files). Reproduce an absent selection becoming an empty resource path after two saves and the bench-only post-pull selection guard before patching. Preserve genuinely missing named recipes for review. Restore defaults only for unset selections.
+The work-only ceiling is six heats or 24 ingots/minute before transfer delays. Compare parallel shells with dedicating one to slag. An auxiliary port buys flooring at the cost of another outlet. Show **B full · clear upper output**, **missing 6 · refit port** or **waiting for loaded wall**. Never skip a blocked recovery output. An optional service view would show order, paid/total FE, last ten batch durations and full tray time using a bounded ring of loaded work. Retain present teardown rules.
 
 ### III-A3 · Precision Machining
 
-Trial orders run at up to 48 FE/t on delivered FE. Hand-build the tooling at the ordinary bench. A head fits the machining bed only while idle and changes the available operations, tool path and sound.
+**Required · TOOL-01.** Follow HEAT-01. Retain the horizontal lathe, two dry orders and the [rig](../art/foundry/rig.py). A compact turning operation is a useful abstraction for sizing and parting two rods. Show the cutter dividing a supported blank and a separate shoulder pass for the fitted axle. Do not require a new mill for either. Resolve current order, paid phase and endpoint identity on the server. Use the same progress for native, optional and held poses. The first bench needs the rod pair, so its own tooling cannot precede the lathe. Test the starter bench before introducing heavier orders.
+
+**Acceptance.** Extend [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) and [HandlingTest](../src/gameTest/java/exora/logistics/HandlingTest.java). At 48 and 24 FE/t measure 40/80 paid ticks for two rods and 60/120 for one axle. One free stack position must have capacity for the full pair. Test stale index after reload, identical block replacement, changed choice during pull, pause at contact, blocked rear, bottom extraction and restart during withdrawal. No phantom cut or missing shaft. Check two out-of-phase machines together with both renderers and motion disabled.
+
+**Optional · TOOL-02/03.** Review paired heavy forming only after JOB-01 and a concrete panel order. Compare a guarded heavy die on the Electric Press against a separate high-force frame. Choose the latter only if paired capacity, tooling and visible load justify another station. Leave thin stock with II. Prefer one changeable bed to three nearly identical machines. C2 bearings enter finishing alone. Defer rough stock unless it can be stored or routed independently. If approved, exercise insufficient output space, wrong head, paid head lock, and once-only recovery before enabling JOB-03.
+
+If approved, trial orders run at up to 48 FE/t on delivered FE. Hand-build the tooling at the ordinary bench. A head fits the machining bed only while idle and changes the available operations, tool path and sound.
 
 | Tool and first build | Paid operation → outputs | Purpose and cue |
 | --- | --- | --- |
@@ -160,7 +305,13 @@ Heads stay mounted. Yield includes offcuts. No coolant, free scrap or random rej
 
 ### III-A4 · Industrial Assembly
 
-Search **Orders** by result or ingredient. Show four numbered feed ghosts, fixture, product, return, paid work, blocker and **Why** link to the missing station. Keep single local selection as default. **Run N** queues up to eight entries of 1–64 lots by recipe, count, author and revision. Only an admitted lot owns stock. Start the oldest runnable row, show skipped blockers and let an operator pin a strict sequence.
+**Required · JOB-01.** Follow TOOL-01. Retain four feed slots, one result and one local selection. The existing two arrows step through 29 IDs. In the default circular catalog the farthest choice takes 14 steps even by the shorter route. Add result and ingredient search with keyboard focus, quantity ghosts and explicit paid versus next output. Keep arrows as a fallback. Prototype the low clamping table on frame and drive jobs before adapting the other profiles. Use an assembly family pose for later orders, never a false press stroke. Keep the [v1 bench contract](ARCHITECTURE.md#assembly-bench-contract). Add a one-lot receipt test before exposing remote work. A pickup must reflect actual extraction, including split results and pre-existing stacks. Isolate any future exclusive pickup from ordinary local output.
+
+**Acceptance.** Extend [AssemblyContractTest](../src/gameTest/java/exora/industry/AssemblyContractTest.java) and [FirstOilTest](../src/gameTest/java/exora/industry/FirstOilTest.java). Resolve all 29 IDs with default data, verify ordered counts and total FE, find a control by relay, then hand-build the four core parts, Pumpjack and Field Still. Reload identical keys, remove an active recipe, replace a bench, race two viewers and a hopper and restart just before settlement. One selection wins. A paid result survives under original terms, changed quotes expire and any credited pickup equals delivered quantity. Check legacy, v1 and suspended records. The native screen must explain the next action with JEI absent.
+
+**Optional · JOB-02/03.** Queueing needs observed repeat-order friction after search. Test two controls with missing wire before committing to scheduling. Fixtures wait for actual TOOL-03 panels and a service or vehicle return. Existing four-input jobs must still work without fixtures. The following queue, rail and remote examples are design trials.
+
+For the fixture trial, extend **Orders** with a jig and return view outside the feed slots. Keep single local selection as default. **Run N** queues up to eight entries of 1–64 lots by recipe, count, author and revision. Only an admitted lot owns stock. Start the oldest runnable row, show skipped blockers and let an operator pin a strict sequence.
 
 Make a fixture rail (frame, actuator, relay and two panels at 3,840 FE). Fit one idle fixture outside the feed grid. Use a service jig for module exchange, a body jig for chassis assemblies and the E4 range fixture for game equipment. Build either civilian jig from a frame, shaft and circuit at 1,920 FE. Keep complex jobs within four inputs by staging subassemblies. Block swaps on a full return. Show actual wear and charge before acceptance.
 
@@ -170,6 +321,33 @@ Make a fixture rail (frame, actuator, relay and two panels at 3,840 FE). Fit one
 
 ### III-A5 · Mechanical Handling
 
-[Place the demonstration line](#run-a-local-line) before installing a desk. A single step tops out at 16 items/s at 20 TPS. Keep the component-exact gate rule if its branch fills. Add **Overflow straight** for a full valid branch with an explicitly fitted return crate. Missing or unloaded destinations hold. Persist mode, travel and remainder per segment. Round-robin a busy merge by last successful face. Bound probes and wake stalled segments on change or staggered retry.
+**Required · FLOW-01.** After JOB-01, run the hand-fed line first. Keep [one real parcel](../src/main/java/exora/logistics/ConveyorEntity.java), component-exact sample, free movement, bottom recovery and [18-slot crate](../src/main/java/exora/logistics/BufferCrateEntity.java). Belts pull from the rear, accept insertion from non-output sides except below and push downstream. The gate reserves the clockwise side as another exit. It copies one sample without spending it. A gate with no sample waits. The [local controller](../src/main/java/exora/logistics/HandlingBlock.java) counts adjacent loaded foundry batches and used crate slots. Its hold supplies signal 15. No controller block entity, planning service or FE bill is needed.
+
+Show the chosen exit, stopped flag and remedy at the gate. Distinguish no loaded target from full or rejecting destinations using only bounded probes. Preserve the current 27-slot scan windows, partial remainder and staggered retry. Existing cursors walk slots, not competing faces. Measure sustained two-source contention before adding last-success rotation at the receiver. Keep the crate's full flag distinct from the per-stack reserve. Expose stationary buffers to future B adapters, never duplicate moving stock in a desk index.
+
+**Acceptance.** Extend [HandlingTest](../src/gameTest/java/exora/logistics/HandlingTest.java). Feed named and plain rods plus an axle through the demonstration line in each rotation. Test unset, full matching branch, straight blockage, unloaded chunk, redstone stop, partial insert, removal during callback, manual retrieval, hopper underneath and save halfway. The sample never drops as cargo. Input count equals delivered + in transit + recovered. Two stacks in reserve mode keep two units for players. Occupancy reads 15 with cargo. Controller totals exclude missing neighbors. Demonstrate a bounded opportunity for each continuously eligible source or document a failing trace for the merge fix.
+
+**Optional · FLOW-02.** Only add overflow on explicit opt-in and a valid loaded return. Test the four-rod stop below before adding another device. A full bench must never divert a matched load by default.
+
+[Place the demonstration line](#run-a-local-line) before installing a desk. Eight items over ten ticks give a travel ceiling of 16 items/s at 20 TPS. Pull, handoff and retry ticks can reduce sustained throughput. Keep the component-exact gate rule if its branch fills. Add **Overflow straight** for a full valid branch with an explicitly fitted return crate. Missing or unloaded destinations hold. Persist mode, travel and remainder per segment. If contention tests justify it, rotate merge priority by last successful face. Bound probes and wake stalled segments on change or staggered retry.
 
 Trial a weigh stop (gate, comparator and relay on the bench, 1,920 FE). Count accepted units toward a local batch of 1–64, then inhibit until reset. A painted notch advances with acceptance. Compare feeding four rods for a frame with continuous supply. Hold, manual removal and restart must leave an honest counter. Recover jams by hand or hopper. A desk may see a crate or a landing tray. Moving belts own their cargo and do no planning.
+
+## Release evidence
+
+**Integration scope.** Required changes stay in the three order paths, their views, local logistics and bridge tests. Preserve the grid, steam plant, survey and optional setter interfaces, petroleum recipes and typed fluid system. A localized help link or instrument label in II or C is worthwhile when its own screen disagrees with a changed face. Leave alternative fuels, new ore families and remote planning to their owners. The two flooring recipes give different wastes a use. The two lathe renderers provide a native fallback. Keep both pairs. No obsolete registered A machine was established by this review.
+
+**Before changing production.** Save a stopped disposable world with configs, packs and mod versions. Record idle, running, interrupted and full examples. Keep IDs, state keys, orientations, collision envelopes, drop rules, capability sides, station layouts, wide words, `exora:assembly` v1 and plan revision stable. Do not persist animation clocks as gameplay. Recompute visuals from the authoritative lot and cargo. Require a migration, copy upgrade, rollback rehearsal and owner agreement for any incompatible change.
+
+| Record under test | Pass condition on a copy |
+| --- | --- |
+| Furnace and lathe inventory, energy, completed count, selection and v1 job | Unset stays default through two saves and process restart. Explicit missing names remain inspectable. Heat, slag opt-in and exact reserved components settle or return once. A forced callback cannot spend against stale terms. |
+| [AssemblySave](../src/main/java/exora/industry/AssemblySave.java) legacy and schema 1, BenchId and menu nonce | Supported loads keep five slots, paid cost and UUID where present. A fresh viewer binding is required. Unsupported bench data stays suspended and recoverable. Verify the dropped record on a copy. Do not assume the bench validator covers other kinds. |
+| Cargo, Sample, Travel, Entry, KeepOne and controller block state | Save at start, mid-route and partial accept. Reload and then fully restart. Reconcile item components, count, gate turn, crate reserve and hold. Fall back to exact routing if an optional mode is absent. |
+| Cross-system regression | Preserve unloaded checks, no phantom FE, one heat debit, intentional item loss only for consumed inputs and no route from outputs back to free fuel. Rerun [SteamAndOreTest](../src/gameTest/java/exora/energy/SteamAndOreTest.java), [GatheringTest](../src/gameTest/java/exora/industry/GatheringTest.java), [GasHouseTest](../src/gameTest/java/exora/industry/GasHouseTest.java), [TowerYardTest](../src/gameTest/java/exora/industry/TowerYardTest.java), [ConversionWorksTest](../src/gameTest/java/exora/industry/ConversionWorksTest.java), [DistrictTest](../src/gameTest/java/exora/industry/DistrictTest.java) and [IndustrialPowerTest](../src/gameTest/java/exora/energy/IndustrialPowerTest.java) for shared changes. |
+
+**Baseline evidence.** [Validation commands](../CONTRIBUTING.md#choose-evidence-for-the-change) on 8c3add4 passed for progression (214 recipes, 37 industrial prerequisites), petroleum bills, the 91 foundry exports and the asset census. The dedicated suite with JEI, Patchouli and GeckoLib passed 177 required tests. Without optional integrations 178 passed including one temporary observation fixture for the [two traces](#order-integrity). It logged the observed states and did not assert corrected behavior. A passing suite therefore does not close HEAT-01. No game code or test fixture shipped in this review.
+
+**Stage exit.** Repeat documentation, generator and graph checks after the relevant edits. Build and run the dedicated variants, capture the [visual comparisons](ART_AND_UX.md#phase-a-visual-review), record a real server restart and repeat shared operations with two clients including denial and disconnect. Prove hand-fed steel → first assemblies → manual oil. Repeat the build with a jammed gate on the rod line and account for the separate handling bill. If heavy tooling proceeds, separately prove one formed panel and one bearing-fitted drive through changeover and removal. Leave the manual route independently releasable.
+
+**Open decisions.** Select a recovery policy for existing empty-path selections, approve model silhouettes in context, decide whether measured demand supports a separate heavy press and bed, and establish the first fixture and queue consumers. Merge fairness, active-job callback behavior, production frame cost and audible overlap still need measurement. Preserve existing prices until a timed playthrough shows where labor, power or material cost actually dominates.

@@ -2,7 +2,7 @@
 
 [Transition](#transition) · [A · Foundry](#phase-a) · [B · Factory](#phase-b) · [C · Petroleum](#phase-c) · [Mobile tasks](#shared-robotics) · [D · Roads](#phase-d) · [E · Field](#phase-e) · [Release gates](#release-gates)
 
-Electrical overhaul through [Phase E](https://github.com/sebasjuricek/Exora/pull/41) is merged. See [Phase F](PROGRESSION.md#ii-f--electrical-utilities-and-construction) for utilities and construction in this revision. Installed play extends further. [Progression](PROGRESSION.md#age-iii--mechanized) owns current stage evidence, physical prerequisites and gaps. [#37](https://github.com/sebasjuricek/Exora/pull/37) is a closed experiment. No package here is complete merely because a related feature exists there or on main.
+Electrical overhaul through [Phase F](https://github.com/sebasjuricek/Exora/pull/42) is merged. Keep the [II-F furnace plan and setter](PROGRESSION.md#ii-f--electrical-utilities-and-construction) in the regression route. Installed play extends further. [Progression](PROGRESSION.md#age-iii--mechanized) owns current stage evidence, physical prerequisites and gaps. [#37](https://github.com/sebasjuricek/Exora/pull/37) is a closed experiment. No package here is complete merely because a related feature exists there or on main.
 
 ## Package index
 
@@ -18,8 +18,8 @@ The 98 packages include 89 phase assignments, three transition checks and six sh
 
 ## Delivery sequence
 
-1. **Baseline review.** Run the three transition packages in parallel. Start with III-A-HEAT-01 and the dry bill review. Preserve a supported save before changes. Keep the Electrical interfaces stable. The setter-specific mobile task depends on II-F4.
-2. **Manual shop.** Prove III-A-TOOL-01 and III-A-JOB-01. Branch to heat quality, local handling, fixtures and the first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
+1. **Baseline review.** Run the three transition packages in parallel. Use the grid result for III-A-HEAT-01 and the shop result for the dry bill review. Preserve a supported save before changes. Keep the Electrical interfaces stable. The setter-specific mobile task depends on II-F4.
+2. **Manual shop.** Review the III-A-HEAT-02 wall and prove III-A-TOOL-01 and III-A-JOB-01. Branch to local handling and first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
 3. **Independent vertical slices.** Deliver III-B-NET-01 through III-B-NET-03, physical indexing and wired craft while C verifies bearings, seals and the tower. Start the dock and basic credentials separately. Profile mobile custody, wired recovery and vessel isolation before adding automation. Protect the independent IV bill at C4.
 4. **Production.** Bring up one real B4 lot before stock rules, join process and depot adapters later. Test C5 dispatch and C6 standby under real contention. Commission Works and a complete Juniper loop with the same recovery standard. Do not wait for the full car catalog to test a civilian Hangar.
 5. **Specialization.** Expand road bodies only after the first trip. Review policy and practice receipts before moving effects. Crewed hulls wait for road service. Secure the manual yard first, then test it with the factory attached. Run III-E-BASE-03 as an integration review, never a civilian or player prerequisite.
@@ -81,7 +81,13 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 ## Phase A
 
-[Materials and Foundry](MECHANIZED.md#engineering-the-shop) · Preserve FoundryEntity ownership, active orders and AssemblySave before queueing. Use FoundryTest, AssemblyContractTest and HandlingTest as the base rig. Review the furnace port map and chuck before connecting a desk. Exit with one interrupted dry route and one serviced precision line, all trays and bearings accounted for and native motion matching paid work.
+[Audit and installed bills](MECHANIZED.md#phase-a-audit) · [Stage plans](MECHANIZED.md#engineering-the-shop) · [Visual review](ART_AND_UX.md#phase-a-visual-review) · [Release evidence](MECHANIZED.md#release-evidence)
+
+Keep all five stages. The six planned follow-ups below protect the installed line. The six extensions remain conditional. Carry model, sound, native controls and fault evidence inside each owning package.
+
+1. Run the three transition checks. Use MAT-01 to establish stock silhouettes and the dry route. After the grid check, start HEAT-01 with the [two reproduced cases](MECHANIZED.md#order-integrity).
+2. Prioritize HEAT-02 for the assembled wall and ports once MAT-01 and HEAT-01 hold. TOOL-01 can proceed after HEAT-01 with the same paid work signals. Then deliver JOB-01 for the four core orders and 25 shared orders, followed by FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
+3. Review TOOL-02 with a real vehicle panel application. TOOL-03 also depends on the C2 bearing proof. Review JOB-03 only after those profiles. MAT-02, JOB-02 and FLOW-02 each need a distinct benefit. If an extension is declined, revisit its listed downstream dependencies before scheduling them. A serviced line is a separate extension exit, never a condition for manual oil.
 
 ### III-A1
 
@@ -125,9 +131,9 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 - **Purpose** · Stop idle reload and callback races.
 - **Prerequisites** · [II-BRIDGE-GRID-01](#ii-bridge-grid-01)
-- **Scope and technical deliverables** · Add double-save fixtures and patch only reproduced default selection and post-pull defects on furnace and lathe.
+- **Scope and technical deliverables** · Cover absent selection on furnace, lathe and bench. Bind the lathe order across FE pulls. Test a two-order furnace pack and interrupted paid jobs before widening any fix.
 - **Exclusions** · Wholesale save rewrite.
-- **Gameplay, art and UX** · Name a missing order separately from an idle station.
+- **Gameplay, art and UX** · Distinguish an unset default, a missing named order and a paid result in the native panel.
 - **Validation** · Reload untouched devices twice and change selection during power pull.
 - **Acceptance** · Default works, missing ID stays visible, changed batch never starts.
 - **Risk** · Coercing real pack IDs.
@@ -139,9 +145,9 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 - **Purpose** · Make optional slag reliable.
 - **Prerequisites** · [III-A-HEAT-01](#iii-a-heat-01), [III-A-MAT-01](#iii-a-mat-01)
-- **Scope and technical deliverables** · Deliver structure probes, output interlock and batch timing view with port regression rig.
+- **Scope and technical deliverables** · Deliver structure probes, output interlock and a port regression rig. Trial batch history only if it informs shell placement.
 - **Exclusions** · Higher yield or shared walls.
-- **Gameplay, art and UX** · Number missing cells and distinguish heat and carbon lamps.
+- **Gameplay, art and UX** · Rebuild the furnace face around the hot throat, distinguish cells 3 and 6 and label heat and carbon. Match II-F previews.
 - **Validation** · Rotate four ways, remove port six, fill B and cut FE.
 - **Acceptance** · One heat debit, four steel and exactly the opted-in slag after repair.
 - **Risk** · Duplicate shell inventory.
@@ -159,7 +165,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 - **Prerequisites** · [III-A-HEAT-01](#iii-a-heat-01)
 - **Scope and technical deliverables** · Pin both lathe terms and introduce persistent endpoint generation for replacement checks.
 - **Exclusions** · Head swapping.
-- **Gameplay, art and UX** · Match native and optional chuck speed to paid work.
+- **Gameplay, art and UX** · Seat a real blank and show rod and axle profiles. Match native and optional chuck travel to paid work.
 - **Validation** · Swap identical blocks while a viewer quotes an axle.
 - **Acceptance** · Stale intent fails and a fresh batch yields the correct tray.
 - **Risk** · Coordinate reuse.
@@ -171,7 +177,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 - **Purpose** · Give road panels their own operation.
 - **Prerequisites** · [III-A-TOOL-01](#iii-a-tool-01), [III-A-JOB-01](#iii-a-job-01)
-- **Scope and technical deliverables** · Deliver Industrial Press bill, guarded paired output and powered ram cycle.
+- **Scope and technical deliverables** · Compare a heavy die with a dedicated Industrial Press for a real panel order. Deliver the chosen bill, guarded paired output and powered ram cycle if approved.
 - **Exclusions** · Changing II press recipes.
 - **Gameplay, art and UX** · Show paired ghost and full-tray stop before descent.
 - **Validation** · Offer one free slot with room for one item then clear it.
@@ -205,7 +211,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 - **Prerequisites** · [III-A-TOOL-01](#iii-a-tool-01)
 - **Scope and technical deliverables** · Add admission and pickup receipts around AssemblySave with revisioned ID and one-lot fixtures.
 - **Exclusions** · Planner or wireless UI.
-- **Gameplay, art and UX** · Show local pickup, paid amount and recovery owner.
+- **Gameplay, art and UX** · Fit visible parts on a low clamping table. Add native order search, paid output, pickup and recovery ownership.
 - **Validation** · Race two viewers and a hopper on a paid result.
 - **Acceptance** · One lot has one credited pickup, v1 saves still open.
 - **Risk** · Stale menu binding.
@@ -249,9 +255,9 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 - **Purpose** · Keep hand recovery effective.
 - **Prerequisites** · [III-A-JOB-01](#iii-a-job-01)
-- **Scope and technical deliverables** · Instrument blocked ConveyorEntity and Keep One transfers with a rotating merge cursor.
+- **Scope and technical deliverables** · Instrument blocked ConveyorEntity and Keep One transfers. Measure face starvation before adding a rotating merge cursor.
 - **Exclusions** · Desk polling.
-- **Gameplay, art and UX** · Show intended exit and pickup hint at the gate.
+- **Gameplay, art and UX** · Show a physical diverter, separate jam stop and pickup hint. Distinguish crate reserve, fullness and local hold.
 - **Validation** · Jam both branches, pull by hopper and reload during transit.
 - **Acceptance** · Exact sample survives and no accepted cargo reappears.
 - **Risk** · Alias extraction.

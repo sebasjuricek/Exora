@@ -201,6 +201,8 @@ I press → II electrical shop → A2 → A3 lathe → A4 → C1 → C2 → C3 �
 
 ### III-A — Materials and Foundry
 
+**[Phase A audit at 8c3add4](MECHANIZED.md#phase-a-audit)** · [Observed order failures](MECHANIZED.md#order-integrity) · [Visual assessment](ART_AND_UX.md#phase-a-visual-review) · [Stage acceptance](MECHANIZED.md#engineering-the-shop). This evidence updates III-A against the merged II-F handoff. The older cross-age baseline above still describes the design review.
+
 **Installed core** · Metallurgy, Mechanical Engineering. [Build a steel shop](MECHANIZED.md#a--materials-and-foundry) · [Machine orders](MECHANIZED.md#machine-orders) · [FoundryMachines](../src/main/java/exora/industry/FoundryMachines.java) · [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) · [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) · [Models and animation](../art/foundry)
 
 #### III-A1 — Industrial Materials
@@ -209,7 +211,7 @@ I press → II electrical shop → A2 → A3 lathe → A4 → C1 → C2 → C3 �
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| I plates and shaft, II coils and contacts for serviced parts | A2 steel feeds advanced profiles → B1, C1, D2, E1 | FoundryMachines and installed assembly bills cover structural stock. No heavy sheet or interchangeable precision cassette family. Verify dry substitutions before adding wet upgrades. |
+| I plates and shaft, II coils and contacts for serviced parts | A2 steel feeds advanced profiles → B1, C1, D2, E1 | [FoundryMaterials](../src/main/java/exora/materials/FoundryMaterials.java) and installed assembly bills cover eight stocks. No heavy sheet or interchangeable precision cassette family. Verify dry substitutions before adding wet upgrades. |
 
 Trace [frame, control and motion bills](../src/main/resources/data/exora/recipe/mechanized_assembly) back to existing [shaft stock](../src/main/resources/data/exora/recipe/workshop_shaft_assembly.json).
 
@@ -219,7 +221,7 @@ Trace [frame, control and motion bills](../src/main/resources/data/exora/recipe/
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| I plates, brick, II circuit shop and FE | Optional upper recovery → paving, steel → A3, B1 | FurnaceStructure and FoundryEntity support heat and optional slag. Non-bench selection and post-pull checks need review. Reprove interrupted rotations, concurrent trays and sound under load. |
+| I plates, brick, II circuit shop and FE | Optional upper recovery → paving, steel → A3, B1 | FurnaceStructure and FoundryEntity support heat and optional slag. The idle furnace loses the default selection index after save/load. Verify a second recipe during external draw and keep II-F previews aligned. Reprove interrupted rotations, concurrent trays and sound under load. |
 
 Hand-build the Industrial Furnace with Refractory Casing, Furnace Controller, Fuel Hatch and Item Port. Check facing and overlap from the aisle before connecting power. [FurnaceStructure](../src/main/java/exora/industry/FurnaceStructure.java) · [FurnacePort](../src/main/java/exora/industry/FurnacePort.java)
 
@@ -231,7 +233,7 @@ Process iron with both coal inputs and earlier FE. A second port allows optional
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, sheet and milled parts → D2, E7 | Turning recipes and FoundryRenderer cover the lathe. Electric Press handles early shapes. Industrial Press, cutting, milling and finish orders need distinct tooling and native animation. |
+| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, sheet and milled parts → D2, E7 | The lathe loses its idle default on load. A test supply changed the order ID during admission without changing the reserved rod terms. FoundryRenderer uses time while lit. Electric Press handles early shapes. Industrial Press, cutting, milling and finish orders need distinct tooling and native animation. |
 
 Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindle motion with the native and optional renderers. [Turning](../src/main/resources/data/exora/recipe/turning) · [FoundryRenderer](../src/main/java/exora/industry/client/FoundryRenderer.java) · [GeckoLathe](../src/main/java/exora/industry/client/GeckoLathe.java)
 
@@ -241,7 +243,7 @@ Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindl
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A3 rods, II electrical components. Add A3 panels for a fixture rail | Manual frames → B1, C1, robot docks, E1. B4 adds scheduling | AssemblySave v1, AssemblyView and FoundryOrder protect a paid batch. Missing multi-order queue, fixture matching and job-specific pickup proof under hopper races. |
+| A3 rods, II electrical components. Add A3 panels for a fixture rail | Manual frames → B1, C1, robot docks, E1. B4 adds scheduling | AssemblySave v1, AssemblyView and FoundryOrder protect a paid batch across 29 catalog choices. Idle reload can lose the default. The head repeats by time. Missing multi-order queue, fixture matching and job-specific pickup proof under hopper races. |
 
 Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Drivetrain Assembly orders. Preserve selected recipe identity and paid work through reload. [Recipes](../src/main/resources/data/exora/recipe/mechanized_assembly) · [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) · [AssemblyView](../src/main/java/exora/industry/AssemblyView.java) · [AssemblySave](../src/main/java/exora/industry/AssemblySave.java) · [AssemblyContractTest](../src/gameTest/java/exora/industry/AssemblyContractTest.java)
 
@@ -251,7 +253,7 @@ Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Dr
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A4 frames and drives, ordinary crates and samples | B5 can exchange at a tray. All A4 and C1 jobs remain hand-fed | Handling and ConveyorEntity expose short routing, exact gates and Keep One. Prove starvation bounds, jam visibility and shared custody at mixed belt and bus faces. |
+| A4 frames and drives, ordinary crates and samples | B5 can exchange at a tray. All A4 and C1 jobs remain hand-fed | Handling and ConveyorEntity expose short routing, exact gates and Keep One. Gate light indicates a turn. Prove starvation bounds and jam visibility. Test mixed belt and bus custody when B arrives. |
 
 Move visible items by Belt Conveyor through a Filter Gate to a Buffer Crate. Use the Industrial Controller for local hold. Keep hand feeding and independent operation. [Handling](../src/main/java/exora/logistics/Handling.java) · [ConveyorEntity](../src/main/java/exora/logistics/ConveyorEntity.java) · [BufferCrateEntity](../src/main/java/exora/logistics/BufferCrateEntity.java) · [HandlingTest](../src/gameTest/java/exora/logistics/HandlingTest.java)
 
