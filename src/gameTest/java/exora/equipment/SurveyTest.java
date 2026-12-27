@@ -18,6 +18,25 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class SurveyTest {
     @GameTest(template = "empty", batch = "field_units")
+    public static void scannerRequiresAPaidReading(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = EngineerEquipmentTest.technician(h);
+        var scanner = SurveyKit.SCANNER.toStack();
+        player.setItemInHand(InteractionHand.OFF_HAND, scanner);
+        player.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(1, 1, 1))));
+        var port = EngineerEquipmentTest.cell(scanner);
+        port.receiveEnergy(39, false);
+        scanner.use(level, player, InteractionHand.OFF_HAND);
+        h.assertTrue(ScannerItem.data(scanner).isEmpty() && port.getEnergyStored() == 39, "Free bearing");
+        port.receiveEnergy(1, false);
+        scanner.use(level, player, InteractionHand.OFF_HAND);
+        var saved = ItemStack.parse(level.registryAccess(), scanner.save(level.registryAccess())).orElseThrow();
+        h.assertTrue(ScannerItem.data(saved).contains("reading") && ScannerItem.charge(saved) == 0
+                && !port.canExtract() && ItemStack.matches(saved, scanner), "Paid scanner save");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "field_units")
     public static void signedCellsAndIndependentPockets(GameTestHelper h) {
         var p = ReserveProfile.current();
         var grades = new HashSet<Integer>();
@@ -85,6 +104,21 @@ public final class SurveyTest {
             for (int k = 0; k < 3; k++) scanner.use(level, p, InteractionHand.MAIN_HAND);
             p.setShiftKeyDown(false);
             scanner.use(level, p, InteractionHand.MAIN_HAND);
+            var snapshot = kit.copy();
+            h.assertFalse(ScannerItem.sample(level, p, snapshot, target), "Detached scanner spent a claim");
+            h.assertFalse(ScannerItem.sample(level, p, kit, target.east()), "Wrong column");
+            var edited = ScannerItem.data(kit);
+            edited.getCompound("pin").putInt("z", target.getZ() + 1);
+            kit.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                    net.minecraft.world.item.component.CustomData.of(edited));
+            h.assertFalse(ScannerItem.sample(level, p, kit, target), "Forged column matched by cell");
+            kit.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                    snapshot.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA));
+            p.getAbilities().mayBuild = false;
+            h.assertFalse(ScannerItem.sample(level, p, kit, target), "Read-only visitor sampled");
+            p.getAbilities().mayBuild = true;
+            h.assertTrue(ItemStack.matches(kit, snapshot) && hammer.getDamageValue() == 63
+                    && p.getInventory().countItem(SurveyKit.CANISTER.get()) == 1, "Rejected attempt took payment");
             h.assertTrue(ScannerItem.sample(level, p, kit, target) == (i == 0), "Double sampling");
             h.assertTrue(battery.getEnergyStored() == (i == 0 ? 3760 : 3920) && hammer.isEmpty() == (i == 0),
                     "Sample settlement");
@@ -92,6 +126,14 @@ public final class SurveyTest {
                 var sample = p.getInventory().getItem(2);
                 h.assertTrue(sample.is(SurveyKit.SAMPLE.get()), "Sample canister");
                 p.getInventory().selected = 2;
+                for (int slot = 3; slot < 36; slot++) p.getInventory().setItem(slot, new ItemStack(Items.STICK));
+                p.getInventory().setItem(1, new ItemStack(SurveyKit.BAUXITE.get(), 61));
+                sample.use(level, p, InteractionHand.MAIN_HAND);
+                h.assertTrue(p.getMainHandItem() == sample && p.getInventory().countItem(SurveyKit.BAUXITE.get()) == 61,
+                        "Short inventory partially unpacked");
+                p.getInventory().setItem(1, ItemStack.EMPTY);
+                sample.use(level, p, InteractionHand.MAIN_HAND);
+                // A delayed second use cannot open the shell that replaced the sealed item.
                 sample.use(level, p, InteractionHand.MAIN_HAND);
                 h.assertTrue(p.getMainHandItem().is(SurveyKit.CANISTER.get())
                                 && p.getInventory().countItem(SurveyKit.BAUXITE.get()) == 4,
@@ -99,8 +141,13 @@ public final class SurveyTest {
             }
         }
         h.assertTrue(!data.sample(mineral, level.getGameTime() + 201), "Stale snapshot");
+        var fresh = data.known(key);
+        h.assertFalse(data.sample(fresh, level.getGameTime() + 199), "Early recovery");
+        h.assertTrue(data.sample(fresh, level.getGameTime() + 200), "Late recovery");
         int loaded = level.getChunkSource().getLoadedChunksCount();
         var next = data.survey(level, target, false);
+        h.assertTrue(next.size() <= 72 && next.equals(data.survey(level, target, false))
+                && next.stream().allMatch(site -> site.distance(target) <= Reserves.RANGE), "Unstable or unbounded survey");
         h.assertTrue(level.getChunkSource().getLoadedChunksCount() == loaded && next.getFirst().equals(oil),
                 "Survey loaded terrain");
         h.succeed();

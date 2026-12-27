@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import exora.equipment.mixin.EquipmentUpdates;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -28,7 +29,18 @@ public final class EngineerTool extends Item {
         this.assisted = assisted;
     }
 
+    float pitch() {
+        if (manual == Items.IRON_AXE) return .78f;
+        if (manual == Items.IRON_SHOVEL) return .9f;
+        if (manual == Items.IRON_HOE) return 1.14f;
+        return manual == Items.IRON_SWORD ? 1.32f : 1;
+    }
+
     private Item profile(ItemStack stack) { return EngineerEquipment.powered(stack) ? assisted : manual; }
+
+    @Override public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
+    }
 
     @Override public float getDestroySpeed(ItemStack stack, BlockState state) {
         return profile(stack).components().get(DataComponents.TOOL).getMiningSpeed(state);

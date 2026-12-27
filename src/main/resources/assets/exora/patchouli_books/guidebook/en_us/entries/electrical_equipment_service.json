@@ -23,6 +23,16 @@
       "type": "patchouli:text",
       "title": "Keep your fittings",
       "text": "Service preserves charge, name, trims and enchantments. The Dock fills the restored capacity. Unbreaking can prevent wear on each powered use. Mending spends leftover orb XP to remove up to two wear per point. It also repairs wear between capacity steps. Neither repair adds charge."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read each plate",
+      "text": "Helmet, coat, leggings and boots draw separately. Each charged piece gives netherite protection, toughness and knockback resistance. A hit that reaches armor costs 20 FE per assisted piece. An empty piece gives iron protection. Look for the red lamp and recharge just that piece."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Repair or replace",
+      "text": "A capacity step can vent stored FE. Service even a little wear to reset the count. One odd wear costs a whole XP with Mending. Name a piece or apply compatible books at an anvil. Combining copies cannot repair a drive. To outfit another player, assemble a fresh empty piece."
     }
   ]
 }

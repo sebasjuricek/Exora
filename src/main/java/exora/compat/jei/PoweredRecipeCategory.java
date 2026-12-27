@@ -49,7 +49,10 @@ final class PoweredRecipeCategory<T extends Recipe<?>> extends AbstractRecipeCat
         boolean service = holder.value() instanceof ProductionRecipe recipe && recipe.service();
         if (service) {
             var examples = inputs.getFirst().examples().stream().filter(EngineerEquipment::isPiece).toList();
-            for (var sample : examples) sample.set(ElectricalEquipment.WEAR.get(), 100);
+            for (var sample : examples) {
+                sample.set(ElectricalEquipment.WEAR.get(), 100);
+                sample.set(ElectricalEquipment.CHARGE.get(), 2400);
+            }
             var worn = builder.addInputSlot(6, 5).setStandardSlotBackground().addItemStacks(examples);
             var restored = builder.addOutputSlot(118, 5).setOutputSlotBackground()
                     .addItemStacks(examples.stream().map(EngineerEquipment::serviced).toList());

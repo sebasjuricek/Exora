@@ -8,7 +8,7 @@ docs/images/district-guide.png,docs,historical capture,gap: original scene/sessi
 docs/images/district-jei.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1440x900 RGBA
 docs/images/electrical-phase-f-tank-panel.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1152x720 RGBA
 docs/images/electrical-phase-f-workshop.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1152x720 RGBA
-docs/images/engineer-equipment.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,640x240 RGB
+docs/images/engineer-equipment.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1440x900 RGBA
 docs/images/field-jei.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1280x760 RGBA
 docs/images/field-panel.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1280x760 RGBA
 docs/images/field-ports.png,docs,historical capture,gap: original scene/session,MIT*,unreviewed,1280x760 RGBA
@@ -88,11 +88,14 @@ src/main/java/exora/energy/client/StockScreen.java,energy,panel + text,self: Jav
 src/main/java/exora/energy/client/UtilityScreen.java,energy,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/energy/client/WaterTankGaugeRenderer.java,energy,pose,self: Java,MIT*,unreviewed,
 src/main/java/exora/equipment/EngineerArmor.java,equipment,text + equipment,self: Java,MIT*,unreviewed,
-src/main/java/exora/equipment/EngineerEquipment.java,equipment,audio + text,self: Java,MIT*,unreviewed,SoundEvents.COPPER_BULB_TURN_OFF
+src/main/java/exora/equipment/EngineerEquipment.java,equipment,audio + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/equipment/EngineerTool.java,equipment,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/equipment/RechargeableItem.java,equipment,audio + text + equipment,self: Java,MIT*,unreviewed,SoundEvents.COPPER_BULB_TURN_ON
-src/main/java/exora/equipment/ScannerItem.java,equipment,audio + text + equipment,self: Java,MIT*,unreviewed,SoundEvents.ANVIL_USE SoundEvents.TRIPWIRE_CLICK_OFF SoundEvents.TRIPWIRE_CLICK_ON
+src/main/java/exora/equipment/ScannerItem.java,equipment,audio + text + equipment,self: Java,MIT*,unreviewed,
+src/main/java/exora/equipment/SurveyKit.java,equipment,text,self: Java,MIT*,unreviewed,
 src/main/java/exora/equipment/SurveyStake.java,equipment,text + shape,self: Java,MIT*,unreviewed,
+src/main/java/exora/equipment/client/EngineerShell.java,equipment,equipment,self: Java,MIT*,unreviewed,
+src/main/java/exora/equipment/client/SurveyReadout.java,equipment,panel + text,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/ElectricPressBlock.java,industry,shape,self: Java,MIT*,unreviewed,
 src/main/java/exora/industry/ElectricalMachines.java,industry,audio + light,self: Java,MIT*,unreviewed,SoundType.METAL
 src/main/java/exora/industry/FieldBlock.java,industry,audio + shape,self: Java,MIT*,unreviewed,SoundEvents.LEVER_CLICK
@@ -332,7 +335,7 @@ src/main/resources/assets/exora/models/block/field/asphalt.json,petroleum,models
 src/main/resources/assets/exora/models/block/field/balance_tick.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 1 local cuboids
 src/main/resources/assets/exora/models/block/field/band.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 2 local cuboids
 src/main/resources/assets/exora/models/block/field/bauxite_ore.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 1 local cuboids
-src/main/resources/assets/exora/models/block/field/bauxite_sample.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 7 local cuboids
+src/main/resources/assets/exora/models/block/field/bauxite_sample.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,5 local cuboids
 src/main/resources/assets/exora/models/block/field/beam.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 4 local cuboids
 src/main/resources/assets/exora/models/block/field/bearing_grease.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 7 local cuboids
 src/main/resources/assets/exora/models/block/field/belt_link.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 1 local cuboids
@@ -595,24 +598,24 @@ src/main/resources/assets/exora/models/block/field/residue_converter_icon.json,p
 src/main/resources/assets/exora/models/block/field/rocker.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 3 local cuboids
 src/main/resources/assets/exora/models/block/field/rod_cap.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 3 local cuboids
 src/main/resources/assets/exora/models/block/field/roller.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 12 local cuboids
-src/main/resources/assets/exora/models/block/field/sample_canister.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 7 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_0.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 14 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_1.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_10.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_11.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_12.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_13.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_14.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_15.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_16.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_2.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_3.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_4.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_5.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_6.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_7.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_8.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 21 local cuboids
-src/main/resources/assets/exora/models/block/field/scanner_9.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 23 local cuboids
+src/main/resources/assets/exora/models/block/field/sample_canister.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,5 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_0.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,12 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_1.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_10.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_11.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_12.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_13.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_14.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_15.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_16.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_2.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_3.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_4.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_5.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_6.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_7.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_8.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,18 local cuboids
+src/main/resources/assets/exora/models/block/field/scanner_9.json,equipment,models/block,art/equipment/generate.py,MIT*,prototyped,19 local cuboids
 src/main/resources/assets/exora/models/block/field/seal_ring.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 9 local cuboids
 src/main/resources/assets/exora/models/block/field/section_a.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 16 local cuboids
 src/main/resources/assets/exora/models/block/field/section_arm.json,petroleum,models/block,art/petroleum/generate.py,MIT*,unreviewed,minecraft:block/block 3 local cuboids
@@ -1058,7 +1061,7 @@ src/main/resources/assets/exora/models/item/battery_cell_2.json,exora,models/ite
 src/main/resources/assets/exora/models/item/battery_cell_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
 src/main/resources/assets/exora/models/item/bauxite.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
 src/main/resources/assets/exora/models/item/bauxite_ore.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/bauxite_ore 0 local cuboids
-src/main/resources/assets/exora/models/item/bauxite_sample.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/bauxite_sample 0 local cuboids
+src/main/resources/assets/exora/models/item/bauxite_sample.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
 src/main/resources/assets/exora/models/item/bearing_grease.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/bearing_grease 0 local cuboids
 src/main/resources/assets/exora/models/item/belt_conveyor.json,foundry,models/item,art/foundry/generate.py,MIT*,unreviewed,exora:block/belt_conveyor 0 local cuboids
 src/main/resources/assets/exora/models/item/bitumen_bale.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/bitumen_bale 0 local cuboids
@@ -1100,44 +1103,69 @@ src/main/resources/assets/exora/models/item/electrical_contact.json,exora,models
 src/main/resources/assets/exora/models/item/electrical_status_indicator.json,exora,models/item,self: editable data,MIT*,unreviewed,exora:block/electrical_status_indicator 0 local cuboids
 src/main/resources/assets/exora/models/item/electronics_workbench.json,exora,models/item,self: editable data,MIT*,unreviewed,exora:block/electronics_workbench_item 0 local cuboids
 src/main/resources/assets/exora/models/item/engineer_armor_panel.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_axe.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_axe_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_axe_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_axe_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_boots.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_boots_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_boots_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_boots_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_chestplate.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_chestplate_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_chestplate_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_chestplate_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe_1_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe_2_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_axe_3_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_boots.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_boots_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_boots_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_boots_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_chestplate.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_chestplate_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_chestplate_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_chestplate_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
 src/main/resources/assets/exora/models/item/engineer_drive.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_helmet.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_helmet_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_helmet_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_helmet_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_hoe.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_hoe_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_hoe_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_hoe_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_leggings.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_leggings_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_leggings_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_leggings_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_pickaxe.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_pickaxe_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_pickaxe_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_pickaxe_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_shovel.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_shovel_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_shovel_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_shovel_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_sword.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_sword_1.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_sword_2.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
-src/main/resources/assets/exora/models/item/engineer_sword_3.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/handheld 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_helmet.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_helmet_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_helmet_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_helmet_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe_1_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe_2_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_hoe_3_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_leggings.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_leggings_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_leggings_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_leggings_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe_1_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe_2_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_pickaxe_3_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel_1_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel_2_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_shovel_3_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword_1.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword_1_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword_2.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword_2_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword_3.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
+src/main/resources/assets/exora/models/item/engineer_sword_3_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
 src/main/resources/assets/exora/models/item/engineer_tool_head.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
+src/main/resources/assets/exora/models/item/equipment/axe.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,17 local cuboids
+src/main/resources/assets/exora/models/item/equipment/axe_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,17 local cuboids
+src/main/resources/assets/exora/models/item/equipment/hoe.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,14 local cuboids
+src/main/resources/assets/exora/models/item/equipment/hoe_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,14 local cuboids
+src/main/resources/assets/exora/models/item/equipment/pickaxe.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,21 local cuboids
+src/main/resources/assets/exora/models/item/equipment/pickaxe_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,21 local cuboids
+src/main/resources/assets/exora/models/item/equipment/shovel.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,16 local cuboids
+src/main/resources/assets/exora/models/item/equipment/shovel_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,16 local cuboids
+src/main/resources/assets/exora/models/item/equipment/sword.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,17 local cuboids
+src/main/resources/assets/exora/models/item/equipment/sword_strike.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,17 local cuboids
 src/main/resources/assets/exora/models/item/feeder_breaker.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/feeder_breaker_icon 0 local cuboids
 src/main/resources/assets/exora/models/item/field_engine.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/field_engine_icon 0 local cuboids
 src/main/resources/assets/exora/models/item/field_meter.json,exora,models/item,self: editable data,MIT*,unreviewed,minecraft:item/generated 0 local cuboids
@@ -1161,7 +1189,7 @@ src/main/resources/assets/exora/models/item/fuse_cartridge.json,exora,models/ite
 src/main/resources/assets/exora/models/item/gas_dresser.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/gas_dresser 0 local cuboids
 src/main/resources/assets/exora/models/item/gas_engine.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/gas_engine 0 local cuboids
 src/main/resources/assets/exora/models/item/gas_turbine_hall.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/hall_icon 0 local cuboids
-src/main/resources/assets/exora/models/item/geological_scanner.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/scanner_0 0 local cuboids
+src/main/resources/assets/exora/models/item/geological_scanner.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,exora:block/field/scanner_0 0 local cuboids
 src/main/resources/assets/exora/models/item/grease_mill.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/grease_mill_icon 0 local cuboids
 src/main/resources/assets/exora/models/item/hand_crank.json,workshop,models/item,art/workshop/generate.py,MIT*,prototyped,exora:block/hand_crank 0 local cuboids
 src/main/resources/assets/exora/models/item/header_pipe.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/industrial_gas_header_icon 0 local cuboids
@@ -1226,7 +1254,7 @@ src/main/resources/assets/exora/models/item/reinforced_cable.json,exora,models/i
 src/main/resources/assets/exora/models/item/relief_valve.json,steam,models/item,art/steam/generate.py,MIT*,prototyped,exora:block/relief_valve_item 0 local cuboids
 src/main/resources/assets/exora/models/item/reserve_relay.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/reserve_relay 0 local cuboids
 src/main/resources/assets/exora/models/item/residue_converter.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/residue_converter_icon 0 local cuboids
-src/main/resources/assets/exora/models/item/sample_canister.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/sample_canister 0 local cuboids
+src/main/resources/assets/exora/models/item/sample_canister.json,equipment,models/item,art/equipment/generate.py,MIT*,prototyped,0 local cuboids
 src/main/resources/assets/exora/models/item/seal_ring.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/seal_ring 0 local cuboids
 src/main/resources/assets/exora/models/item/separator.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/separator 0 local cuboids
 src/main/resources/assets/exora/models/item/service_can.json,petroleum,models/item,art/petroleum/generate.py,MIT*,unreviewed,exora:block/field/service_can 0 local cuboids
@@ -1322,6 +1350,13 @@ src/main/resources/assets/exora/sounds/diesel_knock.ogg,petroleum,sounds,art/pet
 src/main/resources/assets/exora/sounds/electrical/motor.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/electrical/stamp.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/electrical/wind.ogg,electrical,sounds/electrical,art/electrical/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/assist.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/brace.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/cutout.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/lock.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/sample.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/service.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
+src/main/resources/assets/exora/sounds/equipment/sweep.ogg,equipment,sounds/equipment,art/equipment/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/manufacturing/draw.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/manufacturing/drive.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
 src/main/resources/assets/exora/sounds/manufacturing/ignite.ogg,manufacturing,sounds/manufacturing,art/manufacturing/generate.py,MIT*,prototyped,
@@ -1378,6 +1413,15 @@ src/main/resources/assets/exora/textures/block/electrical/sage.png,electrical,te
 src/main/resources/assets/exora/textures/block/electrical/waterline.png,steam,textures/block,art/steam/generate.py,MIT*,prototyped,32x32 RGB
 src/main/resources/assets/exora/textures/block/electrical_ceramic.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/block/electrical_iron.png,exora,textures/block,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/block/equipment/compass.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/equipment/core.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,16x16 RGB
+src/main/resources/assets/exora/textures/block/equipment/glass.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,16x16 RGB
+src/main/resources/assets/exora/textures/block/equipment/grip.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,16x16 RGB
+src/main/resources/assets/exora/textures/block/equipment/meter_0.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/equipment/meter_1.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/equipment/meter_2.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/equipment/meter_3.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,32x32 RGB
+src/main/resources/assets/exora/textures/block/equipment/steel_edge.png,equipment,textures/block,art/equipment/generate.py,MIT*,prototyped,32x32 RGB
 src/main/resources/assets/exora/textures/block/field/alternator_dial.png,petroleum,textures/block,art/petroleum/generate.py,MIT*,unreviewed,32x32 RGBA
 src/main/resources/assets/exora/textures/block/field/asphalt.png,petroleum,textures/block,art/petroleum/generate.py,MIT*,unreviewed,32x32 RGB
 src/main/resources/assets/exora/textures/block/field/bauxite_ore.png,petroleum,textures/block,art/petroleum/generate.py,MIT*,unreviewed,16x16 RGB
@@ -1540,6 +1584,7 @@ src/main/resources/assets/exora/textures/item/battery_cell_1.png,utility,texture
 src/main/resources/assets/exora/textures/item/battery_cell_2.png,utility,textures/item,art/utility/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/battery_cell_3.png,utility,textures/item,art/utility/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/bauxite.png,petroleum,textures/item,art/petroleum/generate.py,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/bauxite_sample.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/capacitor.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/ceramic_insulator.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/contact_strip.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
@@ -1554,45 +1599,45 @@ src/main/resources/assets/exora/textures/item/driven_axle.png,foundry,textures/i
 src/main/resources/assets/exora/textures/item/drivetrain_assembly.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/electric_motor.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/electrical_contact.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_armor_panel.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_axe.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_axe_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_axe_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_axe_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_boots.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_boots_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_boots_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_boots_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_chestplate.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_chestplate_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_chestplate_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_chestplate_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_drive.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_helmet.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_helmet_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_helmet_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_helmet_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_hoe.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_hoe_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_hoe_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_hoe_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_leggings.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_leggings_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_leggings_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_leggings_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_pickaxe.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_pickaxe_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_pickaxe_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_pickaxe_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_shovel.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_shovel_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_shovel_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_shovel_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_sword.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_sword_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_sword_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_sword_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
-src/main/resources/assets/exora/textures/item/engineer_tool_head.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_armor_panel.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_axe.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_axe_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_axe_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_axe_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_boots.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_boots_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_boots_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_boots_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_chestplate.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_chestplate_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_chestplate_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_chestplate_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_drive.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_helmet.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_helmet_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_helmet_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_helmet_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_hoe.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_hoe_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_hoe_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_hoe_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_leggings.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_leggings_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_leggings_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_leggings_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_pickaxe.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_pickaxe_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_pickaxe_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_pickaxe_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_shovel.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_shovel_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_shovel_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_shovel_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_sword.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_sword_1.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_sword_2.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_sword_3.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
+src/main/resources/assets/exora/textures/item/engineer_tool_head.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/field_meter.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/field_meter_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/field_meter_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
@@ -1620,6 +1665,7 @@ src/main/resources/assets/exora/textures/item/rechargeable_work_light.png,exora,
 src/main/resources/assets/exora/textures/item/rechargeable_work_light_1.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/rechargeable_work_light_2.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/rechargeable_work_light_3.png,exora,textures/item,gap: flattened sprite only,MIT*,unreviewed,16x16 RGBA
+src/main/resources/assets/exora/textures/item/sample_canister.png,equipment,textures/item,art/equipment/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/steel_frame.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/steel_ingot.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
 src/main/resources/assets/exora/textures/item/steel_rod.png,foundry,textures/item,art/foundry/generate.py,MIT*,unreviewed,16x16 RGBA
@@ -1627,6 +1673,12 @@ src/main/resources/assets/exora/textures/item/tailings.png,steam,textures/item,a
 src/main/resources/assets/exora/textures/item/workshop_hammer.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/workshop_shaft_assembly.png,workshop,textures/item,art/workshop/generate.py,MIT*,prototyped,32x32 RGBA
 src/main/resources/assets/exora/textures/item/wound_coil.png,manufacturing,textures/item,art/manufacturing/generate.py,MIT*,prototyped,32x32 RGBA
-src/main/resources/assets/exora/textures/models/armor/engineer_layer_1.png,exora,textures/models,gap: flattened sprite only,MIT*,unreviewed,64x32 RGBA
-src/main/resources/assets/exora/textures/models/armor/engineer_layer_2.png,exora,textures/models,gap: flattened sprite only,MIT*,unreviewed,64x32 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_1.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_1_1.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_1_2.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_1_3.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_2.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_2_1.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_2_2.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
+src/main/resources/assets/exora/textures/models/armor/engineer_layer_2_3.png,equipment,textures/models,art/equipment/generate.py,MIT*,prototyped,128x64 RGBA
 src/main/resources/assets/exora/textures/object/power_lathe.png,foundry,textures/object,art/foundry/generate.py,MIT*,unreviewed,32x64 RGBA

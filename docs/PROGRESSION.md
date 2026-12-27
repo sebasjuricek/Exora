@@ -46,7 +46,7 @@ Stage blanks above and collect plates below with hoppers. Repeated manual produc
 
 ## Age II — Electrical
 
-*Electricity, Manufacturing, and Applied Engineering.* Spend FE to replace repeated work, power a small shop and take equipment into the field. [Electrical operations and service](ELECTRICAL.md). The overhaul covers A and B. C–F retain earlier functionality, with II-C4, II-F3 and II-F4 still planned.
+*Electricity, Manufacturing, and Applied Engineering.* Spend FE to replace repeated work, power a small shop and take equipment into the field. [Electrical operations and service](ELECTRICAL.md). The overhaul covers A–E in this revision. Phase F retains earlier functionality, with II-F3 and II-F4 still planned.
 
 ### II-A — Fundamentals of Electricity
 
@@ -145,23 +145,23 @@ Power the Ore Crusher to double raw copper or iron into crushed ore. Smelt the c
 
 ### II-E — Engineer Equipment
 
-**Implemented** · Electrical Engineering, Applied Science. Press heads and panels, assemble a drive, then fit the piece in the grid. Keep the [equipment inventory and recipes](ELECTRICAL.md#engineers-equipment). [EngineerEquipment](../src/main/java/exora/equipment/EngineerEquipment.java) · [EngineerEquipmentTest](../src/gameTest/java/exora/equipment/EngineerEquipmentTest.java)
+**Implemented** · E1–E4 · Electrical Engineering, Applied Science. [Client capture and restart](ELECTRICAL.md#equipment-fixture) · [Equipment master](../art/equipment/generate.py). Press heads and panels, assemble a drive, then fit the piece in the grid. Keep the [equipment inventory and recipes](ELECTRICAL.md#engineers-equipment). [EngineerEquipment](../src/main/java/exora/equipment/EngineerEquipment.java) · [EngineerEquipmentTest](../src/gameTest/java/exora/equipment/EngineerEquipmentTest.java)
 
 #### II-E1 — Powered Tools
 
-Engineer pickaxe, axe, shovel, hoe and sword use charge for powered performance. Check depleted behavior and action costs across use and break events. [EngineerTool](../src/main/java/exora/equipment/EngineerTool.java) · [Equipment hooks](../src/main/java/exora/equipment/mixin)
+Engineer pickaxe, axe, shovel, hoe and sword use charge for powered performance. The drive moves on a powered swing. Successful actions spend 20 FE and the last stroke still gets full performance. [EngineerTool](../src/main/java/exora/equipment/EngineerTool.java) · [Equipment hooks](../src/main/java/exora/equipment/mixin)
 
 #### II-E2 — Protective Equipment
 
-Helmet, chestplate, leggings and boots provide charge-dependent protection. Verify mixed and depleted pieces independently. [EngineerArmor](../src/main/java/exora/equipment/EngineerArmor.java) · [Panel](../src/main/resources/data/exora/recipe/electric_pressing/engineer_armor_panel.json)
+Helmet, chestplate, leggings and boots provide charge-dependent protection. Each piece shows its own reserve. Below 20 FE only that piece drops to iron protection. [EngineerArmor](../src/main/java/exora/equipment/EngineerArmor.java) · [Panel](../src/main/resources/data/exora/recipe/electric_pressing/engineer_armor_panel.json)
 
 #### II-E3 — Maintenance
 
-Recharge at the Dock. Track service wear separately from remaining charge. Preserve the original stack, name and enchantments through Mending repair and [bench overhaul](../src/main/resources/data/exora/recipe/electronics_assembly/equipment_service.json). Test blocked output and reload with [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java).
+Recharge at the Dock. Read remaining actions on the piece and preview retained FE before workbench service. Preserve the original stack, name and enchantments through Mending repair and [bench overhaul](../src/main/resources/data/exora/recipe/electronics_assembly/equipment_service.json). Test blocked output and reload with [RepeatProductionTest](../src/gameTest/java/exora/industry/RepeatProductionTest.java).
 
 #### II-E4 — Field Surveying
 
-Use an empty cell to craft the [Geological Scanner](../src/main/resources/data/exora/recipe/geological_scanner.json). Charge, locate a site, pin and stake it. Bring a hammer and sample canister for manual Bauxite samples. The same survey kit supports III-C1. Expedition profiles remain planned. [SurveyKit](../src/main/java/exora/equipment/SurveyKit.java) · [ScannerItem](../src/main/java/exora/equipment/ScannerItem.java) · [Reserves](../src/main/java/exora/worlds/Reserves.java) · [SurveyTest](../src/gameTest/java/exora/equipment/SurveyTest.java) · [Guide](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/field_survey.json)
+Use an empty cell to craft the [Geological Scanner](../src/main/resources/data/exora/recipe/geological_scanner.json). Charge, read the [survey panel](../src/main/java/exora/equipment/client/SurveyReadout.java), pin a site and stake it. Bring a hammer and sample canister for manual Bauxite samples. The same survey kit supports III-C1. Expedition profiles remain planned. [SurveyKit](../src/main/java/exora/equipment/SurveyKit.java) · [ScannerItem](../src/main/java/exora/equipment/ScannerItem.java) · [Reserves](../src/main/java/exora/worlds/Reserves.java) · [SurveyTest](../src/gameTest/java/exora/equipment/SurveyTest.java) · [Guide](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/field_survey.json)
 
 ### II-F — Electrical Utilities and Construction
 

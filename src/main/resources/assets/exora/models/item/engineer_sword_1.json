@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "exora:item/engineer_sword_1"
-  }
-}
+{"loader":"neoforge:separate_transforms","gui_light":"front","textures":{"particle":"exora:item/engineer_sword_1"},"base":{"parent":"exora:item/equipment/sword","textures":{"meter":"exora:block/equipment/meter_1"}},"perspectives":{"gui":{"textures":{"particle":"exora:item/engineer_sword_1","icon":"exora:item/engineer_sword_1"},"elements":[{"from":[0,0,8],"to":[16,16,8],"faces":{"south":{"texture":"#icon","uv":[0,0,16,16]}}}]}}}

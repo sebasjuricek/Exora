@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Electrical E](docs/ELECTRICAL.md#engineers-equipment) gives the five tools moving drives, each armor piece its own indicators and the scanner a compass, pin latch and brief reading. New subtitled cues distinguish powered work, armor hits, cutout, service, bearings, locks and samples.
+- See assisted actions and wear before service. Same-tick armor removal retires protection, and samples require the held instrument and a matching discovered column. Existing IDs, costs, charge, wear, saves, ratings and reserve placement remain compatible. Update both sides together.
+
 - [Electrical D](docs/ELECTRICAL.md#phase-d-steam-drive-and-ore-production) adds a working crank and flywheel, water glasses, steam dial, subtitled discharge, crusher jaws, port maps and two-step venting. Steam, fuel, FE and ore rates are unchanged.
 - Rotating or removing equipment retires its old service ports. A pipe cut during delivery preserves the accepted amount. JEI and the Guidebook cover startup, partial loads, relief and both ore products. Update both sides together.
 

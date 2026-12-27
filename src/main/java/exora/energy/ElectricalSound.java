@@ -32,6 +32,14 @@ public final class ElectricalSound {
     public static final DeferredHolder<SoundEvent, SoundEvent> VENT = cue("vent");
     public static final DeferredHolder<SoundEvent, SoundEvent> CRUSH = cue("crush");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> ASSIST = cue("assist");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BRACE = cue("brace");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CUTOUT = cue("cutout");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SWEEP = cue("sweep");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LOCK = cue("lock");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAMPLE = cue("sample");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SERVICE = cue("service");
+
     private static DeferredHolder<SoundEvent, SoundEvent> cue(String name) {
         return EVENTS.register("electrical_" + name, () -> SoundEvent.createVariableRangeEvent(
                 ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "electrical_" + name)));

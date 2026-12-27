@@ -43,6 +43,16 @@
       "type": "patchouli:smelting",
       "recipe": "exora:aluminum_stock",
       "text": "Smelt Bauxite from nodules or samples. Keep the light stock for later fabrication."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Keep a reading",
+      "text": "The dial points to a compass bearing with north up. Walk that direction, then sweep again. A distant reading keeps your earlier pin. The brass latch rises when a sweep locks coordinates. Next cycles through nearby sites. Approach a clear site and switch back to Nearest."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Share a column",
+      "text": "A stake copies a pin for navigation. It grants no exclusive access. A successful sample seals four pieces and spends one hammer use. Everyone shares the same 200-tick wait. Keep your scanner charged for the trip back. A sample needs four free item spaces in a stack or an empty slot."
     }
   ]
 }

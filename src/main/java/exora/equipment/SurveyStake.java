@@ -1,7 +1,9 @@
 package exora.equipment;
 
 import com.mojang.serialization.MapCodec;
+import exora.worlds.Reserves;
 import exora.worlds.Reserves.Site;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -47,7 +49,9 @@ public final class SurveyStake extends Block implements EntityBlock {
     }
     private boolean copy(Level level, BlockPos pos, BlockState state, Marker marker, ItemStack scanner, Player player) {
         if (!scanner.is(SurveyKit.SCANNER.get()) || !ScannerItem.data(scanner).contains("pin")) return false;
-        marker.pin = Site.read(ScannerItem.data(scanner).getCompound("pin"));
+        var reserves = Reserves.of((ServerLevel) level);
+        marker.pin = ScannerItem.resolve(reserves, ScannerItem.data(scanner));
+        if (marker.pin == null) return false;
         marker.setChanged();
         level.setBlockAndUpdate(pos, state.setValue(BEARING, ScannerItem.bearing(pos, marker.pin)));
         player.displayClientMessage(marker.label(), true);
