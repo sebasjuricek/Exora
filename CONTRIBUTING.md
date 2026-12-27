@@ -61,9 +61,10 @@ python -B art/workshop/generate.py --check
 python -B art/electrical/generate.py --check
 python -B art/manufacturing/generate.py --check
 python -B art/utility/generate.py --check
+python -B art/steam/generate.py --check
 ~~~
 
-[Electrical captures and restart](docs/ELECTRICAL.md#reproduction) use a disposable world under `run/electrical`. [Manufacturing checks](docs/ELECTRICAL.md#manufacturing-fixture) use `run/manufacturing`. [Utility capture and restart](docs/ELECTRICAL.md#utility-fixture) use `run/utility`.
+[Electrical captures and restart](docs/ELECTRICAL.md#reproduction) use a disposable world under `run/electrical`. [Manufacturing checks](docs/ELECTRICAL.md#manufacturing-fixture) use `run/manufacturing`. [Utility capture and restart](docs/ELECTRICAL.md#utility-fixture) use `run/utility`. [Steam capture and restart](docs/ELECTRICAL.md#steam-fixture) use `run/steam`.
 
 [Workshop capture instructions](docs/WORKSHOP.md#reproduction) use a separate disposable `run/workshop` fixture. Never store player worlds in the fixture directories.
 

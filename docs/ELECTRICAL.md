@@ -125,21 +125,44 @@ The clip stores at most one delivery's FE. A cut can leave that credit in the so
 
 ## Phase D steam drive and ore production
 
+[II-D1–D5](PROGRESSION.md#ii-d--steam-power-and-resource-processing) · [Watch the plant stop and restart](images/steam/motion.mp4) · [Reproduce the installation](#steam-fixture)
+
+![One pump above a visible source, blue water return, boiler, ceramic steam header, engine, Dynamo, rear FE loop and crusher](images/steam/plant.png)
+
+### Start the plant
+
 Build the Boiler and Engine after forming cases in the Electric Press. Run a Steam Pipe from the Boiler's top outlet to the Engine's top inlet. The Engine's front shaft must face the front crank socket of an adjacent Dynamo. Wire the Dynamo rear to the workshop. Its output rises to 64 FE/t while the aligned Engine is attached. Use Reinforced Cable to deliver more than the 32 FE/t Local Cable ceiling.
 
 Use a water bucket on the Boiler to add 1,000 mB at a time, or supply the rear blue port with Water Pipe. Burn coal or charcoal from the front service tray. A hopper can feed that face and leave the top clear for steam. The Boiler spends 5 mB of water for 20 mB of steam each working tick, with two 2,000 mB tanks. A piece of fuel supplies 400 working ticks. Redstone, empty water and a full steam tank pause the burn. The Engine draws up to 10 mB/t for 64 FE/t at full load. It retains its 1,000 mB buffer and credits partial accepted work against exact steam consumption.
 
-For continuous water, place an Electric Pump above a water source. Connect FE at the rear and pipe from the top. The Pump draws a 100 mB batch for 8 FE every four ticks when there is room in its 400 mB inspection tank. The source stays in place. A blocked outlet fills the inspection tank and then pauses the intake. Water and steam use separate pipes with a shared 100 mB/t allowance on each connected pipe and a 128-pipe limit per loaded segment. A Relief Valve accepts steam at its rear after connected machinery has had first use. Open it by hand, lock it closed with redstone, or empty the Boiler tank from its panel.
+For continuous water, place an Electric Pump above a water source. Connect FE at the rear and pipe from the top. The Pump draws a 100 mB batch for 8 FE every four ticks when there is room in its 400 mB inspection tank. The source stays in place. A blocked outlet fills the inspection tank and then pauses the intake. Water and steam use separate pipes with a shared 100 mB/t allowance on each connected pipe and a 128-pipe limit per loaded segment. A Relief Valve accepts steam at its rear after connected machinery has had first use. Use the valve to toggle it. Sneak-use reads its setting and recent discharge. Redstone locks it shut while retaining the lever position. Leave it closed to conserve fuel.
 
 Feed raw iron or copper to the Ore Crusher above, or load it in the panel. Run FE into the rear. One raw ore makes two crushed pieces and one Tailings for 960 FE at up to 24 FE/t. Both trays need space before reservation and again at settlement. A lower hopper can extract both. Sort Tailings before feeding the crushed material to a Furnace. Smelt each piece into a matching ingot in a vanilla furnace or the Electric Furnace. Combine four Tailings with cobblestone to make four Tailings Aggregate blocks.
 
-The Boiler, Engine and Pump panels show tank contents and their current stall cause. The Crusher uses a two-output version of the production panel. Steam sockets use pale ceramic, water fittings have a blue tracer, and active machines show motion or combustion. JEI supplies actual crushing and smelting ingredients and the fixed operating exchanges for steam appliances. Patchouli includes a working layout, port descriptions and recovery instructions.
+### Read a stopped line
+
+Press **P** for the port map. The lamp on the pump includes delivery of stored water. Its impeller turns only on intake. The Boiler's blue glass reads water and its needle reads stored steam. Check exact values on the panel.
+
+| Symptom | Check and recover |
+| --- | --- |
+| Pump idle | Check the source, rear power and redstone. Compare intake with delivery. Clear a blocked destination before adding power. |
+| Boiler full | Follow the overhead line. Repair a missing connection, shorten an oversized run or return to the unloaded section. A full Dynamo can stop demand. Attach a load to save steam. |
+| Surplus steam | A connected open valve takes the remainder after machines. **Vent** then **Confirm** instead discards the entire current Boiler steam balance. Each viewer has a separate three-second confirmation window. |
+| Shaft still | Mate both front sockets, supply steam and check the Dynamo reserve. Each accepted FE costs 5/32 mB. The Engine debits whole mB and saves the fractional credit, even across restart. |
+| Crusher held | Check both trays. Redstone delays new jobs. A power loss freezes the paid job. Restoring FE resumes it. Breaking the machine returns reserved stock and forfeits progress. |
+
+| Engine and Dynamo | Combustion and discharge |
+| --- | --- |
+| ![Crank, connecting rod and flywheel](images/steam/shaft.png) | ![Open relief on the ceramic header](images/steam/fire.png) |
+| ![Boiler service panel](images/steam/boiler.png) | ![Two output trays and paid work](images/steam/ore.png) |
+
+JEI opens the full fuel exchange from the steam gauge, the shaft exchange from Engine output, the pump cycle from its batch readout and [both ore recipes](images/steam/crushing.png) from the progress bar. Patchouli shows the [adjacent sockets](images/steam/layout.png) and recovery steps. All four machines work without either integration. [Steam drive](images/steam/drive.png) · [Pumping](images/steam/pump.png)
 
 ### Plant connections and quantities
 
 The Boiler uses two copper plates, four iron plates, a Ceramic Insulator, a furnace and a Water Pipe. The Engine uses three iron plates, a copper plate, a shaft assembly, a Formed Case and a Steam Pipe. Each pipe pattern produces eight blocks. The Pump needs two Formed Cases, an Electric Motor, Copper Wire and glass. The Crusher needs two iron plates, two shaft assemblies, a Formed Case, an Electric Motor, two cobblestone and one iron ingot.
 
-The Boiler has a rear water inlet, top steam outlet and front fuel service. The Engine accepts steam at the top and drives a matching front shaft. The Pump takes water from the source below, exports it above and accepts FE at the rear. A Relief Valve vents from a rear steam inlet when opened. A Crusher draws FE at the rear, takes raw ore above and exposes crushed stock and tailings below.
+For a self-supplied installation, branch the rear cable back to the Pump. Use a bucket to prime the Boiler before expecting the pump to start. Clear redstone from all three steam machines and leave room in both crusher trays.
 
 ## Engineer's equipment
 
@@ -302,3 +325,18 @@ python -B art/utility/generate.py --check
 ~~~
 
 The rig stages a 24,600 FE bank and 4,132 FE pack. A 16 FE/t fuse trips after 20 ticks with a 32 FE/t dock. It saves the latched trip, cut item line and balances under `run/utility/studies`. The next launch checks stationary and portable FE and both wire counts, restores the protected branch at 32 FE/t, reconnects the item line and opens the book. Check [LocalUtilityTest](../src/gameTest/java/exora/energy/LocalUtilityTest.java) for survival production, remote power, competing extraction and exact transfer costs. [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java) exercises callbacks during settlement.
+
+### Steam fixture
+
+Use [SteamStudy](../src/gameTest/java/exora/client/SteamStudy.java) only under the marked disposable `run/steam` directory. The rig places the equipment, provides stock, uses a water bucket, opens the relief branch, cuts the FE return and holds each steam machine. The second launch compares water, steam, remaining burn, fractional credit, FE, work and both products before restoring service. The bottom port collects both outputs. The [GameTests](../src/gameTest/java/exora/energy/SteamAndOreTest.java) also cover hopper extraction, two loaded engines, a cut during delivery and sixteen independent runs.
+
+~~~sh
+python -B art/steam/generate.py --check
+./gradlew runClient -PsteamStudy=capture -PwithoutGeckoLib
+./gradlew runClient -PsteamStudy=restore -PwithJei -PwithPatchouli
+python -B art/electrical/encode.py --steam
+~~~
+
+To recheck the four JEI hit areas on the staged world, use `-PsteamStudy=recipes -PwithJei -PwithPatchouli`.
+
+The [MIT master](../art/steam/generate.py) uses north-facing sixteenths. The rotor axis matches the Dynamo at (8, 7). A 1.5-unit throw drives a four-unit rod and vertical slide. The crusher makes four strokes per order. Native parts honor zero screen effects. The [review encoder](../art/electrical/encode.py) uses 234 of the 260 client frames at 20 fps with a timed mix of the four original mono effects. Stills land in `run/steam/studies` and the clip in `build/steam.mp4`.

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Electrical D](docs/ELECTRICAL.md#phase-d-steam-drive-and-ore-production) adds a working crank and flywheel, water glasses, steam dial, subtitled discharge, crusher jaws, port maps and two-step venting. Steam, fuel, FE and ore rates are unchanged.
+- Rotating or removing equipment retires its old service ports. A pipe cut during delivery preserves the accepted amount. JEI and the Guidebook cover startup, partial loads, relief and both ore products. Update both sides together.
+
 - [Electrical C](docs/ELECTRICAL.md#phase-c-local-utility-and-storage) adds readable bank, dock and fuse panels, mechanical isolation, charge indicators and subtitled service cues. Cached automation and repeated transfers share the live device and item allowances. Existing capacities, limits and trip settings remain in place.
 - Inspect a chest without power or connect a pair with a filtered, powered local link. Keep a source reserve or set a destination target. No steel or controller required. Back up the world and update both sides together.
 
