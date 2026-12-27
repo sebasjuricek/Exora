@@ -2,7 +2,7 @@
 
 [Transition](#transition) · [A · Foundry](#phase-a) · [B · Factory](#phase-b) · [C · Petroleum](#phase-c) · [Mobile tasks](#shared-robotics) · [D · Roads](#phase-d) · [E · Field](#phase-e) · [Release gates](#release-gates)
 
-Electrical overhaul through [Phase D](https://github.com/sebasjuricek/Exora/pull/40) is merged. See [Engineer Equipment](PROGRESSION.md#ii-e--engineer-equipment) for Phase E. Installed play extends further. [Progression](PROGRESSION.md#age-iii--mechanized) owns current stage evidence, physical prerequisites and gaps. [#37](https://github.com/sebasjuricek/Exora/pull/37) is a closed experiment. No package here is complete merely because a related feature exists there or on main.
+Electrical overhaul through [Phase E](https://github.com/sebasjuricek/Exora/pull/41) is merged. See [Phase F](PROGRESSION.md#ii-f--electrical-utilities-and-construction) for utilities and construction in this revision. Installed play extends further. [Progression](PROGRESSION.md#age-iii--mechanized) owns current stage evidence, physical prerequisites and gaps. [#37](https://github.com/sebasjuricek/Exora/pull/37) is a closed experiment. No package here is complete merely because a related feature exists there or on main.
 
 ## Package index
 
@@ -18,7 +18,7 @@ The 98 packages include 89 phase assignments, three transition checks and six sh
 
 ## Delivery sequence
 
-1. **Baseline review.** Run the three transition packages in parallel. Start with III-A-HEAT-01 and the dry bill review. Preserve a supported save before changes. Continue II-C storage and protection and II-D–F boiler, crusher, equipment and construction reviews independently. Only the setter-specific mobile task waits for II-F4.
+1. **Baseline review.** Run the three transition packages in parallel. Start with III-A-HEAT-01 and the dry bill review. Preserve a supported save before changes. Keep the Electrical interfaces stable. The setter-specific mobile task depends on II-F4.
 2. **Manual shop.** Prove III-A-TOOL-01 and III-A-JOB-01. Branch to heat quality, local handling, fixtures and the first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
 3. **Independent vertical slices.** Deliver III-B-NET-01 through III-B-NET-03, physical indexing and wired craft while C verifies bearings, seals and the tower. Start the dock and basic credentials separately. Profile mobile custody, wired recovery and vessel isolation before adding automation. Protect the independent IV bill at C4.
 4. **Production.** Bring up one real B4 lot before stock rules, join process and depot adapters later. Test C5 dispatch and C6 standby under real contention. Commission Works and a complete Juniper loop with the same recovery standard. Do not wait for the full car catalog to test a civilian Hangar.

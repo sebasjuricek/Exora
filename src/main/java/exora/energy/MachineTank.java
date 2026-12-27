@@ -149,7 +149,12 @@ public final class MachineTank {
 
     public IFluidHandler port(boolean inlet, BooleanSupplier enabled) { return port(inlet, enabled, () -> 0); }
     public IFluidHandler port(boolean inlet, BooleanSupplier enabled, IntSupplier floor) {
-        return new Port(inlet, enabled, floor);
+        return new Port(inlet, enabled, floor, () -> true);
+    }
+
+    /** A retired sided view must not keep reporting the previous vessel's contents. */
+    IFluidHandler sidedPort(boolean inlet, BooleanSupplier attached, BooleanSupplier enabled) {
+        return new Port(inlet, () -> attached.getAsBoolean() && enabled.getAsBoolean(), () -> 0, attached);
     }
 
     private final class Port implements IFluidHandler {
@@ -157,17 +162,22 @@ public final class MachineTank {
         private final BooleanSupplier enabled;
 
         private final IntSupplier floor;
-        private Port(boolean inlet, BooleanSupplier enabled, IntSupplier floor) {
+        private final BooleanSupplier attached;
+
+        private Port(boolean inlet, BooleanSupplier enabled, IntSupplier floor, BooleanSupplier attached) {
+            this.attached = attached;
             this.floor = floor;
             this.inlet = inlet;
             this.enabled = enabled;
         }
 
         @Override public int getTanks() { return 1; }
-        @Override public FluidStack getFluidInTank(int tank) { return new FluidStack(fluid.get(), amount); }
-        @Override public int getTankCapacity(int tank) { return capacity; }
+        @Override public FluidStack getFluidInTank(int tank) {
+            return tank == 0 && attached.getAsBoolean() ? new FluidStack(fluid.get(), amount) : FluidStack.EMPTY;
+        }
+        @Override public int getTankCapacity(int tank) { return tank == 0 && attached.getAsBoolean() ? capacity : 0; }
         @Override public boolean isFluidValid(int tank, FluidStack stack) {
-            return stack.getFluid() == fluid.get() && stack.getComponentsPatch().isEmpty();
+            return tank == 0 && attached.getAsBoolean() && stack.getFluid() == fluid.get() && stack.getComponentsPatch().isEmpty();
         }
         @Override public int fill(FluidStack stack, FluidAction action) {
             if (!inlet || pushing || !enabled.getAsBoolean() || stack.isEmpty() || !isFluidValid(0, stack)) return 0;

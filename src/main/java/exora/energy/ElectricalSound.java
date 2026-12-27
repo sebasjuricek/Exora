@@ -40,6 +40,10 @@ public final class ElectricalSound {
     public static final DeferredHolder<SoundEvent, SoundEvent> SAMPLE = cue("sample");
     public static final DeferredHolder<SoundEvent, SoundEvent> SERVICE = cue("service");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> SETTER = cue("setter");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SELECTOR = cue("selector");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLUICE = cue("sluice");
+
     private static DeferredHolder<SoundEvent, SoundEvent> cue(String name) {
         return EVENTS.register("electrical_" + name, () -> SoundEvent.createVariableRangeEvent(
                 ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "electrical_" + name)));

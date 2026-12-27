@@ -66,6 +66,12 @@ public final class FurnacePort extends HorizontalDirectionalBlock {
         return level instanceof ServerLevel server ? new View(server, pos.immutable(), state) : null;
     }
 
+    static boolean disconnected(ServerLevel level, BlockPos pos, BlockState state) {
+        var view = new View(level, pos, state);
+        return loadedState(level, view.base()) != null && (view.fuel() || loadedState(level, view.base().below()) != null)
+                && view.owner() == null;
+    }
+
     private record View(ServerLevel level, BlockPos pos, BlockState state) implements IItemHandler {
         private boolean fuel() { return state.is(FoundryMachines.FUEL_HATCH.get()); }
         private BlockPos base() {

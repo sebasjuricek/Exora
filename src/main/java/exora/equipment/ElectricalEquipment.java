@@ -41,6 +41,8 @@ public final class ElectricalEquipment {
 
     public static final DeferredItem<RechargeableItem> WORK_LIGHT =
             ITEMS.register("rechargeable_work_light", () -> new RechargeableItem(RechargeableItem.Use.LIGHT, 4_000, 0, 200, properties()));
+    public static final DeferredItem<ConstructionSetter> SETTER =
+            ITEMS.register("construction_setter", () -> new ConstructionSetter(properties()));
     public static final DeferredItem<RechargeableItem> FIELD_METER =
             ITEMS.register("field_meter", () -> new RechargeableItem(RechargeableItem.Use.METER, 4_000, 0, 20, properties()));
 
@@ -60,6 +62,9 @@ public final class ElectricalEquipment {
     public static void register(IEventBus bus) {
         COMPONENTS.register(bus);
         ITEMS.register(bus);
+        bus.addListener(exora.industry.SetterActions::register);
+        bus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ignored) -> new ItemCharge(stack, () -> ConstructionSetter.CAPACITY, 0), SETTER.get()));
         bus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.EnergyStorage.ITEM,
                 (stack, ignored) -> ((RechargeableItem) stack.getItem()).energy(stack),
                 BATTERY_CELL.get(), PORTABLE_BATTERY.get(), CELL_II.get(), PACK_II.get(), WORK_LIGHT.get(), FIELD_METER.get()));

@@ -50,18 +50,19 @@ public final class WaterStorageTankTest {
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos, state);
         tank = (WaterStorageTankEntity) level.getBlockEntity(pos);
-        helper.assertTrue(tank.read(1) == 0 && outlet.drain(500, FluidAction.EXECUTE).isEmpty(),
+        helper.assertTrue(tank.read(1) == 0 && outlet.drain(500, FluidAction.EXECUTE).isEmpty()
+                && outlet.getFluidInTank(0).isEmpty() && inlet.getTankCapacity(0) == 0,
                 "Replacement or old capability retained the removed tank's water");
         tank.loadWithComponents(save, level.registryAccess());
         inlet = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.WEST);
         outlet = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.DOWN);
-        helper.assertTrue(tank.read(1) == 8000 && outlet.drain(250, FluidAction.EXECUTE).getAmount() == 250,
+        helper.assertTrue(tank.read(1) == 8000 && tank.displayedFill() == 1 && outlet.drain(250, FluidAction.EXECUTE).getAmount() == 250,
                 "Tank failed to restore its water balance");
         var west = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, pos, Direction.WEST);
         helper.assertTrue(west.getCapability() == inlet, "Tank inlet did not cache on its original face");
         level.setBlock(pos, state.setValue(SteamMachineBlock.FACING, Direction.NORTH), Block.UPDATE_CLIENTS);
         var south = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.SOUTH);
-        helper.assertTrue(west.getCapability() == null && inlet.fill(water, FluidAction.EXECUTE) == 0
+        helper.assertTrue(west.getCapability() == null && inlet.getFluidInTank(0).isEmpty() && inlet.fill(water, FluidAction.EXECUTE) == 0
                 && south.fill(water, FluidAction.SIMULATE) == 250, "A rotated tank kept the old inlet live");
         level.setBlockAndUpdate(pos.north(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         helper.assertTrue(south.fill(water, FluidAction.EXECUTE) == 0 && outlet.drain(100, FluidAction.EXECUTE).isEmpty(),

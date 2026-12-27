@@ -83,6 +83,8 @@ public final class ExoraClient {
                                 && Minecraft.getInstance().options.screenEffectScale().get() > 0
                                 && EngineerEquipment.powered(stack) ? 1 : 0);
             }
+            ItemProperties.register(ElectricalEquipment.SETTER.get(), id, (stack, level, entity, seed) ->
+                    exora.equipment.ConstructionSetter.charge(stack) / (float) exora.equipment.ConstructionSetter.CAPACITY);
             for (var item : java.util.List.of(ElectricalEquipment.BATTERY_CELL.get(), ElectricalEquipment.PORTABLE_BATTERY.get(),
                     ElectricalEquipment.CELL_II.get(), ElectricalEquipment.PACK_II.get(),
                     ElectricalEquipment.WORK_LIGHT.get(), ElectricalEquipment.FIELD_METER.get()))

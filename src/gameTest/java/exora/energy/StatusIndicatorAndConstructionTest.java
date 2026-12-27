@@ -2,6 +2,7 @@ package exora.energy;
 
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
+import exora.equipment.ElectricalEquipment;
 import exora.materials.ElectricalMaterials;
 import exora.materials.IndustrialBlocks;
 import exora.materials.OreMaterials;
@@ -143,6 +144,14 @@ public final class StatusIndicatorAndConstructionTest {
         helper.assertTrue(gratingState.getLightBlock(helper.getLevel(), gratingPos) == 0
                 && Block.isShapeFullBlock(gratingState.getCollisionShape(helper.getLevel(), gratingPos)),
                 "Metal grating must let light through and support a full walking surface");
+        var cell = ElectricalEquipment.BATTERY_CELL.toStack();
+        var setter = List.of(empty, plate, empty, WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.toStack(),
+                ElectricalMaterials.ELECTRIC_MOTOR.toStack(), ElectricalMaterials.BASIC_CIRCUIT.toStack(), empty, cell, empty);
+        var built = craft(helper, "construction_setter", 3, 3, setter);
+        helper.assertTrue(built.is(ElectricalEquipment.SETTER.get()) && built.getCount() == 1
+                && built.getOrDefault(ElectricalEquipment.CHARGE.get(), -1) == 0, "Steel-free Setter bill");
+        cell.set(ElectricalEquipment.CHARGE.get(), 1);
+        helper.assertTrue(craft(helper, "construction_setter", 3, 3, setter).isEmpty(), "Craft consumed a charged cell");
         var indicator = craft(helper, "electrical_status_indicator", 3, 3, List.of(empty, new ItemStack(Items.GLASS_PANE), empty,
                 ElectricalMaterials.ELECTRICAL_CONTACT.toStack(), new ItemStack(Items.REDSTONE),
                 ElectricalMaterials.CERAMIC_INSULATOR.toStack(), empty, plate, empty));

@@ -57,10 +57,15 @@ public abstract class SteamMachineEntity extends BlockEntity implements MenuProv
 
     // Resolve only an obstructed discharge, at most once per four-tick dispatch.
     final Status blocked(ServerLevel server, FluidPipeBlock pipe, Status fallback) {
-        if (LoadedBlocks.loadedState(server, worldPosition.above()) == null) return Status.PIPE_EDGE;
-        if (!FluidRoutes.terminal(server, worldPosition.above(), Direction.DOWN, pipe))
+        return blocked(server, pipe, Direction.UP, fallback);
+    }
+
+    final Status blocked(ServerLevel server, FluidPipeBlock pipe, Direction face, Status fallback) {
+        var outlet = worldPosition.relative(face);
+        if (LoadedBlocks.loadedState(server, outlet) == null) return Status.PIPE_EDGE;
+        if (!FluidRoutes.terminal(server, outlet, face.getOpposite(), pipe))
             return pipe == SteamWorks.WATER_PIPE.get() ? Status.NO_OUTLET : Status.NO_STEAM_OUTLET;
-        var route = FluidRoutes.inspect(server, worldPosition, Direction.UP, pipe.medium());
+        var route = FluidRoutes.inspect(server, worldPosition, face, pipe.medium());
         if (route.oversized()) return Status.PIPE_LIMIT;
         return route.edge() ? Status.PIPE_EDGE : fallback;
     }

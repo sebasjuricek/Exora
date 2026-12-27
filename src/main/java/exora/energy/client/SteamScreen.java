@@ -102,7 +102,9 @@ public final class SteamScreen extends ElectricalPanel<MachineMenu> {
             }
             case WATER_TANK -> {
                 gauge(g, "water", 15, 46, 162, 1, 2, MachinePanel.WATER);
-                line(g, label("water_sent", menu.value(7)), 96, 81, 160, PAPER);
+                for (int i = 1; i < 8; i++) g.fill(16+20*i,56,17+20*i,63,0xff253437);
+                line(g, label("buckets", menu.value(1)/1000), 54, 81, 78, GOLD);
+                line(g, label("water_sent", menu.value(7)), 136, 81, 80, PAPER);
                 line(g, label("water_tank_ports"), 96, 94, 162, FAINT);
             }
             default -> throw new IllegalStateException("Unknown steam panel");

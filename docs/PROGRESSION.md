@@ -46,7 +46,7 @@ Stage blanks above and collect plates below with hoppers. Repeated manual produc
 
 ## Age II — Electrical
 
-*Electricity, Manufacturing, and Applied Engineering.* Spend FE to replace repeated work, power a small shop and take equipment into the field. [Electrical operations and service](ELECTRICAL.md). The overhaul covers A–E in this revision. Phase F retains earlier functionality, with II-F3 and II-F4 still planned.
+*Electricity, Manufacturing, and Applied Engineering.* Spend FE to replace repeated work, power a small shop and take equipment into the field. [Electrical operations and service](ELECTRICAL.md). This revision covers the Electrical overhaul through F, including free furnace plans and optional assisted placement.
 
 ### II-A — Fundamentals of Electricity
 
@@ -165,7 +165,7 @@ Use an empty cell to craft the [Geological Scanner](../src/main/resources/data/e
 
 ### II-F — Electrical Utilities and Construction
 
-**Implemented** · F1–F2 · Electrical Engineering, Industrial Automation. Make plant state readable and reuse byproducts. [Utilities](ELECTRICAL.md#phase-f-workshop-utilities) · [StatusIndicatorAndConstructionTest](../src/gameTest/java/exora/energy/StatusIndicatorAndConstructionTest.java)
+**Implemented** · F1–F4 · Electrical Engineering, Industrial Automation. Make plant state readable and reuse byproducts. [Utilities](ELECTRICAL.md#phase-f-workshop-utilities) · [StatusIndicatorAndConstructionTest](../src/gameTest/java/exora/energy/StatusIndicatorAndConstructionTest.java)
 
 #### II-F1 — Fluid and Status Utilities
 
@@ -177,11 +177,11 @@ Use Ash and Tailings aggregates alongside Workshop stock for industrial construc
 
 #### II-F3 — Construction Guidance
 
-**Planned.** Share [multiblock construction plans](CONSTRUCTION.md) across free holographic previews, material bills, layer navigation and manual diagnosis. Existing [FurnaceStructure](../src/main/java/exora/industry/FurnaceStructure.java) checks and book diagrams cover specific builds. Test rotations, both slag variants, unloaded cells and construction without any guide.
+**Implemented.** Open [Plans](CONSTRUCTION.md) from the inventory or with K. Inspect the standard or slag furnace in four orientations, review the bill and build by hand. [FurnacePlan](../src/main/java/exora/industry/FurnacePlan.java) also drives the installed controller.
 
 #### II-F4 — Assisted Construction
 
-**Planned.** A rechargeable Level I Construction Setter assists placement and alignment. Keep its [first build](MECHANIZED.md#first-builds) free of steel. Verify interruption, denied placement and retry against actual item and charge debits. **Unresolved** — cost and pace after comparing manual builds. The first Industrial Furnace must always be buildable by hand.
+**Implemented.** A steel-free [Construction Setter](../src/main/resources/data/exora/recipe/construction_setter.json) charges on a Level I dock. [ConstructionTest](../src/gameTest/java/exora/industry/ConstructionTest.java) checks both variants, costs, competing requests, denial and retry. [Client restart](CONSTRUCTION.md#client-fixture) covers interrupted work. **Balance review** — the documented prices and repeat interval are trial values.
 
 ## Age III — Mechanized
 

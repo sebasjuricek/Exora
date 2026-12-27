@@ -211,11 +211,13 @@ Keep the [scanner and manual sample](../src/main/java/exora/equipment/ScannerIte
 
 ## Phase F workshop utilities
 
-[Example workshop with tank and indicators](images/electrical-phase-f-workshop.png)
+[Age II · F1–F4](PROGRESSION.md#ii-f--electrical-utilities-and-construction) · [Watch assisted placement](images/construction/motion.mp4) · [Reproduce the session](CONSTRUCTION.md#client-fixture)
 
-Raise a Water Storage Tank so a Water Pipe can leave from the bottom. Run a line from the Electric Pump’s top outlet to the Tank’s rear inlet. Run the bottom line to the blue rear inlet of the Boiler. Keep the water inlet and outlet runs separate. The sight glass shows fill level, a comparator reports it on a 0–15 scale, and the panel shows the stored volume up to 8,000 mB. The automatic outlet offers 100 mB every four ticks. Sided fluid handlers accept or supply water within the available capacity. Redstone pauses automatic transfers. A Water Bucket fills 1,000 mB and an empty bucket draws 1,000 mB. Recover water before removing a tank.
+[Tank, indicator and materials](images/construction/services.png) · [Tank instruments](images/construction/tank.png) · [Construction plans](CONSTRUCTION.md)
 
-Face the Electrical Status Indicator’s rear terminal toward the source to inspect. Use an empty hand to cycle FE Available, Machine Running and Redstone Input. Sneak-use reads the setting. FE Available checks a source or the loaded branch for available output without spending energy. Machine Running follows the active state of an adjacent supported Exora machine. Redstone Input follows the rear signal. Use the Power Meter for actual FE/t.
+Raise a Water Storage Tank so a Water Pipe can leave from the bottom. Run a line from the Electric Pump’s top outlet to the Tank’s rear inlet. Run the bottom line to the blue rear inlet of the Boiler. Keep the water inlet and outlet runs separate. The sight glass shows fill level, a comparator reports it on a 0–15 scale, and the panel shows the stored volume up to 8,000 mB. Long glass divisions span two buckets, short ones a single bucket. The panel counts full buckets available and shows the last automatic batch. Check the bottom route for unloaded edges, the pipe limit or a blocked receiver. The automatic outlet offers 100 mB every four ticks. Sided fluid handlers accept or supply water within the available capacity. Redstone pauses automatic transfers. A Water Bucket fills 1,000 mB and an empty bucket draws 1,000 mB. Recover water before removing a tank.
+
+Face the Electrical Status Indicator’s rear terminal toward the source to inspect. Use an empty hand to cycle FE Available, Machine Running and Redstone Input. The bolt, gear and torch identify the three modes. Sneak-use reads the setting and rear direction. FE Available checks a source or the loaded branch for available output without spending energy. Machine Running follows the active state of an adjacent supported Exora machine. Redstone Input follows the rear signal. Use the Power Meter for actual FE/t. [Cutting the redstone input](images/construction/running.png) lets the adjacent generator resume and lights the gear.
 
 Use Iron Casing, Copper Panel and Metal Grating to build service rooms and machine surrounds. Turn Coal Generator Ash into Ash Aggregate. Turn Ore Crusher Tailings into Tailings Aggregate, then combine it with an Iron Pressed Plate to make Industrial Flooring. The Guidebook shows both utility installations and all construction recipes. JEI discovers their crafting recipes and describes the two utility blocks.
 
@@ -237,7 +239,7 @@ Use Iron Casing, Copper Panel and Metal Grating to build service rooms and machi
 | Tailings Aggregate · Phase D | Four Tailings and one cobblestone. | 4 |
 | Industrial Flooring | Four Tailings Aggregate and one Iron Pressed Plate. | 4 |
 
-Guidance and the rechargeable setter are [planned construction tools](CONSTRUCTION.md). The current furnace can be checked and built by hand.
+Open [Plans](CONSTRUCTION.md) with **K** or from your inventory. Inspect or repair either furnace by hand. The optional [Construction Setter](../src/main/resources/data/exora/recipe/construction_setter.json) uses a motor, shaft assembly, Iron Pressed Plate, Basic Circuit and an empty Level I Battery Cell. Charge it in the ordinary dock. No steel required.
 
 ## Storage levels
 

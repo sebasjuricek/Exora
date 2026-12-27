@@ -23,6 +23,31 @@
       "type": "patchouli:crafting",
       "recipe": "exora:industrial_flooring",
       "text": "Combine Coal Generator Ash with cobblestone for Ash Aggregate. Use Crusher Tailings for Tailings Aggregate, then edge the aggregate with an iron plate for Industrial Flooring."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Free plans",
+      "text": "Aim at the floor where the lower controller will stand. Open $(bold)Plans$() in your inventory. Rotate the front toward the aisle. Switch Standard to Recover slag for a second port at 6. Pin the drawing and place ordinary parts by hand. No Setter or FE required."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "From the aisle",
+      "text": "Lower front from left to right$(br)1 Fuel Hatch, 2 Controller, 3 Item Port. Above them fit casings at 4 and 5. Fit a casing or slag port at 6. Fill both back rows with six casings. All fittings face you. Feed FE on any controller face. Each furnace needs its own wall."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read the bill",
+      "text": "Get is the number still to supply. Bag counts plain parts in your pack. Gap is the shortfall. In counts fittings to turn too. Select a numbered cell to check it. Load all chunks for a complete bill. Use Aim here to move the drawing, then pin again."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "exora:construction_setter",
+      "text": "Use an empty Battery Cell. A Level I dock supplies up to 4,000 FE. Carry the plain parts in your inventory. Choose All layers or just one floor."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Work from the aisle",
+      "text": "Use for one cell, hold to repeat and release to stop. Each success uses one part and 40 FE. Sneak-use turns a loose hatch or port for 10 FE. Clear obstructions by hand. Leave controllers alone until you recover their stock. After a restart aim at the controller, select the variant and pin again."
     }
   ]
 }

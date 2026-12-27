@@ -21,22 +21,20 @@ public final class WaterStorageTankEntity extends SteamMachineEntity {
     private static final int GAUGE_STEPS = 16;
     private final MachineTank water = new MachineTank(() -> Fluids.WATER, CAPACITY, this::markDirty);
     private final Map<Direction, IFluidHandler> inlets = new EnumMap<>(Direction.class);
-    private final IFluidHandler outlet = water.port(false, this::automationEnabled);
+    private final IFluidHandler outlet = water.sidedPort(false, this::live, () -> !paused());
     private int lastExport;
     private int gaugeStep;
 
     WaterStorageTankEntity(BlockPos pos, BlockState state) {
         super(SteamWorks.WATER_TANK_ENTITY.get(), pos, state, 0);
         for (Direction side : Direction.Plane.HORIZONTAL)
-            inlets.put(side, water.port(true, () -> automationEnabled() && side == front().getOpposite()));
+            inlets.put(side, water.sidedPort(true, () -> live() && side == front().getOpposite(), () -> !paused()));
     }
 
     IFluidHandler fluidPort(Direction side) {
         if (side == front().getOpposite()) return inlets.get(side);
         return side == Direction.DOWN ? outlet : null;
     }
-
-    private boolean automationEnabled() { return live() && !paused(); }
 
     boolean transferBucket(boolean filling) {
         if (!live() || water.busy() || (filling ? water.space() : water.amount()) < BUCKET)
@@ -63,11 +61,15 @@ public final class WaterStorageTankEntity extends SteamMachineEntity {
         }
         if (!FluidRoutes.onBatch(server, worldPosition)) return status == Status.PAUSED ? Status.IDLE : status;
         lastExport = water.push(server, worldPosition, Direction.DOWN, FluidRoutes.RATE);
-        if (lastExport > 0) return Status.WORKING;
+        if (lastExport > 0) {
+            if (server.getGameTime() % 32 < 4) pulse(server, ElectricalSound.SLUICE, .15f);
+            return Status.WORKING;
+        }
         if (water.amount() == 0) return Status.IDLE;
         var target = FluidRoutes.endpoint(server, worldPosition.below(), Direction.UP);
-        return target == null || !target.isFluidValid(0, new FluidStack(Fluids.WATER, 1))
+        var fallback = target == null || target.getTanks() < 1 || !target.isFluidValid(0, new FluidStack(Fluids.WATER, 1))
                 ? Status.NO_OUTLET : Status.OUTPUT_BLOCKED;
+        return blocked(server, SteamWorks.WATER_PIPE.get(), Direction.DOWN, fallback);
     }
 
     @Override int signal() { return water.amount() * 15 / CAPACITY; }
@@ -96,6 +98,8 @@ public final class WaterStorageTankEntity extends SteamMachineEntity {
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         water.restore(tag.getInt("Water"));
+        lastExport = 0;
+        gaugeStep = visibleStep();
     }
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {

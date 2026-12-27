@@ -184,5 +184,23 @@
     "sounds": [
       "exora:equipment/service"
     ]
+  },
+  "electrical_setter": {
+    "subtitle": "subtitles.exora.electrical_setter",
+    "sounds": [
+      "exora:construction/setter"
+    ]
+  },
+  "electrical_selector": {
+    "subtitle": "subtitles.exora.electrical_selector",
+    "sounds": [
+      "exora:construction/selector"
+    ]
+  },
+  "electrical_sluice": {
+    "subtitle": "subtitles.exora.electrical_sluice",
+    "sounds": [
+      "exora:construction/sluice"
+    ]
   }
 }

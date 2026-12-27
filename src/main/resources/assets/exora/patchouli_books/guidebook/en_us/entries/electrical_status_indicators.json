@@ -7,7 +7,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exora:electrical_status_indicator",
-      "text": "Point the rear terminal toward the source you want to inspect. Use an empty hand to cycle modes, or sneak-use to read the current setting."
+      "text": "Point the rear terminal at the source. Empty-hand use cycles bolt, gear and redstone torch. Sneak-use reads the mode, state and rear direction without switching."
     },
     {
       "type": "patchouli:text",
