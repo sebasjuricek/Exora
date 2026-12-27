@@ -5,6 +5,7 @@ import exora.core.MachineInventory;
 import exora.core.MachineMenu;
 import exora.energy.LocalPowerGrid;
 import exora.energy.PowerBuffer;
+import exora.materials.FoundryMaterials;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -13,7 +14,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -54,6 +57,45 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     private int spent, rate, batches;
     private boolean loading, dismantled;
     private long nextSound;
+    private ItemStack displayPart = ItemStack.EMPTY;
+
+    /** Display only a generic stock profile from the paid bench order. No inventory or pack components. */
+    private int profile() {
+        if (kind != FoundryKind.BENCH || job == null || suspended()) return 0;
+        var part = job.output();
+        if (part.is(FoundryMaterials.STEEL_FRAME)) return 1;
+        if (part.is(FoundryMaterials.LINEAR_ACTUATOR)) return 2;
+        if (part.is(FoundryMaterials.CONTROL_ASSEMBLY)) return 3;
+        if (part.is(FoundryMaterials.DRIVETRAIN_ASSEMBLY)) return 4;
+        return 0;
+    }
+
+    public ItemStack displayPart() { return displayPart; }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registry) {
+        var tag = new CompoundTag();
+        if (kind == FoundryKind.BENCH) tag.putByte("Profile", (byte) profile());
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registry) {
+        displayPart = switch (tag.getByte("Profile")) {
+            case 1 -> FoundryMaterials.STEEL_FRAME.toStack();
+            case 2 -> FoundryMaterials.LINEAR_ACTUATOR.toStack();
+            case 3 -> FoundryMaterials.CONTROL_ASSEMBLY.toStack();
+            case 4 -> FoundryMaterials.DRIVETRAIN_ASSEMBLY.toStack();
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return kind == FoundryKind.BENCH ? ClientboundBlockEntityDataPacket.create(this) : null;
+    }
+
+    @Override public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet,
+                                       HolderLookup.Provider registry) {
+        handleUpdateTag(packet.getTag(), registry);
+    }
 
     public FoundryEntity(BlockPos pos, BlockState state) {
         super(FoundryMachines.ENTITY.get(), pos, state);
@@ -251,11 +293,14 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     }
 
     void run(ServerLevel server, BlockState state) {
+        var before = job;
         rate = 0;
         if (live() && (job != null || !slots.getStackInSlot(0).isEmpty())) work(server);
         boolean lit = rate > 0;
         if (state.getValue(FoundryBlock.LIT) != lit && !isRemoved())
             server.setBlock(worldPosition, state.setValue(FoundryBlock.LIT, lit), Block.UPDATE_CLIENTS);
+        else if (kind == FoundryKind.BENCH && before != job && live())
+            server.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
     }
 
     private void work(ServerLevel server) {

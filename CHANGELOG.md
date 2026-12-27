@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Mechanized A1](docs/MECHANIZED.md#trace-industrial-materials) gives all eight industrial parts new icons and solid models. Watch the paid workpiece on the Assembly Bench, even when power stops.
+- Open Materials from survival inventory or press J while holding a part. Follow Make and Used by through loaded orders, inspect allowed alternatives and see the first missing stock for one batch. The guide works without add-ons. Recipes, FE costs, item IDs and saves are unchanged. Update both sides for bench displays.
+
 - [Electrical F](docs/CONSTRUCTION.md) adds free Industrial Furnace plans in the inventory and on K, both material bills and a rechargeable Level I Construction Setter. Manual construction stays available from the first heat. Update client and server together.
 - The tank now shows bucket divisions and downstream pipe faults. Indicators show a bolt, gear or torch and report the rear direction. Six industrial finishes share new tile and fastener details. No changes to existing recipes, IDs, tank capacity, transfer rates or furnace saves.
 

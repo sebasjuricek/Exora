@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import sys
 
-from paint import textures, sprites, png
+from paint import textures, png
+import stock
 from rig import LATHE, export_rig
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/exora"
@@ -218,10 +219,7 @@ def generate(args):
     for tile in sorted(used):
         name = tile.removeprefix(FINISH)
         assets[f"textures/block/foundry/{name}.png"] = png(tiles[name])
-    for item, image in sprites().items():
-        assets[f"textures/item/{item}.png"] = png(image)
-        put(f"models/item/{item}", dict(parent="minecraft:item/generated",
-                                       textures=dict(layer0="exora:item/"+item)))
+    stock.export(assets, png)
     export_rig(assets, put, args)
     for name, data in assets.items():
         path = ROOT / name

@@ -5,12 +5,14 @@ import com.mojang.math.Axis;
 import exora.core.Exora;
 import exora.industry.FoundryEntity;
 import exora.industry.FoundryMachines;
+import exora.materials.FoundryMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.api.distmarker.Dist;
@@ -21,7 +23,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** Idle mechanisms are part of the chunk mesh. Only lit machines need an animated pass. */
+/** Idle mechanisms are baked. A held bench order keeps only the seated part. */
 @EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
 public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity> {
     private static final ModelResourceLocation SPINDLE = part("spindle");
@@ -60,7 +62,8 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
     @Override
     public void render(FoundryEntity entity, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = entity.getBlockState();
-        if (!state.getValue(BlockStateProperties.LIT) || entity.getLevel() == null
+        boolean lit = state.getValue(BlockStateProperties.LIT);
+        if ((!lit && entity.displayPart().isEmpty()) || entity.getLevel() == null
                 || state.is(FoundryMachines.FURNACE_CONTROLLER.get())) return;
         boolean animate = Minecraft.getInstance().options.screenEffectScale().get() > 0.0;
         float tick = animate ? Math.floorMod(entity.getLevel().getGameTime(), 40) + partial : 0;
@@ -70,8 +73,25 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
         pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
         pose.translate(-.5, 0, -.5);
         if (state.is(FoundryMachines.ASSEMBLY_BENCH.get())) {
-            pose.translate(0, (Math.cos(tick * Math.PI / 10) - 1) * .75 / 16, 0);
-            draw(HEAD, pose, buffers, state, light, overlay);
+            var part = entity.displayPart();
+            if (!part.isEmpty()) {
+                // Mesh floor y=5. Seat it on the pad at 8.5, inside the idle head's 1.5-unit gap.
+                pose.pushPose();
+                pose.translate(.5, (8.5 + 3 * .16) / 16, 7.5 / 16);
+                pose.scale(.42F, .16F, .42F);
+                Minecraft.getInstance().getItemRenderer().renderStatic(part, ItemDisplayContext.NONE, light, overlay,
+                        pose, buffers, entity.getLevel(), 0);
+                pose.popPose();
+            }
+            if (lit) {
+                // Top of each stock mesh above its base, in art/foundry/stock.py units.
+                double height = part.isEmpty() ? 0 : part.is(FoundryMaterials.STEEL_FRAME) ? 5.5
+                        : part.is(FoundryMaterials.LINEAR_ACTUATOR) ? 6
+                        : part.is(FoundryMaterials.CONTROL_ASSEMBLY) ? 4.75 : 7.5;
+                double stroke = 1.5 - height * .16;
+                pose.translate(0, (Math.cos(tick * Math.PI / 10) - 1) * stroke / 32, 0);
+                draw(HEAD, pose, buffers, state, light, overlay);
+            }
         } else if (rig != null && animate) {
             rig.draw(pose, buffers, light, partial);
         } else {

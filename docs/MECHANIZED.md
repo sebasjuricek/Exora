@@ -18,9 +18,17 @@ Steel changes the scale of work. Make precision parts in a hand-fed shop. Use be
 
 Take the parts directly to C, or wire a pre-oil site in B. Operate a [robot dock](ROBOTICS.md) independently of either. A civilian can skip networks, roads, robots and all field equipment on the way to the [flight manifest](PETROLEUM.md#independent-age-iv-manifest). See the [stage dependencies](PROGRESSION.md#age-iii--mechanized) and [delivery sequence](ROADMAP.md).
 
-The [installed Guidebook](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/mechanized_overview.json) still groups mobile work with B. Correct that text during implementation. Keep registry names, recipe identities and saves independent of phase labels. [PR #37](https://github.com/sebasjuricek/Exora/pull/37) closed without merging. Its experiments inform this design and supply no installed prerequisites.
+The [installed Guidebook](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/mechanized_overview.json) describes manual oil, labels B, D and E as planned, and gives the shared robot dock its own project. Keep registry names, recipe identities and saves independent of phase labels. [PR #37](https://github.com/sebasjuricek/Exora/pull/37) closed without merging. Its experiments inform this design and supply no installed prerequisites.
 
 ## A · Materials and Foundry
+
+### Trace industrial materials
+
+Press **J** in the world with a part in hand, or open **Materials** beside **Plans** in survival inventory. The shortcut can be rebound in Controls. Use the top arrows to browse steel, workshop, electrical, foundry and supply parts. Choose **Make** or **Used by**. Use left and right to page through orders grouped by station. Select an input or output to follow it, Backspace to retrace and Esc to return.
+
+A gold corner marks several listed choices. Hover or focus the slot to see examples and component restrictions. The bottom line checks your main inventory and hotbar for one batch. It cannot see machines, offhand stock, power or tanks. The guide never spends an item, changes a selection or places an order. No book or recipe viewer is required.
+
+For example, select a Steel Frame. With two plates and one rod the [next shortage](images/materials/frame.png) is three rods. A pack can add [another accepted rod](images/materials/substitute.png) to the frame order. Four matching rods fit one feed. Two unmatched pairs cannot share it. A Service Can still needs Exora rods. Choose Used by on a Workshop Shaft Assembly to find the dry path to an axle. Greased bearings come later.
 
 ### Form the Industrial Furnace
 
@@ -79,7 +87,7 @@ Use the [steelmaking](../src/main/resources/data/exora/recipe/steelmaking), [tur
 
 **Recommendation.** Keep the five stages and the hand-fed route. Make the furnace and assembly station the two major visual rebuilds. Give the lathe a credible cut under partial power and make the gate show where a parcel is stuck. Resolve two reproduced order defects before using the server state to drive new animation. No new machine is needed to get to First Oil.
 
-Reviewed [main at 8c3add4](https://github.com/sebasjuricek/Exora/tree/8c3add4e4a77bc7481049e4a1c5ed32edf100e5b), including Electrical F. The [stage record](PROGRESSION.md#iii-a--materials-and-foundry) separates installed work from proposals. This is a design review. It changes no registrations, assets, orders, production code or saves. Visual judgments use the [shop](images/mechanized-foundry.png), [panel](images/mechanized-panel.png), source masters and shipped exports. Captures are historical. Fresh client comparisons, sound evaluation and performance measurements remain delivery gates.
+Reviewed [main at 8c3add4](https://github.com/sebasjuricek/Exora/tree/8c3add4e4a77bc7481049e4a1c5ed32edf100e5b), including Electrical F. The [stage record](PROGRESSION.md#iii-a--materials-and-foundry) separates installed work from proposals. This baseline predates the [A1 changes](#iii-a1--industrial-materials). Visual judgments use the [shop](images/mechanized-foundry.png), [panel](images/mechanized-panel.png), source masters and shipped exports. Captures are historical. Fresh client comparisons, sound evaluation and performance measurements remain delivery gates.
 
 [Inventory](#installed-inventory) · [Batches and integration](#material-and-power-map) · [Reproductions](#order-integrity) · [Art direction](ART_AND_UX.md#phase-a-visual-review) · [Stage plans](#engineering-the-shop) · [Release evidence](#release-evidence)
 
@@ -248,9 +256,13 @@ Proposed set. Ordinary equipment remains usable. A material upgrade alone does n
 
 ### III-A1 · Industrial Materials
 
-**Required · MAT-01.** Start with II-BRIDGE-SHOP-01 and GUIDE-01. Trace the [eight stocks](#installed-inventory) from blanks, grating and circuits into A2–A5. Keep the existing two steel tags and exact components. Tag support varies by recipe. Build a read-only native ingredient and consumer lookup from the loaded catalog, grouped by station, with a specific next shortage. Avoid a new physical bin just to show a list. Distinguish dry shafts from lubricated bearings and stamped cases from construction blocks. Revise stock silhouettes first, then use those same profiles in machine poses and ghosts. Correct the overview that groups robots under B.
+**MAT-01 · implemented in this change.** The [native guide](#trace-industrial-materials) connects the [eight stocks](#installed-inventory) to Workshop, Electrical and the hand-fed shop. [MaterialOrders](../src/main/java/exora/industry/MaterialOrders.java) reads the synchronized recipes. It covers shaped and shapeless crafting, smelting, both presses, Electrical production, foundry work, bearing grease and the Materials Processor. It omits service operations that return a particular supplied tool. Fluid amounts are supplied requirements. No tank is queried. The [screen](../src/main/java/exora/industry/client/MaterialsScreen.java) refreshes when recipes are replaced. Examples come from the loaded ingredients. A single listed example need not imply a literal recipe.
 
-**Acceptance.** Extend [WorkshopRouteTest](../src/gameTest/java/exora/industry/WorkshopRouteTest.java), [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) and [reachability](../tools/check_progression.py). Run with ordinary stock and a pack substitute. A tagged rod must work for frames but cannot silently satisfy the literal rod in a Service Can. A bearing cannot replace the shaft. A charged Level II pack fails the empty-pack bank bill. Check eight identifiable icons, both flooring bills, grid counts, every result's first use and no oil or logistics prerequisite. Repeat after pack removal.
+The guide tests actual ingredient predicates. A grid can match independent variants in separate cells. Machine feeds combine only stacks with identical components, capped at one stack per lane. The assignment counts carbon and heat separately. The frame uses `#c:rods/steel`, the lathe uses `#c:ingots/steel` and the Level II bank needs four zero-charge packs. Existing costs, tags, recipes and machine acceptance stay authoritative.
+
+[Stock models and machine poses](ART_AND_UX.md#industrial-materials) share the same art. The bench reports a transient stock profile from a paid order. An unrecognized output has no display part. The five slots, stored orders and selection messages stay unchanged. Use matching client and server builds to see the profile.
+
+**Regression coverage.** [WorkshopRouteTest](../src/gameTest/java/exora/industry/WorkshopRouteTest.java), [FoundryCraftingTest](../src/gameTest/java/exora/industry/FoundryCraftingTest.java) and [reachability](../tools/check_progression.py) exercise the dry route, first consumers, both flooring bills, counted feeds, grid counts and invalid bearings, cells and packs. [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) runs the powered orders. [MaterialsStudy](../src/gameTest/java/exora/client/MaterialsStudy.java) adds and removes substitutes with the guide open, checks both sides and restarts with an interrupted frame. See [fixture commands](ART_AND_UX.md#industrial-materials).
 
 **Optional · MAT-02.** Defer [workwear](#optional-equipment) until TOOL-02 has an actual use. Decide which press makes its panels before adding recipes. The earlier Mechanical Press proposal would duplicate forming responsibilities if these are heavy sheets. Keep ordinary tools and II Engineer equipment useful. Do not add fastener intermediates.
 

@@ -5,16 +5,23 @@ import static exora.logistics.Handling.*;
 import static exora.materials.FoundryMaterials.*;
 
 import exora.core.Exora;
+import exora.energy.UtilityBlocks;
+import exora.equipment.ElectricalEquipment;
 import exora.materials.ElectricalMaterials;
 import exora.materials.IndustrialBlocks;
+import exora.materials.OreMaterials;
 import exora.materials.WorkshopMaterials;
 import java.util.Arrays;
+import java.util.List;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -51,7 +58,73 @@ public final class FoundryCraftingTest {
         craft(helper, BUFFER_CRATE.get(), 2, Items.CHEST, frame, Items.CHEST);
         craft(helper, IndustrialBlocks.INDUSTRIAL_FLOORING.get(), 4, blank, Items.GRAVEL, blank,
                 FURNACE_SLAG.get(), plate, FURNACE_SLAG.get(), blank, Items.GRAVEL, blank);
+        var aggregate = OreMaterials.AGGREGATE.get();
+        craft(helper, IndustrialBlocks.INDUSTRIAL_FLOORING.get(), 4, blank, aggregate, blank,
+                aggregate, plate, aggregate, blank, aggregate, blank);
+        craft(helper, grating, 6, plate, blank, plate, Items.IRON_BARS, Items.IRON_NUGGET, Items.IRON_BARS);
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void everyStockHasAProducerAndConsumer(GameTestHelper h) {
+        var catalog = MaterialOrders.catalog(h.getLevel());
+        var stocks = List.of(STEEL_INGOT, FURNACE_SLAG, STEEL_ROD, DRIVEN_AXLE, STEEL_FRAME,
+                LINEAR_ACTUATOR, CONTROL_ASSEMBLY, DRIVETRAIN_ASSEMBLY);
+        var consumers = List.of(STEEL_ROD.toStack(), IndustrialBlocks.INDUSTRIAL_FLOORING.toStack(),
+                STEEL_FRAME.toStack(), DRIVETRAIN_ASSEMBLY.toStack(), BUFFER_CRATE.toStack(),
+                FILTER_GATE.toStack(), INDUSTRIAL_CONTROLLER.toStack(), BELT_CONVEYOR.toStack());
+        for (int i = 0; i < stocks.size(); i++) {
+            var stock = stocks.get(i).toStack();
+            var consumer = consumers.get(i);
+            h.assertTrue(isStock(stock) && catalog.stream().anyMatch(b -> b.makes(stock)), "No source " + stock);
+            h.assertTrue(catalog.stream().anyMatch(b -> b.uses(stock) && b.makes(consumer)), "No use " + stock);
+        }
+        var heat = catalog.stream().filter(b -> b.makes(FURNACE_SLAG.toStack())).findFirst().orElseThrow();
+        var oneCoal = List.of(new ItemStack(Items.IRON_INGOT,4), new ItemStack(Items.COAL));
+        h.assertTrue(new MaterialOrders.Shortage(2,1).equals(heat.shortage(oneCoal)), "Counted carbon as fuel twice");
+        var frame = catalog.stream().filter(b -> b.makes(STEEL_FRAME.toStack())).findFirst().orElseThrow();
+        var rods = STEEL_ROD.toStack(3);
+        var named = STEEL_ROD.toStack();
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Gate master"));
+        var copy = named.copy();
+        var plates = WorkshopMaterials.IRON_PRESSED_PLATE.toStack(2);
+        h.assertTrue(new MaterialOrders.Shortage(0,1).equals(frame.shortage(List.of(rods, named, plates))),
+                "Two different stacks cannot occupy one lane");
+        h.assertTrue(frame.shortage(List.of(rods, STEEL_ROD.toStack(), plates)) == null
+                && rods.getCount()==3 && ItemStack.matches(copy,named), "Preview changed stock");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void componentRulesAgreeWithCraftingAndRejectWithoutMutation(GameTestHelper h) {
+        var level = h.getLevel();
+        var catalog = MaterialOrders.catalog(level);
+        var axle = catalog.stream().filter(b -> b.makes(DRIVEN_AXLE.toStack())).findFirst().orElseThrow();
+        h.assertTrue(!axle.uses(FieldWorks.BEARING.toStack()) && axle.uses(WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY.toStack()),
+                "Dry shaft confused with greased bearing");
+        var bearing = FieldWorks.BEARING.toStack();
+        var wrong = CraftingInput.of(2, 1, List.of(STEEL_INGOT.toStack(), bearing));
+        h.assertTrue(level.getRecipeManager().getAllRecipesFor(FoundryKind.LATHE.type()).stream()
+                .filter(r -> r.id().equals(axle.id())).noneMatch(r -> r.value().matches(wrong, level))
+                && ItemStack.matches(bearing, FieldWorks.BEARING.toStack()), "Bearing admitted or spent");
+        var battery = catalog.stream().filter(b -> b.makes(ElectricalEquipment.PACK_II.toStack())).findFirst().orElseThrow();
+        var cell = ElectricalEquipment.CELL_II.toStack();
+        h.assertTrue(battery.uses(cell), "Fresh cells excluded");
+        cell.set(ElectricalEquipment.CHARGE.get(), 1);
+        h.assertTrue(!battery.uses(cell) && cell.get(ElectricalEquipment.CHARGE.get())==1, "Charged cell accepted or spent");
+        var bank = catalog.stream().filter(b -> b.makes(UtilityBlocks.BANK_II.toStack())).findFirst().orElseThrow();
+        var slots = bank.parts().stream().map(p -> p.ingredient().isEmpty() ? ItemStack.EMPTY
+                : p.ingredient().getItems()[0].copy()).toList();
+        var recipe = level.getRecipeManager().byKey(bank.id()).orElseThrow().value();
+        var grid = (ShapedRecipe) recipe;
+        h.assertTrue(new MaterialOrders.Shortage(0,4).equals(bank.shortage(List.of())), "Expected four empty packs");
+        h.assertTrue(grid.matches(CraftingInput.of(3,3,slots), level) && bank.shortage(slots)==null, "Empty bank bill");
+        var pack = slots.getFirst();
+        pack.set(ElectricalEquipment.CHARGE.get(), 1);
+        var before = pack.copy();
+        h.assertTrue(!grid.matches(CraftingInput.of(3,3,slots),level) && !bank.uses(pack)
+                && bank.shortage(slots)!=null && ItemStack.matches(before,pack), "Charged pack accepted or mutated");
+        h.succeed();
     }
 
     private static void craft(GameTestHelper helper, ItemLike product, int count, ItemLike... materials) {

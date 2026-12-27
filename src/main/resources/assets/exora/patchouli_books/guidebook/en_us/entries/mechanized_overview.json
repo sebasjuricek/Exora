@@ -22,13 +22,23 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Trace a part",
+      "text": "Open Materials beside Plans in your inventory, or hold a part and press $(k:key.exora.materials) in the world.$(br2)Choose Make or Used by. Browse with the arrows. Select a component to trace it back. Hover for alternatives. The shortage checks your bag for one batch."
+    },
+    {
+      "type": "patchouli:text",
       "title": "From steel to oil",
-      "text": "$(l:mechanized_furnace)A · Foundry$()$(br)Turn $(l:mechanized_machining)steel into parts$() and add $(l:mechanized_handling)belts$() when useful.$(br2)B · Factory networks and robots are planned. You can supply the oil works by hand.$(br2)$(l:field_survey)Survey a site$() with Electrical gear."
+      "text": "$(l:mechanized_furnace)A · Foundry$()$(br)Turn $(l:mechanized_machining)steel into parts$() and add $(l:mechanized_handling)belts$() when useful.$(br2)B · Factory networks are planned. Supply the oil works by hand.$(br2)$(l:field_survey)Survey a site$() with Electrical gear."
     },
     {
       "type": "patchouli:text",
       "title": "C · Oil and power",
       "text": "$(l:first_oil)C1 · First Oil$()$(br)$(l:field_power)Distill and restart$()$(br2)$(l:gathering_lines)C2 · Gathering Lines$()$(br)$(l:gas_house)C3 · Gas House$()$(br)$(l:tower_yard)C4 · Tower Yard$()$(br)$(l:conversion_works)C5 · Conversion Works$()$(br)$(l:power_district)C6 · Power District$()$(br2)Keep a can and charcoal for a manual restart."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Beyond the yard",
+      "text": "$(bold)Planned projects$()$(br2)D · Road Mobility will put the shop to work building and servicing vehicles.$(br2)E · Field Systems will cover equipment for field operations.$(br2)Robotics has its own shared dock project. You can reach oil without a robot or a factory network."
     }
   ]
 }

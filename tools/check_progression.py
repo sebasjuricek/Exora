@@ -248,8 +248,21 @@ def check():
     if "exora:furnace_slag" in bypass:
         raise SystemExit("Slag reachable with the second item port disabled")
     require(rules, {"exora:furnace_slag"}, label="fitted slag recovery")
-    require(rules, {"exora:" + item for item in HAND_FED}, {"exora:" + item for item in OPTIONAL},
-            "hand-fed route without handling or slag")
+    # MAT-01. Neither recovery, handling nor any surveyed or fluid product may bootstrap dry stock.
+    bridge = {"iron_metal_blank", "copper_metal_blank", "iron_pressed_plate", "copper_pressed_plate",
+              "metal_grating", "workshop_shaft_assembly", "formed_case", "wound_coil", "electric_motor",
+              "electrical_contact", "basic_circuit", "control_relay", "copper_wire"}
+    late = {"service_can", "pumpjack", "bearing_grease", "journal_bearing", "polymer", "lined_case",
+            "seal_ring", "industrial_trunk", "construction_setter"}
+    excluded = {"exora:" + name for name in OPTIONAL | late} | {"survey", RECOVERY}
+    excluded.update(fact for _, products in rules for fact in products if fact.startswith("fluid:"))
+    require(rules, {"exora:" + name for name in HAND_FED | bridge} | {"#" + tag for tag in STEEL_TAGS},
+            excluded, "dry Workshop to first assembly")
+    floor = {"exora:industrial_flooring"}
+    require(rules, floor, excluded, "aggregate flooring without slag")
+    require(rules, floor, {"exora:tailings_aggregate"}, "recovered slag flooring without aggregate")
+    if reachable(rules, {RECOVERY, "exora:tailings_aggregate"}) & floor:
+        raise SystemExit("Flooring bypasses both documented bills")
     targets = {"exora:" + item for item in HANDOFF}
     for inputs, outputs in rules:
         targets.update(inputs | outputs)
