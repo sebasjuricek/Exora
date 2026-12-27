@@ -36,10 +36,10 @@ public final class WaterStorageTankEntity extends SteamMachineEntity {
         return side == Direction.DOWN ? outlet : null;
     }
 
-    private boolean automationEnabled() { return level instanceof ServerLevel && !isRemoved() && !paused(); }
+    private boolean automationEnabled() { return live() && !paused(); }
 
     boolean transferBucket(boolean filling) {
-        if (!(level instanceof ServerLevel) || isRemoved() || (filling ? water.space() : water.amount()) < BUCKET)
+        if (!live() || water.busy() || (filling ? water.space() : water.amount()) < BUCKET)
             return false;
         water.move(filling ? BUCKET : -BUCKET);
         return true;

@@ -11,7 +11,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:ore_crusher",
-      "text": "Supply power at the rear and put raw iron or copper in the left tray. Each raw ore spends 960 FE, up to 24 FE/t, and makes two crushed pieces plus one Tailings. Both trays need room before the job starts."
+      "text": "Feed raw iron or copper above and FE at the rear. Each ore costs 960 FE at up to 24 FE/t. Both trays need space. The jaw follows paid work and stops with the ore held when supply fails."
     },
     {
       "type": "patchouli:spotlight",
@@ -29,7 +29,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Use the Tailings in stone Aggregate for factory floors and service corridors. A power cut keeps a reserved job and its progress. Redstone delays new jobs. Dismantling returns queued and reserved ore with finished stock. Click the progress bar in JEI to see both crushing recipes."
+      "text": "Combine four Tailings with cobblestone for four aggregate blocks. Redstone holds the next job. Dismantling returns reserved ore and finished stock. Press P for ports. With JEI, click the progress bar for both recipes."
     }
   ]
 }

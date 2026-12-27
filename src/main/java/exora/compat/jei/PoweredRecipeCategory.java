@@ -60,13 +60,16 @@ final class PoweredRecipeCategory<T extends Recipe<?>> extends AbstractRecipeCat
         var level = Minecraft.getInstance().level;
         if (level == null || service) return;
         var byproduct = secondary.apply(holder.value());
-        builder.addOutputSlot(byproduct.isEmpty() ? 118 : 101, 5).setOutputSlotBackground()
+        builder.addOutputSlot(byproduct.isEmpty() ? 118 : 85, 5).setOutputSlotBackground()
                 .addItemStack(holder.value().getResultItem(level.registryAccess()));
-        if (!byproduct.isEmpty()) builder.addOutputSlot(122, 5).setOutputSlotBackground().addItemStack(byproduct);
+        if (!byproduct.isEmpty()) builder.addOutputSlot(121, 5).setOutputSlotBackground().addItemStack(byproduct);
     }
 
     @Override public void draw(RecipeHolder<T> holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-        arrow.draw(graphics, secondary.apply(holder.value()).isEmpty() ? 87 : 68, 5);
+        boolean paired = !secondary.apply(holder.value()).isEmpty();
+        arrow.draw(graphics, paired ? 42 : 87, 5);
+        if (paired) graphics.drawString(Minecraft.getInstance().font, Component.literal("+"),
+                108, 9, 0xff315c55, false);
         var font = Minecraft.getInstance().font;
         int total = energy.applyAsInt(holder.value());
         var cost = Component.translatable("jei.exora.powered_cost", total, rate, Math.ceilDiv(total, rate));

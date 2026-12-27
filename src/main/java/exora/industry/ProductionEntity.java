@@ -177,13 +177,13 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         state = getBlockState();
         if (state.getValue(ProductionBlock.LIT) != lit)
             server.setBlock(worldPosition, state.setValue(ProductionBlock.LIT, lit), Block.UPDATE_CLIENTS);
-        if (kind == ProductionBlock.Kind.CRUSHER) return;
         if (kind != ProductionBlock.Kind.FURNACE && (previous != runningRate || prior != job))
             server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         if (lit && (kind == ProductionBlock.Kind.MILL ? prior == null : job == null)
                 && (lastSound == Long.MIN_VALUE || server.getGameTime() - lastSound >= 10)) {
             lastSound = server.getGameTime();
             ElectricalSound.play(server, worldPosition, switch (kind) {
+                case CRUSHER -> ElectricalSound.CRUSH;
                 case MILL -> ElectricalSound.DRAW;
                 case BENCH -> ElectricalSound.SEAT;
                 default -> ElectricalSound.QUENCH;
@@ -233,12 +233,12 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
-        if (job != null && (kind == ProductionBlock.Kind.BENCH || kind == ProductionBlock.Kind.MILL)) {
+        if (job != null && kind != ProductionBlock.Kind.FURNACE) {
             tag.putInt("Work", spent);
             tag.putInt("Cost", job.energy);
             tag.putInt("Rate", runningRate);
             tag.putLong("Sample", level.getGameTime());
-            if (kind == ProductionBlock.Kind.BENCH)
+            if (kind == ProductionBlock.Kind.BENCH || kind == ProductionBlock.Kind.CRUSHER)
                 tag.put("Piece", job.inputs.getFirst().copyWithCount(1).saveOptional(registries));
         }
         return tag;
@@ -320,6 +320,13 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
         return true;
     }
 
+    private int blockedTray() {
+        Order order = job != null ? job : candidate();
+        if (order == null) return 0;
+        return (BatchStock.fits(slots, output, order.result) ? 0 : 1)
+                | (BatchStock.fits(slots, output + 1, order.secondary) ? 0 : 2);
+    }
+
     @Override public int read(int index) {
         return switch (index) {
             case 0 -> condition().ordinal();
@@ -327,7 +334,11 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             case 2 -> needed();
             case 3 -> stored();
             case 4 -> kind.rate();
-            case 5 -> kind == ProductionBlock.Kind.BENCH ? recipeIndex(ProductionRecipe.workbenchRecipes(level.getRecipeManager())) : 0;
+            case 5 -> switch (kind) {
+                case BENCH -> recipeIndex(ProductionRecipe.workbenchRecipes(level.getRecipeManager()));
+                case CRUSHER -> blockedTray();
+                default -> 0;
+            };
             case 6 -> job != null ? 1 : 0;
             case 7 -> runningRate;
             default -> 0;

@@ -17,13 +17,18 @@ public class MachineInventory extends ItemStackHandler {
 
     /** One way, fixed range. A cached capability must not revive a detached inventory. */
     public IItemHandler port(BlockEntity owner, int first, int end, boolean input) {
+        return port(owner, first, end, input, () -> true);
+    }
+
+    public IItemHandler port(BlockEntity owner, int first, int end, boolean input,
+            java.util.function.BooleanSupplier enabled) {
         java.util.Objects.checkFromToIndex(first, end, getSlots());
         return new IItemHandler() {
             private boolean available(int slot) {
                 return slot >= 0 && slot < getSlots() && !owner.isRemoved()
                         && owner.getLevel() instanceof ServerLevel server
                         && LoadedBlocks.loadedState(server, owner.getBlockPos()) != null
-                        && server.getBlockEntity(owner.getBlockPos()) == owner;
+                        && server.getBlockEntity(owner.getBlockPos()) == owner && enabled.getAsBoolean();
             }
             @Override public int getSlots() { return end - first; }
             @Override public int getSlotLimit(int slot) {

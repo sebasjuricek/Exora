@@ -35,12 +35,12 @@ final class ThermalRecipeCategory extends AbstractRecipeCategory<ThermalRecipeCa
         }
     }
 
-    private static final int WIDTH = 151;
+    private static final int WIDTH = 162;
     private final IDrawable arrow;
 
     ThermalRecipeCategory(IGuiHelper gui, Process process) {
         super(process.type, Component.translatable("jei.exora." + process.type.getUid().getPath()),
-                gui.createDrawableItemStack(process.machine()), WIDTH, 56);
+                gui.createDrawableItemStack(process.machine()), WIDTH, 61);
         arrow = gui.getRecipeArrow();
     }
 
@@ -55,10 +55,14 @@ final class ThermalRecipeCategory extends AbstractRecipeCategory<ThermalRecipeCa
                 builder.addOutputSlot(111, 8).setOutputSlotBackground()
                         .addFluidStack(steam, BoilerEntity.STEAM_RATE * BoilerEntity.BURN_TICKS);
             }
-            case ENGINE -> builder.addInputSlot(37, 8).setStandardSlotBackground().addFluidStack(steam, SteamEngineEntity.STEAM_RATE);
+            case ENGINE -> builder.addInputSlot(37, 8).setStandardSlotBackground()
+                    .setFluidRenderer(SteamEngineEntity.STEAM_RATE, false, 16, 16)
+                    .addFluidStack(steam, SteamEngineEntity.STEAM_RATE);
             case PUMP -> {
-                builder.addInputSlot(37, 8).setStandardSlotBackground().addFluidStack(Fluids.WATER, ElectricPumpEntity.WATER_BATCH);
-                builder.addOutputSlot(111, 8).setOutputSlotBackground().addFluidStack(Fluids.WATER, ElectricPumpEntity.WATER_BATCH);
+                builder.addInputSlot(37, 8).setStandardSlotBackground().setFluidRenderer(ElectricPumpEntity.WATER_BATCH, false, 16, 16)
+                        .addFluidStack(Fluids.WATER, ElectricPumpEntity.WATER_BATCH);
+                builder.addOutputSlot(111, 8).setOutputSlotBackground().setFluidRenderer(ElectricPumpEntity.WATER_BATCH, false, 16, 16)
+                        .addFluidStack(Fluids.WATER, ElectricPumpEntity.WATER_BATCH);
             }
         }
     }
@@ -68,13 +72,20 @@ final class ThermalRecipeCategory extends AbstractRecipeCategory<ThermalRecipeCa
         Component summary = switch (process) {
             case BOILER -> Component.translatable("jei.exora.boiler_ticks", BoilerEntity.BURN_TICKS);
             case ENGINE -> Component.translatable("jei.exora.shaft_output", SteamEngineEntity.POWER);
-            case PUMP -> Component.translatable("jei.exora.pump_cost", ElectricPumpEntity.POWER_BATCH);
+            case PUMP -> Component.translatable("jei.exora.pump_cost", ElectricPumpEntity.POWER_BATCH,
+                    ElectricPumpEntity.WATER_BATCH);
         };
         var font = Minecraft.getInstance().font;
         if (process == Process.ENGINE) {
             Component energy = Component.translatable("jei.exora.shaft_energy", SteamEngineEntity.POWER);
             graphics.drawString(font, energy, 121 - font.width(energy) / 2, 13, 0xff675133, false);
         }
-        graphics.drawString(font, summary, (WIDTH - font.width(summary)) / 2, 34, 0xff404040, false);
+        exora.core.client.MachinePanel.reading(graphics, font, summary, WIDTH / 2, 34, WIDTH - 4, 0xff404040);
+        Component detail = switch (process) {
+            case BOILER -> Component.translatable("jei.exora.boiler_exchange", BoilerEntity.WATER_RATE, BoilerEntity.STEAM_RATE);
+            case ENGINE -> Component.translatable("jei.exora.shaft_in", SteamEngineEntity.STEAM_RATE);
+            case PUMP -> Component.translatable("jei.exora.source_stays");
+        };
+        exora.core.client.MachinePanel.reading(graphics, font, detail, WIDTH / 2, 47, WIDTH - 4, 0xff315c55);
     }
 }

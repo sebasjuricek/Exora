@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Keep the Coal Generator for compact jobs. For a larger shop, drive a Dynamo with steam. Make a Boiler and Steam Engine from Workshop plates and the Formed Case you can press in your Electrical workshop."
+      "text": "Prime the plant with one water bucket. A Boiler can then power the pump that keeps it supplied. Keep a Coal Generator for compact jobs. Press P on each panel for the port map."
     },
     {
       "type": "patchouli:crafting",
@@ -17,7 +17,7 @@
       "type": "patchouli:multiblock",
       "name": "A boiler-driven shop",
       "enable_visualize": false,
-      "text": "Put Steam Pipes above both machines. The engine shaft faces the Dynamo front. Run Reinforced Cable from the Dynamo rear to the crusher rear.",
+      "text": "Join the top steam ports. Mate the two shafts. Wire the rear FE sockets.",
       "multiblock": {
         "pattern": [
           [
@@ -42,16 +42,16 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:steam_boiler",
-      "text": "Use a water bucket on the Boiler and load coal or charcoal into its front tray. The rear blue inlet accepts water from a pipe. One coal or charcoal provides 400 heating ticks. Each heating tick converts 5 mB of water into 20 mB of steam."
+      "text": "Use a water bucket on the Boiler. Feed coal or charcoal at the front and water at the blue rear port. Each fuel gives 400 working ticks. Watch the water glass and steam dial. Each tick turns 5 mB water into 20 mB steam."
     },
     {
       "type": "patchouli:spotlight",
       "item": "exora:steam_engine",
-      "text": "The engine takes steam through the top. A correctly aligned shaft runs the Dynamo up to 64 FE/t for 10 mB of steam each tick at full output. A Local Cable bottlenecks at 32 FE/t. Use Reinforced Cable for a bigger shop."
+      "text": "Steam enters above. Face the shaft into the Dynamo front. At full load, 10 mB/t gives 64 FE/t. Partial work keeps credit. A Local Cable carries 32 FE/t. Use Reinforced Cable for larger loads."
     },
     {
       "type": "patchouli:text",
-      "text": "A full Dynamo pauses the Engine. Open the Boiler panel to check both tanks and remaining fuel. Refill water if dry, align the shafts if uncoupled, and clear redstone to resume. Use a Relief Valve for excess steam or Vent to empty the Boiler."
+      "text": "A full Dynamo stops the shaft. A full Boiler saves its fuel. Check the load and the top pipe before venting. Vent then Confirm discards all stored steam. For surplus only, see $(l:electrical_water_and_venting)Water and venting$(/l)."
     }
   ]
 }

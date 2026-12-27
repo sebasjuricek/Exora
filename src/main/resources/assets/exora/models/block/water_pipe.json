@@ -1,12 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "bronze": "exora:block/steam_brass",
-    "water": "exora:block/water_trace",
-    "particle": "exora:block/electrical_iron"
-  },
-  "elements": [
-    {"from": [4.75, 4.75, 4.75], "to": [11.25, 11.25, 11.25], "faces": {"north": {"texture": "#bronze"}, "east": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "up": {"texture": "#bronze"}, "down": {"texture": "#bronze"}}},
-    {"from": [5.75, 5.75, 4.55], "to": [10.25, 10.25, 11.45], "faces": {"north": {"texture": "#water"}, "east": {"texture": "#water"}, "south": {"texture": "#water"}, "west": {"texture": "#water"}, "up": {"texture": "#water"}, "down": {"texture": "#water"}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","cap":"exora:block/electrical/cap","waterline":"exora:block/electrical/waterline"},"elements":[{"from":[4.9,4.9,4.9],"to":[11.100000000000001,11.100000000000001,11.100000000000001],"faces":{"up":{"texture":"#cap","uv":[0,0,16,16]},"down":{"texture":"#cap","uv":[0,0,16,16]},"west":{"texture":"#cap","uv":[0,0,16,16]},"east":{"texture":"#cap","uv":[0,0,16,16]},"north":{"texture":"#cap","uv":[0,0,16,16]},"south":{"texture":"#cap","uv":[0,0,16,16]}}},{"from":[4.8,6.1,4.8],"to":[11.2,9.899999999999999,11.2],"faces":{"up":{"texture":"#waterline","uv":[0,0,16,16]},"down":{"texture":"#waterline","uv":[0,0,16,16]},"west":{"texture":"#waterline","uv":[0,0,16,16]},"east":{"texture":"#waterline","uv":[0,0,16,16]},"north":{"texture":"#waterline","uv":[0,0,16,16]},"south":{"texture":"#waterline","uv":[0,0,16,16]}}}]}

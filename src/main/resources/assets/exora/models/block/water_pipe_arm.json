@@ -1,14 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "beam": "exora:block/press_iron",
-    "rib": "exora:block/steam_ribbed_copper",
-    "water": "exora:block/water_trace",
-    "particle": "exora:block/electrical_iron"
-  },
-  "elements": [
-    {"from": [5.5, 5.5, 0], "to": [10.5, 10.5, 4.75], "faces": {"north": {"texture": "#rib"}, "east": {"texture": "#rib"}, "south": {"texture": "#rib"}, "west": {"texture": "#rib"}, "up": {"texture": "#rib"}, "down": {"texture": "#rib"}}},
-    {"from": [4.8, 4.8, 0.45], "to": [11.2, 11.2, 2.2], "faces": {"north": {"texture": "#water"}, "east": {"texture": "#water"}, "south": {"texture": "#water"}, "west": {"texture": "#water"}, "up": {"texture": "#water"}, "down": {"texture": "#water"}}},
-    {"from": [5, 5, 3.7], "to": [11, 11, 4.5], "faces": {"north": {"texture": "#beam"}, "east": {"texture": "#beam"}, "south": {"texture": "#beam"}, "west": {"texture": "#beam"}, "up": {"texture": "#beam"}, "down": {"texture": "#beam"}}}
-  ]
-}
+{"parent":"minecraft:block/block","textures":{"particle":"exora:block/electrical/sage","steel":"exora:block/workshop/steel","base":"exora:block/workshop/base","waterline":"exora:block/electrical/waterline","brass":"exora:block/workshop/brass"},"elements":[{"from":[5.55,5.55,0],"to":[10.45,10.45,5.1],"faces":{"up":{"texture":"#steel","uv":[0,0,16,16]},"down":{"texture":"#steel","uv":[0,0,16,16]},"west":{"texture":"#steel","uv":[0,0,16,16]},"east":{"texture":"#steel","uv":[0,0,16,16]},"north":{"texture":"#steel","uv":[0,0,16,16]},"south":{"texture":"#steel","uv":[0,0,16,16]}}},{"from":[5,5,0.15],"to":[11,11,0.87],"faces":{"up":{"texture":"#base","uv":[0,0,16,16]},"down":{"texture":"#base","uv":[0,0,16,16]},"west":{"texture":"#base","uv":[0,0,16,16]},"east":{"texture":"#base","uv":[0,0,16,16]},"north":{"texture":"#base","uv":[0,0,16,16]},"south":{"texture":"#base","uv":[0,0,16,16]}}},{"from":[5.3,5.3,0.87],"to":[10.7,10.7,3.42],"faces":{"up":{"texture":"#waterline","uv":[0,0,16,16]},"down":{"texture":"#waterline","uv":[0,0,16,16]},"west":{"texture":"#waterline","uv":[0,0,16,16]},"east":{"texture":"#waterline","uv":[0,0,16,16]},"north":{"texture":"#waterline","uv":[0,0,16,16]},"south":{"texture":"#waterline","uv":[0,0,16,16]}}},{"from":[5.15,5.15,3.42],"to":[10.850000000000001,10.850000000000001,3.94],"faces":{"up":{"texture":"#brass","uv":[0,0,16,16]},"down":{"texture":"#brass","uv":[0,0,16,16]},"west":{"texture":"#brass","uv":[0,0,16,16]},"east":{"texture":"#brass","uv":[0,0,16,16]},"north":{"texture":"#brass","uv":[0,0,16,16]},"south":{"texture":"#brass","uv":[0,0,16,16]}}}]}

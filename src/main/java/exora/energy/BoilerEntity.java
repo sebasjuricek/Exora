@@ -1,21 +1,20 @@
 package exora.energy;
 
+import java.util.EnumMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 public final class BoilerEntity extends SteamMachineEntity {
     public static final int CAPACITY = 2000;
@@ -28,29 +27,33 @@ public final class BoilerEntity extends SteamMachineEntity {
     private final MachineTank.Change[] conversion = {
             new MachineTank.Change(water, -WATER_RATE), new MachineTank.Change(steam, STEAM_RATE)
     };
-    private final IFluidHandler inlet = water.port(true, this::isLive);
-    private final IFluidHandler outlet = steam.port(false, this::canExport);
-    private final IItemHandler fuelPort = new RangedWrapper(slots, 0, 1) {
-        @Override public ItemStack extractItem(int slot, int count, boolean simulate) { return ItemStack.EMPTY; }
-    };
+    private final EnumMap<Direction, IFluidHandler> inlets = new EnumMap<>(Direction.class);
+    private final EnumMap<Direction, IItemHandler> feeders = new EnumMap<>(Direction.class);
+    private final IFluidHandler outlet = steam.port(false, () -> live() && !paused());
     private int burn;
     private int steamExported;
+    private Status obstruction = Status.STEAM_FULL;
 
     BoilerEntity(BlockPos pos, BlockState state) {
         super(SteamWorks.BOILER_ENTITY.get(), pos, state, 1);
     }
 
-    private boolean isLive() { return level instanceof ServerLevel && !isRemoved(); }
-    private boolean canExport() { return isLive() && !paused(); }
-
     IFluidHandler fluidPort(Direction side) {
-        if (side == front().getOpposite()) return inlet;
+        if (side == front().getOpposite())
+            return inlets.computeIfAbsent(side, face -> water.port(true, () -> live() && face == front().getOpposite()));
         return side == Direction.UP ? outlet : null;
     }
-    IItemHandler itemPort(Direction side) { return side == Direction.UP || side == front() ? fuelPort : null; }
+
+    IItemHandler itemPort(Direction side) {
+        if (side != Direction.UP && side != front()) return null;
+        return feeders.computeIfAbsent(side, face -> slots.port(this, 0, 1, true,
+                () -> face == Direction.UP || face == front()));
+    }
+
+    @Override int displaySample() { return step(water.amount(), CAPACITY) | step(steam.amount(), CAPACITY) << 4; }
 
     boolean addBucket() {
-        if (!isLive() || water.space() < BUCKET) return false;
+        if (!live() || water.space() < BUCKET) return false;
         water.move(BUCKET);
         return true;
     }
@@ -60,26 +63,35 @@ public final class BoilerEntity extends SteamMachineEntity {
             steamExported = 0;
             return Status.PAUSED;
         }
-        if (FluidRoutes.onBatch(server, worldPosition))
+        if (FluidRoutes.onBatch(server, worldPosition)) {
             steamExported = steam.push(server, worldPosition, Direction.UP, STEAM_RATE * FluidRoutes.BATCH_TICKS);
+            if (!live() || paused()) return Status.PAUSED;
+            obstruction = steam.space() < STEAM_RATE && steamExported == 0
+                    ? blocked(server, SteamWorks.STEAM_PIPE.get(), Status.STEAM_FULL) : Status.STEAM_FULL;
+        }
         if (water.amount() < WATER_RATE) return Status.NO_WATER;
-        if (steam.space() < STEAM_RATE) return Status.STEAM_FULL;
+        if (steam.space() < STEAM_RATE) return obstruction;
         if (burn == 0) {
-            if (slots.getStackInSlot(0).isEmpty()) return Status.NO_FUEL;
+            if (!acceptsStock(slots.getStackInSlot(0))) return Status.NO_FUEL;
             slots.extractItem(0, 1, false);
             burn = BURN_TICKS;
+            ElectricalSound.play(server, worldPosition, ElectricalSound.IGNITE, .42f);
         }
         if (!MachineTank.exchange(IFluidHandler.FluidAction.EXECUTE, conversion)) return Status.STEAM_FULL;
         burn--;
         return Status.WORKING;
     }
 
+    @Override public boolean control(Player player, int id) {
+        return accessible(player) && !player.isSpectator() && control(id);
+    }
+
     @Override public boolean control(int id) {
-        if (id != 0 || !(level instanceof ServerLevel server) || steam.amount() == 0) return false;
+        if (id != 0 || !(level instanceof ServerLevel server) || !live() || steam.busy() || steam.amount() == 0) return false;
         steam.move(-steam.amount());
         server.sendParticles(ParticleTypes.CLOUD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05,
                 worldPosition.getZ() + 0.5, 7, 0.14, 0.09, 0.14, 0.03);
-        server.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.45F, 1.1F);
+        ElectricalSound.play(server, worldPosition, ElectricalSound.VENT, .5f);
         return true;
     }
 

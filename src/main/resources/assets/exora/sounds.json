@@ -118,5 +118,29 @@
     "sounds": [
       "exora:utility/ready"
     ]
+  },
+  "electrical_stroke": {
+    "subtitle": "subtitles.exora.electrical_stroke",
+    "sounds": [
+      "exora:steam/stroke"
+    ]
+  },
+  "electrical_pump": {
+    "subtitle": "subtitles.exora.electrical_pump",
+    "sounds": [
+      "exora:steam/pump"
+    ]
+  },
+  "electrical_crush": {
+    "subtitle": "subtitles.exora.electrical_crush",
+    "sounds": [
+      "exora:steam/crush"
+    ]
+  },
+  "electrical_vent": {
+    "subtitle": "subtitles.exora.electrical_vent",
+    "sounds": [
+      "exora:steam/vent"
+    ]
   }
 }

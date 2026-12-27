@@ -1,12 +1,10 @@
 package exora.energy;
 
-import exora.energy.FluidPipeBlock.Connection;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
-
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import exora.core.LoadedBlocks;
 import exora.core.MachineMenu;
+import exora.energy.FluidPipeBlock.Connection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -38,6 +36,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -63,7 +63,7 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     private static final VoxelShape PUMP_SHAPE = Shapes.or(box(0, 0, 0, 16, 3, 16), box(2, 3, 2, 14, 13, 14),
             box(5, 13, 5, 11, 16, 11));
-    private static final VoxelShape VALVE_SHAPE = Shapes.or(box(4, 0, 4, 12, 3, 12), box(4, 3, 4, 12, 13, 12));
+    private static final VoxelShape VALVE_SHAPE = Shapes.or(box(4, 0, 4, 12, 3, 12), box(3, 3, 3, 13, 15, 13));
     private static final VoxelShape BOILER_SHAPE = Shapes.or(box(0, 0, 0, 16, 4, 16), box(1, 4, 1, 15, 14, 15),
             box(4, 14, 4, 12, 16, 12));
     private static final VoxelShape TANK_SHAPE = Shapes.or(box(1, 2, 1, 15, 14, 15), box(2, 1, 2, 14, 3, 14),
@@ -139,6 +139,8 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
         if (player.isSpectator() || (kind != Kind.BOILER && kind != Kind.WATER_TANK) || (!filling && !draining))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level instanceof ServerLevel server) {
+            if (!server.mayInteract(player, pos) || player.getItemInHand(hand) != stack || stack.isEmpty())
+                return ItemInteractionResult.FAIL;
             var entity = level.getBlockEntity(pos);
             boolean transferred = entity instanceof BoilerEntity boiler && filling && boiler.addBucket();
             if (entity instanceof WaterStorageTankEntity tank) transferred = tank.transferBucket(filling);
@@ -157,11 +159,19 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isSpectator()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (level instanceof ServerLevel server) {
+            if (!server.mayInteract(player, pos) || server.getBlockState(pos) != state) return InteractionResult.FAIL;
             if (kind == Kind.VALVE) {
-                boolean open = !state.getValue(OPEN);
-                level.setBlock(pos, state.setValue(OPEN, open).setValue(LIT, false), Block.UPDATE_CLIENTS);
-                level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.45F, open ? 0.8F : 1.05F);
+                boolean open = state.getValue(OPEN);
+                if (!player.isShiftKeyDown()) {
+                    open = !open;
+                    level.setBlock(pos, state.setValue(OPEN, open).setValue(LIT, false), Block.UPDATE_CLIENTS);
+                    level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.45F, open ? 0.8F : 1.05F);
+                }
+                boolean locked = LoadedBlocks.hasNeighborSignal(server, pos);
+                String label = !open ? "closed" : locked ? "locked"
+                        : player.isShiftKeyDown() && state.getValue(LIT) ? "venting" : "open";
+                player.displayClientMessage(Component.translatable("steam.exora.valve." + label), true);
             } else if (level.getBlockEntity(pos) instanceof SteamMachineEntity machine) {
                 player.openMenu(machine);
             }
@@ -188,9 +198,6 @@ public final class SteamMachineBlock extends HorizontalDirectionalBlock implemen
     }
 
     @Override public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (kind == Kind.VALVE && state.getValue(LIT) && random.nextInt(3) == 0)
-            level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.85, pos.getZ() + 0.5,
-                    0, 0.035, 0);
         if (kind == Kind.BOILER && state.getValue(LIT) && random.nextInt(4) == 0) {
             Direction face = state.getValue(FACING);
             level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5 + face.getStepX() * 0.46,

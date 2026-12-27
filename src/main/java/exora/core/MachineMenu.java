@@ -57,6 +57,7 @@ public class MachineMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess access;
     private final int fields;
     private final MenuFields data;
+    private long ventUntil = Long.MIN_VALUE;
 
     public MachineMenu(MenuType<?> type, int id, Inventory inventory, Layout layout) {
         this(type, id, inventory, layout, null, new ItemStackHandler(layout.slots()), null);
@@ -111,6 +112,16 @@ public class MachineMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player, int id) {
         // Include the selected index in the client action so a stale viewer cannot skip a peer's selection.
         if (source == null || id < 0 || !stillValid(player)) return false;
+        if (layout == Layout.BOILER) {
+            // Confirmation belongs to this viewer and this menu, never the shared boiler.
+            long now = player.level().getGameTime();
+            if (id == 1 && source.read(3) > 0) {
+                ventUntil = now + 60;
+                return true;
+            }
+            if (id != 0 || now > ventUntil) return false;
+            ventUntil = Long.MIN_VALUE;
+        }
         boolean changed = switch (layout) {
             case BENCH, STEELWORKS, LATHE -> source.stepRecipe((id & 1) == 0 ? -1 : 1, id >>> 1);
             default -> source.control(player, id);

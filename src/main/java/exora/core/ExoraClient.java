@@ -103,6 +103,10 @@ public final class ExoraClient {
         event.register(MachineMotionRenderer.JAW);
         event.register(SteamMotionRenderer.FLYWHEEL);
         event.register(SteamMotionRenderer.IMPELLER);
+        event.register(SteamMotionRenderer.ROD);
+        event.register(SteamMotionRenderer.SLIDE);
+        event.register(SteamMotionRenderer.NEEDLE);
+        event.register(SteamMotionRenderer.GLASS);
         event.register(WaterTankGaugeRenderer.LEVEL_MODEL);
     }
 
@@ -139,10 +143,9 @@ public final class ExoraClient {
         event.registerBlockEntityRenderer(ElectricalBlocks.METER_ENTITY.get(), context -> new MachineMotionRenderer<>());
         event.registerBlockEntityRenderer(ProductionMachines.ENTITY.get(), context -> new MachineMotionRenderer<>());
         event.registerBlockEntityRenderer(UtilityBlocks.DOCK_ENTITY.get(), DockStockRenderer::new);
-        event.registerBlockEntityRenderer(SteamWorks.ENGINE_ENTITY.get(),
-                context -> new SteamMotionRenderer<>(SteamMotionRenderer.FLYWHEEL, 8.25, 12));
-        event.registerBlockEntityRenderer(SteamWorks.PUMP_ENTITY.get(),
-                context -> new SteamMotionRenderer<>(SteamMotionRenderer.IMPELLER, 8, 8));
+        event.registerBlockEntityRenderer(SteamWorks.ENGINE_ENTITY.get(), context -> new SteamMotionRenderer<>());
+        event.registerBlockEntityRenderer(SteamWorks.PUMP_ENTITY.get(), context -> new SteamMotionRenderer<>());
+        event.registerBlockEntityRenderer(SteamWorks.BOILER_ENTITY.get(), context -> new SteamMotionRenderer<>());
         event.registerBlockEntityRenderer(SteamWorks.WATER_TANK_ENTITY.get(), WaterTankGaugeRenderer::new);
     }
 }

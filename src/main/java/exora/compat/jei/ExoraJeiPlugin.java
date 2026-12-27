@@ -218,10 +218,11 @@ public final class ExoraJeiPlugin implements IModPlugin {
         registration.addRecipeClickArea(ElectricPressScreen.class, 67, 57, 58, 11, ELECTRIC_PRESSING);
         registration.addGuiContainerHandler(SteamScreen.class, new IGuiContainerHandler<>() {
             @Override public java.util.Collection<IGuiClickableArea> getGuiClickableAreas(SteamScreen screen, double x, double y) {
+                if (screen.showingPorts()) return List.of();
                 return switch (screen.getMenu().layout()) {
-                    case BOILER -> List.of(IGuiClickableArea.createBasic(126, 49, 56, 7, Process.BOILER.type));
-                    case ENGINE -> List.of(IGuiClickableArea.createBasic(91, 44, 82, 24, Process.ENGINE.type));
-                    case PUMP -> List.of(IGuiClickableArea.createBasic(15, 69, 162, 24, Process.PUMP.type));
+                    case BOILER -> List.of(IGuiClickableArea.createBasic(124, 55, 57, 7, Process.BOILER.type));
+                    case ENGINE -> List.of(IGuiClickableArea.createBasic(99, 46, 78, 29, Process.ENGINE.type));
+                    case PUMP -> List.of(IGuiClickableArea.createBasic(14, 79, 163, 24, Process.PUMP.type));
                     default -> List.of();
                 };
             }

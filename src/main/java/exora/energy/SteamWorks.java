@@ -5,6 +5,7 @@ import exora.core.LoadedBlocks;
 import exora.core.MachineMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.flag.FeatureFlags;
@@ -138,11 +139,13 @@ public final class SteamWorks {
                         || !state.getValue(SteamMachineBlock.OPEN) || side != state.getValue(SteamMachineBlock.FACING).getOpposite()
                         || LoadedBlocks.hasNeighborSignal(level, pos)) return 0;
                 int amount = FluidRoutes.acceptOverflow(level, pos, fluid.getAmount(), FluidRoutes.RATE, action);
-                if (action.execute() && amount > 0) {
-                    if (!state.getValue(SteamMachineBlock.LIT)) {
-                        level.setBlock(pos, state.setValue(SteamMachineBlock.LIT, true), Block.UPDATE_CLIENTS);
-                        level.scheduleTick(pos, state.getBlock(), 7);
-                    }
+                if (action.execute() && amount > 0 && !state.getValue(SteamMachineBlock.LIT)) {
+                    level.setBlock(pos, state.setValue(SteamMachineBlock.LIT, true), Block.UPDATE_CLIENTS);
+                    level.scheduleTick(pos, state.getBlock(), 10);
+                    level.sendParticles(ParticleTypes.CLOUD,
+                            pos.getX() + .5, pos.getY() + .96, pos.getZ() + .5,
+                            Math.min(4, 1 + amount / 25), .06, .08, .06, .028);
+                    ElectricalSound.play(level, pos, ElectricalSound.VENT, .35f);
                 }
                 return amount;
             }

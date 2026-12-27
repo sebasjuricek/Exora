@@ -30,6 +30,37 @@ public final class ExternalPowerTest {
     }
 
     @GameTest(template = "empty")
+    public static void pumpRejectsRecursiveChargeAndChecksSourceAfterPull(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlockAndUpdate(pos, SteamWorks.PUMP.get().defaultBlockState().setValue(SteamMachineBlock.FACING, Direction.SOUTH));
+        level.setBlockAndUpdate(pos.below(), Blocks.WATER.defaultBlockState());
+        var pump = (ElectricPumpEntity) level.getBlockEntity(pos);
+        var rear = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.NORTH);
+        var supply = new EnergyStorage(8, 0, 8, 8) {
+            @Override public int extractEnergy(int amount, boolean simulate) {
+                if (!simulate) {
+                    helper.assertTrue(rear.receiveEnergy(8, false) == 0, "Nested charge accepted");
+                    level.setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
+                }
+                return super.extractEnergy(amount, simulate);
+            }
+        };
+        SUPPLIES.put(pos.north(), supply);
+        level.setBlockAndUpdate(pos.north(), Blocks.IRON_BLOCK.defaultBlockState());
+        helper.runAfterDelay(6, () -> {
+            SUPPLIES.remove(pos.north());
+            helper.assertTrue(supply.getEnergyStored() == 0 && rear.getEnergyStored() == 8 && pump.read(1) == 0,
+                    "Missing source yielded water or lost power");
+            level.setBlockAndUpdate(pos.below(), Blocks.WATER.defaultBlockState());
+            helper.runAfterDelay(6, () -> {
+                helper.assertTrue(pump.read(1) == 100 && rear.getEnergyStored() == 0, "Stored charge failed to recover");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void simultaneousPushAndExtraction(GameTestHelper helper) {
         var level = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(2, 2, 2));

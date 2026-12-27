@@ -178,6 +178,9 @@ public final class MachineScreen extends ElectricalPanel<MachineMenu> {
     }
 
     @Override protected Component status() {
+        if (menu.layout() == MachineMenu.Layout.CRUSHER && menu.value(5) != 0
+                && menu.value(0) == ElectricPressEntity.Condition.BLOCKED.ordinal())
+            return label("steam.exora.clear_" + menu.value(5));
         return switch (menu.layout()) {
             case METER -> menu.value(6) != 0 ? label("meter.exora.limit_fault") : active()
                     ? label("meter.exora.live", direction(menu.value(7))) : label("meter.exora.idle");
@@ -204,6 +207,7 @@ public final class MachineScreen extends ElectricalPanel<MachineMenu> {
         return label(switch (menu.layout()) {
             case GENERATOR -> "machine.exora.ports_generator";
             case METER -> "machine.exora.ports_meter";
+            case CRUSHER -> "steam.exora.crusher_ports";
             default -> "machine.exora.ports_consumer";
         });
     }

@@ -4,7 +4,12 @@ import exora.core.Exora;
 import exora.materials.OreMaterials;
 import exora.industry.ProductionEntity;
 import exora.industry.ProductionMachines;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -28,9 +33,82 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+@EventBusSubscriber(modid = Exora.MOD_ID)
 @GameTestHolder(Exora.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class SteamAndOreTest {
+    private static final Map<BlockPos, IFluidHandler> LOADS = new HashMap<>();
+
+    @SubscribeEvent
+    public static void testTerminals(RegisterCapabilitiesEvent event) {
+        event.registerBlock(Capabilities.FluidHandler.BLOCK,
+                (level, pos, state, entity, side) -> LOADS.get(pos), Blocks.COPPER_BLOCK);
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void severedPipeSettlesOnlyTheAcceptedPrefix(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var root = rig.pos(3, 4, 3);
+        var bridge = root.east();
+        var load = root.west();
+        var valve = bridge.east();
+        rig.place(root, SteamWorks.STEAM_PIPE.get());
+        rig.place(bridge, SteamWorks.STEAM_PIPE.get());
+        rig.place(valve, SteamWorks.RELIEF_VALVE.get().defaultBlockState().setValue(SteamMachineBlock.OPEN, true)
+                .setValue(SteamMachineBlock.FACING, Direction.EAST));
+        var pipe = rig.fluid(root, Direction.DOWN);
+        var tank = new MachineTank(SteamWorks.STEAM, 200, () -> {});
+        tank.restore(120);
+        var port = tank.port(false, () -> true);
+        LOADS.put(load, new FluidRoutes.InputPort(SteamWorks.STEAM.get(), 100) {
+            @Override public int fill(FluidStack stack, FluidAction action) {
+                if (action.execute()) {
+                    helper.assertTrue(port.drain(100, action).isEmpty() && pipe.fill(stack, action) == 0,
+                            "Nested transfer took offered steam");
+                    rig.place(bridge, Blocks.AIR);
+                }
+                return Math.min(17, stack.getAmount());
+            }
+        });
+        try {
+            rig.place(load, Blocks.COPPER_BLOCK);
+            helper.assertTrue(tank.push(rig.level, root.below(), Direction.UP, 100) == 17 && tank.amount() == 103
+                    && !rig.level.getBlockState(valve).getValue(SteamMachineBlock.LIT),
+                    "Discharge followed a stale path after the cut");
+            rig.place(load, Blocks.AIR);
+            rig.place(bridge, SteamWorks.STEAM_PIPE.get());
+            helper.assertTrue(tank.push(rig.level, root.below(), Direction.UP, 100) == 83 && tank.amount() == 20,
+                    "Repair forgot the shared per-tick charge");
+        } finally {
+            LOADS.remove(load);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void parallelRunsReuseDiscoveryWithoutReservingCapacity(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var supply = new FluidStack(SteamWorks.STEAM.get(), 100);
+        var lines = new java.util.ArrayList<IFluidHandler>();
+        for (int n = 0; n < 16; n++) {
+            var root = rig.pos(2 + (n % 4) * 3, 3 + (n / 4) * 2, 2);
+            rig.place(root.south(3).below(), SteamWorks.ENGINE.get(), Direction.NORTH);
+            for (int i = 0; i < 4; i++) rig.place(root.south(i), SteamWorks.STEAM_PIPE.get());
+            lines.add(rig.fluid(root, Direction.NORTH));
+        }
+        for (var line : lines) helper.assertTrue(line.fill(supply, FluidAction.SIMULATE) == 100, "Discovery failed");
+        long start = System.nanoTime();
+        int simulated = 0;
+        for (int n = 0; n < 64; n++)
+            for (var line : lines) simulated += line.fill(supply, FluidAction.SIMULATE);
+        long elapsed = System.nanoTime() - start;
+        helper.assertTrue(simulated == 102400, "Simulation affected capacity");
+        for (var line : lines) helper.assertTrue(line.fill(supply, FluidAction.EXECUTE) == 100
+                && line.fill(supply, FluidAction.EXECUTE) == 0, "Line budgets overlapped or were reused");
+        System.out.println("16 independent steam lines, 1024 cached simulations in " + elapsed / 1000 + " us");
+        helper.succeed();
+    }
+
     @GameTest(template = "steam_works_rig", timeoutTicks = 180)
     public static void boilerStopsFuelAtBackpressureAndRemembersHeat(GameTestHelper helper) {
         var rig = new Rig(helper);
@@ -308,7 +386,7 @@ public final class SteamAndOreTest {
         rig.feed(coal, Direction.UP, Items.COAL.getDefaultInstance());
 
         helper.startSequence().thenExecuteAfter(35, () -> {
-            helper.assertTrue(entity.needed() == 0 && entity.stored() == 0, "A full tailings bin started a job or accepted FE");
+            helper.assertTrue(entity.read(5) == 2 && entity.needed() == 0 && entity.stored() == 0, "A full tailings bin started a job or accepted FE");
             var extraction = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, crusher, Direction.DOWN);
             helper.assertTrue(extraction.extractItem(1, 64, false).getCount() == 64, "Lower port could not clear tailings");
         }).thenExecuteAfter(17, () -> {
@@ -337,6 +415,8 @@ public final class SteamAndOreTest {
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 8; z++) rig.place(inlet.offset(x, 0, z), SteamWorks.STEAM_PIPE.get());
         }
+        rig.place(inlet.below(), SteamWorks.BOILER.get(), Direction.NORTH);
+        var boiler = (BoilerEntity) rig.level.getBlockEntity(inlet.below());
         var extra = inlet.north();
         rig.place(extra, SteamWorks.STEAM_PIPE.get());
         var engine = inlet.east().below();
@@ -345,6 +425,8 @@ public final class SteamAndOreTest {
         var supply = new FluidStack(SteamWorks.STEAM.get(), 100);
         helper.assertTrue(port.fill(supply, FluidAction.SIMULATE) == 0 && port.fill(supply, FluidAction.EXECUTE) == 0,
                 "An oversized pipe network transferred fluid");
+        helper.assertTrue(boiler.blocked(rig.level, SteamWorks.STEAM_PIPE.get(), SteamMachineEntity.Status.STEAM_FULL)
+                == SteamMachineEntity.Status.PIPE_LIMIT, "Oversized line gave no diagnostic");
         rig.place(extra, Blocks.AIR);
         helper.assertTrue(port.fill(supply, FluidAction.EXECUTE) == 100, "Shortening the network failed to invalidate its cached route");
         helper.succeed();
@@ -371,6 +453,106 @@ public final class SteamAndOreTest {
         helper.assertTrue(bank.saveWithoutMetadata(rig.level.registryAccess()).getInt("Energy") == 150_000,
                 "Simulation or UI changed the saved bank charge");
         helper.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void servicePortsFollowRotationAndReplacement(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var pos = rig.pos(2, 3, 2);
+        rig.place(pos, SteamWorks.BOILER.get(), Direction.NORTH);
+        var inlet = rig.fluid(pos, Direction.SOUTH);
+        var fuel = rig.level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH);
+        var coal = Items.COAL.getDefaultInstance();
+        var water = new FluidStack(Fluids.WATER, 100);
+        rig.place(pos, SteamWorks.BOILER.get(), Direction.WEST);
+        helper.assertTrue(inlet.fill(water, FluidAction.EXECUTE) == 0 && !fuel.insertItem(0, coal, false).isEmpty(),
+                "Stale face accepted service after rotation");
+        var current = rig.fluid(pos, Direction.EAST);
+        helper.assertTrue(current.fill(water, FluidAction.EXECUTE) == 100, "New inlet rejected water");
+        rig.feed(pos, Direction.WEST, coal);
+        rig.place(pos, SteamWorks.PUMP.get(), Direction.WEST);
+        var feed = rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.EAST);
+        helper.assertTrue(current.fill(water, FluidAction.EXECUTE) == 0 && feed.receiveEnergy(8, true) == 8,
+                "Replacement did not retire the old tank");
+        rig.place(pos, SteamWorks.PUMP.get(), Direction.NORTH);
+        helper.assertTrue(feed.receiveEnergy(8, false) == 0, "Rotated pump accepted FE on old face");
+        var rear = rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.SOUTH);
+        rig.place(pos, Blocks.AIR);
+        helper.assertTrue(rear.receiveEnergy(8, false) == 0, "Detached pump accepted FE");
+        helper.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void valveTakesOnlyResidualSteamAndHonorsLock(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var root = rig.pos(3, 4, 3);
+        var engine = root.below();
+        var valve = root.east();
+        rig.place(engine, SteamWorks.ENGINE.get(), Direction.WEST);
+        rig.place(root, SteamWorks.STEAM_PIPE.get());
+        rig.place(valve, SteamWorks.RELIEF_VALVE.get().defaultBlockState()
+                .setValue(SteamMachineBlock.FACING, Direction.EAST).setValue(SteamMachineBlock.OPEN, true));
+        var inlet = rig.fluid(engine, Direction.UP);
+        var line = rig.fluid(root, Direction.NORTH);
+        var relief = rig.fluid(valve, Direction.WEST);
+        var steam = new FluidStack(SteamWorks.STEAM.get(), 100);
+        inlet.fill(steam.copyWithAmount(977), FluidAction.EXECUTE);
+        rig.place(valve.east(), Blocks.REDSTONE_BLOCK);
+        helper.assertTrue(line.fill(steam, FluidAction.EXECUTE) == 23 && inlet.getFluidInTank(0).getAmount() == 1000
+                && !rig.level.getBlockState(valve).getValue(SteamMachineBlock.LIT), "Locked valve wasted surplus");
+        rig.place(valve.east(), Blocks.AIR);
+        helper.assertTrue(line.fill(steam, FluidAction.SIMULATE) == 77
+                && !rig.level.getBlockState(valve).getValue(SteamMachineBlock.LIT)
+                && line.fill(steam, FluidAction.EXECUTE) == 77 && relief.fill(steam, FluidAction.EXECUTE) == 23
+                && relief.fill(steam, FluidAction.EXECUTE) == 0, "Simulation or shared relief limit failed");
+        helper.runAfterDelay(13, () -> {
+            helper.assertTrue(!rig.level.getBlockState(valve).getValue(SteamMachineBlock.LIT), "Discharge stuck on");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void boilerVentRequiresItsOwnLiveConfirmation(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var pos = rig.pos(2, 3, 2);
+        rig.place(pos, SteamWorks.BOILER.get(), Direction.NORTH);
+        var boiler = (BoilerEntity) rig.level.getBlockEntity(pos);
+        boiler.addBucket();
+        rig.feed(pos, Direction.UP, Items.COAL.getDefaultInstance());
+        boiler.run(rig.level, boiler.getBlockState());
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setPos(pos.getCenter());
+        var first = boiler.createMenu(1, player.getInventory(), player);
+        var other = boiler.createMenu(2, player.getInventory(), player);
+        helper.assertTrue(!first.clickMenuButton(player, 0) && first.clickMenuButton(player, 1)
+                && !other.clickMenuButton(player, 0) && boiler.read(3) == 20, "Another viewer inherited vent authority");
+        helper.assertTrue(first.clickMenuButton(player, 0) && boiler.read(3) == 0
+                && boiler.read(5) == 399 && boiler.read(1) == 995, "Vent changed fuel or feed water");
+        boiler.run(rig.level, boiler.getBlockState());
+        helper.assertTrue(!first.clickMenuButton(player, 0) && boiler.read(3) == 20, "Confirmation was replayed");
+        helper.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 150)
+    public static void starvedCrusherResumesOnePaidOrder(GameTestHelper helper) {
+        var rig = new Rig(helper);
+        var pos = rig.pos(2, 3, 2);
+        rig.place(pos, ProductionMachines.ORE_CRUSHER.get(), Direction.NORTH);
+        rig.feed(pos, Direction.UP, Items.RAW_IRON.getDefaultInstance());
+        var energy = rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.SOUTH);
+        var crusher = (ProductionEntity) rig.level.getBlockEntity(pos);
+        helper.assertTrue(energy.receiveEnergy(11, false) == 11, "Partial FE refused");
+        helper.startSequence().thenExecuteAfter(8, () -> {
+            rig.reload(pos);
+            helper.assertTrue(crusher.spent() == 11 && crusher.needed() == 960 && crusher.read(7) == 0
+                    && !rig.level.getBlockState(pos).getValue(BlockStateProperties.LIT), "Unpaid crusher advanced");
+        }).thenExecuteFor(39, () -> helper.assertTrue(energy.receiveEnergy(24, false) == 24, "Missed full increment"))
+          .thenExecuteAfter(1, () -> helper.assertTrue(energy.receiveEnergy(24, false) == 13, "Overpaid final work"))
+          .thenExecuteAfter(3, () -> {
+              rig.expect(pos, 0, OreMaterials.CRUSHED_IRON.get().getDefaultInstance(), 2);
+              rig.expect(pos, 1, OreMaterials.TAILINGS.get().getDefaultInstance(), 1);
+              helper.assertTrue(crusher.stored() == 0 && crusher.needed() == 0, "Order remained funded");
+          }).thenSucceed();
     }
 
     private record Rig(GameTestHelper helper, ServerLevel level) {

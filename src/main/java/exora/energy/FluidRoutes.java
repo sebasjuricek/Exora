@@ -75,8 +75,9 @@ public final class FluidRoutes {
         var cached = routes.get(root);
         if (cached != null && cached.current(level)) return cached;
         if (cached == null && routes.size() >= MAX_CACHED_ROOTS) routes.clear();
+        long version = revision;
         var found = discover(level, root, pipe);
-        routes.put(root, found);
+        if (version == revision) routes.put(root.immutable(), found);
         return found;
     }
 
@@ -84,6 +85,7 @@ public final class FluidRoutes {
     private final Map<BlockPos, Integer> used = new HashMap<>();
     private long tick = Long.MIN_VALUE;
     private boolean routing;
+    private long revision;
 
     private static FluidRoutes of(ServerLevel level) {
         FluidRoutes grid = LEVELS.computeIfAbsent(level, ignored -> new FluidRoutes());
@@ -96,7 +98,10 @@ public final class FluidRoutes {
 
     public static void invalidate(ServerLevel level) {
         var grid = LEVELS.get(level);
-        if (grid != null) grid.routes.clear();
+        if (grid != null) {
+            grid.revision++;
+            grid.routes.clear();
+        }
     }
 
     @SubscribeEvent public static void chunkLoaded(ChunkEvent.Load event) {
@@ -152,32 +157,38 @@ public final class FluidRoutes {
     private int route(ServerLevel level, BlockPos root, Direction origin, FluidPipeBlock pipe,
             FluidStack fluid, IFluidHandler.FluidAction action) {
         if (routing || used.getOrDefault(root, 0) >= pipe.rate()) return 0;
-        Segment segment = segment(level, root, pipe);
-        if (segment.overflow != null) return 0;
         routing = true;
         try {
+            long version = revision;
+            Segment segment = segment(level, root, pipe);
+            if (segment.overflow != null || version != revision) return 0;
             BlockPos source = root.relative(origin);
             int remaining = Math.min(fluid.getAmount(), pipe.rate() - used.getOrDefault(root, 0));
             // Simulation tracks hypothetical shared pipe usage without reserving live capacity.
             var budget = action.execute() ? used : new HashMap<BlockPos, Integer>();
-            int accepted = fill(level, source, segment, segment.loads, fluid, remaining, action, budget);
-            return accepted + fill(level, source, segment, segment.valves, fluid, remaining - accepted, action, budget);
+            int accepted = fill(level, source, segment, segment.loads, fluid, remaining, action, budget, version);
+            return accepted + fill(level, source, segment, segment.valves, fluid, remaining - accepted, action, budget, version);
         } finally {
             routing = false;
         }
     }
 
     private int fill(ServerLevel level, BlockPos source, Segment segment, List<Boundary> targets, FluidStack fluid, int limit,
-            IFluidHandler.FluidAction action, Map<BlockPos, Integer> budget) {
+            IFluidHandler.FluidAction action, Map<BlockPos, Integer> budget, long version) {
         if (limit <= 0 || targets.isEmpty()) return 0;
         // A source that touches the same segment can be discovered as a boundary.
         // Exclude it before rotating so it does not give the next sink an extra turn.
-        var destinations = targets.stream().filter(target -> !target.device.equals(source)).toList();
-        int count = destinations.size();
+        int count = targets.size();
+        if (count == 1 && targets.getFirst().device.equals(source)) return 0;
+        var destinations = count == 1 ? targets : targets.stream().filter(target -> !target.device.equals(source)).toList();
+        count = destinations.size();
         if (count == 0) return 0;
         int first = Math.floorMod(level.getGameTime() / BATCH_TICKS, count);
         int total = 0;
         for (int index = 0; index < count && total < limit; index++) {
+            // A capability may rebuild or sever the line while taking a partial offer.
+            // Retain the committed prefix, never visit the remaining sinks through the old path.
+            if (revision != version) break;
             var target = destinations.get((first + index) % count);
             int offer = limit - total;
             for (BlockPos path = target.pipe; path != null; path = segment.nodes.get(path).parent) {
@@ -186,6 +197,7 @@ public final class FluidRoutes {
             }
             if (offer <= 0) continue;
             var handler = endpoint(level, target.device, target.face);
+            if (revision != version) break;
             if (handler == null) continue;
             int amount = Math.clamp(handler.fill(fluid.copyWithAmount(offer), action), 0, offer);
             if (amount <= 0) continue;

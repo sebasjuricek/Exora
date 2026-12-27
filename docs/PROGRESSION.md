@@ -118,11 +118,11 @@ Inspect ordinary chests without power. Pair two clips by sample, keep a minimum 
 
 ### II-D — Steam Power and Resource Processing
 
-**Implemented** · Steam Power, Mechanical Engineering. Keep steam competitive as a sustained power source. [Plant layout and rates](ELECTRICAL.md#phase-d-steam-drive-and-ore-production) · [SteamWorks](../src/main/java/exora/energy/SteamWorks.java) · [SteamAndOreTest](../src/gameTest/java/exora/energy/SteamAndOreTest.java)
+**Implemented** · D1–D5 · Steam Power, Mechanical Engineering. Start the plant with one bucket, return power to the pump and recover both crusher products. [Client restart and motion](ELECTRICAL.md#steam-fixture) · [Plant layout and rates](ELECTRICAL.md#phase-d-steam-drive-and-ore-production) · [SteamWorks](../src/main/java/exora/energy/SteamWorks.java) · [SteamAndOreTest](../src/gameTest/java/exora/energy/SteamAndOreTest.java)
 
 #### II-D1 — Water Handling
 
-Supply FE to the Electric Pump over a water source. Run Water Pipe from its top to the boiler's rear. A bucket can start the plant. [ElectricPumpEntity](../src/main/java/exora/energy/ElectricPumpEntity.java) · [MachineTank](../src/main/java/exora/energy/MachineTank.java)
+Supply FE to the Electric Pump over a water source. Run Water Pipe from its top to the boiler's rear. The rotor shows a paid intake. Check delivery separately in the panel. [ElectricPumpEntity](../src/main/java/exora/energy/ElectricPumpEntity.java) · [MachineTank](../src/main/java/exora/energy/MachineTank.java)
 
 #### II-D2 — Steam Generation
 
@@ -133,15 +133,15 @@ Feed the Steam Boiler coal or charcoal from the front, supply water from D1 and 
 
 #### II-D3 — Mechanical Power Conversion
 
-Face the Steam Engine's shaft into the Dynamo socket. Check partial FE acceptance against steam consumed. [SteamEngineEntity](../src/main/java/exora/energy/SteamEngineEntity.java) · [DynamoEntity](../src/main/java/exora/energy/DynamoEntity.java)
+Face the Steam Engine's shaft into the Dynamo socket. The [drive train](../src/main/java/exora/energy/client/SteamMotionRenderer.java) follows accepted FE. Check partial work with `driveAccountsForPartialConversionAndSavedCredit`. [SteamEngineEntity](../src/main/java/exora/energy/SteamEngineEntity.java) · [DynamoEntity](../src/main/java/exora/energy/DynamoEntity.java)
 
 #### II-D4 — Steam Distribution and Safety
 
-Keep Steam Pipe separate from water. Verify shared flow, backpressure and Relief Valve operation on a blocked branch and a split run. [FluidPipeBlock](../src/main/java/exora/energy/FluidPipeBlock.java) · [FluidRoutes](../src/main/java/exora/energy/FluidRoutes.java)
+Keep Steam Pipe separate from water. Verify engine priority, redstone lock and partial acceptance during a cut with `valveTakesOnlyResidualSteamAndHonorsLock` and `severedPipeSettlesOnlyTheAcceptedPrefix`. [FluidPipeBlock](../src/main/java/exora/energy/FluidPipeBlock.java) · [FluidRoutes](../src/main/java/exora/energy/FluidRoutes.java)
 
 #### II-D5 — Ore Processing
 
-Power the Ore Crusher to double raw copper or iron into crushed ore. Smelt it and recover Tailings for F2. Block each tray in turn. [OreMaterials](../src/main/java/exora/materials/OreMaterials.java) · [ProductionEntity](../src/main/java/exora/industry/ProductionEntity.java) · [Crushing](../src/main/resources/data/exora/recipe/crushing) · [Smelting](../src/main/resources/data/exora/recipe/smelting)
+Power the Ore Crusher to double raw copper or iron into crushed ore. Smelt the crushed stock and recover Tailings for F2. Check the blocked tray and resume a paid job with `starvedCrusherResumesOnePaidOrder`. [OreMaterials](../src/main/java/exora/materials/OreMaterials.java) · [ProductionEntity](../src/main/java/exora/industry/ProductionEntity.java) · [Crushing](../src/main/resources/data/exora/recipe/crushing) · [Smelting](../src/main/resources/data/exora/recipe/smelting)
 
 ### II-E — Engineer Equipment
 
