@@ -1,3 +1,1 @@
-{
-  "parent": "exora:block/field/bauxite_sample"
-}
+{"loader":"neoforge:separate_transforms","gui_light":"front","textures":{"particle":"exora:item/bauxite_sample"},"base":{"parent":"exora:block/field/bauxite_sample"},"perspectives":{"gui":{"textures":{"particle":"exora:item/bauxite_sample","icon":"exora:item/bauxite_sample"},"elements":[{"from":[0,0,8],"to":[16,16,8],"faces":{"south":{"texture":"#icon","uv":[0,0,16,16]}}}]}}}

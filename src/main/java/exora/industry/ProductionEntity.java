@@ -124,7 +124,7 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
                 .anyMatch(holder -> holder.value().parts().getFirst().ingredient().test(stack));
         var recipe = selectedRecipe();
         if (recipe != null && recipe.value().service() && slot == 0
-                && (!EngineerEquipment.isPiece(stack) || EngineerEquipment.wear(stack) == 0)) return false;
+                && !EngineerEquipment.serviceable(stack)) return false;
         return recipe != null && slot < recipe.value().parts().size()
                 && recipe.value().parts().get(slot).ingredient().test(stack);
     }
@@ -185,7 +185,8 @@ public final class ProductionEntity extends BlockEntity implements MenuProvider,
             ElectricalSound.play(server, worldPosition, switch (kind) {
                 case CRUSHER -> ElectricalSound.CRUSH;
                 case MILL -> ElectricalSound.DRAW;
-                case BENCH -> ElectricalSound.SEAT;
+                case BENCH -> prior != null && EngineerEquipment.isPiece(prior.result)
+                        && EngineerEquipment.serviceable(prior.inputs.getFirst()) ? ElectricalSound.SERVICE : ElectricalSound.SEAT;
                 default -> ElectricalSound.QUENCH;
             }, .38f);
         }

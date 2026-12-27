@@ -42,6 +42,16 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exora:engineer_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Run the drive",
+      "text": "Read the three lamps. Red means manual. Green marks show powered, half or at least 95% of current capacity. The tooltip counts whole actions. A powered pick mines at netherite tier, even on its last 20 FE. Check the rating before you start obsidian."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Work by hand",
+      "text": "Strip, scrape or unwax with the axe. Make paths with the shovel and till with the hoe. Successful changes, single breaks and damaging melee hits cost one action. The sword keeps its sweep. Failed actions cost nothing. Below 20 FE the tools keep working at iron rating."
     }
   ]
 }

@@ -142,5 +142,47 @@
     "sounds": [
       "exora:steam/vent"
     ]
+  },
+  "electrical_assist": {
+    "subtitle": "subtitles.exora.electrical_assist",
+    "sounds": [
+      "exora:equipment/assist"
+    ]
+  },
+  "electrical_brace": {
+    "subtitle": "subtitles.exora.electrical_brace",
+    "sounds": [
+      "exora:equipment/brace"
+    ]
+  },
+  "electrical_cutout": {
+    "subtitle": "subtitles.exora.electrical_cutout",
+    "sounds": [
+      "exora:equipment/cutout"
+    ]
+  },
+  "electrical_sweep": {
+    "subtitle": "subtitles.exora.electrical_sweep",
+    "sounds": [
+      "exora:equipment/sweep"
+    ]
+  },
+  "electrical_lock": {
+    "subtitle": "subtitles.exora.electrical_lock",
+    "sounds": [
+      "exora:equipment/lock"
+    ]
+  },
+  "electrical_sample": {
+    "subtitle": "subtitles.exora.electrical_sample",
+    "sounds": [
+      "exora:equipment/sample"
+    ]
+  },
+  "electrical_service": {
+    "subtitle": "subtitles.exora.electrical_service",
+    "sounds": [
+      "exora:equipment/service"
+    ]
   }
 }

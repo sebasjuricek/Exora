@@ -47,6 +47,12 @@ public final class ExoraClient {
     private ExoraClient() {}
 
     @SubscribeEvent
+    public static void survey(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR,
+                ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "survey"), exora.equipment.client.SurveyReadout::render);
+    }
+
+    @SubscribeEvent
     public static void itemProperties(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ItemProperties.register(SurveyKit.SCANNER.get(), ResourceLocation.fromNamespaceAndPath("exora","bearing"),
@@ -67,6 +73,16 @@ public final class ExoraClient {
             for (var piece : EngineerEquipment.PIECES)
                 ItemProperties.register(piece.get(), id, (stack, level, entity, seed) ->
                         EngineerEquipment.gaugeStep(stack) / 3.0F);
+            var stroke = ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "stroke");
+            for (var piece : EngineerEquipment.PIECES) {
+                if (!(piece.get() instanceof exora.equipment.EngineerTool)) continue;
+                // Move the eccentric with the hand. Never write animation state onto the item.
+                ItemProperties.register(piece.get(), stroke, (stack, level, user, seed) ->
+                        user != null && user.swinging && user.swingingArm != null
+                                && user.getItemInHand(user.swingingArm) == stack && user.swingTime >= 1 && user.swingTime <= 3
+                                && Minecraft.getInstance().options.screenEffectScale().get() > 0
+                                && EngineerEquipment.powered(stack) ? 1 : 0);
+            }
             for (var item : java.util.List.of(ElectricalEquipment.BATTERY_CELL.get(), ElectricalEquipment.PORTABLE_BATTERY.get(),
                     ElectricalEquipment.CELL_II.get(), ElectricalEquipment.PACK_II.get(),
                     ElectricalEquipment.WORK_LIGHT.get(), ElectricalEquipment.FIELD_METER.get()))
@@ -75,7 +91,10 @@ public final class ExoraClient {
     }
 
     @SubscribeEvent
-    public static void fluidAppearance(RegisterClientExtensionsEvent event) {
+    public static void appearance(RegisterClientExtensionsEvent event) {
+        var shell = new exora.equipment.client.EngineerShell();
+        for (var piece : EngineerEquipment.PIECES)
+            if (piece.get() instanceof exora.equipment.EngineerArmor) event.registerItem(shell, piece.get());
         for (var oil : Petroleum.values()) event.registerFluidType(new IClientFluidTypeExtensions() {
             private final ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath("exora","block/"+oil.id);
             @Override public ResourceLocation getStillTexture() { return sprite; }

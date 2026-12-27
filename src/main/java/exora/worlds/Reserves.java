@@ -123,7 +123,8 @@ public final class Reserves extends SavedData {
         if (result.isEmpty() && border.getSize() <= 512) {
             int x = (int) Math.floor(border.getCenterX()), z = (int) Math.floor(border.getCenterZ());
             var key = new Key(mineral, x >> 8, z >> 8, 0);
-            if (!known.containsKey(key) && border.isWithinBounds(x, z)) {
+            if (!known.containsKey(key) && border.isWithinBounds(x, z)
+                    && Math.hypot(x - from.getX(), z - from.getZ()) <= RANGE) {
                 var site = new Site(key, x, z, mineral ? 0 : 1, p.revision(), 0, true);
                 remember(site);
                 result.add(site);

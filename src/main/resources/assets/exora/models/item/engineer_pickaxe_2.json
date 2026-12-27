@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "exora:item/engineer_pickaxe_2"
-  }
-}
+{"loader":"neoforge:separate_transforms","gui_light":"front","textures":{"particle":"exora:item/engineer_pickaxe_2"},"base":{"parent":"exora:item/equipment/pickaxe","textures":{"meter":"exora:block/equipment/meter_2"}},"perspectives":{"gui":{"textures":{"particle":"exora:item/engineer_pickaxe_2","icon":"exora:item/engineer_pickaxe_2"},"elements":[{"from":[0,0,8],"to":[16,16,8],"faces":{"south":{"texture":"#icon","uv":[0,0,16,16]}}}]}}}

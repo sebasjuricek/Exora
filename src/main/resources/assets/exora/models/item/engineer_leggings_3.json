@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "exora:item/engineer_leggings_3"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"exora:item/engineer_leggings_3"}}

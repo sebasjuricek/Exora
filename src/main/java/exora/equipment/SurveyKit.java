@@ -1,6 +1,8 @@
 package exora.equipment;
 
 import exora.core.Exora;
+import java.util.List;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -31,8 +33,14 @@ public final class SurveyKit {
     public static final DeferredItem<Item> SAMPLE =
             ITEMS.register("bauxite_sample", () -> new Item(new Item.Properties().stacksTo(1)) {
                 @Override
+                public void appendHoverText(ItemStack stack, TooltipContext ctx,
+                        List<Component> lines, TooltipFlag flag) {
+                    lines.add(Component.translatable("survey.exora.unpack"));
+                }
+                @Override
                 public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
                     var stack = player.getItemInHand(hand);
+                    if (!stack.is(this) || stack.getCount() != 1) return InteractionResultHolder.fail(stack);
                     if (!level.isClientSide && !player.isSpectator()) {
                         var batch = new ItemStack(BAUXITE.get(), 4);
                         int room = 0;
@@ -42,7 +50,10 @@ public final class SurveyKit {
                             else if (ItemStack.isSameItemSameComponents(held, batch))
                                 room += held.getMaxStackSize() - held.getCount();
                         }
-                        if (room < batch.getCount()) return InteractionResultHolder.fail(stack);
+                        if (room < batch.getCount()) {
+                            player.displayClientMessage(Component.translatable("survey.exora.room"), true);
+                            return InteractionResultHolder.fail(stack);
+                        }
                         player.getInventory().add(batch);
                         player.setItemInHand(hand, new ItemStack(CANISTER.get()));
                     }
@@ -62,6 +73,6 @@ public final class SurveyKit {
         ENTITIES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent e)
                                 -> e.registerItem(Capabilities.EnergyStorage.ITEM,
-                                        (stack, ignored) -> new ItemCharge(stack, () -> 4000, 0), SCANNER.get()));
+                                        (stack, ignored) -> new ItemCharge(stack, () -> ScannerItem.CAPACITY, 0), SCANNER.get()));
     }
 }

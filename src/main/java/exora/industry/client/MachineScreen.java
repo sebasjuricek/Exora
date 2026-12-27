@@ -1,5 +1,6 @@
 package exora.industry.client;
 
+import exora.equipment.EngineerEquipment;
 import exora.core.MachineMenu;
 import exora.core.client.MachinePanel.Role;
 import exora.core.client.MachinePanel;
@@ -143,6 +144,12 @@ public final class MachineScreen extends ElectricalPanel<MachineMenu> {
             Component result = recipe == null ? label(menu.value(5) < 0 ? "machine.exora.no_recipe" : "machine.exora.removed")
                     : recipe.service() ? label("equipment.exora.service") : label("machine.exora.part",
                             recipe.result().getCount(), recipe.result().getHoverName());
+            if (recipe != null && recipe.service() && menu.value(6) == 0) {
+                var piece = menu.getSlot(0).getItem();
+                if (EngineerEquipment.serviceable(piece))
+                    result = label("equipment.exora.preview", EngineerEquipment.wear(piece),
+                            EngineerEquipment.charge(piece));
+            }
             line(g, result, 96, 42, 164, PAPER);
             if (recipe != null && menu.value(6) == 0) {
                 int ready = 0;

@@ -602,49 +602,9 @@ put(
 )
 item("survey_stake", "stake")
 
-# A folding scanner, glazed recessed compass and translating sight.
-scanner = [
-    ("gun", 2, 2, 5, 12, 11, 6),
-    ("steel", 2, 2, 4, 12, 2, 8),
-    ("rim", 3, 4, 4, 10, 8, 1),
-    ("ceramic", 4, 4, 3.8, 8, 8, 0.25),
-    ("orange", 12, 4, 3, 1, 7, 1),
-    ("alloy", 1, 4, 6, 2, 8, 4),
-    ("steel", 13, 7, 6, 2, 5, 4),
-    ("orange", 13, 11, 6, 2, 2, 4),
-    ("gun", 4, 12, 6, 8, 2, 4),
-]
-for x, y in [(4, 7.75), (11.3, 7.75), (7.75, 4), (7.75, 11.3)]:
-    scanner.append(("alloy", x, y, 3.55, 0.55, 0.55, 0.3))
-scanner.append(("steel", 7.45, 7.45, 2.9, 1.1, 1.1, 1.1))
-overrides = []
-for i in range(17):
-    name = "scanner_" + str(i)
-    parts = scanner.copy()
-    if i:
-        a = math.pi * (i - 1) / 4
-        for j in range(-2, 4):
-            parts.append(
-                (
-                    "oxide" if j > 0 else "rim",
-                    round(7.5 - j * math.sin(a), 2),
-                    round(7.5 + j * math.cos(a), 2),
-                    3,
-                    1,
-                    1,
-                    1,
-                )
-            )
-        parts += [("steel", 2, 13, 5, 12, 1, 6), ("ceramic", 3, 14, 8, 10, 2, 2)]
-        if i > 8:
-            parts += [("orange", 6, 14, 4, 4, 2, 2), ("rim", 7, 15, 3, 2, 1, 1)]
-        overrides.append(dict(predicate={"exora:bearing": i / 16}, model=model + name))
-    mesh(name, parts)
-put("models/item/geological_scanner", dict(parent=model + "scanner_0", overrides=overrides))
+# Scanner and sample carriers are now authored in art/equipment.
 for name, body, stamp in [
     ("service_can", "alloy", "label"),
-    ("sample_canister", "steel", "latch"),
-    ("bauxite_sample", "oxide", "latch"),
 ]:
     wide = name == "service_can"
     w = 10 if wide else 6

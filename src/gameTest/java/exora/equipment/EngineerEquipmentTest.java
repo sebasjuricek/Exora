@@ -257,4 +257,96 @@ public final class EngineerEquipmentTest {
         h.assertTrue(victim.getAttributeValue(Attributes.ARMOR_TOUGHNESS) == 0, "Same-tick armor retained spent powered attributes");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void lastPlateRemovalRetiresModifiersBeforeNextHit(GameTestHelper h) {
+        var target = h.spawn(EntityType.HUSK, new BlockPos(1, 2, 1));
+        var chest = EngineerEquipment.PIECES.get(6).toStack();
+        cell(chest).receiveEnergy(40, false);
+        target.setItemSlot(EquipmentSlot.CHEST, chest);
+        target.hurt(target.damageSources().cactus(), 1);
+        h.assertTrue(target.getAttributeValue(Attributes.ARMOR_TOUGHNESS) == 3
+                && EngineerEquipment.charge(chest) == 20, "First plate did not engage");
+        target.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+        target.invulnerableTime = 0;
+        target.hurt(target.damageSources().cactus(), 1);
+        h.assertTrue(target.getAttributeValue(Attributes.ARMOR_TOUGHNESS) == 0
+                && EngineerEquipment.charge(chest) == 20, "Removed plate still engaged");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void allPiecesKeepComponentsAcrossTransferAndService(GameTestHelper h) {
+        var registry = h.getLevel().registryAccess();
+        var first = technician(h);
+        var second = technician(h);
+        for (var item : EngineerEquipment.PIECES) {
+            var stack = item.toStack();
+            var port = cell(stack);
+            h.assertTrue(port.receiveEnergy(4000, true) == 4000 && port.getEnergyStored() == 0, "Simulation");
+            port.receiveEnergy(4000, false);
+            stack.set(ElectricalEquipment.WEAR.get(), 199);
+            h.assertTrue(port.getEnergyStored() == 3900 && port.extractEnergy(10, false) == 0, "Stale FE view");
+            stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Pit 7"));
+            stack.enchant(registry.holderOrThrow(Enchantments.MENDING), 1);
+            first.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            var serialized = first.getInventory().removeItemNoUpdate(first.getInventory().selected).save(registry);
+            var handed = ItemStack.parse(registry, serialized).orElseThrow();
+            second.setItemInHand(InteractionHand.MAIN_HAND, handed);
+            h.assertTrue(first.getMainHandItem().isEmpty() && ItemStack.matches(handed, stack), "Transfer or save " + item);
+            var expected = stack.copy();
+            expected.set(ElectricalEquipment.CHARGE.get(), 3900);
+            expected.set(ElectricalEquipment.WEAR.get(), 0);
+            var fixed = EngineerEquipment.serviced(handed);
+            h.assertTrue(ItemStack.matches(expected, fixed) && EngineerEquipment.serviced(fixed).isEmpty()
+                    && EngineerEquipment.wear(handed) == 199, "Extra charge or lost components " + item);
+            orb(second, 1);
+            h.assertTrue(EngineerEquipment.wear(handed) == 197 && EngineerEquipment.charge(handed) == 3900
+                    && second.totalExperience == 0, "Transferred Mending");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void deathDropsKeepOnlySurvivingGear(GameTestHelper h) {
+        var player = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "ShiftTech")) {
+            void dropGear() { super.dropEquipment(); }
+        };
+        var boots = EngineerEquipment.PIECES.getLast().toStack();
+        boots.set(ElectricalEquipment.WEAR.get(), 417);
+        cell(boots).receiveEnergy(751, false);
+        boots.enchant(h.getLevel().registryAccess().holderOrThrow(Enchantments.FEATHER_FALLING), 3);
+        var copy = boots.copy();
+        var tool = EngineerEquipment.PIECES.getFirst().toStack();
+        tool.enchant(h.getLevel().registryAccess().holderOrThrow(Enchantments.VANISHING_CURSE), 1);
+        player.setItemSlot(EquipmentSlot.FEET, boots);
+        player.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        var drops = new java.util.ArrayList<net.minecraft.world.entity.item.ItemEntity>();
+        player.captureDrops(drops);
+        player.dropGear();
+        player.dropGear();
+        player.captureDrops(null);
+        h.assertTrue(player.getInventory().isEmpty() && drops.size() == 1
+                && ItemStack.matches(drops.getFirst().getItem(), copy), "Lost, duplicated or retained cursed equipment");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lastStrokeStripsAndPathsOnce(GameTestHelper h) {
+        var player = technician(h);
+        var pos = h.absolutePos(new BlockPos(1, 2, 1));
+        for (int i = 1; i <= 2; i++) {
+            var tool = EngineerEquipment.PIECES.get(i).toStack();
+            player.setItemInHand(InteractionHand.OFF_HAND, tool);
+            cell(tool).receiveEnergy(20, false);
+            h.getLevel().setBlockAndUpdate(pos, (i == 1 ? Blocks.OAK_LOG : Blocks.DIRT).defaultBlockState());
+            var use = new UseOnContext(player, InteractionHand.OFF_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+            tool.useOn(use);
+            tool.useOn(use);
+            h.assertTrue(h.getLevel().getBlockState(pos).is(i == 1 ? Blocks.STRIPPED_OAK_LOG : Blocks.DIRT_PATH)
+                    && EngineerEquipment.charge(tool) == 0 && EngineerEquipment.wear(tool) == 1, "Last stroke " + i);
+        }
+        h.succeed();
+    }
 }

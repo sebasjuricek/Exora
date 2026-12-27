@@ -6,7 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import exora.energy.ElectricalSound;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
@@ -82,8 +82,39 @@ public final class EngineerEquipment {
         return stored * 2 >= maximum ? 2 : 1;
     }
 
+    public static boolean serviceable(ItemStack stack) {
+        return stack.getCount() == 1 && isPiece(stack) && wear(stack) > 0;
+    }
+
     public static void spend(ItemStack stack, LivingEntity operator) {
-        if (!(operator.level() instanceof ServerLevel level) || operator.hasInfiniteMaterials() || !powered(stack)) return;
+        if (!debit(stack, operator)) return;
+        cue(operator, !powered(stack), stack.getItem() instanceof EngineerArmor,
+                stack.getItem() instanceof EngineerTool tool ? tool.pitch() : 1);
+    }
+
+    /** A suit can draw four independent charges but should make only one sound. */
+    public static void protect(LivingEntity wearer) {
+        boolean assisted = false, depleted = false;
+        for (var stack : wearer.getArmorSlots()) {
+            if (stack.getItem() instanceof EngineerArmor && debit(stack, wearer)) {
+                assisted = true;
+                depleted |= !powered(stack);
+            }
+        }
+        if (assisted) cue(wearer, depleted, true, 1);
+    }
+
+    private static void cue(LivingEntity user, boolean depleted, boolean armor, float pitch) {
+        if (depleted && user instanceof ServerPlayer player)
+            player.displayClientMessage(Component.translatable(armor ? "equipment.exora.armor_cutout"
+                    : "equipment.exora.tool_cutout").withStyle(ChatFormatting.YELLOW), true);
+        var sound = depleted ? ElectricalSound.CUTOUT : armor ? ElectricalSound.BRACE : ElectricalSound.ASSIST;
+        user.level().playSound(null, user.blockPosition(), sound.get(), user.getSoundSource(), depleted ? .44f : .24f, pitch);
+    }
+
+    private static boolean debit(ItemStack stack, LivingEntity operator) {
+        if (!(operator.level() instanceof ServerLevel level) || operator.hasInfiniteMaterials()
+                || stack.getCount() != 1 || !isPiece(stack) || !powered(stack)) return false;
         int remaining = charge(stack) - COST;
         int oldCapacity = capacity(stack);
         int wear = wear(stack);
@@ -95,12 +126,11 @@ public final class EngineerEquipment {
             player.displayClientMessage(Component.translatable("equipment.exora.capacity_loss", capacity,
                     Math.max(0, remaining - capacity)), true);
         }
-        if (remaining < COST) level.playSound(null, operator.blockPosition(), SoundEvents.COPPER_BULB_TURN_OFF,
-                operator.getSoundSource(), 0.35F, 1.15F);
+        return true;
     }
 
     public static ItemStack serviced(ItemStack original) {
-        if (!isPiece(original) || wear(original) == 0) return ItemStack.EMPTY;
+        if (!serviceable(original)) return ItemStack.EMPTY;
         ItemStack result = original.copyWithCount(1);
         result.set(ElectricalEquipment.CHARGE.get(), charge(original));
         result.set(ElectricalEquipment.WEAR.get(), 0);
@@ -125,10 +155,22 @@ public final class EngineerEquipment {
     }
 
     static void tooltip(ItemStack stack, List<Component> lines) {
-        lines.add(Component.translatable("equipment.exora.reserve", charge(stack), capacity(stack), CAPACITY).withStyle(ChatFormatting.GOLD));
-        lines.add(Component.translatable(powered(stack) ? "equipment.exora.assisted" : "equipment.exora.manual")
-                .withStyle(powered(stack) ? ChatFormatting.GREEN : ChatFormatting.GRAY));
-        lines.add(Component.translatable("equipment.exora.wear", wear(stack), MAX_WEAR).withStyle(ChatFormatting.GRAY));
+        int stored = charge(stack), wear = wear(stack);
+        var tool = stack.getItem() instanceof EngineerTool;
+        lines.add(Component.translatable("equipment.exora.reserve", stored, capacity(stack), CAPACITY)
+                .withStyle(ChatFormatting.GOLD));
+        lines.add(stored >= COST
+                ? Component.translatable(tool ? "equipment.exora.actions" : "equipment.exora.hits", stored / COST)
+                        .withStyle(ChatFormatting.GREEN)
+                : Component.translatable("equipment.exora.manual", COST - stored).withStyle(ChatFormatting.YELLOW));
+        if (stored >= COST)
+            lines.add(Component.translatable("equipment.exora.assisted").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("equipment.exora.wear", wear, MAX_WEAR).withStyle(ChatFormatting.GRAY));
+        if (wear > 0) {
+            var service = wear < 100 ? Component.translatable("equipment.exora.residual", 100 - wear)
+                    : Component.translatable("equipment.exora.restore", CAPACITY - capacity(stack));
+            lines.add(service.withStyle(ChatFormatting.AQUA));
+        }
         if (stack.isEnchanted())
             lines.add(Component.translatable("equipment.exora.enchantments").withStyle(ChatFormatting.DARK_AQUA));
     }

@@ -46,7 +46,7 @@ public record ProductionRecipe(ProductionBlock.Kind kind, List<Part> parts, Item
     @Override public boolean matches(RecipeInput input, Level level) {
         if (parts.size() > input.size()) return false;
         for (int i = 0; i < parts.size(); i++) if (!parts.get(i).matches(input.getItem(i))) return false;
-        return !service || (EngineerEquipment.isPiece(input.getItem(0)) && EngineerEquipment.wear(input.getItem(0)) > 0);
+        return !service || EngineerEquipment.serviceable(input.getItem(0));
     }
 
     @Override public ItemStack assemble(RecipeInput input, HolderLookup.Provider registries) {
