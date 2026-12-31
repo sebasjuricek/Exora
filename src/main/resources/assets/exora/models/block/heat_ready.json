@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "cast": "exora:block/foundry/cast",
+    "ready": "exora:block/foundry/ready"
+  },
+  "elements": [
+    {"from":[0.5,1,0],"to":[3.0,3.5,0.75],"faces":{"west":{"texture":"#cast"},"east":{"texture":"#cast"},"down":{"texture":"#cast"},"up":{"texture":"#cast"},"north":{"texture":"#ready","uv":[0,0,16,16],"cullface":"north"},"south":{"texture":"#cast"}}}
+  ]
+}

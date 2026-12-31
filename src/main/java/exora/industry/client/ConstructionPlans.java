@@ -8,7 +8,9 @@ import exora.core.Exora;
 import exora.core.client.MachinePanel;
 import exora.equipment.ConstructionSetter;
 import exora.equipment.ElectricalEquipment;
+import exora.industry.FoundryEntity;
 import exora.industry.FoundryKind;
+import exora.industry.Hearth;
 import exora.industry.FurnacePlan;
 import exora.industry.SetterActions;
 import java.util.UUID;
@@ -111,7 +113,9 @@ public final class ConstructionPlans {
             if (state.is(Part.CONTROL.block())) {
                 var basic = new FurnacePlan(pos, state.getValue(HORIZONTAL_FACING), false);
                 var top = loaded(mc.level, basic.pos(SLAG));
-                return new FurnacePlan(pos, basic.front(), top != null && top.is(Part.PORT.block()));
+                boolean bound = mc.level.getBlockEntity(pos) instanceof FoundryEntity controller
+                        && (controller.hearth() & Hearth.BOUND) != 0;
+                return new FurnacePlan(pos, basic.front(), bound || top != null && top.is(Part.PORT.block()));
             }
             anchor = pos.relative(hit.getDirection());
         }
@@ -121,7 +125,9 @@ public final class ConstructionPlans {
     public static void open(boolean retarget) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        var drawing = pinned == null || retarget ? new Drawing(target(), 0) : pinned;
+        // The operator can have opened any fitting and may no longer be aiming at the wall.
+        var site = mc.screen instanceof FoundryScreen panel ? panel.installation() : null;
+        var drawing = site != null ? new Drawing(site, 0) : pinned == null || retarget ? new Drawing(target(), 0) : pinned;
         if (mc.player.containerMenu != mc.player.inventoryMenu) mc.player.closeContainer();
         mc.setScreen(new PlanScreen(drawing));
     }

@@ -47,6 +47,8 @@ python -B tools/check_petroleum.py
 
 The petroleum command checks current bills. Its optional `--compare-study` mode also prints a separate four-product experiment that never shipped. Use only the installed calculations for live costs.
 
+For a furnace or Construction Setter change, run the two [furnace client launches](docs/ART_AND_UX.md#industrial-furnace) and the [construction fixture](docs/CONSTRUCTION.md#client-fixture). Use their isolated directories. Re-run capture before each restore. Check that a repaired batch delivers both returns with only the unpaid FE.
+
 **Art and interaction.** Use the [standard](docs/ART_AND_UX.md) and reproduce affected masters. For the existing production checks use an isolated CPython 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. The district rig checks rotor clearance without an editor. [Export instructions](docs/ART_AND_UX.md#mechanized-steel-shop) and [district rig](docs/PETROLEUM.md#power-district-asset-sources) describe the optional studies.
 
 ~~~sh

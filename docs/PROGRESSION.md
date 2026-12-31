@@ -217,11 +217,11 @@ Trace [frame, control and motion bills](../src/main/resources/data/exora/recipe/
 
 #### III-A2 — Metallurgy & Foundry
 
-**Implemented · needs quality** · [Specification](MECHANIZED.md#iii-a2--metallurgy--foundry) · [Packages](ROADMAP.md#iii-a2)
+**HEAT-01 and HEAT-02 implemented** · [Specification](MECHANIZED.md#iii-a2--metallurgy--foundry) · [Packages](ROADMAP.md#iii-a2)
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| I plates, brick, II circuit shop and FE | Optional upper recovery → paving, steel → A3, B1 | FurnaceStructure and FoundryEntity support heat and optional slag. The idle furnace loses the default selection index after save/load. Verify a second recipe during external draw and keep II-F previews aligned. Reprove interrupted rotations, concurrent trays and sound under load. |
+| I plates, brick, II circuit shop and FE | Optional upper recovery → paving, steel → A3, B1 | [Paid work and port checks](MECHANIZED.md#a2-cross-stage-dependencies) cover reload, external selection, loss of power and recovery. [The wall](ART_AND_UX.md#industrial-furnace) shows the hot bed and both trays. A Setter can build or repair either bill. Dense-shop profiling remains open. |
 
 Hand-build the Industrial Furnace with Refractory Casing, Furnace Controller, Fuel Hatch and Item Port. Check facing and overlap from the aisle before connecting power. [FurnaceStructure](../src/main/java/exora/industry/FurnaceStructure.java) · [FurnacePort](../src/main/java/exora/industry/FurnacePort.java)
 
@@ -233,7 +233,7 @@ Process iron with both coal inputs and earlier FE. A second port allows optional
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, sheet and milled parts → D2, E7 | The lathe loses its idle default on load. A test supply changed the order ID during admission without changing the reserved rod terms. FoundryRenderer uses time while lit. Electric Press handles early shapes. Industrial Press, cutting, milling and finish orders need distinct tooling and native animation. |
+| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, sheet and milled parts → D2, E7 | A2 protects the idle default and checks the selected order again after external draws. FoundryRenderer uses time while lit. Electric Press handles early shapes. Industrial Press, cutting, milling and finish orders need distinct tooling and native animation. |
 
 Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindle motion with the native and optional renderers. [Turning](../src/main/resources/data/exora/recipe/turning) · [FoundryRenderer](../src/main/java/exora/industry/client/FoundryRenderer.java) · [GeckoLathe](../src/main/java/exora/industry/client/GeckoLathe.java)
 
@@ -243,7 +243,7 @@ Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindl
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A3 rods, II electrical components. Add A3 panels for a fixture rail | Manual frames → B1, C1, robot docks, E1. B4 adds scheduling | AssemblySave v1, AssemblyView and FoundryOrder protect a paid batch across 29 catalog choices. Idle reload can lose the default. The head repeats by time. Missing multi-order queue, fixture matching and job-specific pickup proof under hopper races. |
+| A3 rods, II electrical components. Add A3 panels for a fixture rail | Manual frames → B1, C1, robot docks, E1. B4 adds scheduling | AssemblySave v1, AssemblyView and FoundryOrder protect a paid batch across 29 catalog choices. A2 preserves an unset default and publishes paid returns to the viewer. The head repeats by time. Missing multi-order queue, fixture matching and job-specific pickup proof under hopper races. |
 
 Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Drivetrain Assembly orders. Preserve selected recipe identity and paid work through reload. [Recipes](../src/main/resources/data/exora/recipe/mechanized_assembly) · [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) · [AssemblyView](../src/main/java/exora/industry/AssemblyView.java) · [AssemblySave](../src/main/java/exora/industry/AssemblySave.java) · [AssemblyContractTest](../src/gameTest/java/exora/industry/AssemblyContractTest.java)
 

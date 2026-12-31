@@ -6,6 +6,7 @@ import java.util.EnumMap;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
@@ -23,6 +24,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class FoundryMachines {
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Exora.MOD_ID);
+    static final Supplier<SoundEvent> IGNITE = SOUNDS.register("foundry_ignite", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> DRAFT = SOUNDS.register("foundry_draft", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> TAP = SOUNDS.register("foundry_tap", SoundEvent::createVariableRangeEvent);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Exora.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Exora.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
@@ -73,8 +78,9 @@ public final class FoundryMachines {
             SERIALIZERS.put(kind, CODECS.register(kind.process, () -> new FoundryRecipe.Serializer(kind)));
             MENUS.put(kind, SCREENS.register(kind.getSerializedName(), () -> new MenuType<>((id, inventory) ->
                     kind == FoundryKind.BENCH ? new AssemblyMenu(id, inventory) :
-                    new MachineMenu(MENUS.get(kind).get(), id, inventory, kind.layout), FeatureFlags.DEFAULT_FLAGS)));
+                    new FoundryMenu(id, inventory, kind), FeatureFlags.DEFAULT_FLAGS)));
         }
+        SOUNDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -82,6 +88,7 @@ public final class FoundryMachines {
         CODECS.register(bus);
         SCREENS.register(bus);
         bus.addListener(AssemblyMenu::register);
+        bus.addListener(FoundryMenu::registerReturns);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ENTITY.get(), FoundryEntity::energyPort);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENTITY.get(), FoundryEntity::itemPort);

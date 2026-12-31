@@ -53,7 +53,9 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 #### II-BRIDGE-GRID-01
 
-**Verify early supply** · Workshop and Electrical transition · Planned verification
+**Verify early supply** · Workshop and Electrical transition · Furnace feed verified, wider supply review open
+
+[Two heats on a metered burn](../src/gameTest/java/exora/industry/FoundryTest.java) now includes a physical outage. A Level I bank stops the furnace at its 1,600 FE reserve and resumes at 16 FE/t. [External supply](../src/gameTest/java/exora/energy/ExternalPowerTest.java) covers partial transactions and invalidation. The broader shared-line onboarding and portable reserve study remain separate.
 
 - **Purpose** · Separate manufacturing energy from site startup.
 - **Prerequisites** · Installed Workshop and Electrical baseline
@@ -85,8 +87,8 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 
 Keep all five stages. The six core packages below protect the installed line. The six extensions remain conditional. Carry model, sound, native controls and fault evidence inside each owning package.
 
-1. A1 covers SHOP-01, GUIDE-01 and MAT-01. Run GRID-01 next, then start HEAT-01 with the [two reproduced cases](MECHANIZED.md#order-integrity).
-2. Prioritize HEAT-02 for the assembled wall and ports once MAT-01 and HEAT-01 hold. TOOL-01 can proceed after HEAT-01 with the same paid work signals. Then deliver JOB-01 for the four core orders and 25 shared orders, followed by FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
+1. A1 covers SHOP-01, GUIDE-01 and MAT-01. A2 covers the furnace feed in GRID-01 and fixes the [two reproduced cases](MECHANIZED.md#order-integrity) in HEAT-01.
+2. HEAT-02 covers the wall and both port layouts. Proceed to TOOL-01 with the same paid work signals. Then deliver JOB-01 for the four core orders and 25 shared orders, followed by FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
 3. Review TOOL-02 with a real vehicle panel application. TOOL-03 also depends on the C2 bearing proof. Review JOB-03 only after those profiles. MAT-02, JOB-02 and FLOW-02 each need a distinct benefit. If an extension is declined, revisit its listed downstream dependencies before scheduling them. A serviced line is a separate extension exit, never a condition for manual oil.
 
 ### III-A1
@@ -127,7 +129,7 @@ Keep all five stages. The six core packages below protect the installed line. Th
 
 #### III-A-HEAT-01
 
-**Retain selection and heat** · III-A / III-A2 · Planned follow-up
+**Retain selection and heat** · III-A / III-A2 · [Implemented in this change](MECHANIZED.md#iii-a2--metallurgy--foundry)
 
 - **Purpose** · Stop idle reload and callback races.
 - **Prerequisites** · [II-BRIDGE-GRID-01](#ii-bridge-grid-01)
@@ -141,14 +143,14 @@ Keep all five stages. The six core packages below protect the installed line. Th
 
 #### III-A-HEAT-02
 
-**Certify the rotated shell** · III-A / III-A2 · Planned follow-up
+**Certify the rotated shell** · III-A / III-A2 · [Implemented in this change](MECHANIZED.md#iii-a2--metallurgy--foundry)
 
 - **Purpose** · Make optional slag reliable.
 - **Prerequisites** · [III-A-HEAT-01](#iii-a-heat-01), [III-A-MAT-01](#iii-a-mat-01)
 - **Scope and technical deliverables** · Deliver structure probes, output interlock and a port regression rig. Trial batch history only if it informs shell placement.
 - **Exclusions** · Higher yield or shared walls.
 - **Gameplay, art and UX** · Rebuild the furnace face around the hot throat, distinguish cells 3 and 6 and label heat and carbon. Match II-F previews.
-- **Validation** · Rotate four ways, remove port six, fill B and cut FE.
+- **Validation** · Compare hand and Setter construction in four directions. Fill each tray, remove port six and cut FE. [Repair and restart a paid heat](ART_AND_UX.md#industrial-furnace).
 - **Acceptance** · One heat debit, four steel and exactly the opted-in slag after repair.
 - **Risk** · Duplicate shell inventory.
 - **Subsequent work** · [III-B-CRAFT-04](#iii-b-craft-04)

@@ -1,7 +1,6 @@
 {
   "parent": "exora:block/furnace_controller",
   "textures": {
-    "band": "exora:block/foundry/heat",
-    "meter": "exora:block/foundry/screen"
+    "throat": "exora:block/foundry/heat"
   }
 }

@@ -1,4 +1,16 @@
 {
+  "foundry_ignite": {
+    "subtitle": "subtitles.exora.foundry_ignite",
+    "sounds": ["exora:foundry/ignite"]
+  },
+  "foundry_draft": {
+    "subtitle": "subtitles.exora.foundry_draft",
+    "sounds": ["exora:foundry/draft"]
+  },
+  "foundry_tap": {
+    "subtitle": "subtitles.exora.foundry_tap",
+    "sounds": ["exora:foundry/tap"]
+  },
   "converter_gate": {
     "subtitle": "subtitles.exora.converter_gate",
     "sounds": [

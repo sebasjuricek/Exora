@@ -8,8 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -113,10 +111,8 @@ public final class FoundryBlock extends HorizontalDirectionalBlock implements En
         double x = pos.getX() + 0.5 + front.getStepX() * 0.52;
         double z = pos.getZ() + 0.5 + front.getStepZ() * 0.52;
         if (kind == FoundryKind.FURNACE) {
-            level.addParticle(ParticleTypes.SMOKE, x, pos.getY() + 0.72, z, 0, 0.04, 0);
-            if (random.nextInt(6) == 0)
-                level.playLocalSound(x, pos.getY(), z, SoundEvents.BLASTFURNACE_FIRE_CRACKLE,
-                        SoundSource.BLOCKS, 0.45F, 0.8F, false);
+            level.addParticle(ParticleTypes.SMOKE, x + front.getStepX() * .16, pos.getY() + 1.76,
+                    z + front.getStepZ() * .16, 0, .04, 0);
         } else if (random.nextBoolean()) {
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, pos.getY() + 0.68, z,
                     front.getStepX() * 0.04, 0.03, front.getStepZ() * 0.04);

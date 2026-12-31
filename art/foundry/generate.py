@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from paint import textures, png
+import hearth
 import stock
 from rig import LATHE, export_rig
 
@@ -13,6 +14,31 @@ BLOCK = "exora:block/"
 FINISH = BLOCK + "foundry/"
 SIDES = ("west", "east", "down", "up", "north", "south")
 assets = {}
+SOUNDS = ("ignite", "draft", "tap")
+
+
+def audio():
+    import numpy as np
+    import runpy
+    foundation = runpy.run_path(str(Path(__file__).resolve().parents[1] / "foundation/generate.py"))
+    rate = foundation["RATE"]
+    t = np.arange(round(.62 * rate)) / rate
+    rng = np.random.default_rng(149)
+    air = rng.normal(size=len(t))
+    draft = np.convolve(air, np.hanning(95) / 5, mode="same")
+    swell = np.sin(np.pi * t / .62)**2
+    directory = ROOT / "sounds/foundry"
+
+    def write(name, samples):
+        foundation["export"](name, samples, directory)
+
+    # Latch, bellows opening, then a four-beat delivery on the return rollers.
+    foundation["strike"]("ignite", [(0, 1, 118, 21), (.067, .44, 340, 20)],
+                         lambda n, y: write(n, y + .65 * draft * swell))
+    write("draft", (draft + .44 * np.sin(2 * np.pi * (65*t + 31*t*t)) + air * .09) * swell)
+    foundation["strike"]("tap", [(0, 1, 213, 19), (.091, .7, 324, 16),
+                                 (.16, .52, 241, 23), (.211, .42, 297, 19)],
+                         lambda n, y: write(n, y + .12 * air * swell))
 
 
 def put(path, contents):
@@ -80,45 +106,6 @@ def block(name, boxes, *, facing=True, lights=None, motion=None):
 
 LAMP = ("oxide", "signal")
 METER = ("dial", "screen")
-
-
-def furnace():
-    # Refractory bricks retained in a welded cage. The continuous rails align across seams.
-    casing = []
-    for y in (0, 15):
-        casing.append(("gun", 0, y, 0, 16, 1, 16))
-    # Inset brick panels with steel mullions.
-
-    for x in (0, 15):
-        casing.extend([("brick", x, 1, 1, 1, 14, 14), ("brick", 1, 1, x, 14, 14, 1)])
-        for z in (0, 15):
-            casing.append(("alloy", x, 1, z, 1, 14, 1))
-    block("refractory_casing", casing, facing=False)
-    shell = [
-        ("brick", 0, 1, 2, 16, 14, 14),
-        ("gun", 0, 0, 0, 16, 1, 16), ("gun", 0, 15, 0, 16, 1, 16),
-        ("alloy", 0, 1, 0, 1, 14, 2), ("alloy", 15, 1, 0, 1, 14, 2),
-        ("rim", 1, 1, 1, 14, 14, 1),
-        ("steel", 1, 13, .5, 14, 2, .5),
-        ("gun", 1, 1, .5, 14, 2, .5),
-        ("stripe", 1, 2, 0, 14, 1, .5)]
-    block("furnace_controller", shell + [
-        ("orange", 1, 8, .5, 14, 5, .5), ("gun", 2, 8.5, 0, 4, 4, .5, {"north": "meter"}),
-        ("gun", 6.5, 8.5, 0, 4, 4, .5, {"north": "socket"}),
-        ("steel", 11, 9, 0, 3, 3, .5, {"north": "plate1"}),
-        ("band", 1, 4, .75, 14, 3, .25, {"north": "band"}),
-        ("alloy", 1, 7, 0, 14, 1, 1), ("alloy", 1, 3, 0, 14, 1, 1)]
-        + [("rim", x, 4, 0, .75, 3, .75) for x in (2, 4, 7.625, 11.25, 13.25)],
-        lights=dict(band=("vent", "heat"), meter=METER))
-    block("fuel_hatch", shell + [
-        ("oxide", 2, 3.5, .5, 12, 9, .5), ("gun", 3, 4, 0, 8, 8, .5, {"north": "flame"}),
-        ("steel", 12, 5, 0, 1, 6, .5), ("orange", 2, 5, 0, 1, 2, .5),
-        ("orange", 2, 9, 0, 1, 2, .5)])
-    block("item_port", shell + [
-        ("gun", 1, 3, .75, 14, 10, .25),
-        ("steel", 2, 5, .25, 6, 6, .5, {"north": "in"}),
-        ("steel", 8, 5, .25, 6, 6, .5, {"north": "out"}),
-        ("orange", 2, 11, 0, 12, 1, .75), ("alloy", 2, 4, 0, 12, 1, .75)])
 
 
 def workshops():
@@ -208,10 +195,10 @@ def handling():
 
 
 def generate(args):
-    furnace()
+    hearth.structure(block, model)
     workshops()
     handling()
-    tiles = textures()
+    tiles = textures() | hearth.surfaces()
     used = set()
     for path, contents in assets.items():
         if path.startswith("models/"):
@@ -232,7 +219,9 @@ def generate(args):
         else:
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_bytes(data)
-    print(f"Verified {len(assets)} steel works exports.")
+    if not args.blend and not args.blockbench:
+        audio()
+    print(f"Verified {len(assets)} steel works assets and {len(SOUNDS)} sound definitions.")
 
 
 if __name__ == "__main__":

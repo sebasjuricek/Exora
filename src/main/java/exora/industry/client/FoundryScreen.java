@@ -6,7 +6,8 @@ import exora.core.MenuFields;
 import exora.core.client.MachinePanel;
 import exora.industry.FoundryEntity.Status;
 import exora.industry.FoundryKind;
-import exora.industry.FoundryMachines;
+import exora.industry.FoundryMenu;
+import exora.industry.FurnacePlan;
 import exora.industry.FoundryRecipe;
 import java.util.List;
 import java.util.Locale;
@@ -14,11 +15,14 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 /** A numbered flow panel. The gauge is also the optional JEI hit area. */
 public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
@@ -28,6 +32,13 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
     private final FoundryRecipe.Selection recipes;
     private List<RecipeHolder<FoundryRecipe>> choices = List.of();
     private Button previous, next;
+    private boolean planOpen;
+
+    private ItemStack product(boolean secondary) {
+        if (active()) return menu instanceof FoundryMenu works ? works.paid(secondary) : ItemStack.EMPTY;
+        var recipe = selected();
+        return recipe == null ? ItemStack.EMPTY : secondary ? recipe.secondary() : recipe.result();
+    }
 
     public FoundryScreen(MachineMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -38,6 +49,21 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     public FoundryKind kind() { return kind; }
+    public boolean showingPlan() { return planOpen; }
+
+    private FoundryMenu.Returns snapshot() {
+        return menu instanceof FoundryMenu works ? works.snapshot() : null;
+    }
+
+    FurnacePlan installation() {
+        var site = snapshot();
+        if (!furnace() || site == null) return null;
+        var plan = new FurnacePlan(site.anchor(), site.front(), menu.value(4) == 1);
+        var top = FurnacePlan.loaded(minecraft.level, plan.pos(FurnacePlan.SLAG));
+        return top != null && top.is(FurnacePlan.Part.PORT.block())
+                ? new FurnacePlan(site.anchor(), site.front(), true) : plan;
+    }
+
     private boolean furnace() { return kind == FoundryKind.FURNACE; }
     private boolean active() { return menu.value(2) > 0; }
 
@@ -140,20 +166,28 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
                 g.fill(x + 4, y + 7, x + 12, y + 9, RECESS);
                 continue;
             }
-            if (recipe == null) continue;
-            if (feed) {
+            if (!feed) {
+                var result = product(i != menu.layout().inputs());
+                if (!result.isEmpty()) ghost(g, result, x, y);
+            } else if (recipe != null) {
                 var part = recipe.parts().get(i);
                 var examples = part.ingredient().getItems();
                 if (examples.length > 0) {
                     int cycle = (int) (minecraft.level.getGameTime() / 30);
                     ghost(g, examples[Math.floorMod(cycle, examples.length)].copyWithCount(part.count()), x, y);
                 }
-            } else ghost(g, i == menu.layout().inputs() ? recipe.result() : recipe.secondary(), x, y);
+            }
         }
         panel(g, 82, 61, 52, 14, INK, STEEL);
         int filled = MenuFields.scale(48, menu.value(1), menu.value(2));
-        for (int i = 0; i < 48; i += 4)
-            g.fill(84 + i, 64, 87 + i, 72, i < filled ? (i < 8 && furnace() ? SIGNAL : PAINT) : FRAME);
+        if (furnace()) {
+            int hot = menu.value(1) * 5L >= menu.value(2) && active() ? 10 : Math.min(9, filled);
+            g.fill(84, 64, 132, 72, FRAME);
+            g.fill(84, 64, 84 + hot, 72, SIGNAL);
+            if (filled > 10) g.fill(94, 64, 84 + filled, 72, PAINT);
+            g.fill(93, 62, 94, 74, LIGHT);
+        } else for (int i = 0; i < 48; i += 4)
+            g.fill(84 + i, 64, 87 + i, 72, i < filled ? PAINT : FRAME);
         g.pose().popPose();
     }
 
@@ -168,53 +202,76 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         center(g, title, 91, 9, 109, INK);
-        center(g, Component.translatable("machine.exora.ports"), 167, 9, 35, LIGHT);
+        MachinePanel.reading(g, font, furnace() ? text("plan") : Component.translatable("machine.exora.ports"),
+                167, 9, 34, LIGHT);
         var recipe = selected();
-        center(g, recipe == null ? text(active() ? "saved" : "no_recipe") : recipe.result().getHoverName(),
-                97, 28, 134, SIGNAL);
+        var result = product(false);
+        var heading = active() ? result.isEmpty() ? text("saved") : text("paid", result.getHoverName())
+                : recipe == null ? text(choices.isEmpty() ? "no_recipe" : "missing")
+                : snapshot() != null && snapshot().key().isEmpty() ? text("default", result.getHoverName())
+                : result.getHoverName();
+        center(g, heading, 97, 28, 134, SIGNAL);
         int cost = active() ? menu.value(2) : recipe == null ? 0 : recipe.energy();
-        MachinePanel.reading(g, font, Component.literal(MachinePanel.number(cost) + " FE"), 108, 49, 60, LIGHT);
+        String paid = active() ? menu.value(1) + "/" : "";
+        MachinePanel.reading(g, font, Component.literal(paid + cost + " FE"), 108, 49, 60, LIGHT);
         center(g, Component.literal((MenuFields.scale(100, menu.value(1), cost)) + "%"), 108, 79, 51, SIGNAL);
         for (int i = 0; i < menu.layout().slots(); i++) {
             var slot = menu.getSlot(i);
             String label = i < menu.layout().inputs() ? "0" + (i + 1) : i == menu.layout().inputs() ? "A" : "B";
             int x = furnace() || i == 4 ? slot.x + 8 : slot.x + 26;
             int y = furnace() || i == 4 ? 48 : slot.y + 4;
-            center(g, Component.literal(label), x, y, 16, i < menu.layout().inputs() ? LIGHT : SIGNAL);
+            if (furnace() && i < 3) {
+                var feed = text(i == 0 ? "iron" : i == 1 ? "carbon" : "heat");
+                MachinePanel.reading(g, font, feed, x, y, 21, i == 2 ? SIGNAL : LIGHT);
+            } else center(g, Component.literal(label), x, y, 16, i < menu.layout().inputs() ? LIGHT : SIGNAL);
         }
         if (furnace()) {
-            center(g, text("heat"), 65, 81, 31, SIGNAL);
+            g.fill(10, 80, 51, 81, STEEL);
+            g.fill(56, 80, 74, 81, PAINT);
+            center(g, text("charge"), 31, 82, 42, LIGHT);
+            MachinePanel.reading(g, font, text("burn_label"), 65, 82, 20, SIGNAL);
             center(g, text(menu.value(4) != 0 ? "capture" : "bypass"), 165, 81, 43, STEEL);
         }
         var status = Status.values()[menu.value(0)];
         int lamp = menu.value(7) > 0 ? 0xff95ecbe : status == Status.COMPLETE ? LIGHT : SIGNAL;
         g.fill(11, 102, 16, 108, lamp);
         Component label = text(status.name().toLowerCase(Locale.ROOT), (menu.value(3) - 1) % 12 + 1);
-        g.drawString(font, font.substrByWidth(label, 96).getString(), 20, 101, LIGHT, false);
+        if (furnace() && status == Status.WORKING) label = text("firing");
+        MachinePanel.reading(g, font, label, 67, 101, 96, LIGHT);
         g.fill(118, 99, 119, 112, FRAME);
         center(g, Component.literal(menu.value(7) + "/" + kind.rate() + " FE/t"), 153, 101, 64, SIGNAL);
     }
 
     @Override public void render(GuiGraphics g, int x, int y, float partial) {
         if (minecraft.level == null) return;
-        previous.visible = next.visible = choices.size() > 1 || selectedIndex() < 0;
+        previous.visible = next.visible = !planOpen && (choices.size() > 1 || selectedIndex() < 0);
         previous.active = next.active = !active() && !choices.isEmpty();
         super.render(g, x, y, partial);
+        if (planOpen) {
+            diagram(g);
+            return;
+        }
         renderTooltip(g, x, y);
         var recipe = selected();
         if (isHovering(148, 6, 39, 13, x, y)) {
-            if (furnace()) diagram(g);
+            if (furnace()) MachinePanel.tooltip(g, font, text("layout"), x, y);
             else MachinePanel.tooltip(g, font, text("route"), x, y);
+        } else if (furnace() && isHovering(82, 61, 52, 14, x, y)) {
+            MachinePanel.tooltip(g, font, text("soak"), x, y);
+        } else if (furnace() && isHovering(55, 46, 21, 41, x, y)) {
+            MachinePanel.tooltip(g, font, text("burn"), x, y);
         } else if (isHovering(118, 95, 70, 21, x, y)) {
             MachinePanel.tooltip(g, font, text("draw", menu.value(6), kind.rate()), x, y);
         } else if (isHovering(29, 23, 136, 18, x, y)) {
-            MachinePanel.tooltip(g, font, text(active() ? "reserved" : "select"), x, y);
+            if (!active() && snapshot() != null && snapshot().key().isPresent() && recipe == null)
+                MachinePanel.tooltip(g, font, text("missing_key", snapshot().key().get()), x, y);
+            else MachinePanel.tooltip(g, font, text(active() ? "reserved" : "select"), x, y);
         } else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < menu.layout().slots()) {
             int i = hoveredSlot.index;
             if (furnace() && i == 4) {
                 MachinePanel.tooltip(g, font, text("recovery"), x, y);
-            } else if (i >= menu.layout().inputs() && recipe != null) {
-                g.renderTooltip(font, recipe.result(), x, y);
+            } else if (i >= menu.layout().inputs() && !product(false).isEmpty()) {
+                g.renderTooltip(font, product(false), x, y);
             } else if (recipe != null && i < recipe.parts().size()) {
                 var part = recipe.parts().get(i);
                 var hints = part.examples().stream().limit(8).<Component>map(stack ->
@@ -224,26 +281,38 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         }
     }
 
+    @Override public boolean mouseClicked(double x, double y, int button) {
+        if (planOpen || furnace() && button == 0 && isHovering(148, 6, 39, 13, x, y)) {
+            planOpen = !planOpen;
+            return true;
+        }
+        return super.mouseClicked(x, y, button);
+    }
+
+    @Override public boolean keyPressed(int key, int scan, int modifiers) {
+        if (furnace() && (key == GLFW.GLFW_KEY_P || planOpen && key == GLFW.GLFW_KEY_ESCAPE)) {
+            planOpen = !planOpen;
+            return true;
+        }
+        return planOpen || super.keyPressed(key, scan, modifiers);
+    }
+
     private void diagram(GuiGraphics g) {
         g.pose().pushPose();
         g.pose().translate(leftPos + 4, topPos + 22, 410);
-        panel(g, 0, 0, 186, 129, RECESS, STEEL);
+        panel(g, 0, 0, 186, 160, RECESS, STEEL);
         int fault = menu.value(3);
         int missing = fault == 0 || fault == 25 ? -1 : (fault - 1) % 12 + 1;
+        if (menu.value(0) == Status.REFIT.ordinal()) missing = FurnacePlan.SLAG;
+        var plan = installation();
+        if (plan == null) plan = new FurnacePlan(BlockPos.ZERO, Direction.NORTH, menu.value(4) == 1);
         for (int plane = 0; plane < 2; plane++) {
             center(g, text(plane == 0 ? "front" : "rear"), 48 + 90 * plane, 6, 86, LIGHT);
             for (int i = 0; i < 6; i++) {
                 int number = 1 + plane * 6 + i;
                 int x = 8 + 90 * plane + i % 3 * 28, y = i < 3 ? 48 : 18;
-                var block = switch (number) {
-                    case 1 -> FoundryMachines.FUEL_HATCH.get();
-                    case 2 -> FoundryMachines.FURNACE_CONTROLLER.get();
-                    case 3 -> FoundryMachines.ITEM_PORT.get();
-                    case 6 -> menu.value(4) == 1 ? FoundryMachines.ITEM_PORT.get() : FoundryMachines.REFRACTORY_CASING.get();
-                    default -> FoundryMachines.REFRACTORY_CASING.get();
-                };
                 panel(g, x, y, 25, 28, number == missing ? PAINT : FRAME, number == missing ? LIGHT : STEEL);
-                g.renderFakeItem(new ItemStack(block), x + 5, y + 2);
+                g.renderFakeItem(plan.part(number).item(), x + 5, y + 2);
                 center(g, Component.literal(Integer.toString(number)), x + 13, y + 18, 20, number == missing ? INK : LIGHT);
             }
         }
@@ -252,6 +321,9 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
             g.drawString(font, line, 6, y, LIGHT, false);
             y += 9;
         }
+        var prompt = missing > 0 ? text("cell", missing, plan.part(missing).item().getHoverName())
+                : fault == 25 ? text("conflict") : text("close_plan");
+        MachinePanel.reading(g, font, prompt, 93, 144, 172, SIGNAL);
         g.pose().popPose();
     }
 }

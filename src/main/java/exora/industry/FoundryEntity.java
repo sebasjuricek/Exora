@@ -55,8 +55,12 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     private List<RecipeHolder<FoundryRecipe>> observed;
     private FoundryOrder job;
     private int spent, rate, batches;
-    private boolean loading, dismantled;
+    private boolean loading, dismantled, pulling;
+    private long inputRevision;
     private long nextSound;
+    private int hearth;
+    private long faceChanged;
+    private float previousLift;
     private ItemStack displayPart = ItemStack.EMPTY;
 
     /** Display only a generic stock profile from the paid bench order. No inventory or pack components. */
@@ -72,13 +76,46 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
 
     public ItemStack displayPart() { return displayPart; }
 
+    public int hearth() { return hearth; }
+
+    private int face() {
+        int bound = job != null && !job.slag().isEmpty() ? Hearth.BOUND : 0;
+        if (fault() != 0) return Hearth.HOLD | bound;
+        int face = Hearth.FORMED | bound;
+        if (structure.recovery()) face |= Hearth.UPPER;
+        if (slots.getStackInSlot(output).is(FoundryMaterials.STEEL_INGOT)) face |= Hearth.STEEL;
+        if (structure.recovery() && slots.getStackInSlot(output + 1).is(FoundryMaterials.FURNACE_SLAG)) face |= Hearth.SLAG;
+        if (job != null) face |= Hearth.step(spent, job.energy());
+        if (rate == 0 && (job != null || !slots.getStackInSlot(0).isEmpty() && status() != Status.INPUT))
+            face |= Hearth.HOLD;
+        return face;
+    }
+
+    /** Only ease a received change. A disconnected, paused or unloaded machine cannot run ahead. */
+    public float doorLift(float partial, boolean animate) {
+        float lift = Hearth.lift(hearth);
+        if (!animate || level == null || (hearth & Hearth.HOLD) != 0) return lift;
+        float t = Math.clamp((level.getGameTime() - faceChanged + partial) / 4, 0, 1);
+        return previousLift + (lift - previousLift) * t;
+    }
+
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registry) {
         var tag = new CompoundTag();
+        if (structure != null) tag.putShort("Hearth", (short) hearth);
         if (kind == FoundryKind.BENCH) tag.putByte("Profile", (byte) profile());
         return tag;
     }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registry) {
+        if (structure != null) {
+            int next = tag.getShort("Hearth");
+            if (Hearth.lift(next) != Hearth.lift(hearth)) {
+                previousLift = hearth == 0 ? Hearth.lift(next) : Hearth.lift(hearth);
+                faceChanged = level == null ? 0 : level.getGameTime();
+            }
+            hearth = next;
+            return;
+        }
         displayPart = switch (tag.getByte("Profile")) {
             case 1 -> FoundryMaterials.STEEL_FRAME.toStack();
             case 2 -> FoundryMaterials.LINEAR_ACTUATOR.toStack();
@@ -89,7 +126,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     }
 
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return kind == FoundryKind.BENCH ? ClientboundBlockEntityDataPacket.create(this) : null;
+        return kind != FoundryKind.LATHE ? ClientboundBlockEntityDataPacket.create(this) : null;
     }
 
     @Override public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet,
@@ -109,7 +146,10 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             @Override protected void onContentsChanged(int index) {
                 if (!loading && level != null) {
                     if (index >= output) FoundryEntity.this.setChanged();
-                    else level.blockEntityChanged(worldPosition);
+                    else {
+                        inputRevision++;
+                        level.blockEntityChanged(worldPosition);
+                    }
                 }
             }
         };
@@ -126,9 +166,11 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         }
     }
 
+    FoundryOrder order() { return job; }
     public FoundryKind kind() { return kind; }
     public int completedBatches() { return batches; }
-    private Direction front() { return getBlockState().getValue(FoundryBlock.FACING); }
+    ResourceLocation selection() { return selection; }
+    Direction front() { return getBlockState().getValue(FoundryBlock.FACING); }
     private boolean live() { return quarantine == null && !isRemoved() && !dismantled && level instanceof ServerLevel; }
     boolean suspended() { return quarantine != null; }
 
@@ -146,7 +188,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
 
     private final IEnergyStorage inlet = new IEnergyStorage() {
         @Override public int receiveEnergy(int amount, boolean simulate) {
-            if (!live() || amount <= 0) return 0;
+            if (!live() || pulling || amount <= 0) return 0;
             return power.receiveEnergy(Math.min(amount, demand()), simulate);
         }
         @Override public int extractEnergy(int amount, boolean simulate) { return 0; }
@@ -240,6 +282,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         int index = index(available);
         if (available.isEmpty() || expected != index + 1 || (index == 0 && available.size() == 1)) return false;
         selection = available.get(index == -1 ? 0 : Math.floorMod(index + direction, available.size())).id();
+        revision++;
         setChanged();
         return true;
     }
@@ -280,8 +323,8 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         return Math.max(0, (job == null ? recipe.energy() : job.energy()) - spent - power.getEnergyStored());
     }
 
-    private void reserve(FoundryRecipe recipe) {
-        if (selection == null) selection = choices().getFirst().id();
+    private void reserve(ResourceLocation id, FoundryRecipe recipe) {
+        selection = id;
         List<ItemStack> escrow = new ArrayList<>();
         for (int i = 0; i < recipe.parts().size(); i++) {
             ItemStack part = slots.extractItem(i, recipe.parts().get(i).count(), false);
@@ -293,33 +336,49 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     }
 
     void run(ServerLevel server, BlockState state) {
+        if (pulling) return;
         var before = job;
         rate = 0;
         if (live() && (job != null || !slots.getStackInSlot(0).isEmpty())) work(server);
+        if (!live() || getBlockState() != state) return;
+        int oldFace = hearth;
+        if (structure != null) hearth = face();
         boolean lit = rate > 0;
         if (state.getValue(FoundryBlock.LIT) != lit && !isRemoved())
             server.setBlock(worldPosition, state.setValue(FoundryBlock.LIT, lit), Block.UPDATE_CLIENTS);
-        else if (kind == FoundryKind.BENCH && before != job && live())
+        else if (oldFace != hearth || kind == FoundryKind.BENCH && before != job)
             server.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
     }
 
     private void work(ServerLevel server) {
         var recipe = job == null ? selected() : null;
         if (blocker(recipe) != null) return;
+        var catalogue = job == null ? choices() : null;
+        var id = job == null && selection == null ? catalogue.getFirst().id() : selection;
         int wanted = Math.min(kind.rate(), (job == null ? recipe.energy() : job.energy()) - spent);
-        for (Direction side : FACES) {
-            int allowed = power.receiveEnergy(wanted - power.getEnergyStored(), true);
-            if (allowed <= 0) break;
-            int supply = LocalPowerGrid.pullExternal(server, worldPosition, side, allowed);
-            if (supply > 0) power.receiveEnergy(supply, false);
+        if (power.getEnergyStored() < wanted) {
+            // External capabilities may synchronously re-enter the machine. Keep any delivered FE
+            // in the one-tick buffer, but never reserve or advance a changed order on this pass.
+            long ticket = revision, stock = inputRevision;
+            var facing = front();
+            boolean recovery = structure != null && structure.recovery();
+            pulling = true;
+            try {
+                for (Direction side : FACES) {
+                    int allowed = power.receiveEnergy(wanted - power.getEnergyStored(), true);
+                    if (allowed <= 0) break;
+                    int supply = LocalPowerGrid.pullExternal(server, worldPosition, side, allowed);
+                    if (supply > 0) power.receiveEnergy(supply, false);
+                    if (!live() || revision != ticket || front() != facing || job == null && inputRevision != stock) return;
+                }
+            } finally {
+                pulling = false;
+            }
+            if (power.getEnergyStored() == 0 || LoadedBlocks.loadedState(server, worldPosition) != getBlockState()
+                    || server.getBlockEntity(worldPosition) != this || job == null && (catalogue != choices() || selected() != recipe)
+                    || blocker(recipe) != null || structure != null && recovery != structure.recovery()) return;
         }
-        if (!live() || power.getEnergyStored() <= 0 && wanted > 0) return;
-        // A foreign energy handler may have changed the selection or trays during the pull.
-        if (kind == FoundryKind.BENCH && ((job == null && selected() != recipe) || blocker(recipe) != null)) return;
-        if (job == null) {
-            if (!live() || blocker(recipe) != null) return;
-            reserve(recipe);
-        }
+        if (job == null) reserve(id, recipe);
         rate = power.spend(wanted);
         spent += rate;
         if (spent >= job.energy()) {
@@ -337,15 +396,15 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
                 loading = false;
             }
             setChanged();
-            server.playSound(null, worldPosition, structure != null ? SoundEvents.FIRE_EXTINGUISH : SoundEvents.IRON_TRAPDOOR_CLOSE,
+            server.playSound(null, worldPosition, structure != null ? FoundryMachines.TAP.get() : SoundEvents.IRON_TRAPDOOR_CLOSE,
                     SoundSource.BLOCKS, 0.35F, 1.15F);
+        } else if (structure != null) {
+            if (spent == rate || (spent - rate) * 5L < job.energy() && spent * 5L >= job.energy())
+                server.playSound(null, worldPosition, spent == rate ? FoundryMachines.IGNITE.get() : FoundryMachines.DRAFT.get(),
+                        SoundSource.BLOCKS, .42F, 1);
         } else if (server.getGameTime() >= nextSound) {
             nextSound = server.getGameTime() + 32;
-            var sound = switch (kind) {
-                case FURNACE -> SoundEvents.FURNACE_FIRE_CRACKLE;
-                case LATHE -> SoundEvents.GRINDSTONE_USE;
-                case BENCH -> SoundEvents.PISTON_EXTEND;
-            };
+            var sound = kind == FoundryKind.LATHE ? SoundEvents.GRINDSTONE_USE : SoundEvents.PISTON_EXTEND;
             server.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.28F, kind == FoundryKind.LATHE ? 1.4F : 0.72F);
         }
     }
@@ -397,7 +456,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     @Override public MachineMenu createMenu(int id, Inventory inventory, Player player) {
         if (!accessible(player) || inventory.player != player) return null;
         if (kind == FoundryKind.BENCH) return new AssemblyMenu(id, inventory, this, slots);
-        return new MachineMenu(FoundryMachines.MENUS.get(kind).get(), id, inventory, kind.layout, this, slots, this);
+        return new FoundryMenu(id, inventory, kind, this, slots);
     }
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
@@ -438,7 +497,9 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         batches = Math.max(0, tag.getInt("Batches"));
         job = loaded;
         spent = job == null ? 0 : Math.clamp(active.getInt("Spent"), 0, job.energy());
-        selection = job == null ? ResourceLocation.tryParse(tag.getString("Selection")) : job.recipe();
+        // Absent means the first loaded order. Preserve explicit missing keys for deliberate reselection.
+        selection = job != null ? job.recipe() : tag.contains("Selection")
+                ? ResourceLocation.tryParse(tag.getString("Selection")) : null;
         rate = 0;
     }
 }

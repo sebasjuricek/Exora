@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "bath": "exora:block/foundry/bath",
+    "soak": "exora:block/foundry/soak"
+  },
+  "elements": [
+    {"from":[3,4,4.125],"to":[13,10.75,4.25],"faces":{"west":{"texture":"#bath"},"east":{"texture":"#bath"},"down":{"texture":"#bath"},"up":{"texture":"#bath"},"north":{"texture":"#bath","uv":[0,0,16,16]},"south":{"texture":"#bath"}}},
+    {"from":[3,4,1.625],"to":[13,4.25,4.125],"faces":{"west":{"texture":"#bath"},"east":{"texture":"#bath"},"down":{"texture":"#bath"},"up":{"texture":"#bath"},"north":{"texture":"#bath"}}},
+    {"from":[3.5,4.25,1.375],"to":[5.375,5.0,4.0],"faces":{"west":{"texture":"#soak"},"east":{"texture":"#soak"},"down":{"texture":"#soak"},"up":{"texture":"#soak"},"north":{"texture":"#soak"},"south":{"texture":"#soak"}}},
+    {"from":[3.75,5,1.625],"to":[5.125,5.25,4.0],"faces":{"west":{"texture":"#bath"},"east":{"texture":"#bath"},"up":{"texture":"#bath"},"north":{"texture":"#bath"},"south":{"texture":"#bath"}}},
+    {"from":[5.875,4.25,1.375],"to":[7.75,5.0,4.0],"faces":{"west":{"texture":"#soak"},"east":{"texture":"#soak"},"down":{"texture":"#soak"},"up":{"texture":"#soak"},"north":{"texture":"#soak"},"south":{"texture":"#soak"}}},
+    {"from":[6.125,5,1.625],"to":[7.5,5.25,4.0],"faces":{"west":{"texture":"#bath"},"east":{"texture":"#bath"},"up":{"texture":"#bath"},"north":{"texture":"#bath"},"south":{"texture":"#bath"}}},
+    {"from":[8.25,4.25,1.375],"to":[10.125,5.0,4.0],"faces":{"west":{"texture":"#soak"},"east":{"texture":"#soak"},"down":{"texture":"#soak"},"up":{"texture":"#soak"},"north":{"texture":"#soak"},"south":{"texture":"#soak"}}},
+    {"from":[8.5,5,1.625],"to":[9.875,5.25,4.0],"faces":{"west":{"texture":"#bath"},"east":{"texture":"#bath"},"up":{"texture":"#bath"},"north":{"texture":"#bath"},"south":{"texture":"#bath"}}},
+    {"from":[10.625,4.25,1.375],"to":[12.5,5.0,4.0],"faces":{"west":{"texture":"#soak"},"east":{"texture":"#soak"},"down":{"texture":"#soak"},"up":{"texture":"#soak"},"north":{"texture":"#soak"},"south":{"texture":"#soak"}}},
+    {"from":[10.875,5,1.625],"to":[12.25,5.25,4.0],"faces":{"west":{"texture":"#bath"},"east":{"texture":"#bath"},"up":{"texture":"#bath"},"north":{"texture":"#bath"},"south":{"texture":"#bath"}}}
+  ]
+}
