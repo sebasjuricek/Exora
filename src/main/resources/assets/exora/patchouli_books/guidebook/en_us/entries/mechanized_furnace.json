@@ -45,7 +45,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:steel_ingot",
-      "text": "Put four iron ingots in 01. Split two coal or charcoal between 02 for carbon and 03 for heat. The first fifth heats the furnace. Collect four steel after 4,800 FE at 24 FE/t, ten seconds at full supply."
+      "text": "Load four iron ingots. Split two coal or charcoal between Carbon and Heat. Heat burns once when power arrives. The door rises over 960 FE. Four steel reach A at 4,800 FE. At 24 FE/t that takes ten seconds. Hold steel and press J to see uses."
     },
     {
       "type": "patchouli:text",
@@ -87,7 +87,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Find a missing block$()$(br2)Read across each row from your left. The lower front row is 1 to 3. Above it are 4 to 6. Behind those rows are 7 to 9 below and 10 to 12 above.$(br2)Check the facing, keep all parts loaded and give each furnace its own walls. Repair the footprint to resume."
+      "text": "$(bold)Repair a stopped heat$()$(br2)Press P in the panel to find a missing cell. Use Plans to pin this wall for your Construction Setter, or press K outside. You can also build by hand.$(br2)Face fittings out. Keep the footprint loaded and give each furnace its own wall. The paid batch resumes after repair."
     }
   ]
 }

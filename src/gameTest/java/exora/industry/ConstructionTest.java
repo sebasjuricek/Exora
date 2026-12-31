@@ -7,12 +7,15 @@ import static exora.industry.FurnacePlan.Part.*;
 import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
 import exora.equipment.ConstructionSetter;
+import exora.materials.FoundryMaterials;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -74,6 +77,12 @@ public final class ConstructionTest {
             }
             h.assertTrue(furnace.check(h.getLevel(), front) == 0 && furnace.recovery() == slag
                     && ConstructionSetter.charge(player.getMainHandItem()) == 3520, "Formation or cost");
+            var controller = (FoundryEntity) h.getLevel().getBlockEntity(plan.anchor());
+            var inlet = FurnacePort.view(h.getLevel(), plan.pos(3), plan.expected(3), null, front);
+            h.assertTrue(controller.formed() && controller.read(4) == (slag ? 1 : 0)
+                    && inlet.isItemValid(0, new ItemStack(Items.IRON_INGOT))
+                    && !inlet.isItemValid(2, new ItemStack(Items.COAL)),
+                    "Setter lanes disagree with plan " + front);
             for (var part : FurnacePlan.Part.values()) h.assertTrue(part.inventory(player) == 0, "Leftover " + part);
             for (int id : FurnacePlan.ORDER) h.getLevel().setBlockAndUpdate(plan.pos(id), Blocks.AIR.defaultBlockState());
             for (int id = 12; id > 0; id--) h.getLevel().setBlockAndUpdate(plan.pos(id), plan.expected(id));
@@ -82,6 +91,49 @@ public final class ConstructionTest {
             for (int id : FurnacePlan.ORDER) h.getLevel().setBlockAndUpdate(plan.pos(id), Blocks.AIR.defaultBlockState());
         }
         h.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 240)
+    public static void setterBasicHeat(GameTestHelper h) { heat(h, Direction.EAST, false); }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 240)
+    public static void setterRecoveryHeat(GameTestHelper h) { heat(h, Direction.WEST, true); }
+
+    private static void heat(GameTestHelper h, Direction front, boolean slag) {
+        var plan = site(h, front, slag);
+        var player = operator(h, plan);
+        for (int id : FurnacePlan.ORDER) {
+            h.assertTrue(place(player, plan, id) == READY, "Setter failed at " + id);
+            player.getCooldowns().removeCooldown(SETTER.get());
+        }
+        var level = h.getLevel();
+        var machine = (FoundryEntity) level.getBlockEntity(plan.anchor());
+        var port = level.getCapability(Capabilities.ItemHandler.BLOCK, plan.pos(3), Direction.UP);
+        var hatch = level.getCapability(Capabilities.ItemHandler.BLOCK, plan.pos(1), front);
+        var upper = level.getCapability(Capabilities.ItemHandler.BLOCK, plan.pos(6), front);
+        var power = level.getCapability(Capabilities.EnergyStorage.BLOCK, plan.anchor(), Direction.DOWN);
+        h.assertTrue((upper != null) == slag && port.insertItem(0, new ItemStack(Items.IRON_INGOT, 4), false).isEmpty()
+                && port.insertItem(1, new ItemStack(Items.COAL), false).isEmpty()
+                && hatch.insertItem(0, new ItemStack(Items.CHARCOAL), false).isEmpty(), "Wrong port map");
+        for (int i = 1; i <= 200; i++)
+            h.runAfterDelay(i, () -> h.assertTrue(power.receiveEnergy(48, false) == 24, "Heat rate"));
+        h.runAfterDelay(202, () -> {
+            int returns = Hearth.STEEL | (slag ? Hearth.SLAG : 0);
+            h.assertTrue(machine.hearth() == (Hearth.FORMED | returns | (slag ? Hearth.UPPER : 0)), "Trays");
+            var steel = port.extractItem(2, 64, false);
+            h.assertTrue(machine.completedBatches() == 1 && steel.is(FoundryMaterials.STEEL_INGOT)
+                    && steel.getCount() == 4 && port.getStackInSlot(2).isEmpty(), "Steel settlement");
+            if (slag) {
+                var waste = upper.extractItem(0, 64, false);
+                h.assertTrue(waste.is(FoundryMaterials.FURNACE_SLAG) && waste.getCount() == 1, "Recovery settlement");
+            }
+            h.assertTrue(ConstructionSetter.charge(player.getMainHandItem()) == 3520, "Debited setter for a heat");
+        });
+        h.runAfterDelay(204, () -> {
+            h.assertTrue(machine.signal() == 0 && (machine.hearth() & (Hearth.STEEL | Hearth.SLAG)) == 0,
+                    "Output remained on empty tray");
+            h.succeed();
+        });
     }
 
     @GameTest(template = "steam_works_rig")

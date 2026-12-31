@@ -1,7 +1,6 @@
 package exora.industry;
 
 import exora.core.Exora;
-import exora.core.MachineMenu;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.Direction;
@@ -19,7 +18,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Keep the existing inventory and wide progress words. Only the selection needs a keyed message. */
-public final class AssemblyMenu extends MachineMenu {
+public final class AssemblyMenu extends FoundryMenu {
     private final FoundryEntity bench;
     private final Player viewer;
     private final UUID session;
@@ -30,8 +29,7 @@ public final class AssemblyMenu extends MachineMenu {
     }
 
     AssemblyMenu(int id, Inventory inventory, FoundryEntity bench, ItemStackHandler slots) {
-        super(FoundryMachines.MENUS.get(FoundryKind.BENCH).get(), id, inventory, Layout.ASSEMBLY,
-                bench, slots, bench);
+        super(id, inventory, FoundryKind.BENCH, bench, slots);
         this.bench = bench;
         viewer = inventory.player;
         session = bench == null ? null : UUID.randomUUID();

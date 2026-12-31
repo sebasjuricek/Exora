@@ -2,7 +2,7 @@
 
 Steel changes the scale of work. Make precision parts in a hand-fed shop. Use belts and local controls, or take the same parts directly to [First Oil](PETROLEUM.md#c1--first-oil). See [Age III stages](PROGRESSION.md#age-iii--mechanized) for individual features and their source.
 
-![The first steel shop at work](images/mechanized-foundry.png)
+![Four lengths of steel in the refractory furnace with the slag port fitted](images/foundry/refining.png)
 
 [Phase A audit](#phase-a-audit) · [Visual review](ART_AND_UX.md#phase-a-visual-review) · [Implementation plan](#engineering-the-shop) · [Release evidence](#release-evidence)
 
@@ -32,7 +32,7 @@ For example, select a Steel Frame. With two plates and one rod the [next shortag
 
 ### Form the Industrial Furnace
 
-Stand facing a space three wide, two high and two deep. Place every fitting facing you. Use an iron pickaxe or better to recover the blocks. The controller's **Ports** diagram numbers the cells from your viewpoint and highlights a missing or misaligned block.
+Stand facing a space three wide, two high and two deep. Place every fitting facing you. Use an iron pickaxe or better to recover the blocks. Press **P** in the controller or click **Map** to highlight the first problem by cell. Press P or Esc to return. Open **Plans** above the panel for a [bill and pin](CONSTRUCTION.md). The drawing uses this controller even when you opened a fitting. **K** opens the planner in the world. The Construction Setter is optional.
 
 | Layer | Left | Center | Right |
 | --- | --- | --- | --- |
@@ -41,9 +41,11 @@ Stand facing a space three wide, two high and two deep. Place every fitting faci
 | Back upper | 10 · casing | 11 · casing | 12 · casing |
 | Back lower | 7 · casing | 8 · casing | 9 · casing |
 
-Use nine Refractory Casings for a basic shop. Three crafts take 12 bricks and three Iron Pressed Plates. Give each furnace its own wall. Connect the controller to a Coal Generator through a Power Meter and Local Cable. Use the underside or the front for wiring. The controller accepts FE on any face.
+Use nine Refractory Casings for a basic shop. Three crafts take 12 bricks and three Iron Pressed Plates. Give each furnace its own wall. Connect the controller to a Coal Generator through a Power Meter and Local Cable. Use the underside to leave the shield visible. The controller accepts FE on any face.
 
-Open the controller. Load four iron ingots into 01. Split two coal or charcoal between 02 for carbon and 03 for heat. The first fifth of the job heats the chamber. At 24 FE/t, four Steel Ingots settle in A in ten seconds. For slag, replace cell 6 with another Item Port before the first FE arrives. Tray B then collects one Furnace Slag per batch. Two slag, two gravel and an Iron Pressed Plate make four Industrial Flooring.
+Load four ingots in **Iron**. Put one coal or charcoal in **Carbon** and a second in **Heat**. Only the last is burned on the first paid tick. Watch the shield lift as the chamber heats through 960 FE. The white notch marks the transition to refining. **A** delivers four Steel Ingots at 4,800 FE, ten seconds at 24 FE/t. Slower supply takes longer. No external heat, oil or fluid is required.
+
+For recovery, fit an outward Item Port at cell 6 before the batch starts. **B** then delivers one Furnace Slag. Two slag, two gravel and an Iron Pressed Plate make four Industrial Flooring. Adding the port mid-heat only benefits the next batch. If a paid batch needs B, replace a missing port to resume. An empty roller bed or chute means no corresponding standard stock is available there.
 
 For automation, feed iron and carbon into the lower Item Port and extract steel there. The Fuel Hatch takes heat fuel only. The upper port exports slag. Each works from any side. The comparator on the controller reports the fuller output.
 
@@ -67,7 +69,9 @@ Place a belt behind a west-facing lathe and a gate one step farther east. Look e
 
 A power cut, redstone hold, full tray or broken structure preserves progress. Clear the obstruction and restore the original footprint. A job started with recovery needs its upper port back. Removing the controller, lathe or bench ends that job. Pick up queued stock, reserved ingredients and completed products. Burned heat fuel and spent energy stay spent. The controller owns the furnace's contents, so a detached hatch drops no second inventory.
 
-![Controller panel during a heat](images/mechanized-panel.png)
+![Controller panel with 2,400 FE paid and supply interrupted](images/foundry/panel.png)
+
+**Auto** follows the first loaded recipe until a selection or reservation. A missing named recipe stays missing. Hover over the heading to see its ID, restore the pack or choose again with an arrow. **Paid** shows the locked result and energy. Faded inputs suggest the next load. Take solid items out of the trays. The panel always lists the current blocker, including when the furnace stops glowing.
 
 ## Machine orders
 
@@ -87,7 +91,7 @@ Use the [steelmaking](../src/main/resources/data/exora/recipe/steelmaking), [tur
 
 **Recommendation.** Keep the five stages and the hand-fed route. Make the furnace and assembly station the two major visual rebuilds. Give the lathe a credible cut under partial power and make the gate show where a parcel is stuck. Resolve two reproduced order defects before using the server state to drive new animation. No new machine is needed to get to First Oil.
 
-Reviewed [main at 8c3add4](https://github.com/sebasjuricek/Exora/tree/8c3add4e4a77bc7481049e4a1c5ed32edf100e5b), including Electrical F. The [stage record](PROGRESSION.md#iii-a--materials-and-foundry) separates installed work from proposals. This baseline predates the [A1 changes](#iii-a1--industrial-materials). Visual judgments use the [shop](images/mechanized-foundry.png), [panel](images/mechanized-panel.png), source masters and shipped exports. Captures are historical. Fresh client comparisons, sound evaluation and performance measurements remain delivery gates.
+Reviewed [main at 8c3add4](https://github.com/sebasjuricek/Exora/tree/8c3add4e4a77bc7481049e4a1c5ed32edf100e5b), including Electrical F. The [stage record](PROGRESSION.md#iii-a--materials-and-foundry) separates installed work from proposals. This baseline predates [A1](#iii-a1--industrial-materials) and [A2](#iii-a2--metallurgy--foundry). Visual judgments use the [shop](images/mechanized-foundry.png), [panel](images/mechanized-panel.png), source masters and shipped exports. Captures are historical. Fresh client comparisons, sound evaluation and performance measurements remain delivery gates.
 
 [Inventory](#installed-inventory) · [Batches and integration](#material-and-power-map) · [Reproductions](#order-integrity) · [Art direction](ART_AND_UX.md#phase-a-visual-review) · [Stage plans](#engineering-the-shop) · [Release evidence](#release-evidence)
 
@@ -201,7 +205,7 @@ A4 + proposed heavy A3 profiles → proposed D bodies and E fixtures
 
 ### Order integrity
 
-Two observations from a disposable NeoForge 21.1.268 GameTest on this baseline warrant first attention. They describe specific paths, not arbitrary save loss or item duplication. The diagnostic used real entities, `saveWithoutMetadata` and `loadWithComponents` in one server process. The external supply followed the fixture pattern in [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java).
+The following are historical reproductions on NeoForge 21.1.268. [A2](#iii-a2--metallurgy--foundry) repairs both paths. They describe specific paths, not arbitrary save loss or item duplication. The diagnostic used real entities, `saveWithoutMetadata` and `loadWithComponents` in one server process. The external supply followed the fixture pattern in [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java).
 
 1. **Unset becomes named.** Place each kind untouched, inspect `read(5)`, save, load and repeat. All three start at index 0 without `Selection`. After the first load each reports −1. The next save contains `minecraft:` and reloading retains −1. Lathe and bench report `NO_RECIPE`. The unformed furnace reports `INCOMPLETE` first. [FoundryEntity.loadAdditional](../src/main/java/exora/industry/FoundryEntity.java) parses the absent string, while `selected()` defaults only on null. Include the bench in HEAT-01. Preserve absent state on read and write. Test explicit missing pack IDs independently. Decide how to recover an already persisted empty path without erasing pack intent. Offer deliberate reselection for ambiguous records.
 2. **Selection changed during FE pull.** Put one ingot into an untouched lathe with rods selected. Supply 48 FE via a neighboring test capability. During actual extraction call `stepRecipe(1, 1)` once. Run one server work step. Saved `Job.Recipe` was `exora:turning/02_driven_axle` with **two rods**, 1,920 FE cost, 48 spent and just the ingot reserved. The general start check uses the prior recipe. The extra post-pull identity check is bench-only. A changed furnace order needs a custom two-order pack to exercise this path. No furnace callback failure was demonstrated.
@@ -279,11 +283,28 @@ In native help, **Used by** lists stations and first unmet ingredients. Return w
 
 ### III-A2 · Metallurgy & Foundry
 
-**Required · HEAT-01 → HEAT-02.** After GRID-01 turn both [observations](#order-integrity) into failing regressions across all affected kinds and repair admission first. After MAT-01, prototype the whole wall with the fuel recess, hot throat and distinct lower and upper returns. Keep solid inputs, output count, installed shell and optional recovery. The current first fifth is a paid progress threshold, with no separate temperature store. Give the charge and burn slots different labels and show paid work through a hold. Reuse the plan in II-F diagnostics. Keep [port proxies](../src/main/java/exora/industry/FurnacePort.java) stateless with one controller inventory. Retain lower lanes 0/1 in and 2 out, upper lane 0 out, heat-only hatch and FE on any controller side.
+**HEAT-01 and HEAT-02 implemented.** The [original review](#order-integrity) found two distinct risks. Loading an unselected station could convert absence into a named order. Changing a selection during external extraction could attach a different name to the old terms. The new tests reproduced both before the repair. They cover the shared station code and a second steelmaking order installed only during the test.
 
-**Acceptance.** Extend [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java), [ConstructionTest](../src/gameTest/java/exora/industry/ConstructionTest.java) and [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java). Exercise all four rotations manually and by setter, a shared wall, wrong facing, unloaded edge, full A, full B, missing and late cell 6, metered outage, redstone and controller break. At 24 FE/t, 200 paid ticks yield four ingots and either zero or one slag as bound. Carbon alone never substitutes for heat. After 960 FE leave heating. No second debit on repair. On teardown return reserved iron and carbon once, never burned fuel. Face, diagram, comparator and trays agree. No unloaded probe requests a chunk.
+**Admission and recovery.** [FoundryEntity](../src/main/java/exora/industry/FoundryEntity.java) keeps absence through save and reload. Even a previously saved `minecraft:` remains an explicit selection until the player chooses again. A pull binds the catalogue, recipe, controller, facing, revision, input changes and recovery choice. A recursive push is refused. After an external callback, recheck the structure, hold, output room and stock. A rejected start leaves legitimately delivered FE in the surviving one-tick buffer. A replacement controller inherits nothing. The first accepted payment reserves iron and carbon, burns the separate heat item and fixes the two returns. A full output stalls the entire batch.
 
-**Optional.** Trial the bounded timing view below if it helps choose between parallel shells. Preserve current throughput. A blast furnace replacement, casting line or molten network would need a new material decision and multiple consumers. The present single heat does not justify them.
+**What changed at the wall.** The old narrow lit strip and identical port arrows obscured the difference between a working furnace and a stopped or disconnected one. A [rising shield, lined throat, roller return and raised chute](ART_AND_UX.md#industrial-furnace) now show where the work happens. The first fifth remains paid progress. A stopped charge shows dim stock. Opening the native map locates a fault, and the full drawing can be pinned for a repair. Neither inspection consumes stock.
+
+#### A2 cross-stage dependencies
+
+| Connected system | Contract and consequence |
+| --- | --- |
+| I and II shop, acquisition and steam | Ordinary smelted iron or crusher-assisted iron, pressed plates, brick, circuit and cable still bootstrap [the four blocks](#installed-inventory). Steelmaking upgrades ingots. Ore doubling stays in II. Coal Generator, bank or steam Dynamo can supply the controller. The furnace draws up to 24 FE/t on any face. No steam line enters the wall. |
+| II-F construction | Same [revision 1](../src/main/java/exora/industry/FurnacePlan.java), two bills, all four facings and 12 full cells. One physical hatch, one controller, one or two ports. The controller owns the only stock. The Setter spends 40 FE per placed fitting, independently of furnace FE. A repair drawing remembers the promised upper port even while it is absent. |
+| A1 materials | Preserve the counted iron tag and two independent coal ingredients, steel, optional slag and both flooring routes. J still traces first uses. The tray renderer borrows the A1 stock models and exposes no item handler. |
+| A3 and A4 | Leave the dry rod pair, Driven Axle, bench bootstrap and all 29 assembly orders in place. They share the corrected load and payment checks. The new paid preview follows the saved result even if a pack changes. Existing bench session, instance and revision checks remain in force. |
+| A5 handling | [Stateless fittings](../src/main/java/exora/industry/FurnacePort.java) still expose lower lanes 0 and 1 for charge and 2 for steel, upper lane 0 for slag, and a heat-only hatch. Use any side. A comparator reads the fuller tray after both returns commit. Hand collection remains possible. |
+| C and later manufacturing | Frames, controls and drives still feed the [manual oil route](PETROLEUM.md#c1--first-oil). No diesel, lubricant or molten prerequisite. Existing steel parts remain available to later consumers. Vehicle bodies and new alloys stay outside this stage. |
+
+**Compatibility.** Keep block, item, tag, recipe, menu and block entity IDs, existing job v1 terms and energy costs. No rebuild or world conversion. Never recalculate a paid result from its name. Newly registered subtitled sounds and the public face need matching installations for the full presentation. [FoundryMenu](../src/main/java/exora/industry/FoundryMenu.java) adds an optional, viewer-only return message. Old wide fields and assembly and Setter actions retain their formats. The client sends no new authority. The diagram cannot bypass placement checks. Back up existing worlds before changing builds.
+
+**Evidence.** [FoundryTest](../src/gameTest/java/exora/industry/FoundryTest.java) covers 936 and 960 FE, an interrupted metered burn, late or lost recovery, output pressure, rotation, load boundaries and teardown. [ExternalPowerTest](../src/gameTest/java/exora/energy/ExternalPowerTest.java) changes selection, removes a port and replaces a controller inside extraction. [ConstructionTest](../src/gameTest/java/exora/industry/ConstructionTest.java) compares all eight layouts and runs one complete heat with each Setter bill. [FoundryStudy](../src/gameTest/java/exora/client/FoundryStudy.java) repairs a half-paid heat in game and finishes it after process restart.
+
+**Equipment decision.** A dry steel heat has one standard feedstock and one optional byproduct. An extra blast furnace, molten transport or casting station would repeat the same operation or force an oil detour before the first lathe. Keep solid returns and the current throughput. Revisit casting when several distinct shapes need it.
 
 Use the [aisle diagram](#form-the-industrial-furnace) as preview and fault map. Before committing, bind rotation, loaded fittings, upper port choice, inputs and output space. Recheck after an external FE callback. Consume heat once at first progress. A late port cannot add slag. Show carbon and heat separately even when both take charcoal.
 
@@ -362,4 +383,6 @@ Trial a weigh stop (gate, comparator and relay on the bench, 1,920 FE). Count ac
 
 **Stage exit.** Repeat documentation, generator and graph checks after the relevant edits. Build and run the dedicated variants, capture the [visual comparisons](ART_AND_UX.md#phase-a-visual-review), record a real server restart and repeat shared operations with two clients including denial and disconnect. Prove hand-fed steel → first assemblies → manual oil. Repeat the build with a jammed gate on the rod line and account for the separate handling bill. If heavy tooling proceeds, separately prove one formed panel and one bearing-fitted drive through changeover and removal. Leave the manual route independently releasable.
 
-**Open decisions.** Select a recovery policy for existing empty-path selections, approve model silhouettes in context, decide whether measured demand supports a separate heavy press and bed, and establish the first fixture and queue consumers. Merge fairness, active-job callback behavior, production frame cost and audible overlap still need measurement. Preserve existing prices until a timed playthrough shows where labor, power or material cost actually dominates.
+**A2 verification.** The [client study](ART_AND_UX.md#industrial-furnace) exercised the same wall without optional mods and with GeckoLib, JEI and Patchouli. The repaired save reopened at 2,400 paid FE in a separate client launch. The stock returned after exactly 2,400 more FE. The metered Level I test stops after 64 FE at a 1,600 FE reserve and finishes on a 16 FE/t feed. The existing material and petroleum checks still reach 214 recipes and 37 industrial prerequisites, with 104,160 FE of manufacturing for First Oil.
+
+**Open decisions.** Review model silhouettes in a dense shop, decide whether measured demand supports a separate heavy press and bed, and establish the first fixture and queue consumers. Two live clients, merge fairness, production frame cost and audible overlap still need measurement. Preserve existing prices until a timed playthrough shows where labor, power or material cost actually dominates.

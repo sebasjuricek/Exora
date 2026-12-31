@@ -212,6 +212,7 @@ public final class ExoraJeiPlugin implements IModPlugin {
         });
         registration.addGuiContainerHandler(FoundryScreen.class, new IGuiContainerHandler<>() {
             @Override public List<IGuiClickableArea> getGuiClickableAreas(FoundryScreen screen, double x, double y) {
+                if (screen.showingPlan()) return List.of();
                 return List.of(IGuiClickableArea.createBasic(82, 61, 52, 14, FoundryRecipeCategory.type(screen.kind())));
             }
         });

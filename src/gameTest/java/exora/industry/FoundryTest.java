@@ -8,8 +8,10 @@ import com.mojang.authlib.GameProfile;
 import exora.core.Exora;
 import exora.core.LoadedBlocks;
 import exora.core.MachineMenu;
+import exora.energy.BatteryBankEntity;
 import exora.energy.ElectricalBlocks;
 import exora.energy.PowerMeterEntity;
+import exora.energy.UtilityBlocks;
 import exora.industry.FoundryEntity.Status;
 import exora.materials.ElectricalMaterials;
 import exora.materials.WorkshopMaterials;
@@ -41,6 +43,57 @@ import net.neoforged.neoforge.items.IItemHandler;
 @GameTestHolder(Exora.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class FoundryTest {
+    @GameTest(template = "steam_works_rig")
+    public static void reloadDefaultsAndMissingNames(GameTestHelper h) {
+        var rig = new Works(h);
+        for (var kind : FoundryKind.values()) {
+            rig.place(rig.pos, kind.block(), NORTH);
+            rig.reload();
+            rig.reload();
+            var tag = rig.machine().saveWithFullMetadata(rig.level.registryAccess());
+            h.assertTrue(!tag.contains("Selection") && rig.machine().read(5) == 0, "Lost default on " + kind);
+            for (String missing : new String[]{"test:removed", "minecraft:"}) {
+                tag.putString("Selection", missing);
+                rig.machine().loadWithComponents(tag, rig.level.registryAccess());
+                rig.reload();
+                h.assertTrue(rig.machine().read(5) == -1 && missing.equals(rig.machine()
+                        .saveWithFullMetadata(rig.level.registryAccess()).getString("Selection")), "Rebound " + missing);
+                rig.next();
+                h.assertTrue(rig.machine().read(5) == 0, "Cannot reselect " + kind);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 245)
+    public static void paidHeatLatePortAndBothTrays(GameTestHelper h) {
+        var rig = new Works(h);
+        rig.build(rig.pos, NORTH, false);
+        rig.feed(1);
+        rig.menu().getSlot(3).set(STEEL_INGOT.toStack(61));
+        h.assertTrue(rig.machine().signal() == 14 && rig.machine().status() == Status.OUTPUT
+                && rig.power().receiveEnergy(24, false) == 0, "Partial space on A admitted work");
+        rig.take(rig.pos.west(), 2, STEEL_INGOT, 61);
+        rig.supply(39, 24);
+        h.startSequence().thenExecuteAfter(41, () -> {
+            h.assertTrue(rig.machine().read(1) == 936 && rig.machine().read(7) == 0, "Outage lost early heat");
+            rig.place(rig.pos.west().above(), ITEM_PORT.get(), NORTH);
+            rig.reload();
+            h.assertTrue(rig.machine().read(4) == 0 && rig.machine().formed(), "Late recovery changed terms");
+            rig.menu().getSlot(3).set(STEEL_INGOT.toStack(64));
+            h.assertTrue(rig.machine().signal() == 15 && rig.power().receiveEnergy(24, false) == 0, "Blocked live A");
+            rig.take(rig.pos.west(), 2, STEEL_INGOT, 64);
+            rig.supply(161, 24);
+        }).thenExecuteAfter(2, () -> {
+            h.assertTrue(rig.machine().read(1) == 960 && rig.machine().status() == Status.WORKING, "Heating boundary");
+        }).thenExecuteAfter(162, () -> {
+            h.assertTrue(rig.accepted == 4800 && rig.machine().completedBatches() == 1 && rig.machine().signal() == 1
+                    && rig.menu().getSlot(4).getItem().isEmpty(), "Unexpected secondary product or cost");
+            rig.take(rig.pos.west(), 2, STEEL_INGOT, 4);
+            h.assertTrue(rig.machine().signal() == 0 && rig.machine().read(4) == 1, "Next heat must recover slag");
+        }).thenSucceed();
+    }
+
     @GameTest(template = "empty")
     public static void unloadedPortDoesNotRequestChunk(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -59,6 +112,39 @@ public final class FoundryTest {
         helper.succeed();
     }
 
+    @GameTest(template = "steam_works_rig", timeoutTicks = 375)
+    public static void meteredBankStopsAtReserveAndRestartsOnSixteen(GameTestHelper h) {
+        var rig = new Works(h);
+        rig.build(rig.pos, NORTH, true);
+        var meterPos = rig.pos.north();
+        var source = rig.pos.north(2);
+        rig.place(meterPos, ElectricalBlocks.POWER_METER.get(), EAST);
+        rig.place(source, UtilityBlocks.BANK.get(), WEST);
+        var bank = (BatteryBankEntity) rig.level.getBlockEntity(source);
+        var line = rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, source, NORTH);
+        h.assertTrue(bank.control(1) && bank.neutralReserve() == 1600, "Level I reserve");
+        for (int i = 1; i <= 26; i++)
+            h.runAfterDelay(i, () -> h.assertTrue(line.receiveEnergy(64, false) == 64, "Initial charge"));
+        h.startSequence().thenExecuteAfter(28, () -> {
+            h.assertTrue(bank.stored() == 1664, "Level I charge");
+            rig.feed(1);
+        }).thenExecuteAfter(8, () -> {
+            h.assertTrue(bank.stored() == 1600 && rig.machine().read(1) == 64 && rig.machine().read(7) == 0,
+                    "Partial payment crossed reserve or failed to stop");
+            // Supply only the remaining 4,736 FE. No replacement fuel or second payment.
+            for (int i = 1; i <= 296; i++)
+                h.runAfterDelay(i, () -> h.assertTrue(line.receiveEnergy(16, false) == 16, "Trickle input"));
+        }).thenExecuteAfter(50, () -> {
+            var meter = (PowerMeterEntity) rig.level.getBlockEntity(meterPos);
+            h.assertTrue(meter.measured() == 16 && rig.machine().read(7) == 16 && rig.machine().read(1) > 64,
+                    "Limited supply did not reach the furnace");
+        }).thenExecuteAfter(255, () -> {
+            h.assertTrue(bank.stored() == 1600 && rig.machine().completedBatches() == 1, "Incorrect reserve or count");
+            rig.take(rig.pos.west(), 2, STEEL_INGOT, 4);
+            rig.take(rig.pos.west().above(), 0, FURNACE_SLAG, 1);
+        }).thenSucceed();
+    }
+
     @GameTest(template = "steam_works_rig", timeoutTicks = 470)
     public static void twoHeatsOnOneMeteredBurn(GameTestHelper helper) {
         var rig = new Works(helper);
@@ -67,9 +153,15 @@ public final class FoundryTest {
         rig.place(rig.pos.north(2), ElectricalBlocks.COAL_GENERATOR.get(), NORTH);
         rig.feed(2);
         rig.put(rig.pos.north(2), 0, Items.COAL, 1);
+        int[] paid = {0};
         helper.startSequence().thenExecuteAfter(40, () -> {
             var meter = (PowerMeterEntity) rig.level.getBlockEntity(rig.pos.north());
             helper.assertTrue(meter.measured() == 24 && rig.machine().read(1) > 0, "No metered control feed");
+            rig.level.removeBlock(rig.pos.north(), false);
+        }).thenExecuteAfter(3, () -> paid[0] = rig.machine().read(1)).thenExecuteAfter(15, () -> {
+            helper.assertTrue(rig.machine().read(1) == paid[0] && (rig.machine().hearth() & Hearth.HOLD) != 0,
+                    "Disconnected meter advanced the heat");
+            rig.place(rig.pos.north(), ElectricalBlocks.POWER_METER.get(), EAST);
         }).thenExecuteAfter(380, () -> {
             rig.take(rig.pos.west(), 2, STEEL_INGOT.get(), 8);
             helper.assertTrue(rig.machine().completedBatches() == 2 && rig.machine().read(6) == 0

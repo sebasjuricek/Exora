@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- [Mechanized A2](docs/MECHANIZED.md#form-the-industrial-furnace) rebuilds the Industrial Furnace wall with a lifting shield, lined work chamber, fuel door, steel rollers, optional slag chute and three subtitled cues. The panel separates Carbon from Heat and shows the locked output and paid FE.
+- Use **P** for the cell map. **Plans** targets the controller even from a port. A Construction Setter can replace a missing recovery port without restarting the heat.
+- Furnace, Power Lathe and Assembly Bench preserve an unset recipe through reload and recheck orders after external FE draws. Restore missing named recipes or reselect with the arrows. Existing shells, recipes, costs and saved job terms are unchanged. Update client and server together.
+
 - [Mechanized A1](docs/MECHANIZED.md#trace-industrial-materials) gives all eight industrial parts new icons and solid models. Watch the paid workpiece on the Assembly Bench, even when power stops.
 - Open Materials from survival inventory or press J while holding a part. Follow Make and Used by through loaded orders, inspect allowed alternatives and see the first missing stock for one batch. The guide works without add-ons. Recipes, FE costs, item IDs and saves are unchanged. Update both sides for bench displays.
 

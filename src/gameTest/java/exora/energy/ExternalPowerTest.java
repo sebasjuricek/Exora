@@ -1,12 +1,24 @@
 package exora.energy;
 
 import exora.core.Exora;
+import exora.industry.FoundryEntity;
+import exora.industry.FoundryKind;
+import exora.industry.FoundryMachines;
+import exora.industry.FoundryRecipe;
+import exora.industry.FurnacePlan;
+import exora.materials.FoundryMaterials;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -27,6 +39,117 @@ public final class ExternalPowerTest {
         event.registerBlock(Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, entity, side) -> side == Direction.SOUTH ? SUPPLIES.get(pos) : null,
                 Blocks.IRON_BLOCK);
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void heatRechecksPortAndControllerDuringPull(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 2, 3));
+        var plan = new FurnacePlan(pos, Direction.NORTH, true);
+        for (int cell : FurnacePlan.ORDER) level.setBlockAndUpdate(plan.pos(cell), plan.expected(cell));
+        var machine = (FoundryEntity) level.getBlockEntity(pos);
+        var input = level.getCapability(Capabilities.ItemHandler.BLOCK, plan.pos(3), Direction.UP);
+        var hatch = level.getCapability(Capabilities.ItemHandler.BLOCK, plan.pos(1), Direction.UP);
+        input.insertItem(0, new ItemStack(Items.IRON_INGOT, 4), false);
+        input.insertItem(1, new ItemStack(Items.COAL), false);
+        hatch.insertItem(0, new ItemStack(Items.CHARCOAL), false);
+        // Break the recovery promise during admission, then lose the port again during paid work.
+        SUPPLIES.put(pos.north(), new EnergyStorage(72, 0, 24, 72) {
+            @Override public int extractEnergy(int amount, boolean simulate) {
+                if (!simulate) {
+                    if (getEnergyStored() > 24)
+                        level.setBlockAndUpdate(plan.pos(6), FurnacePlan.Part.CASING.block().defaultBlockState());
+                    else {
+                        level.removeBlock(pos, false);
+                        level.setBlockAndUpdate(pos, plan.expected(2));
+                    }
+                }
+                return super.extractEnergy(amount, simulate);
+            }
+        });
+        try {
+            level.setBlockAndUpdate(pos.north(), Blocks.IRON_BLOCK.defaultBlockState());
+            var state = level.getBlockState(pos);
+            var ticker = state.getTicker(level, FoundryMachines.ENTITY.get());
+            ticker.tick(level, pos, state, machine);
+            h.assertTrue(machine.read(1) == 0 && machine.read(6) == 24 && hatch.getStackInSlot(0).getCount() == 1,
+                    "Port swap burned a charge");
+            level.setBlockAndUpdate(plan.pos(6), plan.expected(6));
+            ticker.tick(level, pos, state, machine);
+            h.assertTrue(machine.read(1) == 24 && machine.read(4) == 1 && hatch.getStackInSlot(0).isEmpty(),
+                    "Buffered payment lost");
+        } catch (Throwable failure) {
+            SUPPLIES.remove(pos.north());
+            throw failure;
+        }
+        h.startSequence().thenExecuteAfter(2, () -> {
+            try {
+                h.assertTrue(machine.read(1) == 24 && machine.read(6) == 24 && machine.read(4) == 1
+                        && machine.read(0) == FoundryEntity.Status.REFIT.ordinal(), "Missing port advanced paid work");
+                level.setBlockAndUpdate(plan.pos(6), plan.expected(6));
+            } catch (Throwable failure) {
+                SUPPLIES.remove(pos.north());
+                throw failure;
+            }
+        }).thenExecuteAfter(4, () -> {
+            SUPPLIES.remove(pos.north());
+            var replacement = (FoundryEntity) level.getBlockEntity(pos);
+            h.assertTrue(machine.isRemoved() && replacement != machine && replacement.read(1) == 0
+                    && replacement.read(6) == 0 && replacement.completedBatches() == 0,
+                    "Replaced controller inherited an external draw");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig")
+    public static void foundrySelectionCannotChangeTermsDuringPayment(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 2, 3));
+        var plan = new FurnacePlan(pos, Direction.NORTH, true);
+        var manager = level.getRecipeManager();
+        var original = List.copyOf(manager.getRecipes());
+        var orders = new ArrayList<RecipeHolder<?>>(original);
+        var base = FoundryRecipe.choices(manager, FoundryKind.FURNACE).getFirst().value();
+        orders.add(new RecipeHolder<>(ResourceLocation.parse("test:second_heat"), new FoundryRecipe(
+                FoundryKind.FURNACE, base.parts(), FoundryMaterials.STEEL_INGOT.toStack(2), 9600, base.secondary())));
+        try {
+            manager.replaceRecipes(orders);
+            for (var kind : List.of(FoundryKind.LATHE, FoundryKind.FURNACE)) {
+                if (kind == FoundryKind.LATHE) level.setBlockAndUpdate(pos, kind.block().defaultBlockState());
+                else for (int cell : FurnacePlan.ORDER) level.setBlockAndUpdate(plan.pos(cell), plan.expected(cell));
+                var machine = (FoundryEntity) level.getBlockEntity(pos);
+                var input = level.getCapability(Capabilities.ItemHandler.BLOCK,
+                        kind == FoundryKind.LATHE ? pos : plan.pos(3), Direction.UP);
+                var stack = kind == FoundryKind.LATHE ? FoundryMaterials.STEEL_INGOT.toStack() : new ItemStack(Items.IRON_INGOT, 4);
+                h.assertTrue(input.insertItem(0, stack.copy(), false).isEmpty(), "Stock");
+                if (kind == FoundryKind.FURNACE) {
+                    input.insertItem(1, new ItemStack(Items.COAL), false);
+                    level.getCapability(Capabilities.ItemHandler.BLOCK, plan.pos(1), Direction.UP)
+                            .insertItem(0, new ItemStack(Items.CHARCOAL), false);
+                }
+                var inlet = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.DOWN);
+                var supply = new EnergyStorage(48, 0, 48, 48) {
+                    @Override public int extractEnergy(int amount, boolean simulate) {
+                        if (!simulate) {
+                            h.assertTrue(machine.stepRecipe(1, 1), "Cannot stage second choice");
+                            h.assertTrue(inlet.receiveEnergy(1, false) == 0, "Recursive FE credit");
+                        }
+                        return super.extractEnergy(amount, simulate);
+                    }
+                };
+                SUPPLIES.put(pos.north(), supply);
+                level.setBlockAndUpdate(pos.north(), Blocks.IRON_BLOCK.defaultBlockState());
+                var state = level.getBlockState(pos);
+                state.getTicker(level, FoundryMachines.ENTITY.get()).tick(level, pos, state, machine);
+                h.assertTrue(machine.read(5) == 1 && machine.read(1) == 0 && machine.read(2) == 0
+                        && machine.read(6) == kind.rate() && ItemStack.matches(stack, input.getStackInSlot(0)),
+                        "Stale terms or lost payment on " + kind);
+                level.removeBlock(pos.north(), false);
+            }
+        } finally {
+            SUPPLIES.remove(pos.north());
+            manager.replaceRecipes(original);
+        }
+        h.succeed();
     }
 
     @GameTest(template = "empty")

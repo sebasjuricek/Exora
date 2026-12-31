@@ -16,6 +16,12 @@ DEV = "src/gameTest/resources/assets/exora/"
 DEST = ROOT / "docs/asset-census.csv"
 CHECK = "--check" in sys.argv
 masters = {}
+hearth = set("""
+    refractory_casing furnace_controller furnace_controller_on fuel_hatch item_port
+    charge_return draft_hood fire_bath fire_door fire_ember fire_soak heat_fault heat_ready slag_spout
+    banding bath cast ember enamel fault jack kiln lining ready sand shutter soak tray_a tray_b
+    ignite draft tap
+""".split())
 
 
 def exports(family):
@@ -29,7 +35,7 @@ def exports(family):
         paths = program["export"]()
     else:
         paths = program["assets"]
-    if family in ("workshop", "electrical", "manufacturing", "utility", "steam", "equipment", "construction"):
+    if family in ("foundry", "workshop", "electrical", "manufacturing", "utility", "steam", "equipment", "construction"):
         paths = [*paths, *(f"sounds/{family}/{cue}.ogg" for cue in program["SOUNDS"])]
     for path in paths:
         key = (DEV if family == "test_meter" else MAIN) + path
@@ -55,14 +61,14 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
         if not file.is_file() or file.name.startswith("."):
             continue
         path = file.relative_to(ROOT).as_posix()
-        if "/foundation/" in path or path.startswith(("docs/images/workshop/", "docs/images/electrical/", "docs/images/manufacturing/", "docs/images/utility/", "docs/images/steam/", "docs/images/equipment/", "docs/images/construction/", "docs/images/materials/")) or base == DEV and path not in masters:
+        if "/foundation/" in path or path.startswith(("docs/images/workshop/", "docs/images/electrical/", "docs/images/manufacturing/", "docs/images/utility/", "docs/images/steam/", "docs/images/equipment/", "docs/images/construction/", "docs/images/foundry/", "docs/images/materials/")) or base == DEV and path not in masters:
             continue
         local = path.removeprefix(base)
         master = masters.get(path)
         owner = master.split("/")[1] if master else "exora"
         role = "/".join(local.split("/")[:2]) if local.count("/") > 1 else local.split("/")[0]
         info = ""
-        stock = owner == "foundry" and role == "textures/item"
+        stock = owner == "foundry" and (role == "textures/item" or file.stem in hearth)
         if base == "docs/images/":
             owner, role, master = "docs", "historical capture", "gap: original scene/session"
         elif base.endswith("/data/"):

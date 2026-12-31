@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "cast": "exora:block/foundry/cast",
+    "jack": "exora:block/foundry/jack",
+    "enamel": "exora:block/foundry/enamel",
+    "steel": "exora:block/foundry/steel",
+    "gun": "exora:block/foundry/gun"
+  },
+  "elements": [
+    {"from":[2.75,4.5,0.625],"to":[13.25,11.25,1.625],"faces":{"west":{"texture":"#cast"},"east":{"texture":"#cast"},"down":{"texture":"#cast"},"up":{"texture":"#cast"},"north":{"texture":"#cast"},"south":{"texture":"#cast"}}},
+    {"from":[3.25,5,0.375],"to":[12.75,10.75,0.625],"faces":{"west":{"texture":"#jack"},"east":{"texture":"#jack"},"up":{"texture":"#jack"},"north":{"texture":"#jack"}}},
+    {"from":[4,5.75,0.25],"to":[12,10.0,0.375],"faces":{"west":{"texture":"#cast"},"east":{"texture":"#cast"},"up":{"texture":"#cast"},"north":{"texture":"#cast"}}},
+    {"from":[3,4.5,0],"to":[13,5.75,0.625],"faces":{"west":{"texture":"#enamel"},"east":{"texture":"#enamel"},"down":{"texture":"#enamel"},"up":{"texture":"#enamel"},"north":{"texture":"#enamel","cullface":"north"}}},
+    {"from":[6.25,7,0],"to":[9.75,8,0.25],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"down":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel","cullface":"north"}}},
+    {"from":[7,8,0],"to":[9,9.25,0.25],"faces":{"west":{"texture":"#enamel"},"east":{"texture":"#enamel"},"up":{"texture":"#enamel"},"north":{"texture":"#enamel","cullface":"north"}}},
+    {"from":[4.25,5.75,0],"to":[5.25,10.0,0.25],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun","cullface":"north"}}},
+    {"from":[10.75,5.75,0],"to":[11.75,10.0,0.25],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun","cullface":"north"}}}
+  ]
+}
