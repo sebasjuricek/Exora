@@ -19,7 +19,7 @@ The 98 packages include 89 phase assignments, three transition checks and six sh
 ## Delivery sequence
 
 1. **Baseline review.** Run the three transition packages in parallel. Use the grid result for III-A-HEAT-01 and the shop result for the dry bill review. Preserve a supported save before changes. Keep the Electrical interfaces stable. The setter-specific mobile task depends on II-F4.
-2. **Manual shop.** Review the III-A-HEAT-02 wall and III-A-TOOL-01 cuts, then prove III-A-JOB-01. Branch to local handling and first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
+2. **Manual shop.** Review the III-A-HEAT-02 wall, III-A-TOOL-01 cuts and III-A-JOB-01 pickups together. Branch to local handling and first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
 3. **Independent vertical slices.** Deliver III-B-NET-01 through III-B-NET-03, physical indexing and wired craft while C verifies bearings, seals and the tower. Start the dock and basic credentials separately. Profile mobile custody, wired recovery and vessel isolation before adding automation. Protect the independent IV bill at C4.
 4. **Production.** Bring up one real B4 lot before stock rules, join process and depot adapters later. Test C5 dispatch and C6 standby under real contention. Commission Works and a complete Juniper loop with the same recovery standard. Do not wait for the full car catalog to test a civilian Hangar.
 5. **Specialization.** Expand road bodies only after the first trip. Review policy and practice receipts before moving effects. Crewed hulls wait for road service. Secure the manual yard first, then test it with the factory attached. Run III-E-BASE-03 as an integration review, never a civilian or player prerequisite.
@@ -88,7 +88,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 Keep all five stages. The six core packages below protect the installed line. The six extensions remain conditional. Carry model, sound, native controls and fault evidence inside each owning package.
 
 1. A1 covers SHOP-01, GUIDE-01 and MAT-01. A2 covers the furnace feed in GRID-01 and fixes the [two reproduced cases](MECHANIZED.md#order-integrity) in HEAT-01.
-2. HEAT-02 covers the wall and both port layouts. Proceed to TOOL-01 with the same paid work signals. Then deliver JOB-01 for the four core orders and 25 shared orders, followed by FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
+2. HEAT-02 covers the wall and both port layouts. TOOL-01 and JOB-01 carry paid work through the lathe and all 29 bench orders. Follow with FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
 3. Review TOOL-02 with a real vehicle panel application. TOOL-03 also depends on the C2 bearing proof. Review JOB-03 only after those profiles. MAT-02, JOB-02 and FLOW-02 each need a distinct benefit. If an extension is declined, revisit its listed downstream dependencies before scheduling them. A serviced line is a separate extension exit, never a condition for manual oil.
 
 ### III-A1
@@ -207,15 +207,15 @@ Keep all five stages. The six core packages below protect the installed line. Th
 
 #### III-A-JOB-01
 
-**Expose an assembly lot** · III-A / III-A4 · Planned follow-up
+**Expose an assembly lot** · III-A / III-A4 · [Implemented in this change](MECHANIZED.md#iii-a4--industrial-assembly)
 
 - **Purpose** · Establish the manual authority before queues.
 - **Prerequisites** · [III-A-TOOL-01](#iii-a-tool-01)
-- **Scope and technical deliverables** · Add admission and pickup receipts around AssemblySave with revisioned ID and one-lot fixtures.
+- **Scope and technical deliverables** · Bind admission to the reserved order. Persist local lot IDs and actual quantities withdrawn from A in AssemblySave.
 - **Exclusions** · Planner or wireless UI.
 - **Gameplay, art and UX** · Fit visible parts on a low clamping table. Add native order search, paid output, pickup and recovery ownership.
-- **Validation** · Race two viewers and a hopper on a paid result.
-- **Acceptance** · One lot has one credited pickup, v1 saves still open.
+- **Validation** · Run the installed bills, hand-build both early oil machines, race two viewers and a hopper, cross a lot boundary and restart with one FE left.
+- **Acceptance** · Each delivered unit counts once against its own lot. Legacy and v1 saves still open.
 - **Risk** · Stale menu binding.
 - **Subsequent work** · [III-A-TOOL-02](#iii-a-tool-02), [III-A-JOB-02](#iii-a-job-02), [III-A-JOB-03](#iii-a-job-03), [III-A-FLOW-01](#iii-a-flow-01), [III-B-NET-01](#iii-b-net-01), [III-C-WELL-01](#iii-c-well-01), [III-ROB-DOCK-01](#iii-rob-dock-01), [III-E-SITE-01](#iii-e-site-01)
 

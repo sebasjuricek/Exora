@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "alloy": "exora:block/foundry/alloy",
+    "jig_cast": "exora:block/foundry/jig_cast",
+    "jig_slide": "exora:block/foundry/jig_slide",
+    "jig_amber": "exora:block/foundry/jig_amber"
+  },
+  "elements": [
+    {"from":[4.5,6,5],"to":[11.5,6.5,10],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[4.875,6.5,5.5],"to":[11.125,7.75,9.5],"faces":{"west":{"texture":"#jig_cast"},"east":{"texture":"#jig_cast"},"up":{"texture":"#jig_cast"},"north":{"texture":"#jig_cast"},"south":{"texture":"#jig_cast"}}},
+    {"from":[5,7.75,5.25],"to":[6,8.25,9.75],"faces":{"west":{"texture":"#jig_slide"},"east":{"texture":"#jig_slide"},"down":{"texture":"#jig_slide"},"up":{"texture":"#jig_slide"},"north":{"texture":"#jig_slide"},"south":{"texture":"#jig_slide"}}},
+    {"from":[10,7.75,5.25],"to":[11,8.25,9.75],"faces":{"west":{"texture":"#jig_slide"},"east":{"texture":"#jig_slide"},"down":{"texture":"#jig_slide"},"up":{"texture":"#jig_slide"},"north":{"texture":"#jig_slide"},"south":{"texture":"#jig_slide"}}},
+    {"from":[7,6.5,5.25],"to":[9,7.0,5.5],"faces":{"west":{"texture":"#jig_amber"},"east":{"texture":"#jig_amber"},"up":{"texture":"#jig_amber"},"north":{"texture":"#jig_amber"}}}
+  ]
+}

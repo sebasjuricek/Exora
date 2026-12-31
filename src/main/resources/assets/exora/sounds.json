@@ -1,4 +1,16 @@
 {
+  "jig_lock": {
+    "subtitle": "subtitles.exora.jig_lock",
+    "sounds": ["exora:foundry/jig_lock"]
+  },
+  "jig_drive": {
+    "subtitle": "subtitles.exora.jig_drive",
+    "sounds": ["exora:foundry/jig_drive"]
+  },
+  "jig_return": {
+    "subtitle": "subtitles.exora.jig_return",
+    "sounds": ["exora:foundry/jig_return"]
+  },
   "lathe_clamp": {
     "subtitle": "subtitles.exora.lathe_clamp",
     "sounds": ["exora:foundry/lathe_clamp"]

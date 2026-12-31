@@ -2,6 +2,7 @@ package exora.industry.client;
 
 import exora.core.MachineMenu;
 import exora.industry.AssemblyMenu;
+import exora.industry.AssemblyStroke;
 import exora.core.MenuFields;
 import exora.core.client.MachinePanel;
 import exora.industry.FoundryEntity.Status;
@@ -34,6 +35,14 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
     private List<RecipeHolder<FoundryRecipe>> choices = List.of();
     private Button previous, next;
     private boolean planOpen;
+    private AssemblyPicker picker;
+    private Button orders;
+
+    private void browse() {
+        if (menu instanceof AssemblyMenu assembly && kind == FoundryKind.BENCH
+                && !active() && assembly.selection() != null && menu.getCarried().isEmpty())
+            picker = new AssemblyPicker(font, leftPos, topPos, assembly.selection(), choices);
+    }
 
     private ItemStack product(boolean secondary) {
         if (active()) return menu instanceof FoundryMenu works ? works.paid(secondary) : ItemStack.EMPTY;
@@ -46,11 +55,11 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         kind = FoundryKind.from(menu.layout());
         recipes = new FoundryRecipe.Selection(kind);
         imageWidth = 194;
-        imageHeight = 204;
+        imageHeight = kind == FoundryKind.BENCH ? 229 : 204;
     }
 
     public FoundryKind kind() { return kind; }
-    public boolean showingPlan() { return planOpen; }
+    public boolean showingPlan() { return planOpen || picker != null; }
 
     private FoundryMenu.Returns snapshot() {
         return menu instanceof FoundryMenu works ? works.snapshot() : null;
@@ -73,6 +82,10 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         refreshChoices();
         previous = button(10, "<", "previous", 0);
         next = button(167, ">", "next", 1);
+        picker = null;
+        if (kind == FoundryKind.BENCH)
+            orders = addRenderableWidget(Button.builder(text("orders"), b -> browse())
+                    .bounds(leftPos+5, topPos+5, 49, 15).tooltip(Tooltip.create(text("shortcut"))).build());
     }
 
     @Override protected void containerTick() {
@@ -82,6 +95,7 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
 
     private void refreshChoices() {
         if (minecraft.level != null) choices = recipes.choicesFor(minecraft.level.getRecipeManager());
+        if (picker != null && !picker.current((AssemblyMenu) menu, choices)) picker = null;
     }
 
     private Button button(int x, String arrow, String key, int action) {
@@ -233,7 +247,8 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        center(g, title, 91, 9, 109, INK);
+        if (orders != null) MachinePanel.reading(g, font, title, 101, 9, 88, INK);
+        else center(g, title, 91, 9, 109, INK);
         MachinePanel.reading(g, font, furnace() ? text("plan") : Component.translatable("machine.exora.ports"),
                 167, 9, 34, LIGHT);
         var recipe = selected();
@@ -242,17 +257,18 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
                 : recipe == null ? text(choices.isEmpty() ? "no_recipe" : "missing")
                 : snapshot() != null && snapshot().key().isEmpty() ? text("default", result.getHoverName())
                 : result.getHoverName();
-        center(g, heading, 97, 28, 134, SIGNAL);
+        if (orders != null) MachinePanel.reading(g, font, heading, 97, 28, 134, SIGNAL);
+        else center(g, heading, 97, 28, 134, SIGNAL);
         int cost = active() ? menu.value(2) : recipe == null ? 0 : recipe.energy();
         String paid = active() ? menu.value(1) + "/" : "";
-        MachinePanel.reading(g, font, Component.literal(paid + cost + " FE"), 108, 49, 60, LIGHT);
+        MachinePanel.reading(g, font, Component.literal(paid + cost + " FE"), 109, 49, 58, LIGHT);
         center(g, Component.literal((MenuFields.scale(100, menu.value(1), cost)) + "%"), 108, 79, 51, SIGNAL);
         boolean sketch = showCut(recipe);
         for (int i = 0; i < menu.layout().slots(); i++) {
             if (sketch && i < 4 && i >= recipe.parts().size()) continue;
             var slot = menu.getSlot(i);
             String label = i < menu.layout().inputs() ? "0" + (i + 1) : i == menu.layout().inputs() ? "A" : "B";
-            int x = furnace() || i == 4 ? slot.x + 8 : slot.x + (kind == FoundryKind.LATHE ? 24 : 26);
+            int x = furnace() || i == 4 ? slot.x + 8 : slot.x + 24;
             int y = furnace() || i == 4 ? 48 : slot.y + 4;
             if (furnace() && i < 3) {
                 var feed = text(i == 0 ? "iron" : i == 1 ? "carbon" : "heat");
@@ -276,6 +292,32 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
             String phase = profile.phase((float) menu.value(1) / cost).name().toLowerCase(Locale.ROOT);
             label = text(phase);
         }
+        if (orders != null) {
+            if (active() && (status == Status.WORKING || status == Status.LIMITED))
+                label = text("jig_" + AssemblyStroke.phase((float) menu.value(1) / cost).name().toLowerCase(Locale.ROOT));
+            else if (status == Status.INPUT && recipe != null) {
+                for (int i = 0; i < recipe.parts().size(); i++) {
+                    var part = recipe.parts().get(i);
+                    var stack = menu.getSlot(i).getItem();
+                    if (part.matches(stack)) continue;
+                    label = !stack.isEmpty() && !part.ingredient().test(stack) ? text("empty_feed", i+1)
+                            : text("add_feed", part.count() - stack.getCount(), i+1);
+                    break;
+                }
+            } else if (status == Status.PAUSED) label = text("lift_hold");
+            else if (status == Status.NO_RECIPE) label = text("open_orders");
+            else if (status == Status.NO_POWER) label = text("supply_fe");
+            panel(g, 6, 198, 182, 26, INK, STEEL);
+            var upcoming = recipe == null ? text("missing")
+                    : text("next_lot", recipe.result().getCount(), recipe.result().getHoverName(), recipe.energy());
+            MachinePanel.reading(g, font, upcoming, 97, 201, 172, SIGNAL);
+            var report = ((AssemblyMenu) menu).report();
+            var receipt = report != null && report.pickup().isPresent()
+                    ? text("pickup", report.pickup().get().toString().substring(0, 4),
+                            report.hand(), report.port(), report.count())
+                    : text(active() ? "bench_owns" : "take_behind");
+            MachinePanel.reading(g, font, receipt, 97, 212, 172, LIGHT);
+        }
         MachinePanel.reading(g, font, label, 67, 101, 96, LIGHT);
         g.fill(118, 99, 119, 112, FRAME);
         center(g, Component.literal(menu.value(7) + "/" + kind.rate() + " FE/t"), 153, 101, 64, SIGNAL);
@@ -283,16 +325,26 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override public void render(GuiGraphics g, int x, int y, float partial) {
         if (minecraft.level == null) return;
-        previous.visible = next.visible = !planOpen && (choices.size() > 1 || selectedIndex() < 0);
+        if (orders != null) {
+            orders.visible = picker == null;
+            orders.active = !active() && ((AssemblyMenu) menu).selection() != null && menu.getCarried().isEmpty();
+        }
+        previous.visible = next.visible = picker == null && !planOpen && (choices.size() > 1 || selectedIndex() < 0);
         previous.active = next.active = !active() && !choices.isEmpty();
         super.render(g, x, y, partial);
+        if (picker != null) {
+            picker.render(g, x, y, partial);
+            return;
+        }
         if (planOpen) {
             diagram(g);
             return;
         }
         renderTooltip(g, x, y);
         var recipe = selected();
-        if (isHovering(148, 6, 39, 13, x, y)) {
+        if (orders != null && isHovering(6, 198, 182, 26, x, y)) {
+            MachinePanel.tooltip(g, font, text("lot_help"), x, y);
+        } else if (isHovering(148, 6, 39, 13, x, y)) {
             if (furnace()) MachinePanel.tooltip(g, font, text("layout"), x, y);
             else MachinePanel.tooltip(g, font, text(kind == FoundryKind.LATHE ? "lathe_route" : "route"), x, y);
         } else if (kind == FoundryKind.LATHE && (isHovering(82, 61, 52, 14, x, y)
@@ -325,6 +377,10 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
+        if (picker != null) {
+            if (picker.click(x, y, button)) picker = null;
+            return true;
+        }
         if (planOpen || furnace() && button == 0 && isHovering(148, 6, 39, 13, x, y)) {
             planOpen = !planOpen;
             return true;
@@ -332,7 +388,27 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         return super.mouseClicked(x, y, button);
     }
 
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (picker == null) return super.mouseScrolled(x, y, dx, dy);
+        picker.move(-(int) Math.signum(dy));
+        return true;
+    }
+
+    @Override public boolean charTyped(char ch, int modifiers) {
+        if (picker == null) return super.charTyped(ch, modifiers);
+        picker.type(ch, modifiers);
+        return true;
+    }
+
     @Override public boolean keyPressed(int key, int scan, int modifiers) {
+        if (picker != null) {
+            if (picker.key(key, scan, modifiers)) picker = null;
+            return true;
+        }
+        if (orders != null && key == GLFW.GLFW_KEY_F && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+            browse();
+            return true;
+        }
         if (furnace() && (key == GLFW.GLFW_KEY_P || planOpen && key == GLFW.GLFW_KEY_ESCAPE)) {
             planOpen = !planOpen;
             return true;

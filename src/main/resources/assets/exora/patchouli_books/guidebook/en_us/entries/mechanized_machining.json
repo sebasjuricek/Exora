@@ -12,7 +12,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exora:assembly_bench",
-      "text": "Load trays in order. Feed either machine from the top, front or sides. Extract below or behind. Supply FE on any face."
+      "text": "Open Orders with Ctrl+F. Try relay, then Enter for Control Assembly. Load 01 to 04 as shown. The arrows still work."
     },
     {
       "type": "patchouli:spotlight",
@@ -46,7 +46,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Pause the shop$()$(br2)Apply redstone to the lathe, bench or Furnace Controller to stop work. During a power cut the lathe holds the stock at its last paid position. Restore supply, clear the output and remove the signal to continue.$(br2)Wait for completion before changing a shared order."
+      "text": "$(bold)Collect a lot$()$(br2)Feed either machine from above, in front or at the sides. Supply FE on any face. Take from A, behind or below.$(br2)On the bench, Next shows the current bill. Paid parts stay on the jig. The last pickup counts items taken by hand and by port from one lot. Older stock comes out first. Anyone can collect."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Pause the shop$()$(br2)Apply redstone to the lathe, bench or Furnace Controller to stop work. During a power cut the cutter and bench keep their last paid positions. Restore supply, clear the output and remove the signal to continue.$(br2)Wait for completion before changing a shared order."
     },
     {
       "type": "patchouli:text",

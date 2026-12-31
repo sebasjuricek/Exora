@@ -56,6 +56,62 @@ public final class FirstOilTest {
         }
     }
 
+    /** Click the four feed lanes and collect actual subassemblies before fitting the oil equipment. */
+    @GameTest(template = "steam_works_rig", timeoutTicks = 680)
+    public static void manualAssemblyFromSteelPartsToWellAndStill(GameTestHelper h) {
+        var rig = new Rig(h);
+        rig.l.setBlockAndUpdate(rig.c, FoundryKind.BENCH.block().defaultBlockState());
+        var bench = (FoundryEntity) rig.l.getBlockEntity(rig.c);
+        var user = rig.user();
+        var menu = (AssemblyMenu) bench.createMenu(7, user.getInventory(), user);
+        user.containerMenu = menu;
+        var catalog = FoundryRecipe.choices(rig.l.getRecipeManager(), FoundryKind.BENCH);
+        var stock = new java.util.HashMap<Item, ItemStack>();
+        var sequence = h.startSequence();
+        int[] paid = {0};
+        for (String name : new String[]{"01_steel_frame", "01_steel_frame", "01_steel_frame",
+                "02_linear_actuator", "03_control_assembly", "03_control_assembly", "04_drivetrain_assembly",
+                "pumpjack", "field_still"}) {
+            var recipe = catalog.stream().filter(r -> r.id().getPath().equals("mechanized_assembly/" + name))
+                    .findFirst().orElseThrow();
+            var order = recipe.value();
+            int ticks = order.energy() / 48;
+            sequence.thenExecute(() -> {
+                var quote = menu.selection();
+                if (!quote.recipe().orElseThrow().equals(recipe.id()))
+                    h.assertTrue(menu.apply(user, quote.choose(recipe.id())), "Cannot select " + name);
+                for (int slot = 0; slot < order.parts().size(); slot++) {
+                    var part = order.parts().get(slot);
+                    var input = part.examples().getFirst();
+                    if (name.equals("pumpjack") || name.equals("field_still") && slot < 2) {
+                        var actual = stock.get(input.getItem());
+                        h.assertTrue(actual != null && actual.getCount() >= part.count(), "Missing real subassembly");
+                        input = actual.split(part.count());
+                    }
+                    menu.setCarried(input);
+                    menu.clicked(slot, 0, net.minecraft.world.inventory.ClickType.PICKUP, user);
+                    h.assertTrue(menu.getCarried().isEmpty() && part.matches(menu.getSlot(slot).getItem()),
+                            "Cannot hand-load " + name + " at " + slot);
+                }
+                for (int i = 1; i <= ticks; i++)
+                    h.runAfterDelay(i, () -> paid[0] += bench.energyPort(UP).receiveEnergy(48, false));
+            }).thenExecuteAfter(ticks + 3, () -> {
+                menu.clicked(4, 0, net.minecraft.world.inventory.ClickType.PICKUP, user);
+                var made = menu.getCarried();
+                h.assertTrue(ItemStack.matches(made, order.result()) && bench.lots().pickup().hand() == made.getCount()
+                        && bench.lots().pickup().recipe().equals(recipe.id()), "Cannot collect " + name);
+                stock.merge(made.getItem(), made.copy(), (a, b) -> a.copyWithCount(a.getCount() + b.getCount()));
+                menu.setCarried(ItemStack.EMPTY);
+            });
+        }
+        sequence.thenExecute(() -> {
+            h.assertTrue(stock.get(FieldWorks.UNITS.get(Kind.PUMP).get().asItem()).getCount() == 1
+                    && stock.get(FieldWorks.UNITS.get(Kind.STILL).get().asItem()).getCount() == 1
+                    && stock.values().stream().mapToInt(ItemStack::getCount).sum() == 2
+                    && paid[0] == 28800 && bench.completedBatches() == 9, "First oil assembly balance " + paid[0]);
+        }).thenSucceed();
+    }
+
     @GameTest(template = "steam_works_rig", batch = "shared_well", timeoutTicks = 620)
     public static void commonWellAlternatesUnderLoad(GameTestHelper h) {
         var a = new Rig(h);

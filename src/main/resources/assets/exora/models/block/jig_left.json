@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "jig_slide": "exora:block/foundry/jig_slide",
+    "jig_amber": "exora:block/foundry/jig_amber",
+    "rim": "exora:block/foundry/rim"
+  },
+  "elements": [
+    {"from":[1,6.375,7],"to":[2.75,7.25,8],"faces":{"west":{"texture":"#jig_slide"},"down":{"texture":"#jig_slide"},"up":{"texture":"#jig_slide"},"north":{"texture":"#jig_slide"},"south":{"texture":"#jig_slide"}}},
+    {"from":[2.75,6,5.75],"to":[3.375,7.875,9.25],"faces":{"west":{"texture":"#jig_amber"},"east":{"texture":"#jig_amber"},"down":{"texture":"#jig_amber"},"up":{"texture":"#jig_amber"},"north":{"texture":"#jig_amber"},"south":{"texture":"#jig_amber"}}},
+    {"from":[3.375,6,6],"to":[3.75,7.625,9],"faces":{"east":{"texture":"#rim"},"down":{"texture":"#rim"},"up":{"texture":"#rim"},"north":{"texture":"#rim"},"south":{"texture":"#rim"}}}
+  ]
+}

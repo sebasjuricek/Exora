@@ -24,6 +24,7 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 /** Fixed camera over loaded production blocks. Includes live payment, stock, sounds and network updates. */
 @EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
 public final class MachiningCost {
+    private static final boolean ASSEMBLY = "cost".equals(System.getProperty("exora.assembly"));
     private static final int[] COUNTS = {0, 1, 1, 16, 16, 64, 64, 64};
     private static final long[] samples = new long[180];
     private static final ThreadMXBean bean = ManagementFactory.getPlatformMXBean(ThreadMXBean.class);
@@ -54,7 +55,7 @@ public final class MachiningCost {
         var server = mc.getSingleplayerServer();
         if (stage == COUNTS.length) {
             Files.writeString(Path.of("studies", "cost.csv"), csv.toString());
-            System.out.println("TURNING COST " + csv);
+            System.out.println((ASSEMBLY ? "ASSEMBLY COST " : "TURNING COST ") + csv);
             mc.options.screenEffectScale().set(1.0);
             server.submit(() -> {
                 running = 0;
@@ -84,8 +85,13 @@ public final class MachiningCost {
                 clear(level);
                 for (int i = 0; i < count; i++) {
                     var p = pos(i);
-                    MachiningStudy.install(level, p);
-                    if (running > 0) MachiningStudy.load(level, p, 32, false);
+                    if (ASSEMBLY) {
+                        AssemblyStudy.install(level, p, net.minecraft.core.Direction.SOUTH);
+                        if (running > 0) AssemblyStudy.feed(level, p, 0, 12);
+                    } else {
+                        MachiningStudy.install(level, p);
+                        if (running > 0) MachiningStudy.load(level, p, 32, false);
+                    }
                 }
             }).join();
         }
@@ -93,7 +99,7 @@ public final class MachiningCost {
             for (int i = 0; i < COUNTS[stage]; i++) {
                 if (!(mc.level.getBlockEntity(pos(i)) instanceof FoundryEntity lathe)
                         || lathe.cutting() != (stage % 2 == 0 || stage == 7))
-                    throw new AssertionError("Missing cut " + i);
+                    throw new AssertionError("Missing work " + i);
             }
             if (stage == 6) FoundationStudy.capture("grid");
             measuring = true;

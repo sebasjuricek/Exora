@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Mechanized A4](docs/MECHANIZED.md#iii-a4--industrial-assembly) turns the Assembly Bench into a low clamping table. The jaws seat the work and a sliding driver tightens two joints. A power cut freezes the tool. Three subtitled sounds mark lock, contact and delivery.
+- Open **Orders** or press **Ctrl+F** and search by part or ingredient. Compare the paid result with the next bill and check the latest pickup by hand and port. Existing saves, all 29 orders, power costs and port directions carry over. Update both sides to see pickup totals.
+
 - [Mechanized A3](docs/MECHANIZED.md#iii-a3--precision-machining) rebuilds the Power Lathe around a working chuck, live center and cross slide. Watch the tool part two rods or cut the shoulders of a Driven Axle. The panel follows the tool through a hold. Three subtitled sounds mark clamping, contact and release.
 - A reload or a replacement lathe invalidates old selection requests. Check the result before loading. Installed orders, power, ports and paid jobs carry over. Update client and server together.
 

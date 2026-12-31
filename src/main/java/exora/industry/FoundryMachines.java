@@ -28,6 +28,9 @@ public final class FoundryMachines {
     static final Supplier<SoundEvent> IGNITE = SOUNDS.register("foundry_ignite", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> DRAFT = SOUNDS.register("foundry_draft", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> TAP = SOUNDS.register("foundry_tap", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> LOCK = SOUNDS.register("jig_lock", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> DRIVE = SOUNDS.register("jig_drive", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> RETURN = SOUNDS.register("jig_return", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> CLAMP = SOUNDS.register("lathe_clamp", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> CUT = SOUNDS.register("lathe_cut", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> RELEASE = SOUNDS.register("lathe_release", SoundEvent::createVariableRangeEvent);
