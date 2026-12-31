@@ -17,7 +17,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** Keep the existing inventory and wide progress words. Only the selection needs a keyed message. */
+/** Shared keyed order picker for lathe and bench. The existing assembly payload stays unchanged. */
 public final class AssemblyMenu extends FoundryMenu {
     private final FoundryEntity bench;
     private final Player viewer;
@@ -25,11 +25,19 @@ public final class AssemblyMenu extends FoundryMenu {
     private Selection last;
 
     public AssemblyMenu(int id, Inventory inventory) {
-        this(id, inventory, null, new ItemStackHandler(Layout.ASSEMBLY.slots()));
+        this(id, inventory, FoundryKind.BENCH);
+    }
+
+    AssemblyMenu(int id, Inventory inventory, FoundryKind kind) {
+        this(id, inventory, kind, null, new ItemStackHandler(kind.layout.slots()));
     }
 
     AssemblyMenu(int id, Inventory inventory, FoundryEntity bench, ItemStackHandler slots) {
-        super(id, inventory, FoundryKind.BENCH, bench, slots);
+        this(id, inventory, bench.kind(), bench, slots);
+    }
+
+    private AssemblyMenu(int id, Inventory inventory, FoundryKind kind, FoundryEntity bench, ItemStackHandler slots) {
+        super(id, inventory, kind, bench, slots);
         this.bench = bench;
         viewer = inventory.player;
         session = bench == null ? null : UUID.randomUUID();

@@ -267,6 +267,121 @@ public final class FoundryTest {
         }).thenSucceed();
     }
 
+    @GameTest(template = "steam_works_rig", batch = "turning_reload")
+    public static void latheSelectionRequiresLiveKeyAndInstance(GameTestHelper h) {
+        var rig = new Works(h);
+        rig.place(rig.pos, POWER_LATHE.get(), WEST);
+        var menu = (AssemblyMenu) rig.menu();
+        rig.player.containerMenu = menu;
+        var manager = rig.level.getRecipeManager();
+        var axis = FoundryRecipe.choices(manager, FoundryKind.LATHE).getLast().id();
+        var quote = menu.selection().choose(axis);
+        manager.replaceRecipes(java.util.List.copyOf(manager.getRecipes()));
+        h.assertFalse(menu.apply(rig.player, quote) || menu.clickMenuButton(rig.player, 3), "Reload accepted stale index");
+        var fresh = menu.selection().choose(axis);
+        h.assertTrue(menu.apply(rig.player, fresh) && !menu.apply(rig.player, fresh), "Selection or replay");
+        rig.reload();
+        h.assertTrue(rig.machine().assemblyView().instance().equals(fresh.instance()) && rig.machine().read(5) == 1,
+                "Reload discarded the endpoint or order");
+        var retired = (AssemblyMenu) rig.menu();
+        rig.player.containerMenu = retired;
+        var previous = retired.selection();
+        rig.level.removeBlock(rig.pos, false);
+        rig.place(rig.pos, POWER_LATHE.get(), WEST);
+        var replacement = (AssemblyMenu) rig.menu();
+        rig.player.containerMenu = replacement;
+        h.assertFalse(replacement.selection().instance().equals(previous.instance())
+                || replacement.apply(rig.player, previous.choose(axis)) || retired.stillValid(rig.player),
+                "Coordinate reuse admitted a retired request");
+        var live = replacement.selection();
+        var staleIdentity = new AssemblyMenu.Selection(live.menu(), live.session(), previous.instance(),
+                live.revision(), java.util.Optional.of(axis));
+        h.assertFalse(replacement.apply(rig.player, staleIdentity), "Replacement accepted an old station ID");
+        h.assertTrue(replacement.apply(rig.player, live.choose(axis)), "Fresh selection rejected");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void turningClearsHubAndPartsAtCenter(GameTestHelper h) {
+        for (int i = 0; i <= 1000; i++) {
+            float t = i / 1000F;
+            var rods = Turning.RODS.pose(t, true);
+            var axle = Turning.AXLE.pose(t, true);
+            h.assertTrue(rods.feed() >= 0 && rods.feed() <= 6 && axle.feed() >= 0 && axle.feed() <= 6,
+                    "Carriage left the ways");
+            if (rods.plunge() > 1.5F)
+                h.assertTrue(rods.feed() == 3, "Parting blade off center");
+            if (axle.feed() > 1.625F && axle.feed() < 4.375F)
+                h.assertTrue(axle.plunge() == 0 && !axle.contact(), "Tool crossed the raised hub");
+            if (t >= .88F)
+                h.assertTrue(rods.plunge() == 0 && axle.plunge() == 0, "Rapid return in contact");
+        }
+        h.assertTrue(Turning.RODS.pose(.75F, true).contact() && Turning.AXLE.pose(.75F, true).contact()
+                && !Turning.AXLE.pose(.45F, true).contact(), "Wrong contact windows");
+        h.succeed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 355)
+    public static void bothLatheCutsUseActualPayments(GameTestHelper h) {
+        var rig = new Works(h);
+        rig.place(rig.pos, POWER_LATHE.get(), EAST);
+        var sequence = h.startSequence();
+        for (int rate : new int[]{48, 24}) for (boolean axle : new boolean[]{false, true}) {
+            int cost = axle ? 2880 : 1920;
+            int ticks = cost / rate;
+            sequence.thenExecute(() -> {
+                if (rig.machine().read(5) != (axle ? 1 : 0)) rig.next();
+                rig.put(rig.pos, 0, STEEL_INGOT, 1);
+                if (axle) rig.put(rig.pos, 1, WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY, 1);
+                rig.accepted = 0;
+                rig.supply(ticks - 1, rate);
+            }).thenExecuteAfter(ticks + 1, () -> {
+                var machine = rig.machine();
+                h.assertTrue(machine.read(1) == cost - rate && machine.signal() == 0
+                        && machine.getBlockState().getValue(FoundryBlock.CLAMPED)
+                        && !machine.getBlockState().getValue(FoundryBlock.LIT), "Premature delivery or lost clamp");
+                rig.supply(1, rate);
+            }).thenExecuteAfter(3, () -> {
+                h.assertTrue(rig.accepted == cost && !rig.machine().getBlockState().getValue(FoundryBlock.CLAMPED),
+                        "Wrong cost or stuck jaws");
+                rig.take(rig.pos, 0, axle ? DRIVEN_AXLE : STEEL_ROD, axle ? 1 : 2);
+            });
+        }
+        sequence.thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 100)
+    public static void latheStopsAtContactAndHoldsTheWholePair(GameTestHelper h) {
+        var rig = new Works(h);
+        rig.place(rig.pos, POWER_LATHE.get(), SOUTH);
+        rig.put(rig.pos, 0, STEEL_INGOT, 1);
+        rig.menu().getSlot(4).set(STEEL_ROD.toStack(63));
+        h.assertTrue(rig.power().receiveEnergy(48, false) == 0 && rig.machine().status() == Status.OUTPUT,
+                "One space admitted two rods");
+        rig.take(rig.pos, 0, STEEL_ROD, 63);
+        rig.supply(12, 48);
+        h.startSequence().thenExecuteAfter(14, () -> {
+            rig.set(rig.pos.east(), Blocks.REDSTONE_BLOCK);
+            rig.reload();
+            var client = new FoundryEntity(rig.pos, rig.machine().getBlockState());
+            var registry = rig.level.registryAccess();
+            client.handleUpdateTag(rig.machine().getUpdateTag(registry), registry);
+            h.assertTrue(client.turning() == Turning.RODS && client.toolPose(0, true).contact()
+                    && !client.cutting() && rig.machine().status() == Status.PAUSED, "Held contact");
+            h.assertTrue(rig.power().receiveEnergy(48, false) == 0, "Spent through redstone");
+        }).thenExecuteAfter(6, () -> {
+            rig.set(rig.pos.east(), Blocks.AIR);
+            h.assertTrue(rig.machine().read(1) == 576, "Advanced without payment");
+            rig.menu().getSlot(4).set(STEEL_ROD.toStack(63));
+            h.assertTrue(rig.power().receiveEnergy(48, false) == 0, "Active cut ignored full return");
+            rig.take(rig.pos, 0, STEEL_ROD, 63);
+            rig.supply(28, 48);
+        }).thenExecuteAfter(31, () -> {
+            rig.take(rig.pos, 0, STEEL_ROD, 2);
+            h.assertTrue(rig.accepted == 1920 && rig.machine().completedBatches() == 1, "Contact recovery");
+        }).thenSucceed();
+    }
+
     @GameTest(template = "steam_works_rig", timeoutTicks = 420)
     public static void latheAndAllAssemblies(GameTestHelper helper) {
         var rig = new Works(helper);
@@ -320,6 +435,50 @@ public final class FoundryTest {
         }).thenExecuteAfter(67, () -> {
             rig.take(rig.pos, 0, CONTROL_ASSEMBLY.get(), 1);
             helper.assertTrue(rig.accepted == 14400, "Wrong total FE cost " + rig.accepted);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 450)
+    public static void heatToDrivetrain(GameTestHelper h) {
+        var rig = new Works(h);
+        rig.build(rig.pos, NORTH, false);
+        rig.feed(1);
+        rig.supply(200, 24);
+        var parts = new java.util.ArrayList<ItemStack>();
+        h.startSequence().thenExecuteAfter(204, () -> {
+            var steel = rig.port(rig.pos.west(), DOWN).extractItem(2, 4, false);
+            h.assertTrue(ItemStack.matches(steel, STEEL_INGOT.toStack(4)), "Heat failed");
+            parts.add(steel);
+            rig.place(rig.pos, POWER_LATHE.get(), SOUTH);
+            h.assertTrue(rig.port(rig.pos, UP).insertItem(0, steel.split(1), false).isEmpty(), "Rod blank");
+            rig.supply(40, 48);
+        }).thenExecuteAfter(43, () -> {
+            var pair = rig.port(rig.pos, NORTH).extractItem(0, 2, false);
+            h.assertTrue(ItemStack.matches(pair, STEEL_ROD.toStack(2)), "Not a pair");
+            parts.add(pair);
+            rig.next();
+            h.assertTrue(rig.port(rig.pos, UP).insertItem(0, parts.getFirst().split(1), false).isEmpty(), "Axle blank");
+            rig.put(rig.pos, 1, WorkshopMaterials.WORKSHOP_SHAFT_ASSEMBLY, 1);
+            rig.supply(60, 48);
+        }).thenExecuteAfter(63, () -> {
+            var axle = rig.port(rig.pos, DOWN).extractItem(0, 1, false);
+            h.assertTrue(axle.is(DRIVEN_AXLE), "No axle");
+            rig.place(rig.pos, ASSEMBLY_BENCH.get(), SOUTH);
+            var menu = (AssemblyMenu) rig.menu();
+            rig.player.containerMenu = menu;
+            var key = FoundryRecipe.choices(rig.level.getRecipeManager(), FoundryKind.BENCH).stream()
+                    .filter(r -> r.value().result().is(DRIVETRAIN_ASSEMBLY)).findFirst().orElseThrow().id();
+            h.assertTrue(menu.apply(rig.player, menu.selection().choose(key)), "Drive selection");
+            var feed = rig.port(rig.pos, UP);
+            h.assertTrue(feed.insertItem(0, axle, false).isEmpty()
+                    && feed.insertItem(3, parts.getLast().split(1), false).isEmpty(), "Machined parts rejected");
+            rig.put(rig.pos, 1, ElectricalMaterials.ELECTRIC_MOTOR, 1);
+            rig.put(rig.pos, 2, ElectricalMaterials.WOUND_COIL, 1);
+            rig.supply(100, 48);
+        }).thenExecuteAfter(103, () -> {
+            rig.take(rig.pos, 0, DRIVETRAIN_ASSEMBLY, 1);
+            h.assertTrue(rig.accepted == 14400 && parts.getFirst().getCount() == 2
+                    && parts.getLast().getCount() == 1, "Lost stock or power");
         }).thenSucceed();
     }
 
@@ -407,9 +566,9 @@ public final class FoundryTest {
             var menu = menu();
             if (menu instanceof AssemblyMenu assembly) {
                 player.containerMenu = assembly;
-                var choices = FoundryRecipe.choices(level.getRecipeManager(), FoundryKind.BENCH);
+                var choices = FoundryRecipe.choices(level.getRecipeManager(), machine().kind());
                 helper.assertTrue(assembly.apply(player, assembly.selection().choose(
-                        choices.get(menu.value(5) + 1).id())), "Assembly selection rejected");
+                        choices.get((menu.value(5) + 1) % choices.size()).id())), "Assembly selection rejected");
             } else helper.assertTrue(menu.clickMenuButton(player, 2 * (menu.value(5) + 1) + 1), "Selection rejected");
         }
         void put(BlockPos spot, int slot, ItemLike item, int n) {

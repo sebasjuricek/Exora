@@ -233,7 +233,7 @@ Process iron with both coal inputs and earlier FE. A second port allows optional
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, sheet and milled parts → D2, E7 | A2 protects the idle default and checks the selected order again after external draws. FoundryRenderer uses time while lit. Electric Press handles early shapes. Industrial Press, cutting, milling and finish orders need distinct tooling and native animation. |
+| A2 steel and I shafts for turning. Add A4 for tool beds and C2 for final bearing fits | Lathe → A4, bearings and rotors. Proposed sheet and milled parts → D2, E7 | The dry lathe binds each selection to its station and recipe revision. [Both renderers](ART_AND_UX.md#precision-machining) follow paid work through holds. Electric Press handles early shapes. Heavy sheet, milling and finishing remain optional proposals pending consumers. |
 
 Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindle motion with the native and optional renderers. [Turning](../src/main/resources/data/exora/recipe/turning) · [FoundryRenderer](../src/main/java/exora/industry/client/FoundryRenderer.java) · [GeckoLathe](../src/main/java/exora/industry/client/GeckoLathe.java)
 

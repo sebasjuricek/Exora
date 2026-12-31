@@ -48,12 +48,16 @@ public final class WideOrderTest {
         level.setBlockAndUpdate(pos, state);
         var machine = (FoundryEntity) level.getBlockEntity(pos);
         var saved = machine.saveWithoutMetadata(level.registryAccess());
+        saved.remove("LatheId"); // Pre-TOOL-01 job with no persistent endpoint identity.
         var stock = FoundryMaterials.STEEL_INGOT.toStack();
         var order = new FoundryOrder(ResourceLocation.parse("exora:test/removed_recipe"),
                 List.of(stock), FoundryMaterials.STEEL_ROD.toStack(2), ItemStack.EMPTY, Integer.MAX_VALUE);
         saved.put("Job", order.save(level.registryAccess(), Integer.MAX_VALUE - 7));
         machine.loadWithComponents(saved, level.registryAccess());
+        helper.assertTrue(machine.saveWithoutMetadata(level.registryAccess()).hasUUID("LatheId"),
+                "Legacy lathe did not acquire an identity");
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(pos));
         var menu = machine.createMenu(1, player.getInventory(), player);
         helper.assertTrue(menu.value(1) == Integer.MAX_VALUE - 7 && menu.value(2) == Integer.MAX_VALUE,
                 "Large job changed on load");

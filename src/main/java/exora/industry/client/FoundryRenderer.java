@@ -3,10 +3,12 @@ package exora.industry.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import exora.core.Exora;
+import exora.industry.FoundryBlock;
 import exora.industry.FoundryEntity;
 import exora.industry.FoundryMachines;
 import exora.industry.FurnacePlan;
 import exora.industry.Hearth;
+import exora.industry.Turning;
 import exora.materials.FoundryMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -35,6 +37,7 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
     private static final ModelResourceLocation CARRIAGE = part("carriage");
     private static final ModelResourceLocation TOOL = part("tool_post");
     private static final ModelResourceLocation WHEEL = part("handwheel");
+    private static final ModelResourceLocation BLANK = part("round_blank"), PAIR = part("rod_pair"), AXLE = part("axle_blank");
     private static final ModelResourceLocation HEAD = part("assembly_head");
 
     private static final ModelResourceLocation HOOD = part("draft_hood"), DOOR = part("fire_door"),
@@ -43,7 +46,7 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
     private final ItemStack steel = FoundryMaterials.STEEL_INGOT.toStack(), slag = FoundryMaterials.FURNACE_SLAG.toStack();
 
     interface LatheRig {
-        void draw(PoseStack pose, MultiBufferSource buffers, int light, float partial);
+        void draw(PoseStack pose, MultiBufferSource buffers, int light, float partial, Turning.Pose move);
     }
 
     // Older 4.x installations can keep the native mechanism.
@@ -57,6 +60,9 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
 
     @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
+        event.register(BLANK);
+        event.register(PAIR);
+        event.register(AXLE);
         event.register(SPINDLE);
         event.register(CARRIAGE);
         event.register(TOOL);
@@ -81,9 +87,10 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
         BlockState state = entity.getBlockState();
         boolean lit = state.getValue(BlockStateProperties.LIT);
         boolean furnace = state.is(FoundryMachines.FURNACE_CONTROLLER.get());
-        if (entity.getLevel() == null || !furnace && !lit && entity.displayPart().isEmpty()) return;
+        boolean lathe = state.is(FoundryMachines.POWER_LATHE.get());
+        if (entity.getLevel() == null || lathe && (entity.turning() == null || !state.getValue(FoundryBlock.CLAMPED))
+                || !lathe && !furnace && !lit && entity.displayPart().isEmpty()) return;
         boolean animate = Minecraft.getInstance().options.screenEffectScale().get() > 0.0;
-        float tick = animate ? Math.floorMod(entity.getLevel().getGameTime(), 40) + partial : 0;
 
         pose.pushPose();
         pose.translate(.5, 0, .5);
@@ -107,14 +114,27 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
                 double height = part.isEmpty() ? 0 : part.is(FoundryMaterials.STEEL_FRAME) ? 5.5
                         : part.is(FoundryMaterials.LINEAR_ACTUATOR) ? 6
                         : part.is(FoundryMaterials.CONTROL_ASSEMBLY) ? 4.75 : 7.5;
+                float tick = animate ? Math.floorMod(entity.getLevel().getGameTime(), 40) + partial : 0;
                 double stroke = 1.5 - height * .16;
                 pose.translate(0, (Math.cos(tick * Math.PI / 10) - 1) * stroke / 32, 0);
                 draw(HEAD, pose, buffers, state, light, overlay);
             }
-        } else if (rig != null && animate) {
-            rig.draw(pose, buffers, light, partial);
         } else {
-            nativeLathe(pose, buffers, state, light, overlay, tick);
+            var move = entity.toolPose(partial, animate);
+            var stock = switch (entity.turning()) {
+                case AXLE -> AXLE;
+                case RODS -> move.progress() >= .74F ? PAIR : BLANK;
+                case OTHER -> BLANK;
+            };
+            pose.pushPose();
+            pose.translate(0, 11.0 / 16, .5);
+            pose.mulPose(Axis.XP.rotationDegrees(move.turn()));
+            pose.translate(0, -11.0 / 16, -.5);
+            draw(stock, pose, buffers, state, light, overlay);
+            if (rig == null) draw(SPINDLE, pose, buffers, state, light, overlay);
+            pose.popPose();
+            if (rig != null) rig.draw(pose, buffers, light, partial, move);
+            else nativeLathe(pose, buffers, state, light, overlay, move);
         }
         pose.popPose();
     }
@@ -164,26 +184,16 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
     }
 
     private static void nativeLathe(PoseStack pose, MultiBufferSource buffers, BlockState state,
-            int light, int overlay, float tick) {
-        pose.pushPose();
-        pose.translate(0, 12.0 / 16, 7.0 / 16);
-        pose.mulPose(Axis.XP.rotationDegrees(-tick * 18));
-        pose.translate(0, -12.0 / 16, -7.0 / 16);
-        draw(SPINDLE, pose, buffers, state, light, overlay);
-        pose.popPose();
-
-        // Match the rig's 25 tick feed, 5 tick withdrawal and 10 tick return.
-        float feed = Math.clamp(Math.min(tick / 25, (37.5f - tick) / 7.5f), 0, 1);
-        float lift = Math.clamp(Math.min((tick - 25) / 5, (40 - tick) / 2.5f), 0, 1);
-        pose.translate(2.5 * feed / 16, 0, 0);
+            int light, int overlay, Turning.Pose move) {
+        pose.translate(move.feed() / 16, 0, 0);
         draw(CARRIAGE, pose, buffers, state, light, overlay);
         pose.pushPose();
-        pose.translate(0, 0, -lift / 16);
+        pose.translate(0, 0, move.plunge() / 16);
         draw(TOOL, pose, buffers, state, light, overlay);
         pose.popPose();
-        pose.translate(.5, 10.0 / 16, 0);
-        pose.mulPose(Axis.ZP.rotationDegrees(feed * 180));
-        pose.translate(-.5, -10.0 / 16, 0);
+        pose.translate(5.0 / 16, 6.625 / 16, 0);
+        pose.mulPose(Axis.ZP.rotationDegrees(move.wheel()));
+        pose.translate(-5.0 / 16, -6.625 / 16, 0);
         draw(WHEEL, pose, buffers, state, light, overlay);
     }
 
