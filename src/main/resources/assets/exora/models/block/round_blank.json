@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "lathe_stock": "exora:block/foundry/lathe_stock"
+  },
+  "elements": [
+    {"from":[4.625,10.25,7.53125],"to":[11.5,11.75,8.46875],"faces":{"west":{"texture":"#lathe_stock"},"east":{"texture":"#lathe_stock"},"down":{"texture":"#lathe_stock"},"up":{"texture":"#lathe_stock"},"north":{"texture":"#lathe_stock"},"south":{"texture":"#lathe_stock"}}},
+    {"from":[4.625,10.53125,7.25],"to":[11.5,11.46875,7.53125],"faces":{"west":{"texture":"#lathe_stock"},"east":{"texture":"#lathe_stock"},"down":{"texture":"#lathe_stock"},"up":{"texture":"#lathe_stock"},"north":{"texture":"#lathe_stock"}}},
+    {"from":[4.625,10.53125,8.46875],"to":[11.5,11.46875,8.75],"faces":{"west":{"texture":"#lathe_stock"},"east":{"texture":"#lathe_stock"},"down":{"texture":"#lathe_stock"},"up":{"texture":"#lathe_stock"},"south":{"texture":"#lathe_stock"}}}
+  ]
+}

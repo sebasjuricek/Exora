@@ -3,10 +3,14 @@
   "textures": {
     "particle": "exora:block/foundry/gun",
     "alloy": "exora:block/foundry/alloy",
-    "orange": "exora:block/foundry/orange"
+    "gun": "exora:block/foundry/gun",
+    "orange": "exora:block/foundry/orange",
+    "steel": "exora:block/foundry/steel"
   },
   "elements": [
-    {"from":[6.5,8.75,2],"to":[9.5,9.75,7],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
-    {"from":[6.5,9.75,2],"to":[9.5,10.75,5],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}}
+    {"from":[3.875,7.5,3],"to":[6.125,8.25,10.25],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[3.875,5.25,1.875],"to":[6.125,8.25,3.0],"faces":{"west":{"texture":"#gun"},"east":{"texture":"#gun"},"down":{"texture":"#gun"},"up":{"texture":"#gun"},"north":{"texture":"#gun"},"south":{"texture":"#gun"}}},
+    {"from":[3.875,8.25,2],"to":[6.125,8.75,7.5],"faces":{"west":{"texture":"#orange"},"east":{"texture":"#orange"},"down":{"texture":"#orange"},"up":{"texture":"#orange"},"north":{"texture":"#orange"},"south":{"texture":"#orange"}}},
+    {"from":[4.125,8.75,2],"to":[5.875,9.125,7.5],"faces":{"west":{"texture":"#steel"},"east":{"texture":"#steel"},"up":{"texture":"#steel"},"north":{"texture":"#steel"},"south":{"texture":"#steel"}}}
   ]
 }

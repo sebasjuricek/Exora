@@ -153,7 +153,7 @@ python -B art/foundation/encode.py
 
 ## Mechanized steel shop
 
-The original [foundry master](../art/foundry/generate.py), [block tiles](../art/foundry/paint.py), [stock](../art/foundry/stock.py), [motion tracks](../art/foundry/rig.py) and [hearth](../art/foundry/hearth.py) generate 119 runtime exports. They include the ten block designs, eight item icons, active states, native moving pieces and the GeckoLib lathe. Run in an isolated Python 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. Add bpy 5.2.5 for the optional Blender study. The scripts below assume the build directory exists.
+The original [foundry master](../art/foundry/generate.py), [block tiles](../art/foundry/paint.py), [stock](../art/foundry/stock.py), [motion tracks](../art/foundry/rig.py), [lathe](../art/foundry/turning.py) and [hearth](../art/foundry/hearth.py) generate 135 runtime exports. They include the ten block designs, eight item icons, active states, native moving pieces and the GeckoLib lathe. Run in an isolated Python 3.13 environment with Pillow 13.0.0, NumPy 2.5.5 and SoundFile 0.14.0. Add bpy 5.2.5 for the optional Blender study. The scripts below assume the build directory exists.
 
 ~~~sh
 python -B art/foundry/generate.py --check
@@ -161,9 +161,9 @@ python -B art/foundry/generate.py --check --blockbench build/power_lathe.bbmodel
 python -B art/foundry/generate.py --check --blend build/power_lathe.blend
 ~~~
 
-Omit `--check` to regenerate. The Blockbench project embeds its atlas. The Blender scene verifies the tool withdrawal at frame 73. Both derive from the same cuboids and pivots at 16 pixels per block, front toward negative Z. Edit the masters to preserve changes. Generated editor files stay outside the JAR.
+Omit `--check` to regenerate. The Blockbench project embeds its atlas and both one-shot tool paths. The Blender rod study checks tool withdrawal at frame 59. Both derive from the same cuboids and pivots at 16 pixels per block, front toward negative Z. Edit the masters to preserve changes. Generated editor files stay outside the JAR.
 
-The two-second `animation.power_lathe.turn` clip drives the spindle, carriage, tool post and handwheel. GeckoLib 4.9.6 clients share the visual cycle. A native renderer follows the same feed, withdrawal and return without GeckoLib. The bench moves its head vertically. Idle mechanisms use baked models. The [furnace](#industrial-furnace) lifts its shield during paid heating. Belts move staged goods and a cleat together, with a sample on the gate. Set Screen Effects to zero for fixed poses. Minecraft block sounds and particles mark work and completion.
+The rod and axle editor clips last two and three seconds at full power. Both game renderers use [paid travel](#precision-machining) per lathe. The bench moves its head vertically. Idle mechanisms use baked models. The [furnace](#industrial-furnace) lifts its shield during paid heating. Belts move staged goods and a cleat together, with a sample on the gate. Set Screen Effects to zero to suppress cycling. The lathe still reports the last paid travel. Minecraft block sounds and particles mark work and completion.
 
 ## Phase A visual review
 
@@ -179,8 +179,8 @@ These judgments concern presentation. Retain every registered role. A2 replaces 
 | A2 `furnace_controller` · 34 / 8 | The heat strip became a stepped firebrick reveal, sill, iron shield and draft hood. | Compare the [early lift](images/foundry/heating.png), [hot bed](images/foundry/front.png) and [paid hold](images/foundry/held.png). |
 | A2 `fuel_hatch` · 24 / 4 | Offset knuckles, latch, flame plate and a separate ash drawer identify heat fuel. | Keep distinct from the twin charging mouths even with the shield shut. |
 | A2 `item_port` · 16 / 4 | An unbound shutter becomes two charge slots and a roller bed at 3, or a lined chute at 6. | Look for [A and B](images/foundry/returns.png). A missing fitting must leave no floating gear. One item ID serves both. |
-| A3 `power_lathe` · 40 / 8 | **Refine.** Strong headstock, tail support, ways and cross slide. The spindle includes a fixed bar even at idle. The tall back and shared 7.5-unit base crowd the cut. | Lower visual mass behind the ways. Show jaws open when empty, a supported blank while paid, and different shoulder profiles for rod and axle. Check contact, lift and rapid return from both ends. |
-| A4 `assembly_bench` · 31 / 8 | **Substantially redesign.** Shared lathe cabinet, twin towers and a vertical stamp imply another press. A1 seats the four stock profiles. The original 1.5-unit stroke from y=10 to the empty pad at 8.5 now shortens to clear them. | Keep the footprint. Open the front, use a rear bridge, low jig plate, locating stops and opposed clamps. Show a frame seated square or a drive held on axis. Bring the tool to the surface of the part, then clear it before release. Leave an unmistakable rear discharge. |
+| A3 `power_lathe` · 68 / 16 | The [redesigned bed](#precision-machining) opens the sight line between headstock and live center. Only a paid cut holds stock. | Check jaw clearance, sizing, center parting, both bearing lands and return. Compare both renderers through interruption. |
+| A4 `assembly_bench` · 31 / 8 | **Substantially redesign.** The old common cabinet, twin towers and a vertical stamp imply another press. A1 seats the four stock profiles. The original 1.5-unit stroke from y=10 to the empty pad at 8.5 now shortens to clear them. | Keep the footprint. Open the front, use a rear bridge, low jig plate, locating stops and opposed clamps. Show a frame seated square or a drive held on axis. Bring the tool to the surface of the part, then clear it before release. Leave an unmistakable rear discharge. |
 | A5 `belt_conveyor` · 16 / 8 | **Refine.** The low deck and moving cleat work as a transport vocabulary. Every segment repeats four feet, thick stripes and an arrow. | Reduce continuous trim, show end rollers and a short direction mark above the leading edge. Keep the 10/16 deck height, cleat clearance and visible seams across a long run. |
 | A5 `filter_gate` · 19 / 8 | **Substantially redesign.** Mostly the belt plus a base and fork texture. Lit means exact-match right turn, including when blocked. | Give the gate a raised sample bracket and a pivoting tongue leading into a visibly open right exit. Preserve forward clearance. A raised stop indicates a blocked parcel independently of turn. Check the 10/16 collision deck against raised detailing. |
 | A5 `buffer_crate` · 15 / 8 | **Retain and refine feedback.** Strapped lid, corners and latch read as storage. The lamp reflects full inventory, while Keep One is in the menu name and message. | Retain the box. Give the reserve a mechanical catch distinct from fullness. Compare empty reserved, nearly full and full reserved beside a gate. |
@@ -188,7 +188,7 @@ These judgments concern presentation. Retain every registered role. A2 replaces 
 
 ### Asset coverage and feedback
 
-The [census](asset-census.csv) attributes 119 runtime files to foundry. Ten blockstates, 32 block models (ten bases, seven `_on` variants and 15 separate pieces), 18 item models, 44 block tiles, three mono cues, eight 16 × 16 sprites, one shared 64 × 64 stock atlas and three rig files. The three rig assets are [geometry](../src/main/resources/assets/exora/geo/object/power_lathe.geo.json), [clip](../src/main/resources/assets/exora/animations/object/power_lathe.animation.json) and [32 × 64 atlas](../src/main/resources/assets/exora/textures/object/power_lathe.png). The `_on` models for lathe and bench omit moving pieces (28 static boxes each). Avoid drawing those parts twice. The other five inherit their bases. The shared [floor model](../src/main/resources/assets/exora/models/block/industrial_flooring.json) uses construction top and edge plus tailings underneath, outside the 119. Leave it with construction.
+The [census](asset-census.csv) attributes 135 runtime files to foundry. Ten blockstates, 36 block models (ten bases, seven `_on` variants, one `_held` and 18 separate pieces), 18 item models, 53 block tiles (including the earlier lathe number plate for pack compatibility), six mono cues, eight 16 × 16 sprites, one shared 64 × 64 stock atlas and three rig files. The three rig assets are [geometry](../src/main/resources/assets/exora/geo/object/power_lathe.geo.json), [clip](../src/main/resources/assets/exora/animations/object/power_lathe.animation.json) and [32 × 64 atlas](../src/main/resources/assets/exora/textures/object/power_lathe.png). The `_on` models for lathe and bench omit moving pieces (44 and 28 static boxes respectively). Avoid drawing those parts twice. The other five inherit their bases. The shared [floor model](../src/main/resources/assets/exora/models/block/industrial_flooring.json) uses construction top and edge plus tailings underneath, outside the 135. Leave it with construction.
 
 [Shared tiles](../src/main/resources/assets/exora/textures/block/foundry) cover structure (`gun`, `rim`, `steel`, `alloy`, `edge`, `shadow`, `brick`, `belt`), finishes (`orange`, `oxide`, `stripe`), work (`vent`, `heat`, `flame`), indication (`dial`, `screen`, `signal`, `alarm`, `socket`), flow (`in`, `out`, `straight`, `fork`, `divert`) and `plate1` through `plate5`. Retain value separation and hand-placed marks. Trial deep graphite on load-bearing beds, cold bright steel only on working faces, warm cracked brick around hot recesses, Electrical ceramic at terminals and muted ochre on movable guards. Use soot at a leak path and wear along travel. Preserve texel density across adjacent faces. Avoid stretching dial art over a large tray. Reserve diagonal marks for a real pinch point.
 
@@ -229,12 +229,49 @@ Inspect `run/materials/studies` for the before, substitute and restored bills, u
 ./gradlew runClient -PfoundryStudy=restore -PwithoutGeckoLib
 ~~~
 
+### Precision machining
+
+![Two Power Lathes cutting a rod blank and a shouldered axle at different rates](images/machining/cutting.png)
+
+**Read the machine from the aisle.** Compare the [earlier lathe](images/foundation/lathe.png) with the [open chuck](images/machining/idle.png). Two cast legs clear the chip tray and carry the side inlet plates. Ground ways carry the saddle over the lead screw. The speed dial and short guard identify the headstock. The live center supports the far end. The tool enters from the operator side. The orange collar on the axle marks the fitted hub. The lamp above the bed and light level 4 indicate paid work. A dark occupied bed is a hold. The [panel](images/machining/panel.png) shows the operation, rate or blocker and the next feed. Hover over the sketch for the pass or the gauge for the same help and optional JEI access.
+
+| Rod pair during withdrawal | Axle shoulder |
+| --- | --- |
+| ![The blade pulled back at the gap between two rods](images/machining/rods.png) | ![A supported axle with a raised center hub](images/machining/shoulder.png) |
+
+**Mechanism.** The [bed and finishes](../art/foundry/turning.py) replace the high cabinet and permanent bar. The empty model bakes all 68 boxes. Both occupied states bake 44, with 24 in four moving groups and 3, 6 or 9 in the stock. The blank shares the spindle axis at y=11, z=8. [Turning](../src/main/java/exora/industry/Turning.java) advances by paid fraction. The rod tool feeds six sixteenths, withdraws and returns halfway to part the pair. The axle tool retracts between the two bearing lands. Both return clear of stock. The jaw segments move from open to clamped on admission. Chips require contact during paid motion. Subtitled clamp, contact and release cues replace periodic grinding. The cut cue changes pitch by operation. There is no looping sound.
+
+**Synchronization.** The server publishes the profile and paid work at tracking start, job or draw changes and every three ticks at constant draw. Clients interpolate within those payments, never ahead. A hold takes the exact paid pose. Screen Effects at zero disables interpolation and spin. Native uses baked parts. [GeckoLib 4.9.6](../src/main/java/exora/industry/client/GeckoLathe.java) sets all four bone transforms per draw and uses explicit face UVs on narrow spokes. Both use the same stock and path. Compare the [GeckoLib pair](images/machining/gecko.png) and [rotated native stations](images/machining/facings.png).
+
+**Production measurements.** [MachiningCost](../src/gameTest/java/exora/client/MachiningCost.java) places real stations with 24 FE/t per cut in a fixed [8 × 8 array](images/machining/grid.png). The idle control uses the same count of empty stations. Each row has 42 settling ticks, 60 warm frames and 180 measured render intervals. Minecraft 1.21.1, NeoForge 21.1.268, Java 21, RTX 4070 Laptop, 1440 × 900, view and simulation distance 5, VSync off. Optional includes GeckoLib 4.9.6, JEI and Patchouli. Times are whole-frame p50 / p95 in ms. Bytes cover the entire render thread per frame.
+
+| Stations and mode | Native ms | Native bytes | Optional ms | Optional bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.551 / 0.925 | 81,585 | 0.603 / 1.027 | 49,149 |
+| 1 idle | 0.654 / 1.099 | 81,340 | 0.567 / 0.923 | 55,368 |
+| 1 working | 0.490 / 0.824 | 91,496 | 0.576 / 0.859 | 69,196 |
+| 16 idle | 0.577 / 0.872 | 83,365 | 0.532 / 0.901 | 58,024 |
+| 16 working | 0.737 / 1.070 | 251,695 | 0.849 / 1.277 | 282,279 |
+| 64 idle | 0.519 / 0.886 | 93,754 | 0.543 / 1.035 | 68,911 |
+| 64 working | 1.686 / 1.881 | 762,755 | 1.941 / 2.455 | 963,607 |
+| 64 working, effects zero | 1.717 / 2.443 | 762,941 | 1.838 / 2.135 | 959,264 |
+
+The performance run preceded the last two static inlet plates. Extra p95 for 64 moving over idle was 0.995 ms native and 1.420 ms optional. Both met the 4 ms trial target. The server's rolling tick average at the end of those moving rows was 1.891 and 1.766 ms. The short samples include scene noise. Reduced motion still submits stock and tooling. Allocation at 64, particularly the optional path, warrants watching in mixed factories. These numbers exclude remote network latency and do not isolate GPU time, packet bandwidth or sound mixing.
+
+**Reproduce.** [MachiningStudy](../src/gameTest/java/exora/client/MachiningStudy.java) uses the disposable `run/machining` directory. Capture selects the axle through the panel, feeds both machines and holds them at 1,536 and 960 FE. Restore checks those positions after process restart, pays only the difference, collects below and behind, then tests rotated rear ports. Compare daylight with [night at zero effects](images/machining/night.png). Run cost separately. Copy `studies/cost.csv` and captures before repeating with `-PwithJei -PwithPatchouli` in place of `-PwithoutGeckoLib`.
+
+~~~sh
+./gradlew runClient -PmachiningStudy=capture -PwithoutGeckoLib
+./gradlew runClient -PmachiningStudy=restore -PwithoutGeckoLib
+./gradlew runClient -PmachiningStudy=cost -PwithoutGeckoLib
+~~~
+
 ### Phase A motion and interfaces
 
 | Signal today | Required treatment |
 | --- | --- |
-| [FoundryRenderer](../src/main/java/exora/industry/client/FoundryRenderer.java) shows a held bench part independently of `lit`, draws the [hearth](#industrial-furnace) and uses world time for the native spindle, carriage, tool post, handwheel and bench head. [GeckoLathe](../src/main/java/exora/industry/client/GeckoLathe.java) shares a time source on 4.9.6. [rig.py](../art/foundry/rig.py) loops in two seconds. | Follow [ProductionEntity](../src/main/java/exora/industry/ProductionEntity.java)'s work, cost, rate and sample-time pattern. Add only order family, required stock pose and current stop or port state where needed. Publish at tracking start and transitions. Clamp extrapolation to the funded operation. Freeze the last pose on interruption. One paid cut per batch on both paths, with the same fixed readable pose under reduced motion. A lit-only swap cannot show a held part. Use a baked empty shell and a bounded active or held pass, then remove the pass on settlement. |
-| [FoundryBlock](../src/main/java/exora/industry/FoundryBlock.java) places smoke at the draft hood and sparks at both tools. The lathe and bench still use timed grindstone or piston sounds. | Keep furnace events synchronized with payment. Follow up with contact chips for cutting and a clamp click for dry assembly. |
+| [FoundryRenderer](../src/main/java/exora/industry/client/FoundryRenderer.java) shows a held bench part independently of `lit`, draws the [hearth](#industrial-furnace) and uses [paid travel](#precision-machining) for the native and optional lathe. | The bench head still moves on world time. Follow the station's paid work when fitting the clamps in JOB-01. |
+| [FoundryBlock](../src/main/java/exora/industry/FoundryBlock.java) places smoke at the draft hood and metal chips at cutter contact. | The bench still uses sparks and a timed piston sound. Follow up with clamping feedback for dry assembly. |
 | [ConveyorRenderer](../src/main/java/exora/logistics/client/ConveyorRenderer.java) moves the parcel and cleat via the center and displays the sample up to 40 blocks. Zero effects centers cargo. [ConveyorEntity](../src/main/java/exora/logistics/ConveyorEntity.java) clicks on staging a turn. [HandlingBlock](../src/main/java/exora/logistics/HandlingBlock.java) uses lever clicks. [Crate](../src/main/java/exora/logistics/BufferCrateEntity.java) uses barrel open. | Keep cargo tied to committed travel. Turn click means direction chosen. If adding a delivery tick, play it only for accepted units, once per handoff. No repeating jam sound, dust trail or fake scanning lights. Keep exit, count and stop legible in the fixed pose. |
 | [FoundryScreen](../src/main/java/exora/industry/client/FoundryScreen.java) keeps the 194 × 204 layout, stable slots, draw and percentage. P opens a map on the furnace. The heading and returns follow the paid snapshot. | Preserve [JEI](../src/main/java/exora/compat/jei/FoundryRecipeCategory.java) access through the gauge with the map closed. Keep Carbon and Heat separate. Verify native use and [Guidebook instructions](../src/main/resources/assets/exora/patchouli_books/guidebook/en_us/entries/mechanized_furnace.json) on each revision. |
 
@@ -334,7 +371,7 @@ Use [the master workflow](#author-a-production-model). Keep editable files, dime
 | Stage and asset | Components, texture and visible feedback | Motion, sound and interaction | Budget |
 | --- | --- | --- | --- |
 | A1–A2 stock and furnace | Stamped edges, brick seam, cold blue steel, separate soot mask, two distinct port lips | Paid heat brightens vents, latch thumps on settlement, obstruction outlines numbered cell | 64/6/128 |
-| A3 tools | Separate chuck, slide, press guard and cutter. Oily recesses, matte work bed | Spin down on coast, ram stops at hold, clamp click and load pitch. Preview wrong head at socket | 80/10/128 |
+| A3 tools | Separate chuck, cross slide and cutter. Cast legs and ground ways | Hold paid spindle and cutter position, clamp click and contact pitch. Reserve head or die feedback for optional tooling | 80/10/128 |
 | A4–A5 assembly and handling | Rail, removable die, marked tray, belt slats, fork and raised notch | Follow paid stroke and actual cargo. Single ratchet on delivery. Tap stopped latch for blocking face | 48/6/128 per station, 16/2/64 per belt |
 | B1–B2 wiring and media | Recessed teal sockets, ceramic edge contacts, four individually keyed bays | Confirm cable joins by bevel, isolate by stripe, animate only latch movement. Dry insertion click and capacity bar | 8/0/32 cable, 56/6/128 rack |
 | B3–B4 desk | Recessed phosphor glass, physical keys, tray and amber holding strip | Opening hum and single accepted key sound. Keyboard focus, progress, exact variant tooltip and return ghost | 64/4/128 plus one screen |

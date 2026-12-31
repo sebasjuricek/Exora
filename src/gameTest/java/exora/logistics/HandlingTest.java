@@ -33,6 +33,28 @@ import net.neoforged.neoforge.items.IItemHandler;
 @GameTestHolder(Exora.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class HandlingTest {
+    @GameTest(template = "steam_works_rig", timeoutTicks = 75)
+    public static void occupiedRearBeltDoesNotPreventBottomCollection(GameTestHelper h) {
+        var rig = new Line(h);
+        var lathe = rig.belt.south();
+        rig.level.setBlockAndUpdate(lathe, FoundryMachines.POWER_LATHE.get().defaultBlockState()
+                .setValue(HandlingBlock.FACING, Direction.SOUTH));
+        var feed = rig.port(lathe, Direction.SOUTH);
+        var energy = rig.level.getCapability(Capabilities.EnergyStorage.BLOCK, lathe, Direction.EAST);
+        rig.level.setBlockAndUpdate(rig.sorter, Blocks.STONE.defaultBlockState());
+        var belt = rig.port(rig.belt, Direction.UP);
+        h.assertTrue(belt.insertItem(0, new ItemStack(Items.IRON_INGOT), false).isEmpty(), "Rear obstruction");
+        h.assertTrue(feed.insertItem(0, FoundryMaterials.STEEL_INGOT.toStack(), false).isEmpty(), "Feed");
+        for (int i = 1; i <= 40; i++) h.runAfterDelay(i, () -> energy.receiveEnergy(48, false));
+        h.runAfterDelay(50, () -> {
+            var result = rig.port(lathe, Direction.DOWN).extractItem(0, 64, false);
+            h.assertTrue(ItemStack.matches(result, FoundryMaterials.STEEL_ROD.toStack(2))
+                    && rig.port(lathe, Direction.NORTH).extractItem(0, 64, false).isEmpty()
+                    && belt.getStackInSlot(0).is(Items.IRON_INGOT), "Duplicated or displaced stock");
+            h.succeed();
+        });
+    }
+
     @GameTest(template = "steam_works_rig", timeoutTicks = 130)
     public static void localStopAndLatheToSortedCrate(GameTestHelper helper) {
         var rig = new Line(helper);

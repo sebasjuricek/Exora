@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -12,6 +13,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -30,14 +32,33 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class FoundryBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class FoundryBlock extends HorizontalDirectionalBlock implements EntityBlock {
     private static final MapCodec<FoundryBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             FoundryKind.CODEC.fieldOf("machine").forGetter(FoundryBlock::kind),
-            propertiesCodec()).apply(instance, FoundryBlock::new));
+            propertiesCodec()).apply(instance, FoundryBlock::create));
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private final FoundryKind kind;
 
-    FoundryBlock(FoundryKind kind, Properties properties) {
+    public static final BooleanProperty CLAMPED = BooleanProperty.create("clamped");
+
+    static FoundryBlock create(FoundryKind kind, Properties properties) {
+        return kind == FoundryKind.LATHE ? new Lathe(properties) : new FoundryBlock(kind, properties);
+    }
+
+    /** A stopped, paid cut still occupies the bed. Only empty lathes bake the parked mechanism. */
+    private static final class Lathe extends FoundryBlock {
+        Lathe(Properties properties) {
+            super(FoundryKind.LATHE, properties);
+            registerDefaultState(defaultBlockState().setValue(CLAMPED, false));
+        }
+
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(CLAMPED);
+        }
+    }
+
+    private FoundryBlock(FoundryKind kind, Properties properties) {
         super(properties);
         this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
@@ -113,6 +134,18 @@ public final class FoundryBlock extends HorizontalDirectionalBlock implements En
         if (kind == FoundryKind.FURNACE) {
             level.addParticle(ParticleTypes.SMOKE, x + front.getStepX() * .16, pos.getY() + 1.76,
                     z + front.getStepZ() * .16, 0, .04, 0);
+        } else if (kind == FoundryKind.LATHE) {
+            if (level.getBlockEntity(pos) instanceof FoundryEntity machine && machine.turning() != null) {
+                var tool = machine.toolPose(0, true);
+                if (!tool.contact() || !machine.cutting()) return;
+                double along = (tool.feed() - 3) / 16;
+                double depth = (2.25 - tool.plunge()) / 16;
+                var axis = front.getClockWise();
+                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.IRON_NUGGET)),
+                        pos.getX() + .5 + axis.getStepX() * along + front.getStepX() * depth,
+                        pos.getY() + 11.0 / 16, pos.getZ() + .5 + axis.getStepZ() * along + front.getStepZ() * depth,
+                        .045 * front.getStepX(), .025, .045 * front.getStepZ());
+            }
         } else if (random.nextBoolean()) {
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, pos.getY() + 0.68, z,
                     front.getStepX() * 0.04, 0.03, front.getStepZ() * 0.04);

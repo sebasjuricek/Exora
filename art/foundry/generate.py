@@ -7,14 +7,15 @@ import sys
 from paint import textures, png
 import hearth
 import stock
-from rig import LATHE, export_rig
+import turning
+from rig import export_rig
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/exora"
 BLOCK = "exora:block/"
 FINISH = BLOCK + "foundry/"
 SIDES = ("west", "east", "down", "up", "north", "south")
 assets = {}
-SOUNDS = ("ignite", "draft", "tap")
+SOUNDS = ("ignite", "draft", "tap", "lathe_clamp", "lathe_cut", "lathe_release")
 
 
 def audio():
@@ -31,6 +32,13 @@ def audio():
 
     def write(name, samples):
         foundation["export"](name, samples, directory)
+
+    # Two jaw contacts, a loaded cut with broad chip noise, then the tray detent.
+    foundation["strike"]("lathe_clamp", [(0, .75, 211, 31), (.085, 1, 132, 24), (.101, .23, 503, 23)], write)
+    theta = 2 * np.pi * t
+    grind = np.sin(245*theta + .7*np.sin(12*theta)) + .31*np.sin(494*theta) + .14*np.sin(1053*theta)
+    write("lathe_cut", (grind*.46 + air*.19 + draft*.48) * np.sin(np.pi*t/.62)**1.3)
+    foundation["strike"]("lathe_release", [(0, .79, 163, 25), (.072, .54, 425, 15), (.131, .37, 318, 19)], write)
 
     # Latch, bellows opening, then a four-beat delivery on the return rollers.
     foundation["strike"]("ignite", [(0, 1, 118, 21), (.067, .44, 340, 20)],
@@ -120,20 +128,7 @@ def workshops():
         ("stripe", .5, 5, 15, 15, 1, .5)]
     for x in (0, 15):
         cabinet.extend([("alloy", x, 1, 0, 1, 5, 1), ("alloy", x, 1, 15, 1, 5, 1)])
-    block("power_lathe", cabinet + [
-        ("orange", 11, 2.5, .5, 3.5, 3, .5, {"north": "plate2"}),
-        ("gun", .5, 7.5, 12, 15, 7.5, 3), ("orange", .5, 15, 12, 15, 1, 3),
-        ("vent", 5, 8, 11.5, 6, 6, .5),
-        ("edge", 3, 7.5, 6.5, 10, 1, 1), ("steel", 3, 7.5, 9, 10, 1, 1),
-        ("orange", 0, 7.5, 2, 3.75, 7.5, 10),
-        ("alloy", .5, 15, 3, 3, .5, 8),
-        ("rim", .25, 10, 1.5, 3.25, 4, .5, {"north": "meter"}),
-        ("alloy", 3.75, 10, 5, .5, 4, 4),
-        ("gun", 12.75, 7.5, 4, 3.25, 6.5, 7), ("orange", 12.75, 14, 4, 3.25, 1, 7),
-        ("steel", 12, 11, 6, .75, 2, 2),
-        ("steel", 13.5, 9, 3.5, 1.5, 3, .5),
-        ("stripe", .5, 7.5, 1, 15, .75, 1), ("steel", 3.75, 8.25, 3, 9, .5, 1)],
-        lights=dict(lamp=LAMP, meter=METER), motion=LATHE)
+    turning.export(model, put)
     block("assembly_bench", cabinet + [
         ("orange", 11, 2.5, .5, 3.5, 3, .5, {"north": "plate3"}),
         ("steel", 3, 7.5, 3, 10, .5, 9), ("rim", 4, 8, 4, 8, .5, 7),
@@ -198,8 +193,9 @@ def generate(args):
     hearth.structure(block, model)
     workshops()
     handling()
-    tiles = textures() | hearth.surfaces()
-    used = set()
+    tiles = textures() | hearth.surfaces() | turning.surfaces()
+    # Resource packs can retain the previous Power Lathe cabinet and its number plate.
+    used = {FINISH+"plate2"}
     for path, contents in assets.items():
         if path.startswith("models/"):
             used.update(json.loads(contents).get("textures", {}).values())

@@ -28,6 +28,9 @@ public final class FoundryMachines {
     static final Supplier<SoundEvent> IGNITE = SOUNDS.register("foundry_ignite", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> DRAFT = SOUNDS.register("foundry_draft", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> TAP = SOUNDS.register("foundry_tap", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> CLAMP = SOUNDS.register("lathe_clamp", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> CUT = SOUNDS.register("lathe_cut", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> RELEASE = SOUNDS.register("lathe_release", SoundEvent::createVariableRangeEvent);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Exora.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Exora.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
@@ -62,7 +65,7 @@ public final class FoundryMachines {
     }
 
     private static DeferredBlock<FoundryBlock> machine(FoundryKind kind) {
-        return BLOCKS.register(kind.getSerializedName(), () -> new FoundryBlock(kind, properties().noOcclusion()
+        return BLOCKS.register(kind.getSerializedName(), () -> FoundryBlock.create(kind, properties().noOcclusion()
                 .lightLevel(state -> state.getValue(FoundryBlock.LIT) ? kind == FoundryKind.FURNACE ? 12 : 4 : 0)));
     }
 
@@ -77,7 +80,7 @@ public final class FoundryMachines {
                     RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, kind.process))));
             SERIALIZERS.put(kind, CODECS.register(kind.process, () -> new FoundryRecipe.Serializer(kind)));
             MENUS.put(kind, SCREENS.register(kind.getSerializedName(), () -> new MenuType<>((id, inventory) ->
-                    kind == FoundryKind.BENCH ? new AssemblyMenu(id, inventory) :
+                    kind != FoundryKind.FURNACE ? new AssemblyMenu(id, inventory, kind) :
                     new FoundryMenu(id, inventory, kind), FeatureFlags.DEFAULT_FLAGS)));
         }
         SOUNDS.register(bus);

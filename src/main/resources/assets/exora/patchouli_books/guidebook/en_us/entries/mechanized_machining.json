@@ -17,12 +17,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "exora:steel_rod",
-      "text": "Turn one Steel Ingot into two rods for 1,920 FE. At 48 FE/t the cut takes two seconds. Make four cuts for your first bench, frame and actuator."
+      "text": "Put one Steel Ingot in 01. The cutter sizes the bar and parts it into two rods. Leave room in A for both. Each dry cut costs 1,920 FE and takes two seconds at 48 FE/t. Four cuts cover your first bench, frame and actuator."
     },
     {
       "type": "patchouli:spotlight",
       "item": "exora:driven_axle",
-      "text": "Load one Steel Ingot and one Workshop Shaft Assembly into the lathe. This cut costs 2,880 FE. Take the finished axle to the bench for a drivetrain."
+      "text": "Load a Steel Ingot in 01 and a Workshop Shaft Assembly in 02. Watch the tool clear the hub between shoulder cuts. Allow 2,880 FE or three seconds at 48 FE/t. Fit the axle into a drivetrain at the bench."
     },
     {
       "type": "patchouli:spotlight",
@@ -46,11 +46,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Pause the shop$()$(br2)Apply redstone to the lathe, bench or Furnace Controller to stop work. A power cut also preserves progress. Restore supply, clear the output and remove the signal to continue.$(br2)Wait for completion before changing a shared order."
+      "text": "$(bold)Pause the shop$()$(br2)Apply redstone to the lathe, bench or Furnace Controller to stop work. During a power cut the lathe holds the stock at its last paid position. Restore supply, clear the output and remove the signal to continue.$(br2)Wait for completion before changing a shared order."
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Share the bench$()$(br2)Check the selected result after another operator changes it or a data pack reloads. Choose again if needed. Work already paid for keeps its original result.$(br2)If the bench reports suspended data, leave it in place and ask the operator to restore a supported backup."
+      "text": "$(bold)Share the shop$()$(br2)Check the selected result after another operator changes it or a data pack reloads. Choose again if needed. Work already paid for keeps its original result.$(br2)If the bench reports suspended data, leave it in place and ask the operator to restore a supported backup."
     },
     {
       "type": "patchouli:text",

@@ -74,6 +74,8 @@ python -B art/construction/generate.py --check
 
 [Industrial Materials capture and restart](docs/ART_AND_UX.md#industrial-materials) exercises the live catalog, substitution, equipment restrictions and bench display in `run/materials`. Run capture before restart. Keep player saves outside the disposable fixture.
 
+[Power Lathe studies](docs/ART_AND_UX.md#precision-machining) use the disposable `run/machining` directory. Run `-PmachiningStudy=capture` then `restore` on the same installation. Use `cost` separately to measure the production machines. Keep player worlds out of this directory.
+
 [Foundation capture instructions](docs/ART_AND_UX.md#reproduce-the-study) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
 
 Regenerate only intended outputs. Review in the editor and client when changing presentation. Include comparable captures or audio evidence, licensing and exact reproduction steps. Keep third-party notices and record new dependencies. [License](LICENSE)

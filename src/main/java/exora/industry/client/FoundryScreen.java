@@ -8,6 +8,7 @@ import exora.industry.FoundryEntity.Status;
 import exora.industry.FoundryKind;
 import exora.industry.FoundryMenu;
 import exora.industry.FurnacePlan;
+import exora.industry.Turning;
 import exora.industry.FoundryRecipe;
 import java.util.List;
 import java.util.Locale;
@@ -126,6 +127,34 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         g.drawString(font, line.getString(), x - font.width(line) / 2, y, color, false);
     }
 
+    // Keep all four real lanes accessible for extended pack orders and recovery.
+    private boolean showCut(FoundryRecipe order) {
+        return kind == FoundryKind.LATHE && order != null && order.parts().size() <= 2
+                && !menu.getSlot(2).hasItem() && !menu.getSlot(3).hasItem()
+                && Turning.profile(product(false)) != Turning.OTHER;
+    }
+
+    private void drawCut(GuiGraphics g) {
+        var profile = Turning.profile(product(false));
+        var pose = profile.pose(active() ? (float) menu.value(1) / menu.value(2) : 0, false);
+        panel(g, 9, 69, 66, 21, INK, FRAME);
+        // Headstock on the left, tail support on the right, viewed from the aisle.
+        g.fill(13, 73, 17, 83, STEEL);
+        g.fill(67, 75, 71, 81, STEEL);
+        g.fill(17, 76, 67, 80, LIGHT);
+        g.fill(17, 79, 67, 80, STEEL);
+        if (profile == Turning.AXLE) {
+            g.fill(34, 74, 50, 82, STEEL);
+            g.fill(37, 73, 47, 83, PAINT);
+        } else {
+            g.fill(41, 76, 44, 80, pose.progress() >= .74F ? INK : PAINT);
+        }
+        int x = 64 - Math.round(pose.feed() * 7.25F);
+        int z = 85 - Math.round(pose.plunge() * 3);
+        g.fill(x - 2, z, x + 2, 88, pose.contact() ? SIGNAL : STEEL);
+        g.fill(x - 4, 86, x + 4, 88, PAINT);
+    }
+
     @Override protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
         g.pose().pushPose();
         g.pose().translate(leftPos, topPos, 0);
@@ -151,7 +180,10 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
             }
         }
         var recipe = selected();
+        boolean sketch = showCut(recipe);
+        if (sketch) drawCut(g);
         for (int i = 0; i < menu.layout().slots(); i++) {
+            if (sketch && (i == 2 || i == 3)) continue;
             var slot = menu.getSlot(i);
             int x = slot.x, y = slot.y;
             boolean feed = i < menu.layout().inputs();
@@ -215,10 +247,12 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         String paid = active() ? menu.value(1) + "/" : "";
         MachinePanel.reading(g, font, Component.literal(paid + cost + " FE"), 108, 49, 60, LIGHT);
         center(g, Component.literal((MenuFields.scale(100, menu.value(1), cost)) + "%"), 108, 79, 51, SIGNAL);
+        boolean sketch = showCut(recipe);
         for (int i = 0; i < menu.layout().slots(); i++) {
+            if (sketch && i < 4 && i >= recipe.parts().size()) continue;
             var slot = menu.getSlot(i);
             String label = i < menu.layout().inputs() ? "0" + (i + 1) : i == menu.layout().inputs() ? "A" : "B";
-            int x = furnace() || i == 4 ? slot.x + 8 : slot.x + 26;
+            int x = furnace() || i == 4 ? slot.x + 8 : slot.x + (kind == FoundryKind.LATHE ? 24 : 26);
             int y = furnace() || i == 4 ? 48 : slot.y + 4;
             if (furnace() && i < 3) {
                 var feed = text(i == 0 ? "iron" : i == 1 ? "carbon" : "heat");
@@ -233,10 +267,15 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
             center(g, text(menu.value(4) != 0 ? "capture" : "bypass"), 165, 81, 43, STEEL);
         }
         var status = Status.values()[menu.value(0)];
+        Turning profile = Turning.profile(result);
         int lamp = menu.value(7) > 0 ? 0xff95ecbe : status == Status.COMPLETE ? LIGHT : SIGNAL;
         g.fill(11, 102, 16, 108, lamp);
         Component label = text(status.name().toLowerCase(Locale.ROOT), (menu.value(3) - 1) % 12 + 1);
         if (furnace() && status == Status.WORKING) label = text("firing");
+        if (kind == FoundryKind.LATHE && active() && (status == Status.WORKING || status == Status.LIMITED)) {
+            String phase = profile.phase((float) menu.value(1) / cost).name().toLowerCase(Locale.ROOT);
+            label = text(phase);
+        }
         MachinePanel.reading(g, font, label, 67, 101, 96, LIGHT);
         g.fill(118, 99, 119, 112, FRAME);
         center(g, Component.literal(menu.value(7) + "/" + kind.rate() + " FE/t"), 153, 101, 64, SIGNAL);
@@ -255,7 +294,11 @@ public final class FoundryScreen extends AbstractContainerScreen<MachineMenu> {
         var recipe = selected();
         if (isHovering(148, 6, 39, 13, x, y)) {
             if (furnace()) MachinePanel.tooltip(g, font, text("layout"), x, y);
-            else MachinePanel.tooltip(g, font, text("route"), x, y);
+            else MachinePanel.tooltip(g, font, text(kind == FoundryKind.LATHE ? "lathe_route" : "route"), x, y);
+        } else if (kind == FoundryKind.LATHE && (isHovering(82, 61, 52, 14, x, y)
+                || isHovering(9, 69, 66, 21, x, y) && showCut(recipe))
+                && Turning.profile(product(false)) != Turning.OTHER) {
+            MachinePanel.tooltip(g, font, text(Turning.profile(product(false)) == Turning.AXLE ? "axle_pass" : "rod_pass"), x, y);
         } else if (furnace() && isHovering(82, 61, 52, 14, x, y)) {
             MachinePanel.tooltip(g, font, text("soak"), x, y);
         } else if (furnace() && isHovering(55, 46, 21, 41, x, y)) {

@@ -19,7 +19,7 @@ The 98 packages include 89 phase assignments, three transition checks and six sh
 ## Delivery sequence
 
 1. **Baseline review.** Run the three transition packages in parallel. Use the grid result for III-A-HEAT-01 and the shop result for the dry bill review. Preserve a supported save before changes. Keep the Electrical interfaces stable. The setter-specific mobile task depends on II-F4.
-2. **Manual shop.** Review the III-A-HEAT-02 wall and prove III-A-TOOL-01 and III-A-JOB-01. Branch to local handling and first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
+2. **Manual shop.** Review the III-A-HEAT-02 wall and III-A-TOOL-01 cuts, then prove III-A-JOB-01. Branch to local handling and first oil checks. Test no-network steel and the two-pack well before depending on adapters. Review the first cut sheet with vehicles and art together.
 3. **Independent vertical slices.** Deliver III-B-NET-01 through III-B-NET-03, physical indexing and wired craft while C verifies bearings, seals and the tower. Start the dock and basic credentials separately. Profile mobile custody, wired recovery and vessel isolation before adding automation. Protect the independent IV bill at C4.
 4. **Production.** Bring up one real B4 lot before stock rules, join process and depot adapters later. Test C5 dispatch and C6 standby under real contention. Commission Works and a complete Juniper loop with the same recovery standard. Do not wait for the full car catalog to test a civilian Hangar.
 5. **Specialization.** Expand road bodies only after the first trip. Review policy and practice receipts before moving effects. Crewed hulls wait for road service. Secure the manual yard first, then test it with the factory attached. Run III-E-BASE-03 as an integration review, never a civilian or player prerequisite.
@@ -161,14 +161,14 @@ Keep all five stages. The six core packages below protect the installed line. Th
 
 #### III-A-TOOL-01
 
-**Secure the turning path** · III-A / III-A3 · Planned follow-up
+**Secure the turning path** · III-A / III-A3 · [Implemented in this change](MECHANIZED.md#iii-a3--precision-machining)
 
 - **Purpose** · Guarantee a dry route into assembly.
 - **Prerequisites** · [III-A-HEAT-01](#iii-a-heat-01)
-- **Scope and technical deliverables** · Pin both lathe terms and introduce persistent endpoint generation for replacement checks.
+- **Scope and technical deliverables** · Bind both dry orders to a persistent machine identity, session and recipe revision. Keep existing costs and pack lanes.
 - **Exclusions** · Head swapping.
 - **Gameplay, art and UX** · Seat a real blank and show rod and axle profiles. Match native and optional chuck travel to paid work.
-- **Validation** · Swap identical blocks while a viewer quotes an axle.
+- **Validation** · Swap identical blocks while a viewer quotes an axle. Check the [paired cuts and dense array](ART_AND_UX.md#precision-machining), process restart, both power rates and heat-to-drive handoff.
 - **Acceptance** · Stale intent fails and a fresh batch yields the correct tray.
 - **Risk** · Coordinate reuse.
 - **Subsequent work** · [III-A-TOOL-02](#iii-a-tool-02), [III-A-JOB-01](#iii-a-job-01)

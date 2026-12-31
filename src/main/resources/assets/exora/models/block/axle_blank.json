@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "lathe_way": "exora:block/foundry/lathe_way",
+    "alloy": "exora:block/foundry/alloy",
+    "lathe_guard": "exora:block/foundry/lathe_guard"
+  },
+  "elements": [
+    {"from":[4.625,10.25,7.53125],"to":[11.5,11.75,8.46875],"faces":{"west":{"texture":"#lathe_way"},"east":{"texture":"#lathe_way"},"down":{"texture":"#lathe_way"},"up":{"texture":"#lathe_way"},"north":{"texture":"#lathe_way"},"south":{"texture":"#lathe_way"}}},
+    {"from":[4.625,10.53125,7.25],"to":[11.5,11.46875,7.53125],"faces":{"west":{"texture":"#lathe_way"},"east":{"texture":"#lathe_way"},"down":{"texture":"#lathe_way"},"up":{"texture":"#lathe_way"},"north":{"texture":"#lathe_way"}}},
+    {"from":[4.625,10.53125,8.46875],"to":[11.5,11.46875,8.75],"faces":{"west":{"texture":"#lathe_way"},"east":{"texture":"#lathe_way"},"down":{"texture":"#lathe_way"},"up":{"texture":"#lathe_way"},"south":{"texture":"#lathe_way"}}},
+    {"from":[7,9.75,7.21875],"to":[9,12.25,8.78125],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[7,10.21875,6.75],"to":[9,11.78125,7.21875],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"north":{"texture":"#alloy"}}},
+    {"from":[7,10.21875,8.78125],"to":[9,11.78125,9.25],"faces":{"west":{"texture":"#alloy"},"east":{"texture":"#alloy"},"down":{"texture":"#alloy"},"up":{"texture":"#alloy"},"south":{"texture":"#alloy"}}},
+    {"from":[7.375,9.5,7.0625],"to":[8.625,12.5,8.9375],"faces":{"west":{"texture":"#lathe_guard"},"east":{"texture":"#lathe_guard"},"down":{"texture":"#lathe_guard"},"up":{"texture":"#lathe_guard"},"north":{"texture":"#lathe_guard"},"south":{"texture":"#lathe_guard"}}},
+    {"from":[7.375,10.0625,6.5],"to":[8.625,11.9375,7.0625],"faces":{"west":{"texture":"#lathe_guard"},"east":{"texture":"#lathe_guard"},"down":{"texture":"#lathe_guard"},"up":{"texture":"#lathe_guard"},"north":{"texture":"#lathe_guard"}}},
+    {"from":[7.375,10.0625,8.9375],"to":[8.625,11.9375,9.5],"faces":{"west":{"texture":"#lathe_guard"},"east":{"texture":"#lathe_guard"},"down":{"texture":"#lathe_guard"},"up":{"texture":"#lathe_guard"},"south":{"texture":"#lathe_guard"}}}
+  ]
+}

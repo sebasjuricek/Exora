@@ -1,4 +1,16 @@
 {
+  "lathe_clamp": {
+    "subtitle": "subtitles.exora.lathe_clamp",
+    "sounds": ["exora:foundry/lathe_clamp"]
+  },
+  "lathe_cut": {
+    "subtitle": "subtitles.exora.lathe_cut",
+    "sounds": ["exora:foundry/lathe_cut"]
+  },
+  "lathe_release": {
+    "subtitle": "subtitles.exora.lathe_release",
+    "sounds": ["exora:foundry/lathe_release"]
+  },
   "foundry_ignite": {
     "subtitle": "subtitles.exora.foundry_ignite",
     "sounds": ["exora:foundry/ignite"]
