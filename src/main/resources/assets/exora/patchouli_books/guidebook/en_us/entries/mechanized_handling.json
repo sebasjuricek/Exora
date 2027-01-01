@@ -12,17 +12,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "exora:filter_gate",
-      "text": "Use a sample on an empty gate. Exact matches turn right. Other items go straight. An unset gate waits."
+      "text": "Set an empty gate with a sample. Watch the tongue guide exact matches right. Other items go straight. A raised cross marks a stop."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "exora:buffer_crate",
-      "text": "Automate all 18 slots from any side. Sneak and use with both hands empty to toggle Keep One."
+      "text": "Connect all 18 slots on any face. Sneak-use empty-handed to toggle Keep One. Look for the 1 on the catch. The light means full."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "exora:industrial_controller",
-      "text": "Read batches and used crate slots next door. Sneak and use with empty hands to hold all sides with redstone."
+      "text": "Read nearby batches and occupied slots. Sneak-use empty-handed to hold all sides with redstone. The paddle locks down and the stop flag rises."
     },
     {
       "type": "patchouli:text",
@@ -31,6 +31,10 @@
     {
       "type": "patchouli:text",
       "text": "$(bold)Hold a place$()$(br2)Keep One leaves one item per stack when a belt or hopper draws from the crate. Try it with rods and plates to keep room for both. You can still take the last item by hand.$(br2)Put a controller between two machines to stop both at once."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Read a stop$()$(br2)Look at the deck for the cargo, direction and remedy. The strip behind the load shows how many of eight places it uses.$(br2)Full means make space. Rejected means check the item, recipe or receiving face. If unloaded, walk toward the exit. A partly delivered load keeps its route."
     },
     {
       "type": "patchouli:multiblock",
@@ -65,7 +69,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)Clear the route$()$(br2)Take stopped cargo with a hopper below. Or sneak and use an occupied belt or gate with both hands empty. Repeat on an empty gate to clear its sample.$(br2)Comparators read crate fill and belt occupancy. Handling devices need no FE connection."
+      "text": "$(bold)Clear the route$()$(br2)Take stopped cargo with a hopper below. Or sneak and use an occupied belt or gate with both hands empty. Repeat on an empty gate to clear its sample. Two waiting belts take turns at a merge.$(br2)Comparators read crate fill and belt occupancy. Handling devices need no FE connection."
     }
   ]
 }

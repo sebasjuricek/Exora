@@ -21,6 +21,8 @@ hearth = set("""
     charge_return draft_hood fire_bath fire_door fire_ember fire_soak heat_fault heat_ready slag_spout
     banding bath cast ember enamel fault jack kiln lining ready sand shutter soak tray_a tray_b
     ignite draft tap
+    belt_conveyor belt_conveyor_on filter_gate filter_gate_on conveyor_cleat
+    industrial_controller industrial_controller_on buffer_crate buffer_crate_on buffer_crate_keep buffer_crate_keep_on
     assembly_bench assembly_bench_on assembly_bench_held assembly_head
     power_lathe power_lathe_on power_lathe_held power_lathe.geo power_lathe.animation
     round_blank rod_pair axle_blank spindle carriage handwheel tool_post
@@ -64,14 +66,14 @@ for base in (MAIN, DEV, "docs/images/", "src/gameTest/resources/data/"):
         if not file.is_file() or file.name.startswith("."):
             continue
         path = file.relative_to(ROOT).as_posix()
-        if "/foundation/" in path or path.startswith(("docs/images/workshop/", "docs/images/electrical/", "docs/images/manufacturing/", "docs/images/utility/", "docs/images/steam/", "docs/images/equipment/", "docs/images/construction/", "docs/images/foundry/", "docs/images/machining/", "docs/images/assembly/", "docs/images/materials/")) or base == DEV and path not in masters:
+        if "/foundation/" in path or path.startswith(("docs/images/workshop/", "docs/images/electrical/", "docs/images/manufacturing/", "docs/images/utility/", "docs/images/steam/", "docs/images/equipment/", "docs/images/construction/", "docs/images/foundry/", "docs/images/machining/", "docs/images/assembly/", "docs/images/handling/", "docs/images/materials/")) or base == DEV and path not in masters:
             continue
         local = path.removeprefix(base)
         master = masters.get(path)
         owner = master.split("/")[1] if master else "exora"
         role = "/".join(local.split("/")[:2]) if local.count("/") > 1 else local.split("/")[0]
         info = ""
-        stock = owner == "foundry" and (role == "textures/item" or file.stem in hearth or file.stem.startswith(("lathe_", "jig_")))
+        stock = owner == "foundry" and (role == "textures/item" or file.stem in hearth or file.stem.startswith(("lathe_", "jig_", "line_")))
         if base == "docs/images/":
             owner, role, master = "docs", "historical capture", "gap: original scene/session"
         elif base.endswith("/data/"):

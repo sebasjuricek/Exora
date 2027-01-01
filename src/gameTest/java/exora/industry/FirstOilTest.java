@@ -6,6 +6,8 @@ import exora.core.MachineMenu;
 import exora.industry.FieldBlock.Kind;
 import exora.industry.WorksSection.Role;
 import exora.materials.Petroleum;
+import exora.logistics.Handling;
+import exora.logistics.HandlingBlock;
 import exora.worlds.Reserves;
 import java.util.UUID;
 import net.minecraft.core.*;
@@ -59,7 +61,21 @@ public final class FirstOilTest {
     /** Click the four feed lanes and collect actual subassemblies before fitting the oil equipment. */
     @GameTest(template = "steam_works_rig", timeoutTicks = 680)
     public static void manualAssemblyFromSteelPartsToWellAndStill(GameTestHelper h) {
+        assemble(h, false);
+    }
+
+    @GameTest(template = "steam_works_rig", timeoutTicks = 850)
+    public static void firstOilWithRearBeltAndCrate(GameTestHelper h) {
+        assemble(h, true);
+    }
+
+    private static void assemble(GameTestHelper h, boolean belt) {
         var rig = new Rig(h);
+        if (belt) {
+            rig.l.setBlockAndUpdate(rig.c.south(), Handling.BELT_CONVEYOR.get().defaultBlockState()
+                    .setValue(HandlingBlock.FACING, SOUTH));
+            rig.l.setBlockAndUpdate(rig.c.south(2), Handling.BUFFER_CRATE.get().defaultBlockState());
+        }
         rig.l.setBlockAndUpdate(rig.c, FoundryKind.BENCH.block().defaultBlockState());
         var bench = (FoundryEntity) rig.l.getBlockEntity(rig.c);
         var user = rig.user();
@@ -95,11 +111,20 @@ public final class FirstOilTest {
                 }
                 for (int i = 1; i <= ticks; i++)
                     h.runAfterDelay(i, () -> paid[0] += bench.energyPort(UP).receiveEnergy(48, false));
-            }).thenExecuteAfter(ticks + 3, () -> {
-                menu.clicked(4, 0, net.minecraft.world.inventory.ClickType.PICKUP, user);
-                var made = menu.getCarried();
-                h.assertTrue(ItemStack.matches(made, order.result()) && bench.lots().pickup().hand() == made.getCount()
-                        && bench.lots().pickup().recipe().equals(recipe.id()), "Cannot collect " + name);
+            }).thenExecuteAfter(ticks + (belt ? 22 : 3), () -> {
+                ItemStack made;
+                if (belt) {
+                    var output = rig.l.getCapability(Capabilities.ItemHandler.BLOCK, rig.c.south(2), UP);
+                    made = output.extractItem(0, 64, false);
+                    h.assertTrue(menu.getSlot(4).getItem().isEmpty() && output.getStackInSlot(0).isEmpty(), "Duplicate");
+                } else {
+                    menu.clicked(4, 0, net.minecraft.world.inventory.ClickType.PICKUP, user);
+                    made = menu.getCarried();
+                }
+                var ticket = bench.lots().pickup();
+                h.assertTrue(ItemStack.matches(made, order.result()) && ticket != null && ticket.left() == 0
+                        && (belt ? ticket.port() : ticket.hand()) == made.getCount()
+                        && ticket.recipe().equals(recipe.id()), "Cannot collect " + name);
                 stock.merge(made.getItem(), made.copy(), (a, b) -> a.copyWithCount(a.getCount() + b.getCount()));
                 menu.setCarried(ItemStack.EMPTY);
             });

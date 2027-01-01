@@ -1,0 +1,6 @@
+{
+  "parent": "exora:block/buffer_crate_keep",
+  "textures": {
+    "indicator": "exora:block/foundry/alarm"
+  }
+}

@@ -253,7 +253,7 @@ Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Dr
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A4 frames and drives, ordinary crates and samples | B5 can exchange at a tray. All A4 and C1 jobs remain hand-fed | Handling and ConveyorEntity expose short routing, exact gates and Keep One. Gate light indicates a turn. Prove starvation bounds and jam visibility. Test mixed belt and bus custody when B arrives. |
+| A4 frames and drives, ordinary crates and samples | B5 can exchange at a tray. All A4 and C1 jobs remain hand-fed | [FLOW-01](MECHANIZED.md#iii-a5--mechanical-handling) shows exit, load, stop and remedy. Exact gates and Keep One retain local custody. Two synchronized feeders split 24 admissions evenly. Verify mixed belt and bus custody when B arrives. |
 
 Move visible items by Belt Conveyor through a Filter Gate to a Buffer Crate. Use the Industrial Controller for local hold. Keep hand feeding and independent operation. [Handling](../src/main/java/exora/logistics/Handling.java) · [ConveyorEntity](../src/main/java/exora/logistics/ConveyorEntity.java) · [BufferCrateEntity](../src/main/java/exora/logistics/BufferCrateEntity.java) · [HandlingTest](../src/gameTest/java/exora/logistics/HandlingTest.java)
 

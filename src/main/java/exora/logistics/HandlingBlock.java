@@ -38,7 +38,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class HandlingBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class HandlingBlock extends HorizontalDirectionalBlock implements EntityBlock {
     enum Kind implements StringRepresentable {
         BELT("belt_conveyor"), GATE("filter_gate"), CRATE("buffer_crate"), CONTROLLER("industrial_controller");
 
@@ -49,12 +49,29 @@ public final class HandlingBlock extends HorizontalDirectionalBlock implements E
     }
 
     private static final MapCodec<HandlingBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Kind.CODEC.fieldOf("kind").forGetter(block -> block.kind), propertiesCodec()).apply(instance, HandlingBlock::new));
+            Kind.CODEC.fieldOf("kind").forGetter(block -> block.kind), propertiesCodec()).apply(instance, HandlingBlock::create));
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final VoxelShape DECK = box(0, 0, 0, 16, 10, 16);
     private final Kind kind;
 
-    HandlingBlock(Kind kind, Properties properties) {
+    public static final BooleanProperty RESERVED = BooleanProperty.create("reserved");
+
+    static HandlingBlock create(Kind kind, Properties properties) {
+        return kind == Kind.CRATE ? new Crate(properties) : new HandlingBlock(kind, properties);
+    }
+
+    private static final class Crate extends HandlingBlock {
+        Crate(Properties properties) {
+            super(Kind.CRATE, properties);
+            registerDefaultState(defaultBlockState().setValue(RESERVED, false));
+        }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(RESERVED);
+        }
+    }
+
+    private HandlingBlock(Kind kind, Properties properties) {
         super(properties);
         this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
@@ -121,8 +138,17 @@ public final class HandlingBlock extends HorizontalDirectionalBlock implements E
         if (player.isShiftKeyDown()) {
             state = state.cycle(LIT);
             server.setBlockAndUpdate(pos, state);
-            click(server, pos, state.getValue(LIT));
+            server.playSound(null, pos, Handling.HOLD.get(), SoundSource.BLOCKS, .4F, state.getValue(LIT) ? .88F : 1.16F);
         }
+        var mode = Component.translatable(state.getValue(LIT) ? "handling.exora.hold" : "handling.exora.run");
+        var counts = totals(server, pos);
+        player.displayClientMessage(Component.translatable("handling.exora.controller", mode, counts.machines,
+                counts.batches, counts.used, counts.slots), true);
+    }
+
+    record Totals(int machines, long batches, int used, int slots) {}
+
+    static Totals totals(ServerLevel server, BlockPos pos) {
         int machines = 0, used = 0, slots = 0;
         long batches = 0;
         for (Direction side : Direction.values()) {
@@ -137,8 +163,7 @@ public final class HandlingBlock extends HorizontalDirectionalBlock implements E
                 for (int i = 0; i < crate.getContainerSize(); i++) if (!crate.getItem(i).isEmpty()) used++;
             }
         }
-        var mode = Component.translatable(state.getValue(LIT) ? "handling.exora.hold" : "handling.exora.run");
-        player.displayClientMessage(Component.translatable("handling.exora.controller", mode, machines, batches, used, slots), true);
+        return new Totals(machines, batches, used, slots);
     }
 
     @Override protected boolean isSignalSource(BlockState state) { return kind == Kind.CONTROLLER; }

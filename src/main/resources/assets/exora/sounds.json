@@ -7,6 +7,18 @@
     "subtitle": "subtitles.exora.jig_drive",
     "sounds": ["exora:foundry/jig_drive"]
   },
+  "line_switch": {
+    "subtitle": "subtitles.exora.line_switch",
+    "sounds": ["exora:foundry/line_switch"]
+  },
+  "line_arrive": {
+    "subtitle": "subtitles.exora.line_arrive",
+    "sounds": ["exora:foundry/line_arrive"]
+  },
+  "line_hold": {
+    "subtitle": "subtitles.exora.line_hold",
+    "sounds": ["exora:foundry/line_hold"]
+  },
   "jig_return": {
     "subtitle": "subtitles.exora.jig_return",
     "sounds": ["exora:foundry/jig_return"]

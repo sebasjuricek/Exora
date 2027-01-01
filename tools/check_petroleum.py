@@ -191,6 +191,12 @@ def check():
     assert (order["crude_oil"], order["field_oil"], order["still_bottoms"]) == (1000, 400, 600)
     assert [ceil(1000 / rate) * fe + order["energy"] for rate, fe in GRADES] == [13760, 10760, 9768]
     print("First oil", raw, costs, costs.total(), "FE")
+    # One craft of each A5 device. Handling remains optional for the dry bootstrap.
+    line = Counter(belt_conveyor=6, filter_gate=2, buffer_crate=2, industrial_controller=1)
+    _, line_fees = stock_cost(line)
+    _, combined = stock_cost(kit + line)
+    assert line_fees.total() == 77_920 and combined.total() == 182_080, (line_fees, combined)
+    print("Optional handling", line_fees.total(), "FE, with First Oil", combined.total(), "FE")
     expansion = kit + Counter(field_engine=1, grease_mill=1, journal_bearing=5,
                               line_pipe=96, storage_tank=1, transfer_station=1)
     supplies, power = stock_cost(expansion)

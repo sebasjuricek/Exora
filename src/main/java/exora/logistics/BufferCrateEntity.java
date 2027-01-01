@@ -62,13 +62,23 @@ final class BufferCrateEntity extends BaseContainerBlockEntity {
     @Override protected NonNullList<ItemStack> getItems() { return items; }
     @Override protected void setItems(NonNullList<ItemStack> items) { this.items = items; }
 
+    @Override public void onLoad() {
+        super.onLoad();
+        // Old worlds store KeepOne in the inventory record alone.
+        indicators();
+    }
+
     @Override public void setChanged() {
         super.setChanged();
-        if (level == null || level.isClientSide || isRemoved()) return;
+        indicators();
+    }
+
+    private void indicators() {
+        if (level == null || level.isClientSide || isRemoved() || level.getBlockEntity(worldPosition) != this) return;
         boolean full = AbstractContainerMenu.getRedstoneSignalFromContainer(this) == 15;
         BlockState state = getBlockState();
-        if (state.getValue(HandlingBlock.LIT) != full)
-            level.setBlock(worldPosition, state.setValue(HandlingBlock.LIT, full), Block.UPDATE_CLIENTS);
+        var next = state.setValue(HandlingBlock.LIT, full).setValue(HandlingBlock.RESERVED, keepOne);
+        if (next != state) level.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
     }
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {

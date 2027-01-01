@@ -86,11 +86,11 @@ public final class FoundryStudy {
         throw new AssertionError("No button " + key);
     }
 
-    private static void book(int page) {
+    static void book(String entry, int page) {
         try {
             var api = Class.forName("vazkii.patchouli.api.PatchouliAPI").getMethod("get").invoke(null);
             api.getClass().getMethod("openBookEntry", ResourceLocation.class, ResourceLocation.class, int.class)
-                    .invoke(api, ResourceLocation.parse("exora:guidebook"), ResourceLocation.parse("exora:mechanized_furnace"), page);
+                    .invoke(api, ResourceLocation.parse("exora:guidebook"), ResourceLocation.parse("exora:" + entry), page);
         } catch (ReflectiveOperationException error) {
             throw new AssertionError(error);
         }
@@ -171,7 +171,7 @@ public final class FoundryStudy {
                 }
             }
             if (ModList.get().isLoaded("patchouli")) {
-                if (tick == 210 || tick == 232) book(tick == 210 ? 4 : 8);
+                if (tick == 210 || tick == 232) book("mechanized_furnace", tick == 210 ? 4 : 8);
                 if (tick == 227 || tick == 249) {
                     check(mc.screen != null && mc.screen.getClass().getName().contains("GuiBookEntry"), "Guidebook");
                     capture(tick == 227 ? "guide" : "guide-repair");

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [Mechanized A5](docs/MECHANIZED.md#iii-a5--mechanical-handling) gives belts visible rollers and a load scale. A pivoting tongue guides exact matches through the gate. A raised cross marks a stop. Aim at the parcel for its exit, count and recovery hint.
+- A belt receiving from competing conveyors rotates priority after a successful transfer. A stalled match still waits for its own lane. The crate shows Keep One independently of fullness. The controller's paddle and raised flag show a six-face hold. Updated models, three subtitled sounds and help preserve existing recipes, parcels and samples.
+
 - [Mechanized A4](docs/MECHANIZED.md#iii-a4--industrial-assembly) turns the Assembly Bench into a low clamping table. The jaws seat the work and a sliding driver tightens two joints. A power cut freezes the tool. Three subtitled sounds mark lock, contact and delivery.
 - Open **Orders** or press **Ctrl+F** and search by part or ingredient. Compare the paid result with the next bill and check the latest pickup by hand and port. Existing saves, all 29 orders, power costs and port directions carry over. Update both sides to see pickup totals.
 

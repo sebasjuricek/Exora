@@ -88,7 +88,7 @@ Use WorkshopRouteTest, FirstLocalCircuitTest, RepeatProductionTest, LocalPowerGr
 Keep all five stages. The six core packages below protect the installed line. The six extensions remain conditional. Carry model, sound, native controls and fault evidence inside each owning package.
 
 1. A1 covers SHOP-01, GUIDE-01 and MAT-01. A2 covers the furnace feed in GRID-01 and fixes the [two reproduced cases](MECHANIZED.md#order-integrity) in HEAT-01.
-2. HEAT-02 covers the wall and both port layouts. TOOL-01 and JOB-01 carry paid work through the lathe and all 29 bench orders. Follow with FLOW-01 for the local line. Check C1 manually before A5 and again with handling attached.
+2. HEAT-02 covers the wall and both port layouts. TOOL-01 and JOB-01 carry paid work through the lathe and all 29 bench orders. FLOW-01 exercises both exits, receiver contention and First Oil by hand and with handling attached.
 3. Review TOOL-02 with a real vehicle panel application. TOOL-03 also depends on the C2 bearing proof. Review JOB-03 only after those profiles. MAT-02, JOB-02 and FLOW-02 each need a distinct benefit. If an extension is declined, revisit its listed downstream dependencies before scheduling them. A serviced line is a separate extension exit, never a condition for manual oil.
 
 ### III-A1
@@ -253,14 +253,14 @@ Keep all five stages. The six core packages below protect the installed line. Th
 
 #### III-A-FLOW-01
 
-**Diagnose local routing** · III-A / III-A5 · Planned follow-up
+**Diagnose local routing** · III-A / III-A5 · [Implemented in this change](MECHANIZED.md#iii-a5--mechanical-handling)
 
 - **Purpose** · Keep hand recovery effective.
 - **Prerequisites** · [III-A-JOB-01](#iii-a-job-01)
-- **Scope and technical deliverables** · Instrument blocked ConveyorEntity and Keep One transfers. Measure face starvation before adding a rotating merge cursor.
+- **Scope and technical deliverables** · Identify the blocked outlet with bounded slot scans. The 24 to 0 feeder trace justified rotating the next opportunity after successful conveyor admission.
 - **Exclusions** · Desk polling.
 - **Gameplay, art and UX** · Show a physical diverter, separate jam stop and pickup hint. Distinguish crate reserve, fullness and local hold.
-- **Validation** · Jam both branches, pull by hopper and reload during transit.
+- **Validation** · Jam each branch, pull by hopper, remove during a transfer and restart at entry, midway and after a partial acceptance. Check both feeders over 24 admissions.
 - **Acceptance** · Exact sample survives and no accepted cargo reappears.
 - **Risk** · Alias extraction.
 - **Subsequent work** · [III-A-FLOW-02](#iii-a-flow-02), [III-B-MOVE-01](#iii-b-move-01)

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "line_zinc": "exora:block/foundry/line_zinc",
+    "line_red": "exora:block/foundry/line_red",
+    "line_flag": "exora:block/foundry/line_flag"
+  },
+  "elements": [
+    {"from":[13.875,9.75,1.125],"to":[14.75,12.75,2.0],"faces":{"west":{"texture":"#line_zinc"},"east":{"texture":"#line_zinc"},"down":{"texture":"#line_zinc"},"north":{"texture":"#line_zinc"},"south":{"texture":"#line_zinc"}}},
+    {"from":[12.75,12.75,0.875],"to":[15.875,15.875,2.25],"faces":{"west":{"texture":"#line_red"},"east":{"texture":"#line_red"},"down":{"texture":"#line_red"},"up":{"texture":"#line_red"},"north":{"texture":"#line_flag","uv":[0,0,16,16]},"south":{"texture":"#line_flag","uv":[0,0,16,16]}}}
+  ]
+}
