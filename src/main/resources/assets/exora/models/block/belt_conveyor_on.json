@@ -1,7 +1,32 @@
 {
-  "parent": "exora:block/belt_conveyor",
+  "parent": "minecraft:block/block",
   "textures": {
-    "lamp": "exora:block/foundry/signal",
-    "route": "exora:block/foundry/straight"
-  }
+    "particle": "exora:block/foundry/gun",
+    "line_ink": "exora:block/foundry/line_ink",
+    "belt": "exora:block/foundry/belt",
+    "lane": "exora:block/foundry/line_tread",
+    "line_zinc": "exora:block/foundry/line_zinc",
+    "line_drum": "exora:block/foundry/line_drum",
+    "line_frame": "exora:block/foundry/line_frame",
+    "line_sill": "exora:block/foundry/line_sill",
+    "indicator": "exora:block/foundry/signal"
+  },
+  "elements": [
+    {"from":[1.5,4.5,1.75],"to":[14.5,7.0,14.25],"faces":{"west":{"texture":"#line_ink"},"east":{"texture":"#line_ink"},"down":{"texture":"#line_ink"},"north":{"texture":"#line_ink"},"south":{"texture":"#line_ink"}}},
+    {"from":[1.5,7,1.5],"to":[14.5,10,14.5],"faces":{"west":{"texture":"#belt"},"east":{"texture":"#belt"},"down":{"texture":"#belt"},"up":{"texture":"#lane","uv":[0,0,16,16]},"north":{"texture":"#belt"},"south":{"texture":"#belt"}}},
+    {"from":[1.5,7.25,0],"to":[14.5,9.75,1.5],"faces":{"west":{"texture":"#line_zinc"},"east":{"texture":"#line_zinc"},"down":{"texture":"#line_zinc"},"up":{"texture":"#line_drum","uv":[0,0,16,16]},"north":{"texture":"#line_drum","uv":[0,0,16,16],"cullface":"north"}}},
+    {"from":[1.5,7.25,14.5],"to":[14.5,9.75,16.0],"faces":{"west":{"texture":"#line_zinc"},"east":{"texture":"#line_zinc"},"down":{"texture":"#line_zinc"},"up":{"texture":"#line_drum","uv":[0,0,16,16]},"south":{"texture":"#line_drum","uv":[0,0,16,16],"cullface":"south"}}},
+    {"from":[0,0,3],"to":[1.5,0.875,13],"faces":{"west":{"texture":"#line_ink","cullface":"west"},"east":{"texture":"#line_ink"},"down":{"texture":"#line_ink","cullface":"down"},"up":{"texture":"#line_ink"},"north":{"texture":"#line_ink"},"south":{"texture":"#line_ink"}}},
+    {"from":[0,0.875,5],"to":[1.5,6.25,11],"faces":{"west":{"texture":"#line_frame","cullface":"west"},"east":{"texture":"#line_frame"},"north":{"texture":"#line_frame"},"south":{"texture":"#line_frame"}}},
+    {"from":[0.25,1.75,4.75],"to":[1.25,5.25,5.0],"faces":{"west":{"texture":"#line_zinc"},"east":{"texture":"#line_zinc"},"down":{"texture":"#line_zinc"},"up":{"texture":"#line_zinc"},"north":{"texture":"#line_zinc"}}},
+    {"from":[0,6.25,0.125],"to":[1.5,9.625,15.875],"faces":{"west":{"texture":"#line_sill","uv":[0,0,16,16],"cullface":"west"},"east":{"texture":"#line_sill","uv":[0,0,16,16]},"down":{"texture":"#line_frame"},"north":{"texture":"#line_frame"},"south":{"texture":"#line_frame"}}},
+    {"from":[0,9.625,0.125],"to":[1.5,10.0,15.875],"faces":{"west":{"texture":"#line_zinc","cullface":"west"},"east":{"texture":"#line_zinc"},"up":{"texture":"#line_zinc"},"north":{"texture":"#line_zinc"},"south":{"texture":"#line_zinc"}}},
+    {"from":[14.5,0,3],"to":[16.0,0.875,13],"faces":{"west":{"texture":"#line_ink"},"east":{"texture":"#line_ink","cullface":"east"},"down":{"texture":"#line_ink","cullface":"down"},"up":{"texture":"#line_ink"},"north":{"texture":"#line_ink"},"south":{"texture":"#line_ink"}}},
+    {"from":[14.5,0.875,5],"to":[16.0,6.25,11],"faces":{"west":{"texture":"#line_frame"},"east":{"texture":"#line_frame","cullface":"east"},"north":{"texture":"#line_frame"},"south":{"texture":"#line_frame"}}},
+    {"from":[14.75,1.75,4.75],"to":[15.75,5.25,5.0],"faces":{"west":{"texture":"#line_zinc"},"east":{"texture":"#line_zinc"},"down":{"texture":"#line_zinc"},"up":{"texture":"#line_zinc"},"north":{"texture":"#line_zinc"}}},
+    {"from":[14.5,6.25,0.125],"to":[16.0,9.625,15.875],"faces":{"west":{"texture":"#line_sill","uv":[0,0,16,16]},"east":{"texture":"#line_sill","uv":[0,0,16,16],"cullface":"east"},"down":{"texture":"#line_frame"},"north":{"texture":"#line_frame"},"south":{"texture":"#line_frame"}}},
+    {"from":[14.5,9.625,0.125],"to":[16.0,10.0,15.875],"faces":{"west":{"texture":"#line_zinc"},"east":{"texture":"#line_zinc","cullface":"east"},"up":{"texture":"#line_zinc"},"north":{"texture":"#line_zinc"},"south":{"texture":"#line_zinc"}}},
+    {"from":[0,5.375,1],"to":[1.5,6.25,4],"faces":{"west":{"texture":"#indicator","cullface":"west"},"east":{"texture":"#indicator"},"down":{"texture":"#indicator"},"north":{"texture":"#indicator"},"south":{"texture":"#indicator"}}},
+    {"from":[14.5,5.375,1],"to":[16.0,6.25,4],"faces":{"west":{"texture":"#indicator"},"east":{"texture":"#indicator","cullface":"east"},"down":{"texture":"#indicator"},"north":{"texture":"#indicator"},"south":{"texture":"#indicator"}}}
+  ]
 }

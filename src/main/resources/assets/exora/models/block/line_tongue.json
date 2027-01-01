@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "line_keeper": "exora:block/foundry/line_keeper",
+    "line_enamel": "exora:block/foundry/line_enamel",
+    "line_ink": "exora:block/foundry/line_ink"
+  },
+  "elements": [
+    {"from":[1,10.375,0.625],"to":[2,11.5,7.5],"faces":{"west":{"texture":"#line_keeper"},"east":{"texture":"#line_keeper"},"down":{"texture":"#line_keeper"},"up":{"texture":"#line_keeper"},"north":{"texture":"#line_keeper"},"south":{"texture":"#line_keeper"}}},
+    {"from":[1,11.5,1.5],"to":[2,11.75,7.0],"faces":{"west":{"texture":"#line_enamel"},"east":{"texture":"#line_enamel"},"up":{"texture":"#line_enamel"},"south":{"texture":"#line_enamel"}}},
+    {"from":[1,11.5,0.625],"to":[2,11.75,1.5],"faces":{"west":{"texture":"#line_ink"},"east":{"texture":"#line_ink"},"up":{"texture":"#line_ink"},"north":{"texture":"#line_ink"}}}
+  ]
+}

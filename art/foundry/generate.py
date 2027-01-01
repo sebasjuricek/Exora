@@ -9,6 +9,7 @@ import hearth
 import stock
 import turning
 import assembly
+import handling
 from rig import export_rig
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/exora"
@@ -16,7 +17,8 @@ BLOCK = "exora:block/"
 FINISH = BLOCK + "foundry/"
 SIDES = ("west", "east", "down", "up", "north", "south")
 assets = {}
-SOUNDS = ("ignite", "draft", "tap", "lathe_clamp", "lathe_cut", "lathe_release", "jig_lock", "jig_drive", "jig_return")
+SOUNDS = ("ignite", "draft", "tap", "lathe_clamp", "lathe_cut", "lathe_release", "jig_lock", "jig_drive", "jig_return",
+          "line_switch", "line_arrive", "line_hold")
 
 
 def audio():
@@ -47,6 +49,11 @@ def audio():
     motor = np.sin(2*np.pi*(340*t - 240*t*t)) + .32*np.sin(2*np.pi*(680*t - 480*t*t))
     write("jig_drive", ((.42*motor + air*.24)*(.24+pulse) * np.sin(np.pi*np.minimum(1, t/.22))**2)[:int(rate*.24)])
     foundation["strike"]("jig_return", [(0, .45, 109, 21), (.089, .96, 353, 18), (.094, .27, 711, 14)], write)
+
+    # Cam over center, a single quiet roller detent and the heavier stop paddle.
+    foundation["strike"]("line_switch", [(0, .6, 169, 38), (.054, 1, 336, 35), (.071, .31, 604, 51)], write)
+    foundation["strike"]("line_arrive", [(0, 1, 134, 51), (.021, .23, 641, 64)], write)
+    foundation["strike"]("line_hold", [(0, .48, 247, 32), (.085, 1, 91, 22), (.106, .32, 480, 38)], write)
 
     # Latch, bellows opening, then a four-beat delivery on the return rollers.
     foundation["strike"]("ignite", [(0, 1, 118, 21), (.067, .44, 340, 20)],
@@ -120,65 +127,14 @@ def block(name, boxes, *, facing=True, lights=None, motion=None):
     put(f"models/item/{name}", dict(parent=BLOCK+name))
 
 
-LAMP = ("oxide", "signal")
-METER = ("dial", "screen")
-
-
-def workshops():
-    turning.export(model, put)
-    assembly.export(model, put)
-
-
-def handling():
-    belt = [("gun", 2, 5, 0, 12, 3, 16),
-            ("belt", 2, 8, 0, 12, 2, 16, {"up": "route"})]
-    for x in (0, 14):
-        belt.extend([("alloy", .25 if x == 0 else x, 6, 0, 1.75, 3, 16), ("orange", x, 9, 0, 2, 1, 16)])
-        for z in (1, 12):
-            belt.extend([("gun", x, 0, z, 2, 6, 3), ("steel", 0 if x == 0 else 15.5, 6.5, z, .5, 2, 3)])
-    block("belt_conveyor", belt + [
-        ("lamp", 0, 8, 5, 2, .5, 6), ("lamp", 14, 8, 5, 2, .5, 6)],
-        lights=dict(lamp=LAMP, route=("straight", "straight")))
-    block("filter_gate", belt + [
-        ("gun", .5, 10, 6, 1, 1, 4), ("lamp", 14, 10, 5, 2, .25, 6),
-        ("orange", 2, 2, 3, 12, 3, 10), ("vent", 1, 2, 4, 1, 3, 8),
-        ("steel", 14, 2, 4, 1, 3, 8)],
-        lights=dict(lamp=LAMP, route=("fork", "divert")))
-    model("conveyor_cleat", [("alloy", 3, 10, 7.5, 10, .25, 1),
-                             ("steel", 6, 10, 7, 4, .25, .5),
-                             ("orange", 3, 10, 8.5, 1, .25, .5),
-                             ("orange", 12, 10, 8.5, 1, .25, .5)])
-    crate = [("gun", .5, 1, .5, 15, 12, 15), ("rim", 0, 0, 0, 16, 1, 16),
-             ("alloy", 0, 13, 0, 16, 2, 16), ("gun", 1, 15, 1, 14, .75, 14),
-             ("orange", 2, 8, 0, 12, 1, .5), ("orange", 2, 8, 15.5, 12, 1, .5),
-             ("steel", 6, 11, 0, 4, 2, .5), ("lamp", 5, 9.5, 0, 6, .75, .5),
-             ("alloy", 6, 3, 0, 4, 4, .5, {"north": "plate4"})]
-    for x in (0, 14):
-        for z in (0, 14):
-            crate.append(("steel", x, 1, z, 2, 12, 2))
-    for x in (2, 12):
-        crate.append(("orange", x, 15, 0, 2, 1, 16))
-    block("buffer_crate", crate, lights=dict(lamp=("rim", "alarm")))
-    block("industrial_controller", [
-        ("gun", .5, 2, 1, 15, 10, 14),
-        ("alloy", 0, 0, 0, 16, 2, 16),
-        ("vent", 0, 4, 3, 16, 6, 10), ("orange", 0, 12, .5, 16, 2, 15),
-        ("steel", 1, 14, 1, 14, 1, 14), ("lamp", 4, 15, 5, 8, 1, 6),
-        ("steel", 1, 3, .5, 14, 9, .5),
-        ("rim", 1.5, 3.5, 0, 8, 8, .5, {"north": "meter"}),
-        ("gun", 10, 4, 0, 4, 3, .5, {"north": "plate5"}),
-        ("lamp", 10, 8, 0, 4, 3, .5, {"north": "lamp"}),
-        ("stripe", 1, 2, 0, 14, 1, 1)],
-        lights=dict(lamp=("rim", "alarm"), meter=("screen", "dial")))
-
-
 def generate(args):
     hearth.structure(block, model)
-    workshops()
-    handling()
-    tiles = textures() | hearth.surfaces() | turning.surfaces() | assembly.surfaces()
-    # Resource packs can retain the previous Power Lathe cabinet and its number plate.
-    used = {FINISH+tile for tile in ("plate2", "vent", "stripe", "dial", "screen")}
+    turning.export(model, put)
+    assembly.export(model, put)
+    handling.export(model, put)
+    tiles = textures() | hearth.surfaces() | turning.surfaces() | assembly.surfaces() | handling.surfaces()
+    # Resource packs can retain the earlier cabinets, directional markings and number plates.
+    used = {FINISH+tile for tile in ("plate2", "vent", "stripe", "dial", "screen", "straight", "fork", "divert")}
     for path, contents in assets.items():
         if path.startswith("models/"):
             used.update(json.loads(contents).get("textures", {}).values())

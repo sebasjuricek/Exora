@@ -78,6 +78,8 @@ python -B art/construction/generate.py --check
 
 [Assembly Bench studies](docs/ART_AND_UX.md#industrial-assembly) use their own disposable `run/assembly` world. Run `runClient -PassemblyStudy=capture` then `runClient -PassemblyStudy=restore` with matching options. The second launch spends the last FE on five paid jobs, checks output and exercises rotated benches. Run `runClient -PassemblyStudy=cost` separately. Never use a player save for these studies.
 
+[Handling studies](docs/ART_AND_UX.md#mechanical-handling) use `run/handling`. Run `runClient -PhandlingStudy=capture`, then `runClient -PhandlingStudy=restore` on the same installation to check three interrupted parcels and the block indicators. Run `runClient -PhandlingStudy=cost` separately. Use `runClient -PhandlingStudy=guide -PwithPatchouli -PwithJei` to inspect the crafting pages and line diagram. This fixture clears and rebuilds its own workshop.
+
 [Foundation capture instructions](docs/ART_AND_UX.md#reproduce-the-study) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
 
 Regenerate only intended outputs. Review in the editor and client when changing presentation. Include comparable captures or audio evidence, licensing and exact reproduction steps. Keep third-party notices and record new dependencies. [License](LICENSE)

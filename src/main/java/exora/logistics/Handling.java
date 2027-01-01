@@ -1,7 +1,9 @@
 package exora.logistics;
 
 import exora.core.Exora;
+import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,6 +22,11 @@ public final class Handling {
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Exora.MOD_ID);
 
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Exora.MOD_ID);
+    static final Supplier<SoundEvent> TURN = SOUNDS.register("line_switch", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> ARRIVE = SOUNDS.register("line_arrive", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> HOLD = SOUNDS.register("line_hold", SoundEvent::createVariableRangeEvent);
+
     public static final DeferredBlock<HandlingBlock> BELT_CONVEYOR = block(HandlingBlock.Kind.BELT);
     public static final DeferredBlock<HandlingBlock> FILTER_GATE = block(HandlingBlock.Kind.GATE);
     public static final DeferredBlock<HandlingBlock> BUFFER_CRATE = block(HandlingBlock.Kind.CRATE);
@@ -35,7 +42,7 @@ public final class Handling {
     private Handling() {}
 
     private static DeferredBlock<HandlingBlock> block(HandlingBlock.Kind kind) {
-        return BLOCKS.register(kind.getSerializedName(), () -> new HandlingBlock(kind,
+        return BLOCKS.register(kind.getSerializedName(), () -> HandlingBlock.create(kind,
                 BlockBehaviour.Properties.of().strength(3.0F).sound(SoundType.METAL).noOcclusion()
                         .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK)));
     }
@@ -45,6 +52,7 @@ public final class Handling {
         ITEMS.registerSimpleBlockItem(FILTER_GATE);
         ITEMS.registerSimpleBlockItem(BUFFER_CRATE);
         ITEMS.registerSimpleBlockItem(INDUSTRIAL_CONTROLLER);
+        SOUNDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

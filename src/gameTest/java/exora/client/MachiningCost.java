@@ -3,6 +3,9 @@ package exora.client;
 import com.sun.management.ThreadMXBean;
 import exora.core.Exora;
 import exora.industry.FoundryEntity;
+import exora.logistics.Handling;
+import exora.materials.FoundryMaterials;
+import net.minecraft.core.Direction;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
@@ -24,6 +27,7 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 /** Fixed camera over loaded production blocks. Includes live payment, stock, sounds and network updates. */
 @EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
 public final class MachiningCost {
+    private static final boolean LINE = "cost".equals(System.getProperty("exora.handling"));
     private static final boolean ASSEMBLY = "cost".equals(System.getProperty("exora.assembly"));
     private static final int[] COUNTS = {0, 1, 1, 16, 16, 64, 64, 64};
     private static final long[] samples = new long[180];
@@ -41,21 +45,27 @@ public final class MachiningCost {
     }
 
     private static void clear(ServerLevel level) {
-        for (int i = 0; i < 64; i++) level.removeBlock(pos(i), false);
+        for (int i = 0; i < 64; i++) {
+            level.removeBlock(pos(i), false);
+            if (LINE) level.removeBlock(pos(i).north(), false);
+        }
         // Discard stock dropped on dismantling the previous array in this study world.
         for (var item : level.getEntitiesOfClass(ItemEntity.class, new AABB(14, 99, -10, 26, 104, 10)))
             item.discard();
     }
 
     static void power(ServerLevel level) {
-        for (int i = 0; i < running; i++) MachiningStudy.supply(level, pos(i), 24);
+        for (int i = 0; i < running; i++) {
+            if (LINE) HandlingStudy.port(level, pos(i)).insertItem(0, FoundryMaterials.DRIVEN_AXLE.toStack(), false);
+            else MachiningStudy.supply(level, pos(i), 24);
+        }
     }
 
     static void tick(Minecraft mc) throws IOException {
         var server = mc.getSingleplayerServer();
         if (stage == COUNTS.length) {
             Files.writeString(Path.of("studies", "cost.csv"), csv.toString());
-            System.out.println((ASSEMBLY ? "ASSEMBLY COST " : "TURNING COST ") + csv);
+            System.out.println((LINE ? "HANDLING COST " : ASSEMBLY ? "ASSEMBLY COST " : "TURNING COST ") + csv);
             mc.options.screenEffectScale().set(1.0);
             server.submit(() -> {
                 running = 0;
@@ -85,7 +95,13 @@ public final class MachiningCost {
                 clear(level);
                 for (int i = 0; i < count; i++) {
                     var p = pos(i);
-                    if (ASSEMBLY) {
+                    if (LINE) {
+                        var block = i % 2 == 0 ? Handling.BELT_CONVEYOR : Handling.FILTER_GATE;
+                        HandlingStudy.place(level,p,block.get(),Direction.NORTH);
+                        HandlingStudy.place(level,p.north(),Handling.BUFFER_CRATE.get(),Direction.SOUTH);
+                        if (i % 2 == 1) HandlingStudy.sample(server.getPlayerList().getPlayer(mc.player.getUUID()),
+                                p,FoundryMaterials.STEEL_ROD.toStack());
+                    } else if (ASSEMBLY) {
                         AssemblyStudy.install(level, p, net.minecraft.core.Direction.SOUTH);
                         if (running > 0) AssemblyStudy.feed(level, p, 0, 12);
                     } else {
@@ -96,7 +112,13 @@ public final class MachiningCost {
             }).join();
         }
         if (++settle == 42) {
-            for (int i = 0; i < COUNTS[stage]; i++) {
+            if (LINE) server.submit(() -> {
+                for (int i = 0; i < COUNTS[stage]; i++) {
+                    int items = HandlingStudy.port(server.overworld(),pos(i).north()).getStackInSlot(0).getCount();
+                    if (running == 0 ? items != 0 : items < 2) throw new AssertionError("No flow " + i);
+                }
+            }).join();
+            else for (int i = 0; i < COUNTS[stage]; i++) {
                 if (!(mc.level.getBlockEntity(pos(i)) instanceof FoundryEntity lathe)
                         || lathe.cutting() != (stage % 2 == 0 || stage == 7))
                     throw new AssertionError("Missing work " + i);
