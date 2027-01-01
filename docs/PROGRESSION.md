@@ -243,7 +243,7 @@ Turn steel into Steel Rod and Driven Axle stock on the Power Lathe. Check spindl
 
 | Entry | Options and consumers | Evidence and next gap |
 | --- | --- | --- |
-| A3 rods, II electrical components. Add A3 panels for a fixture rail | Manual frames → B1, C1, robot docks, E1. B4 adds scheduling | AssemblySave v1, AssemblyView and FoundryOrder protect a paid batch across 29 catalog choices. A2 preserves an unset default and publishes paid returns to the viewer. The head repeats by time. Missing multi-order queue, fixture matching and job-specific pickup proof under hopper races. |
+| A2 steel, A3 rods and axles, I shafts, II electrical parts and FE | Manual assemblies → A5, B1 and C1. Proposed service and vehicle work would reuse the bench | JOB-01 covers all 29 orders, [search and paid tool travel](ART_AND_UX.md#industrial-assembly), [local lot receipts](ARCHITECTURE.md#assembly-bench-contract) and split pickup under hopper contention. Queues and interchangeable fixtures remain proposals. |
 
 Use the Assembly Bench for Steel Frame, Linear Actuator, Control Assembly and Drivetrain Assembly orders. Preserve selected recipe identity and paid work through reload. [Recipes](../src/main/resources/data/exora/recipe/mechanized_assembly) · [AssemblyMenu](../src/main/java/exora/industry/AssemblyMenu.java) · [AssemblyView](../src/main/java/exora/industry/AssemblyView.java) · [AssemblySave](../src/main/java/exora/industry/AssemblySave.java) · [AssemblyContractTest](../src/gameTest/java/exora/industry/AssemblyContractTest.java)
 

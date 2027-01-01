@@ -8,6 +8,7 @@ from paint import textures, png
 import hearth
 import stock
 import turning
+import assembly
 from rig import export_rig
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/exora"
@@ -15,7 +16,7 @@ BLOCK = "exora:block/"
 FINISH = BLOCK + "foundry/"
 SIDES = ("west", "east", "down", "up", "north", "south")
 assets = {}
-SOUNDS = ("ignite", "draft", "tap", "lathe_clamp", "lathe_cut", "lathe_release")
+SOUNDS = ("ignite", "draft", "tap", "lathe_clamp", "lathe_cut", "lathe_release", "jig_lock", "jig_drive", "jig_return")
 
 
 def audio():
@@ -39,6 +40,13 @@ def audio():
     grind = np.sin(245*theta + .7*np.sin(12*theta)) + .31*np.sin(494*theta) + .14*np.sin(1053*theta)
     write("lathe_cut", (grind*.46 + air*.19 + draft*.48) * np.sin(np.pi*t/.62)**1.3)
     foundation["strike"]("lathe_release", [(0, .79, 163, 25), (.072, .54, 425, 15), (.131, .37, 318, 19)], write)
+
+    # Short cam lock, torque clutch and one detent on delivery.
+    foundation["strike"]("jig_lock", [(0, .5, 280, 43), (.044, .8, 117, 26), (.063, .15, 740, 38)], write)
+    pulse = np.sin(2*np.pi*38*t)**8
+    motor = np.sin(2*np.pi*(340*t - 240*t*t)) + .32*np.sin(2*np.pi*(680*t - 480*t*t))
+    write("jig_drive", ((.42*motor + air*.24)*(.24+pulse) * np.sin(np.pi*np.minimum(1, t/.22))**2)[:int(rate*.24)])
+    foundation["strike"]("jig_return", [(0, .45, 109, 21), (.089, .96, 353, 18), (.094, .27, 711, 14)], write)
 
     # Latch, bellows opening, then a four-beat delivery on the return rollers.
     foundation["strike"]("ignite", [(0, 1, 118, 21), (.067, .44, 340, 20)],
@@ -117,33 +125,8 @@ METER = ("dial", "screen")
 
 
 def workshops():
-    cabinet = [
-        ("rim", .25, 0, .25, 15.5, 1, 15.5),
-        ("gun", .5, 1, 1, 15, 5, 14, {"west": "in", "east": "in", "south": "out"}),
-        ("vent", 1, 1.5, .5, 5, 4, .5),
-        ("alloy", 6.5, 1.5, .5, 4, 4, .5, {"north": "socket"}),
-        ("lamp", 11, 1.5, .5, 3.5, .5, .5),
-        ("steel", 0, 6, 0, 16, 1, 16),
-        ("shadow", .5, 7, .5, 15, .5, 15),
-        ("stripe", .5, 5, 15, 15, 1, .5)]
-    for x in (0, 15):
-        cabinet.extend([("alloy", x, 1, 0, 1, 5, 1), ("alloy", x, 1, 15, 1, 5, 1)])
     turning.export(model, put)
-    block("assembly_bench", cabinet + [
-        ("orange", 11, 2.5, .5, 3.5, 3, .5, {"north": "plate3"}),
-        ("steel", 3, 7.5, 3, 10, .5, 9), ("rim", 4, 8, 4, 8, .5, 7),
-        ("gun", 0, 7.5, 11, 16, 7.5, 4), ("stripe", 2.5, 14, 10, 11, 1, 1),
-        ("orange", .5, 7.5, 4, 2, 8.5, 7), ("orange", 13.5, 7.5, 4, 2, 8.5, 7),
-        ("alloy", 1, 8, 3.5, 1, 7, .5), ("alloy", 14, 8, 3.5, 1, 7, .5),
-        ("steel", 2.5, 14, 5, 11, 1.75, 2), ("gun", 5.5, 13, 4, 5, 3, 5),
-        ("orange", 6, 13.5, 3.75, 4, 2, .25),
-        ("lamp", 6.5, 14, 3.5, 3, 1, .25),
-        ("rim", 11, 8, .5, 4, 3, 2.5, {"north": "meter"}),
-        ("orange", 1, 7.5, 1, 2, .5, 2), ("alloy", 3, 7.5, 1, 2, .5, 2)],
-        lights=dict(lamp=LAMP, meter=METER),
-        motion=dict(assembly_head=[("steel", 7, 11, 5.5, 2, 4, 2),
-                                   ("alloy", 5.5, 10.5, 5, 5, .5, 3),
-                                   ("oxide", 6, 10, 5.5, 4, .5, 2)]))
+    assembly.export(model, put)
 
 
 def handling():
@@ -193,9 +176,9 @@ def generate(args):
     hearth.structure(block, model)
     workshops()
     handling()
-    tiles = textures() | hearth.surfaces() | turning.surfaces()
+    tiles = textures() | hearth.surfaces() | turning.surfaces() | assembly.surfaces()
     # Resource packs can retain the previous Power Lathe cabinet and its number plate.
-    used = {FINISH+"plate2"}
+    used = {FINISH+tile for tile in ("plate2", "vent", "stripe", "dial", "screen")}
     for path, contents in assets.items():
         if path.startswith("models/"):
             used.update(json.loads(contents).get("textures", {}).values())

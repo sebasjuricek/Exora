@@ -76,6 +76,8 @@ python -B art/construction/generate.py --check
 
 [Power Lathe studies](docs/ART_AND_UX.md#precision-machining) use the disposable `run/machining` directory. Run `-PmachiningStudy=capture` then `restore` on the same installation. Use `cost` separately to measure the production machines. Keep player worlds out of this directory.
 
+[Assembly Bench studies](docs/ART_AND_UX.md#industrial-assembly) use their own disposable `run/assembly` world. Run `runClient -PassemblyStudy=capture` then `runClient -PassemblyStudy=restore` with matching options. The second launch spends the last FE on five paid jobs, checks output and exercises rotated benches. Run `runClient -PassemblyStudy=cost` separately. Never use a player save for these studies.
+
 [Foundation capture instructions](docs/ART_AND_UX.md#reproduce-the-study) describe the opt-in fixture. Its dedicated `run/foundation` directory contains disposable worlds, client options and review output. Keep player saves out of that directory.
 
 Regenerate only intended outputs. Review in the editor and client when changing presentation. Include comparable captures or audio evidence, licensing and exact reproduction steps. Keep third-party notices and record new dependencies. [License](LICENSE)

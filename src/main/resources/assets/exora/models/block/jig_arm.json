@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exora:block/foundry/gun",
+    "jig_base": "exora:block/foundry/jig_base",
+    "jig_slide": "exora:block/foundry/jig_slide"
+  },
+  "elements": [
+    {"from":[11.375,12.5,10.75],"to":[12.625,13.375,11.25],"faces":{"west":{"texture":"#jig_base"},"east":{"texture":"#jig_base"},"down":{"texture":"#jig_base"},"up":{"texture":"#jig_base"},"north":{"texture":"#jig_base"},"south":{"texture":"#jig_base"}}},
+    {"from":[11.5,13.375,10.75],"to":[12.5,13.625,11.25],"faces":{"west":{"texture":"#jig_slide"},"east":{"texture":"#jig_slide"},"up":{"texture":"#jig_slide"},"north":{"texture":"#jig_slide"},"south":{"texture":"#jig_slide"}}}
+  ]
+}

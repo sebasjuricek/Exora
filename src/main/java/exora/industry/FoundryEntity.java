@@ -19,7 +19,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -54,12 +53,24 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     private long revision;
     private List<RecipeHolder<FoundryRecipe>> observed;
     private FoundryOrder job;
+    private AssemblyLots lots;
+
+    AssemblyLots lots() { return lots; }
+    int traySize() { return slots.getStackInSlot(output).getCount(); }
+
+    void handPickup(int before) {
+        if (lots != null && before > traySize()) {
+            lots.withdraw(before, before - traySize(), false);
+            setChanged();
+        }
+    }
     private int spent, rate, batches;
     private boolean loading, dismantled, pulling;
     private long inputRevision;
-    private long nextSound;
     private int hearth;
     private Turning turning;
+    private AssemblyStroke jig;
+    public AssemblyStroke jig() { return jig; }
     private float previousCut, paidCut;
     private long cutChanged, lastSample;
     private boolean cutting;
@@ -68,26 +79,23 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
     public boolean cutting() { return cutting; }
 
     /** Interpolate between payments already received. A stop takes the exact server pose immediately. */
-    public Turning.Pose toolPose(float partial, boolean animate) {
+    private float paidFraction(float partial, boolean animate) {
         float f = !animate || !cutting || level == null ? 1
                 : Math.clamp((level.getGameTime() - cutChanged + partial) / 3, 0, 1);
-        return turning.pose(previousCut + (paidCut - previousCut) * f, animate);
+        return previousCut + (paidCut - previousCut) * f;
+    }
+
+    public Turning.Pose toolPose(float partial, boolean animate) {
+        return turning.pose(paidFraction(partial, animate), animate);
+    }
+
+    public AssemblyStroke.Pose jigPose(float partial, boolean animate) {
+        return jig.pose(paidFraction(partial, animate), animate);
     }
 
     private long faceChanged;
     private float previousLift;
     private ItemStack displayPart = ItemStack.EMPTY;
-
-    /** Display only a generic stock profile from the paid bench order. No inventory or pack components. */
-    private int profile() {
-        if (kind != FoundryKind.BENCH || job == null || suspended()) return 0;
-        var part = job.output();
-        if (part.is(FoundryMaterials.STEEL_FRAME)) return 1;
-        if (part.is(FoundryMaterials.LINEAR_ACTUATOR)) return 2;
-        if (part.is(FoundryMaterials.CONTROL_ASSEMBLY)) return 3;
-        if (part.is(FoundryMaterials.DRIVETRAIN_ASSEMBLY)) return 4;
-        return 0;
-    }
 
     public ItemStack displayPart() { return displayPart; }
 
@@ -116,46 +124,47 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
 
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registry) {
         var tag = new CompoundTag();
-        if (kind == FoundryKind.LATHE && job != null) {
-            tag.putByte("Cut", (byte) (1 + Turning.profile(job.output()).ordinal()));
+        if (structure != null) tag.putShort("Hearth", (short) hearth);
+        else if (job != null && !suspended()) {
+            if (kind == FoundryKind.LATHE) tag.putByte("Cut", (byte) (1 + Turning.profile(job.output()).ordinal()));
+            else tag.putByte("Profile", (byte) (1 + AssemblyStroke.forResult(job.output()).ordinal()));
             tag.putInt("Paid", spent);
             tag.putInt("Total", job.energy());
             tag.putBoolean("Moving", rate > 0);
-        }
-        if (structure != null) tag.putShort("Hearth", (short) hearth);
-        if (kind == FoundryKind.BENCH) tag.putByte("Profile", (byte) profile());
+        } else if (kind == FoundryKind.BENCH) tag.putByte("Profile", (byte) 0);
         return tag;
     }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registry) {
-        if (kind == FoundryKind.LATHE) {
-            int id = tag.getByte("Cut") - 1;
-            var profiles = Turning.values();
-            var next = id >= 0 && id < profiles.length ? profiles[id] : null;
+        if (structure == null) {
+            boolean same;
+            if (kind == FoundryKind.LATHE) {
+                int id = tag.getByte("Cut") - 1;
+                var profiles = Turning.values();
+                var next = id >= 0 && id < profiles.length ? profiles[id] : null;
+                same = next == turning;
+                turning = next;
+            } else {
+                int id = tag.getByte("Profile") - 1;
+                var profiles = AssemblyStroke.values();
+                var next = id >= 0 && id < profiles.length ? profiles[id] : null;
+                same = next == jig;
+                jig = next;
+                if (!same) displayPart = jig == null ? ItemStack.EMPTY : jig.sample();
+            }
             float progress = (float) tag.getInt("Paid") / Math.max(1, tag.getInt("Total"));
-            cutting = next != null && tag.getBoolean("Moving");
-            previousCut = next == turning && cutting && progress >= paidCut ? paidCut : progress;
-            turning = next;
+            cutting = (turning != null || jig != null) && tag.getBoolean("Moving");
+            previousCut = same && cutting && progress >= paidCut ? paidCut : progress;
             paidCut = progress;
             cutChanged = level == null ? 0 : level.getGameTime();
             return;
         }
-        if (structure != null) {
-            int next = tag.getShort("Hearth");
-            if (Hearth.lift(next) != Hearth.lift(hearth)) {
-                previousLift = hearth == 0 ? Hearth.lift(next) : Hearth.lift(hearth);
-                faceChanged = level == null ? 0 : level.getGameTime();
-            }
-            hearth = next;
-            return;
+        int next = tag.getShort("Hearth");
+        if (Hearth.lift(next) != Hearth.lift(hearth)) {
+            previousLift = hearth == 0 ? Hearth.lift(next) : Hearth.lift(hearth);
+            faceChanged = level == null ? 0 : level.getGameTime();
         }
-        displayPart = switch (tag.getByte("Profile")) {
-            case 1 -> FoundryMaterials.STEEL_FRAME.toStack();
-            case 2 -> FoundryMaterials.LINEAR_ACTUATOR.toStack();
-            case 3 -> FoundryMaterials.CONTROL_ASSEMBLY.toStack();
-            case 4 -> FoundryMaterials.DRIVETRAIN_ASSEMBLY.toStack();
-            default -> ItemStack.EMPTY;
-        };
+        hearth = next;
     }
 
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -171,6 +180,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         super(FoundryMachines.ENTITY.get(), pos, state);
         kind = ((FoundryBlock) state.getBlock()).kind();
         if (kind != FoundryKind.FURNACE) instance = UUID.randomUUID();
+        if (kind == FoundryKind.BENCH) lots = new AssemblyLots();
         recipes = new FoundryRecipe.Selection(kind);
         output = kind.layout.inputs();
         structure = kind == FoundryKind.FURNACE ? new FurnaceStructure(pos) : null;
@@ -245,7 +255,20 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             return live() && map[slot] < output ? slots.insertItem(map[slot], stack, simulate) : stack;
         }
         @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return live() && map[slot] >= output && amount > 0 ? slots.extractItem(map[slot], amount, simulate) : ItemStack.EMPTY;
+            if (!live() || map[slot] < output || amount <= 0) return ItemStack.EMPTY;
+            if (simulate || lots == null) return slots.extractItem(map[slot], amount, simulate);
+            int before = traySize();
+            // Publish the comparator only after both the withdrawal and its credit.
+            loading = true;
+            ItemStack taken;
+            try {
+                taken = slots.extractItem(map[slot], amount, false);
+                lots.withdraw(before, taken.getCount(), true);
+            } finally {
+                loading = false;
+            }
+            if (!taken.isEmpty()) setChanged();
+            return taken;
         }
     }
 
@@ -366,6 +389,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         ItemStack slag = structure != null && structure.recovery() ? recipe.secondary().copy() : ItemStack.EMPTY;
         revision++;
         job = new FoundryOrder(selection, List.copyOf(escrow), recipe.result().copy(), slag, recipe.energy());
+        if (lots != null) lots.admit();
     }
 
     void run(ServerLevel server, BlockState state) {
@@ -377,14 +401,13 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         if (!live() || getBlockState() != state) return;
         int oldFace = hearth;
         if (structure != null) hearth = face();
-        boolean lathe = kind == FoundryKind.LATHE;
-        boolean sample = lathe && (before != job || previousRate != rate
+        boolean sample = structure == null && (before != job || previousRate != rate
                 || rate > 0 && server.getGameTime() - lastSample >= 3);
         if (sample) lastSample = server.getGameTime();
-        var next = state.setValue(FoundryBlock.LIT, rate > 0 && (!lathe || job != null));
-        if (lathe) next = next.setValue(FoundryBlock.CLAMPED, job != null);
+        var next = state.setValue(FoundryBlock.LIT, rate > 0 && (structure != null || job != null));
+        if (structure == null) next = next.setValue(FoundryBlock.CLAMPED, job != null);
         if (next != state) server.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
-        else if (sample || oldFace != hearth || kind == FoundryKind.BENCH && before != job)
+        else if (sample || oldFace != hearth)
             server.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
     }
 
@@ -429,6 +452,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             loading = true;
             try {
                 BatchStock.merge(slots, output, finished.output());
+                if (lots != null) lots.settle(finished);
                 if (!finished.slag().isEmpty()) BatchStock.merge(slots, output + 1, finished.slag());
             } finally {
                 loading = false;
@@ -437,7 +461,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             var delivery = switch (kind) {
                 case FURNACE -> FoundryMachines.TAP.get();
                 case LATHE -> FoundryMachines.RELEASE.get();
-                case BENCH -> SoundEvents.IRON_TRAPDOOR_CLOSE;
+                case BENCH -> FoundryMachines.RETURN.get();
             };
             server.playSound(null, worldPosition, delivery,
                     SoundSource.BLOCKS, 0.35F, 1.15F);
@@ -453,9 +477,13 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
             else if (cut.pose(progress, false).contact() && !cut.pose((float) (spent - rate) / job.energy(), false).contact())
                 server.playSound(null, worldPosition, FoundryMachines.CUT.get(), SoundSource.BLOCKS, .3F,
                         cut.phase(progress) == Turning.Phase.PART ? 1.35F : cut == Turning.AXLE ? .84F : 1);
-        } else if (server.getGameTime() >= nextSound) {
-            nextSound = server.getGameTime() + 32;
-            server.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, .28F, .72F);
+        } else {
+            float start = (float) (spent - rate) / job.energy(), end = (float) spent / job.energy();
+            if (start < .12F && end >= .12F)
+                server.playSound(null, worldPosition, FoundryMachines.LOCK.get(), SoundSource.BLOCKS, .32F, 1);
+            else if (start < .24F && end >= .24F || start < .65F && end >= .65F)
+                server.playSound(null, worldPosition, FoundryMachines.DRIVE.get(), SoundSource.BLOCKS, .26F,
+                        end >= .65F ? 1.12F : 1);
         }
     }
 
@@ -518,6 +546,7 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         if (kind == FoundryKind.BENCH) {
             tag.putInt("BenchSchema", AssemblySave.VERSION);
             tag.putUUID("BenchId", instance);
+            lots.save(tag);
         }
         if (kind == FoundryKind.LATHE) tag.putUUID("LatheId", instance);
         tag.put("Inventory", slots.serializeNBT(registries));
@@ -534,12 +563,14 @@ public final class FoundryEntity extends BlockEntity implements MenuProvider, Ma
         var active = tag.getCompound("Job");
         var loaded = FoundryOrder.load(active, registries, kind);
         if (kind == FoundryKind.BENCH) {
-            if (!AssemblySave.supported(tag, registries, loaded)) {
+            var receipts = AssemblySave.read(tag, registries, loaded);
+            if (receipts == null) {
                 quarantine = tag.copy();
                 com.mojang.logging.LogUtils.getLogger().warn("Suspending Assembly Bench at {}. Preserve save and restore from backup.", worldPosition);
                 return;
             }
             quarantine = null;
+            lots = receipts;
             if (tag.contains("BenchSchema")) instance = tag.getUUID("BenchId");
         }
         loading = true;

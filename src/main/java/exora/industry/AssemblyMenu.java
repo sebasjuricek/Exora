@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -23,6 +24,28 @@ public final class AssemblyMenu extends FoundryMenu {
     private final Player viewer;
     private final UUID session;
     private Selection last;
+    private boolean inClick;
+    private Report report;
+
+    /** Viewer-only summary. No inventory authority or remote pickup messages. */
+    public record Report(int menu, UUID session, Optional<UUID> active, Optional<UUID> pickup,
+                         int count, int hand, int port) implements CustomPacketPayload {
+        static final Type<Report> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Exora.MOD_ID, "assembly_lot"));
+        static final StreamCodec<FriendlyByteBuf, Report> CODEC = CustomPacketPayload.codec(
+                Report::write, buf -> new Report(buf.readVarInt(), buf.readUUID(), buf.readOptional(b -> b.readUUID()),
+                        buf.readOptional(b -> b.readUUID()), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
+
+        private void write(FriendlyByteBuf buf) {
+            buf.writeVarInt(menu).writeUUID(session);
+            buf.writeOptional(active, (b, id) -> b.writeUUID(id));
+            buf.writeOptional(pickup, (b, id) -> b.writeUUID(id));
+            buf.writeVarInt(count).writeVarInt(hand).writeVarInt(port);
+        }
+
+        @Override public Type<Report> type() { return TYPE; }
+    }
+
+    public Report report() { return report; }
 
     public AssemblyMenu(int id, Inventory inventory) {
         this(id, inventory, FoundryKind.BENCH);
@@ -64,6 +87,10 @@ public final class AssemblyMenu extends FoundryMenu {
     }
 
     static void register(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").optional().playToClient(Report.TYPE, Report.CODEC, (msg, ctx) -> {
+            if (ctx.player().containerMenu instanceof AssemblyMenu menu && menu.containerId == msg.menu()
+                    && menu.last != null && menu.last.session.equals(msg.session)) menu.report = msg;
+        });
         event.registrar("1").playBidirectional(Selection.TYPE, Selection.CODEC, (msg, ctx) -> {
             var player = ctx.player();
             if (!(player.containerMenu instanceof AssemblyMenu menu) || menu.containerId != msg.menu()) return;
@@ -103,11 +130,28 @@ public final class AssemblyMenu extends FoundryMenu {
     }
 
     @Override public void clicked(int slot, int button, ClickType type, Player player) {
-        if (mayChange(player)) super.clicked(slot, button, type, player);
+        if (!mayChange(player)) return;
+        int before = startPickup();
+        inClick = true;
+        try {
+            super.clicked(slot, button, type, player);
+        } finally {
+            inClick = false;
+            if (before > 0) bench.handPickup(before);
+        }
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {
-        return mayChange(player) ? super.quickMoveStack(player, index) : ItemStack.EMPTY;
+        if (!mayChange(player)) return ItemStack.EMPTY;
+        // Vanilla also calls this inside clicked(). Count a partial shift transfer once.
+        int before = inClick ? 0 : startPickup();
+        var moved = super.quickMoveStack(player, index);
+        if (before > 0) bench.handPickup(before);
+        return moved;
+    }
+
+    private int startPickup() {
+        return bench == null || bench.lots() == null ? 0 : bench.traySize();
     }
 
     @Override public void broadcastChanges() {
@@ -118,6 +162,18 @@ public final class AssemblyMenu extends FoundryMenu {
             if (!current.equals(last)) {
                 last = current;
                 PacketDistributor.sendToPlayer(player, current);
+            }
+            var lots = bench.lots();
+            if (lots != null && !(player instanceof FakePlayer) && player.connection != null
+                    && player.connection.hasChannel(Report.TYPE)) {
+                var p = lots.pickup();
+                var update = new Report(containerId, session, Optional.ofNullable(lots.active()),
+                        p == null ? Optional.empty() : Optional.of(p.id()), p == null ? 0 : p.count(),
+                        p == null ? 0 : p.hand(), p == null ? 0 : p.port());
+                if (!update.equals(report)) {
+                    report = update;
+                    PacketDistributor.sendToPlayer(player, update);
+                }
             }
         }
     }

@@ -42,13 +42,13 @@ public class FoundryBlock extends HorizontalDirectionalBlock implements EntityBl
     public static final BooleanProperty CLAMPED = BooleanProperty.create("clamped");
 
     static FoundryBlock create(FoundryKind kind, Properties properties) {
-        return kind == FoundryKind.LATHE ? new Lathe(properties) : new FoundryBlock(kind, properties);
+        return kind == FoundryKind.FURNACE ? new FoundryBlock(kind, properties) : new Workstation(kind, properties);
     }
 
-    /** A stopped, paid cut still occupies the bed. Only empty lathes bake the parked mechanism. */
-    private static final class Lathe extends FoundryBlock {
-        Lathe(Properties properties) {
-            super(FoundryKind.LATHE, properties);
+    /** A stopped, paid job still occupies the bed. Only empty stations bake the parked mechanism. */
+    private static final class Workstation extends FoundryBlock {
+        Workstation(FoundryKind kind, Properties properties) {
+            super(kind, properties);
             registerDefaultState(defaultBlockState().setValue(CLAMPED, false));
         }
 
@@ -146,9 +146,6 @@ public class FoundryBlock extends HorizontalDirectionalBlock implements EntityBl
                         pos.getY() + 11.0 / 16, pos.getZ() + .5 + axis.getStepZ() * along + front.getStepZ() * depth,
                         .045 * front.getStepX(), .025, .045 * front.getStepZ());
             }
-        } else if (random.nextBoolean()) {
-            level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, pos.getY() + 0.68, z,
-                    front.getStepX() * 0.04, 0.03, front.getStepZ() * 0.04);
         }
     }
 }

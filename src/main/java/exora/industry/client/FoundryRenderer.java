@@ -30,7 +30,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** Idle mechanisms are baked. A held bench order keeps only the seated part. */
+/** Idle mechanisms are baked. The paid station holds both stock and tooling on interruption. */
 @EventBusSubscriber(modid = Exora.MOD_ID, value = Dist.CLIENT)
 public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity> {
     private static final ModelResourceLocation SPINDLE = part("spindle");
@@ -38,7 +38,9 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
     private static final ModelResourceLocation TOOL = part("tool_post");
     private static final ModelResourceLocation WHEEL = part("handwheel");
     private static final ModelResourceLocation BLANK = part("round_blank"), PAIR = part("rod_pair"), AXLE = part("axle_blank");
-    private static final ModelResourceLocation HEAD = part("assembly_head");
+    private static final ModelResourceLocation HEAD = part("assembly_head"), LEFT = part("jig_left"),
+            RIGHT = part("jig_right"), SADDLE = part("jig_saddle"), ARM = part("jig_arm"), BIT = part("jig_bit"),
+            SOCKET = part("jig_socket"), MOUNT = part("jig_mount");
 
     private static final ModelResourceLocation HOOD = part("draft_hood"), DOOR = part("fire_door"),
             RETURN = part("charge_return"), SPOUT = part("slag_spout"), SOAK = part("fire_soak"),
@@ -67,7 +69,8 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
         event.register(CARRIAGE);
         event.register(TOOL);
         event.register(WHEEL);
-        event.register(HEAD);
+        for (var part : new ModelResourceLocation[]{HEAD, LEFT, RIGHT, SADDLE, ARM, BIT, SOCKET, MOUNT})
+            event.register(part);
         for (var model : new ModelResourceLocation[]{HOOD, DOOR, RETURN, SPOUT, SOAK, BATH, EMBER, FAULT, READY})
             event.register(model);
     }
@@ -85,11 +88,10 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
     @Override
     public void render(FoundryEntity entity, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = entity.getBlockState();
-        boolean lit = state.getValue(BlockStateProperties.LIT);
         boolean furnace = state.is(FoundryMachines.FURNACE_CONTROLLER.get());
         boolean lathe = state.is(FoundryMachines.POWER_LATHE.get());
-        if (entity.getLevel() == null || lathe && (entity.turning() == null || !state.getValue(FoundryBlock.CLAMPED))
-                || !lathe && !furnace && !lit && entity.displayPart().isEmpty()) return;
+        if (entity.getLevel() == null || !furnace && (!state.getValue(FoundryBlock.CLAMPED)
+                || (lathe ? entity.turning() == null : entity.jig() == null))) return;
         boolean animate = Minecraft.getInstance().options.screenEffectScale().get() > 0.0;
 
         pose.pushPose();
@@ -99,26 +101,7 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
         if (furnace) {
             hearth(entity, pose, buffers, state, light, overlay, entity.doorLift(partial, animate));
         } else if (state.is(FoundryMachines.ASSEMBLY_BENCH.get())) {
-            var part = entity.displayPart();
-            if (!part.isEmpty()) {
-                // Mesh floor y=5. Seat it on the pad at 8.5, inside the idle head's 1.5-unit gap.
-                pose.pushPose();
-                pose.translate(.5, (8.5 + 3 * .16) / 16, 7.5 / 16);
-                pose.scale(.42F, .16F, .42F);
-                Minecraft.getInstance().getItemRenderer().renderStatic(part, ItemDisplayContext.NONE, light, overlay,
-                        pose, buffers, entity.getLevel(), 0);
-                pose.popPose();
-            }
-            if (lit) {
-                // Top of each stock mesh above its base, in art/foundry/stock.py units.
-                double height = part.isEmpty() ? 0 : part.is(FoundryMaterials.STEEL_FRAME) ? 5.5
-                        : part.is(FoundryMaterials.LINEAR_ACTUATOR) ? 6
-                        : part.is(FoundryMaterials.CONTROL_ASSEMBLY) ? 4.75 : 7.5;
-                float tick = animate ? Math.floorMod(entity.getLevel().getGameTime(), 40) + partial : 0;
-                double stroke = 1.5 - height * .16;
-                pose.translate(0, (Math.cos(tick * Math.PI / 10) - 1) * stroke / 32, 0);
-                draw(HEAD, pose, buffers, state, light, overlay);
-            }
+            assemble(entity, pose, buffers, state, light, overlay, partial, animate);
         } else {
             var move = entity.toolPose(partial, animate);
             var stock = switch (entity.turning()) {
@@ -137,6 +120,54 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             else nativeLathe(pose, buffers, state, light, overlay, move);
         }
         pose.popPose();
+    }
+
+    private void assemble(FoundryEntity entity, PoseStack pose, MultiBufferSource buffers, BlockState state,
+            int light, int overlay, float partial, boolean animate) {
+        var move = entity.jigPose(partial, animate);
+        var stock = entity.displayPart();
+        if (stock.isEmpty()) draw(MOUNT, pose, buffers, state, light, overlay);
+        else {
+            // A1 meshes start at y=5. Place that surface on the jig at y=6.
+            pose.pushPose();
+            pose.translate(.5, 7.2 / 16, 7.5 / 16);
+            pose.scale(.5F, .4F, .5F);
+            // These four plain, opaque A1 profiles can share the solid pass with the mechanism.
+            var client = Minecraft.getInstance();
+            var model = client.getItemRenderer().getModel(stock, entity.getLevel(), null, 0)
+                    .applyTransform(ItemDisplayContext.NONE, pose, false);
+            pose.translate(-.5, -.5, -.5);
+            var layer = RenderType.solid();
+            client.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer), state,
+                    model, 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+            pose.popPose();
+        }
+        pose.pushPose();
+        pose.translate(move.jaw() / 16, 0, 0);
+        draw(LEFT, pose, buffers, state, light, overlay);
+        pose.translate(-move.jaw() / 8, 0, 0);
+        draw(RIGHT, pose, buffers, state, light, overlay);
+        pose.popPose();
+        pose.translate(move.x() / 16, 0, 0);
+        draw(SADDLE, pose, buffers, state, light, overlay);
+        pose.pushPose();
+        pose.translate(0, 0, 11.25 / 16);
+        pose.scale(1, 1, 1 - 2 * move.z());
+        pose.translate(0, 0, -11.25 / 16);
+        draw(ARM, pose, buffers, state, light, overlay);
+        pose.popPose();
+        pose.translate(0, 0, move.z() / 16);
+        draw(HEAD, pose, buffers, state, light, overlay);
+        pose.pushPose();
+        pose.translate(0, 10.625 / 16, 0);
+        pose.scale(1, 1 + move.down() / .625F, 1);
+        pose.translate(0, -10.625 / 16, 0);
+        draw(BIT, pose, buffers, state, light, overlay);
+        pose.popPose();
+        pose.translate(.75, -move.down() / 16, 10.625 / 16);
+        pose.mulPose(Axis.YP.rotationDegrees(move.angle()));
+        pose.translate(-.75, 0, -10.625 / 16);
+        draw(SOCKET, pose, buffers, state, light, overlay);
     }
 
     private void hearth(FoundryEntity entity, PoseStack pose, MultiBufferSource buffers, BlockState state,

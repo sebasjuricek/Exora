@@ -1,34 +1,66 @@
 {
   "variants": {
-    "facing=north,lit=false": {
+    "facing=north,clamped=false,lit=false": {
       "model": "exora:block/assembly_bench",
       "y": 0
     },
-    "facing=north,lit=true": {
+    "facing=north,clamped=false,lit=true": {
+      "model": "exora:block/assembly_bench",
+      "y": 0
+    },
+    "facing=north,clamped=true,lit=false": {
+      "model": "exora:block/assembly_bench_held",
+      "y": 0
+    },
+    "facing=north,clamped=true,lit=true": {
       "model": "exora:block/assembly_bench_on",
       "y": 0
     },
-    "facing=east,lit=false": {
+    "facing=east,clamped=false,lit=false": {
       "model": "exora:block/assembly_bench",
       "y": 90
     },
-    "facing=east,lit=true": {
+    "facing=east,clamped=false,lit=true": {
+      "model": "exora:block/assembly_bench",
+      "y": 90
+    },
+    "facing=east,clamped=true,lit=false": {
+      "model": "exora:block/assembly_bench_held",
+      "y": 90
+    },
+    "facing=east,clamped=true,lit=true": {
       "model": "exora:block/assembly_bench_on",
       "y": 90
     },
-    "facing=south,lit=false": {
+    "facing=south,clamped=false,lit=false": {
       "model": "exora:block/assembly_bench",
       "y": 180
     },
-    "facing=south,lit=true": {
+    "facing=south,clamped=false,lit=true": {
+      "model": "exora:block/assembly_bench",
+      "y": 180
+    },
+    "facing=south,clamped=true,lit=false": {
+      "model": "exora:block/assembly_bench_held",
+      "y": 180
+    },
+    "facing=south,clamped=true,lit=true": {
       "model": "exora:block/assembly_bench_on",
       "y": 180
     },
-    "facing=west,lit=false": {
+    "facing=west,clamped=false,lit=false": {
       "model": "exora:block/assembly_bench",
       "y": 270
     },
-    "facing=west,lit=true": {
+    "facing=west,clamped=false,lit=true": {
+      "model": "exora:block/assembly_bench",
+      "y": 270
+    },
+    "facing=west,clamped=true,lit=false": {
+      "model": "exora:block/assembly_bench_held",
+      "y": 270
+    },
+    "facing=west,clamped=true,lit=true": {
       "model": "exora:block/assembly_bench_on",
       "y": 270
     }
